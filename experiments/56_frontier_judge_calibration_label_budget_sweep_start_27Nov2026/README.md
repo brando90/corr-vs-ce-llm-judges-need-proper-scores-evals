@@ -2,6 +2,8 @@
 
 **Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/56_frontier_judge_calibration_label_budget_sweep_start_27Nov2026/README.md>
 
+> **Note 11-28-2026 (QA; results unchanged).** "About 100" means that n = 100 is the smallest tested budget at which every judge's mean calibrated skill is above the base rate on all five sets (budgets tested: 10, 25, 50, 100, 200); it is not a threshold derived from theory, and 8 of 25 judge-set cases are still below their uncalibrated skill at n = 100. The same wording appears in the section "Does this support or undercut the thesis?".
+
 **TLDR:** About 100 single held-out ratings per task. Experiment 46 showed that per-judge calibration removes the frontier judges' reversals and negative skill, and cited Experiment 47's "100–200 labels" for the cost, but Experiment 47 measured linear heads, not these judges. Here, on the five frozen frontier judges and five public sets, calibrating on n held-out items with **one rating each** leaves the judge's mean skill below its uncalibrated skill in 25 of 25 judge-set cases at n = 10 and 21 of 25 at n = 25. At n = 100 every judge's mean calibrated skill is above the base rate on all five sets (8 of 25 cases are still below their uncalibrated skill); at n = 200, 2 of 25 are. Even 200 single ratings (every pool item on alphaNLI and DICES-990; 175, the whole pool, on DICES-350) stay 0.003 to 0.022 skill below a map fitted on all ratings of the pool, so the preregistered n\* ≤ 200 holds only on alphaNLI (H1 fails); H2 holds.
 
 **As of:** 11-27-2026 (Friday, Pacific time). CPU, 26 seconds, \$0, no model calls. Protocol frozen first: [PROTOCOL.md](PROTOCOL.md), commit b487c4b.

@@ -2,6 +2,8 @@
 
 **Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/docs/notes/advisor_abstract_notes_response_27Nov2026.md>
 
+> **Note 11-28-2026.** The abstract described in this file (217 words; 44 of 49 papers; the Spearman reversals and the 80–82% agreement as headline evidence) was replaced on 11-28-2026 after four independent reviews. The current abstract has 249 words and is described sentence by sentence in [`abstract_rewrite_28Nov2026.md`](abstract_rewrite_28Nov2026.md); the numbers, counts and wording below are the 27 Nov record and are not the current text.
+
 **TLDR:** Every note was addressed. The new abstract is 217 words (inline math counted as one word per expression; ceiling 220), in [`1-abstract.tex`](../../paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/1-abstract.tex). The gap claim is narrowed and measured: 44 of 49 audited papers report no item-level strictly proper score ([Experiment 54](../../experiments/54_exp43_audit_strictly_proper_item_level_recode_start_27Nov2026/README.md)). The abstract's evidence is now in skill terms: the frontier-judge rank reversals and negative skill from Experiment 46, whose frontier panel is complete although the experiment is labelled interim. The linear-head experiment is re-expressed as skill differences and read as "select by correlation, then recalibrate on held-out labels" ([Experiment 53](../../experiments/53_exp41_heads_as_skill_scores_with_item_bootstrap_cis_start_27Nov2026/README.md)). "Artifact" is gone. This is a draft for Brando; nothing was sent.
 
 The prompt that drove this work is [`docs/prompts/abstract_advisor_line_notes_update_27Nov2026.md`](../prompts/abstract_advisor_line_notes_update_27Nov2026.md).

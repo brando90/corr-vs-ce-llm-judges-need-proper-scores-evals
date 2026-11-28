@@ -1,0 +1,104 @@
+{
+  "step1_frozen_reproduced": true,
+  "step1_max_abs_holm_difference": 0.0,
+  "frozen_counts_50": {
+    "pearson": {
+      "point_reversals": 6,
+      "significant_reversals": 0,
+      "both_differences_significant": 18,
+      "both_significant_and_orders_agree": 18
+    },
+    "spearman": {
+      "point_reversals": 10,
+      "significant_reversals": 2,
+      "both_differences_significant": 15,
+      "both_significant_and_orders_agree": 13
+    },
+    "top1": {
+      "point_reversals": 12,
+      "significant_reversals": 0,
+      "both_differences_significant": 4,
+      "both_significant_and_orders_agree": 4
+    },
+    "kappa": {
+      "point_reversals": 12,
+      "significant_reversals": 0,
+      "both_differences_significant": 4,
+      "both_significant_and_orders_agree": 4
+    }
+  },
+  "posthoc_order_free_30": {
+    "pearson": {
+      "point_reversals": 4,
+      "significant_reversals": 0,
+      "both_differences_significant": 11,
+      "both_significant_and_orders_agree": 11
+    },
+    "spearman": {
+      "point_reversals": 6,
+      "significant_reversals": 1,
+      "both_differences_significant": 10,
+      "both_significant_and_orders_agree": 9
+    },
+    "top1": {
+      "point_reversals": 7,
+      "significant_reversals": 0,
+      "both_differences_significant": 2,
+      "both_significant_and_orders_agree": 2
+    },
+    "kappa": {
+      "point_reversals": 8,
+      "significant_reversals": 0,
+      "both_differences_significant": 3,
+      "both_significant_and_orders_agree": 3
+    }
+  },
+  "posthoc_order_free_30_under_frozen_holm50": {
+    "pearson": {
+      "point_reversals": 4,
+      "significant_reversals": 0,
+      "both_differences_significant": 10,
+      "both_significant_and_orders_agree": 10
+    },
+    "spearman": {
+      "point_reversals": 6,
+      "significant_reversals": 0,
+      "both_differences_significant": 8,
+      "both_significant_and_orders_agree": 8
+    },
+    "top1": {
+      "point_reversals": 7,
+      "significant_reversals": 0,
+      "both_differences_significant": 2,
+      "both_significant_and_orders_agree": 2
+    },
+    "kappa": {
+      "point_reversals": 8,
+      "significant_reversals": 0,
+      "both_differences_significant": 1,
+      "both_significant_and_orders_agree": 1
+    }
+  },
+  "posthoc_significant_reversals_order_free_30": [
+    {
+      "metric": "spearman",
+      "set": "dices350",
+      "A": "gpt-6-astra",
+      "B": "glm-5.3",
+      "d_metric": 0.09346530480054316,
+      "ci_metric": [
+        0.03545847864232522,
+        0.15469797576436495
+      ],
+      "d_S": 0.010428532488371334,
+      "ci_S": [
+        0.0040711158643495435,
+        0.016621380856787514
+      ],
+      "holm30_metric": 0.035991002249437645,
+      "holm30_S": 0.02999250187453137,
+      "holm50_metric": 0.05198700324918771,
+      "holm50_S": 0.04998750312421894
+    }
+  ]
+}

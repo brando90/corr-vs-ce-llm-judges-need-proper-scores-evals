@@ -1,0 +1,12 @@
+PASS  N1 pair estimate (1/2)1[Y1!=Y2] is unbiased for the normalized-Brier uncertainty term  [600 laws, K = 2..6, 0 violations]
+PASS  N2 pair estimate |Y1-Y2|/(2(K-1)) is unbiased for the normalized-RPS uncertainty term  [600 laws, K = 2..6, 0 violations]
+PASS  N3 (claimed false) exact-label agreement determines the normalized-RPS uncertainty term: counterexample found  [agreement 1/2 and 1/2; RPS uncertainty 1/8 versus 1/4]
+PASS  N4a (claimed false) accuracy against the empirical panel majority is maximized by the population mode: counterexample found  [two votes, P(1) = 3/5, ties to 0: P(panel verdict = 1) = 9/25, P(panel verdict = 0) = 16/25; the population mode is 1]
+PASS  N4b odd binary panels: the panel-majority verdict has the population mode  [789 laws, panels of 1, 3, 5, 7 votes, 0 violations]
+PASS  N5a squared Pearson correlation = 1 - MSE(best affine refit)/Var(Y) on random finite joint laws  [279 laws, 0 violations]
+PASS  N5b (claimed false) correlation is a function of the refit error: counterexample found  [Y = S and Y = -S: refit MSE 0 and 0, r^2 1 and 1, signs 1 and -1]
+PASS  N6 (claimed false) 'ratings vary between items' suffices for the sampled-readout comparison: counterexample found  [item means 1 and 1, variance of the item means 0 (the mean readout is constant, so its Pearson correlation is undefined)]
+PASS  N7 decomposition identity holds exactly for the improper score cubic (1 - q_y)^3  [400 laws, 0 violations; the resolution or calibration term is negative in 7 laws (so the score is improper)]
+PASS  N7 decomposition identity holds exactly for the improper score linear -q_y  [400 laws, 0 violations; the resolution or calibration term is negative in 38 laws (so the score is improper)]
+PASS  N8 (claimed false) a function of one binary rating is unbiased for p (1 - p) at every p: counterexample found  [unbiasedness at p = 0 and p = 1 forces the estimator to 0, whose expectation at p = 1/2 is 0, not 1/4; the best worst-case bias on a grid of estimators and of p is 1/8]
+11 of 11 checks PASS (seed 20261128)

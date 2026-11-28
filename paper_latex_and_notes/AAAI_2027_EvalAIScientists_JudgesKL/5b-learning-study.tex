@@ -9,7 +9,7 @@
 \label{sec:learning}
 The identification study above selects among fixed candidates.
 We now train a flexible judge and ask how many ratings proper-loss training needs before it beats correlation training on held-out data.
-These are training-objective comparisons: both arms are scored with a proper rule, which favors the proper-loss arm by construction, so they bear on how to train a judge once the target is a distribution, not on how a judge should be evaluated.
+These are training-objective comparisons: both arms are scored with a proper rule, an evaluation choice that the proper-loss arm is fitted for, so they bear on how to train a judge once the target is a distribution, not on how a judge should be evaluated.
 
 \paragraph{Setup.}
 Each synthetic task has a feature $x\sim\mathrm{Unif}[-1,1]$ and ratings $R\mid x\sim\mathrm{BetaBin}\big(5,\mu(x)\kappa(x),(1-\mu(x))\kappa(x)\big)$ with mean $5\mu(x)$; at a fixed mean, smaller concentration $\kappa$ means greater rating variance.

@@ -14,7 +14,7 @@ Expanding the mean squared error yields Lin's concordance identity~\citep{lin198
 \frac{1}{N} \sum_{i=1}^{N} (x_i - y_i)^2 = (\bar{x} - \bar{y})^2 + (s_x - s_y)^2 + 2 s_x s_y (1 - r_{x,y}).
 \end{equation}
 Pearson correlation $r_{x,y}$ constrains only the third term.
-Any positively scaled affine shift $x'_i = a x_i + b$ with $a > 0$ leaves $r_{x,y}$ invariant while inflating the bias term $(\bar{x} - \bar{y})^2$ and scale mismatch $(s_x - s_y)^2$.
+Any positively scaled affine shift $x'_i = a x_i + b$ with $a > 0$ leaves $r_{x,y}$ invariant while changing the bias term $(\bar{x} - \bar{y})^2$ and scale mismatch $(s_x - s_y)^2$, which such a map can increase or decrease (matching both moments of $y$ removes both).
 Consequently, scalar standardization of Pearson predictions recovers neither signed offset nor variance amplitude unless calibrated against raw human targets.
 
 Equation~\eqref{eq:lin-concordance} parallels classical reliability splits in psychometrics.

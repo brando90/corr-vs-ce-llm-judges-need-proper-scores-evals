@@ -1,24 +1,24 @@
 \begin{abstract}
 \noindent
-% Rewritten 11-28-2026 after four independent reviews (Opus 5.5 and Codex on the paper, Fable 5.2 on the literature and on the slides); word count by docs/notes/abstract_wordcount_28Nov2026.py (whitespace tokens, math as one token); see docs/notes/abstract_rewrite_28Nov2026.md.
+% Rewritten 11-28-2026 after four independent reviews (Opus 5.5 and Codex on the paper, Fable 5.2 on the literature and on the slides); word count by docs/notes/abstract_wordcount_28Nov2026.py (whitespace tokens, math as one token); see docs/notes/abstract_rewrite_28Nov2026.md. Second QA (Codex gpt-6.2-astra ultra and Fable 5.2 max, 11-28-2026): Li's votes are named as teacher-model votes, the sampled-score hypothesis says item means differ, the DICES range is "at most 24%", and the recommendation says estimates of calibration error and resolution.
 % S1: context sentence; the acronym is spelled out at first use.
 Large language model (LLM) judges are validated by correlation or agreement with human ratings.
 % S3 and the credit to Pavlick and Kwiatkowski 2019 / Plank 2022: the distribution target is theirs, so it is credited, not claimed; p* has its own sentence and is item-conditional.
 Following Pavlick and Kwiatkowski (2019) and Plank (2022), the target is each item's rating distribution $p^*$ for a stated rater pool and rubric.
 % S2/S8: Elangovan et al. Sec. 3.2 (binned JSD between pooled human labels and pooled sampled judge labels) and Li et al. Sec. 5.1 (squared error to each item's mean of ten teacher votes, pairwise only) already compare judges with rating distributions; no claim that no metric does.
-Prior work compares judges with rating distributions: binned Jensen--Shannon divergence between pooled human and judge labels (Elangovan et al., 2025) and squared error to per-item vote means (Li et al., 2026).
+Prior work compares judges with rating distributions: binned Jensen--Shannon divergence between pooled human and judge labels (Elangovan et al., 2025) and squared error to the mean of ten teacher-model votes (Li et al., 2026).
 % S6: "adopt"; Epstein 1969; RPS spelled out; one reduction (RPS on a hard prediction is normalized absolute error); cross-entropy and Lean cut. Lyu et al. 2026 (introduction) already report annotation-level RPS and Brier scores.
 We adopt item-level strictly proper scores, which Lyu et al. (2026) also use: Brier for categories and, for ordinal ratings, the ranked probability score (RPS; Epstein, 1969), which on hard predictions equals normalized absolute error.
-% S7: an unbiased estimate of the expected score from one held-out rating per item, which ranks judges up to sampling error (unbiased is not the same as a reliable ranking; the distance to p* needs two or more ratings per item; see the checklist in the Conclusion).
-One held-out rating per item gives an unbiased estimate of each judge's expected score, which ranks judges up to sampling error.
-% S5: r^2 = 1 - MSE(best affine fit)/Var(Y) in words; S3: level and scale named through the uses cited in the introduction (mean-score comparisons, score thresholds); no pronoun.
-Squared correlation is one minus the best affine fit's mean squared error over the rating variance, so correlation ignores the level and scale that thresholds and mean-score comparisons use.
+% S7: an unbiased, noisy estimate of the expected score from one held-out rating per item; the expected score orders judges by their divergence from p* (unbiased is not the same as a reliable ranking; the distance to p* itself needs two or more ratings per item; see the checklist in the Conclusion).
+One held-out rating per item gives an unbiased, noisy estimate of each judge's expected score, which orders judges by their divergence from $p^*$.
+% S5: r^2 = 1 - MSE(best affine fit)/Var(Y) in words; level and scale named through the uses cited in the introduction (score thresholds and comparisons across judges; a mean score within one judge is unaffected by a shift or rescaling); no pronoun.
+Squared correlation is one minus the best affine fit's mean squared error over the rating variance, so correlation ignores the level and scale that score thresholds and cross-judge comparisons use.
 % S4: sampled-score result in its own sentence, with the hypotheses of the Lean-checked finite-law theorem (independence given the item; item means differ; raters disagree within items). Temperature is not the hypothesis: the five frontier judges ran at temperature 0.
-A judge whose score is one draw from $p^*$, independent of the human rating given the item, has lower Pearson correlation with the human rating than a judge reporting each item's mean, whenever ratings vary between and within items.
+A judge whose score is one draw from $p^*$, independent of the human rating given the item, has lower Pearson correlation with the human rating than a judge reporting each item's mean, whenever item means differ and ratings vary within items.
 % S9: the preregistered Pearson test (Exp 46: 0 of 50 comparisons significant) found no significant rank reversal; no artifact is claimed; strictly proper, as in the adopted scores.
 On five frontier judges, a preregistered test found no significant rank reversal between Pearson correlation and a strictly proper score.
-% Exp 58 (mean forecast probability of unsafe 8.6 to 24.0% for the five judges; 32.7% of human ratings are unsafe). The agreement clause (80-82% top-1, Exp 46) was dropped after the final review: a judge that never answers unsafe agrees with the majority on about 77% (Exp 61), and "the human rate" was ambiguous beside "majority agreement".
-Yet on DICES-350 all five forecast unsafe rates of 9 to 24\% where 33\% of human ratings are unsafe.
+% Exp 58 (mean forecast probability of unsafe 8.6 to 24.0% for the five judges, with the uniform forecast for invalid outputs, 21 of 350 for the lowest judge; 7.0 to 23.9% over valid outputs only, so "at most 24%" holds either way; 32.7% of human ratings are unsafe). The agreement clause (80-82% top-1, Exp 46) was dropped after the final review: a judge that never answers unsafe agrees with the majority on about 77% (Exp 61), and "the human rate" was ambiguous beside "majority agreement".
+Yet on DICES-350 all five forecast unsafe rates of at most 24\% where 33\% of human ratings are unsafe.
 % S9: recommendation; correlation is kept for linear discrimination; held-out ratings; strictly proper.
-We recommend reporting a strictly proper score on held-out ratings, split into calibration error and resolution, beside correlation.
+We recommend reporting a strictly proper score on held-out ratings, with estimates of calibration error and resolution, beside correlation.
 \end{abstract}

@@ -24,12 +24,13 @@ The four judges with negative raw skill on DICES-350 all have calibrated skill a
 Judges differ more in estimated calibration gain than in calibrated skill on four of the five sets, which supports the preregistered hypothesis: the between-judge standard deviations of the two quantities are $0.025$ against $0.021$ (SNLI, thin), $0.060$ against $0.019$ (MNLI-m), $0.077$ against $0.010$ (DICES-350) and $0.072$ against $0.012$ (DICES-990), and the exception is alphaNLI, $0.010$ against $0.048$.
 We also preregistered that the correlation ranking of the five judges tracks their calibrated-skill ranking better than their raw-skill ranking does, in at least four sets, and that prediction is falsified: Kendall's $\tau_b$ of the correlation ranking against the calibrated-skill ranking, then against the raw-skill ranking, is $0.60$ against $0.60$ (SNLI), $0.40$ against $1.00$ (MNLI-m), $1.00$ against $1.00$ (alphaNLI), $0.80$ against $0.40$ (DICES-350) and $0.80$ against $0.80$ (DICES-990), a strict gain in one set, and all five bootstrap intervals of the difference contain $0$ (with five judges one swap moves $\tau_b$ by $0.2$).
 The reading we take is that on these judges correlation and a proper score disagree mainly about level, not about the order of the judges.
-The estimated calibration gain is what this map family removes in these folds; it is not a guaranteed lower bound on the population miscalibration term (a finite-sample estimate can fall on either side, and a restricted map need not contain the conditional rating law), and no cell had a negative estimated gain.
+The estimated calibration gain is what this map family removes in these folds.
+In population a restricted map removes at most the calibration error, but a finite-sample estimate can fall on either side of that amount, so the estimate is not a guaranteed lower bound on the population miscalibration term; no cell had a negative estimated gain.
 
 \begin{table}[t]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{2pt}
+\setlength{\tabcolsep}{1.5pt}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Judge & Pearson $r$ & Raw skill & Est.\ cal.\ gain & Cal.\ skill \\
@@ -55,7 +56,7 @@ A hard verdict has a second source of error that belongs to the estimand: the sh
 The judges under-call unsafe, the dangerous direction for a launch gate; on MNLI-m every judge under-calls entailment ($-6.4$ to $-12.4$ points), and on SNLI and alphaNLI they over-call the event ($+1.3$ to $+5.7$).
 For a gate ``rate at most $\tau$'' with five thresholds per cell (the human rate rounded to $5$ points, and $\pm5$ and $\pm10$ points from it; $125$ gates), the raw soft rate gives a different verdict from the humans on $39$ gates ($20$ in at least $97.5\%$ of draws; $30$ false passes and $9$ false fails) and the hard-label rate on $38$ ($22$ significant; $31$ false passes, $7$ false fails); these counts are descriptive, depend on the threshold grid, and illustrate exposure rather than the probability that a real decision goes wrong, and the hard-label count inherits the estimand gap just described.
 A calibrated soft rate has a smaller absolute error than the raw soft rate in $25$ of $25$ cells and flips no gate, but that is mechanical: the unpenalized intercept of the map reproduces the label shares of the training folds, so the calibrated rate is within about $0.1$ points of the human rate in every cell, and a human base-rate forecast that uses no judge has an error of $-0.02$ to $0.00$ points (a post hoc comparison).
-Experiment~58 therefore shows that the level is easy to restore with labels from the same population, not that the calibrated judge discriminates; discrimination is what the resolution above measures.
+Experiment~58 therefore shows that the level is easy to restore with labels from the same population, not that the calibrated judge discriminates; discrimination is what the calibrated skill above estimates.
 The frozen sets contain no separate systems, so system win rates were not computed.
 
 \paragraph{Selecting a judge by correlation or by a proper score (Experiment~59).}
@@ -82,7 +83,7 @@ What the experiment adds is the size of the effect: about $35\%$ of the variance
 How much worse depends on how the mean is turned into a forecast (Experiment~61, post hoc).
 On DICES-350 the truthful forecast has skill $+0.167$ (interval $+0.142$ to $+0.192$); rounding each estimated mean to the nearest label gives $-0.475$ (interval $-0.535$ to $-0.416$), because that label is the middle one, Unsure, for $56\%$ of the items; the modal label gives $-0.245$, and a two-point forecast that preserves the mean gives $-0.152$.
 On DICES-990 the same four forecasts have skill $+0.148$, $-0.492$, $-0.275$ and $-0.190$, and on alphaNLI the truthful forecast has $+0.644$ and the rounded-mean forecast $+0.529$, both above the base rate.
-On the two DICES sets the truthful forecast has higher skill than every collapsed forecast, by $0.32$ to $0.64$ depending on the convention (every interval excludes $0$), so we do not rest a claim on a single number; on alphaNLI the two-point forecast ties the truthful one.
+On the two DICES sets the truthful forecast has higher skill than every collapsed forecast, by $0.32$ to $0.64$ depending on the convention (every interval excludes $0$), so we do not rest a claim on a single number; on alphaNLI, with two labels, the two-point forecast is the truthful forecast.
 Every collapsed forecast here is a hard-label or two-point forecast, so the skill comparison also contrasts a hard forecast with a soft one.
 Real judges are not samplers of the human law (the five frontier judges ran at temperature $0$); the theorem gives the correlation of a perfectly truthful forecaster as a benchmark for what Pearson sees.
 

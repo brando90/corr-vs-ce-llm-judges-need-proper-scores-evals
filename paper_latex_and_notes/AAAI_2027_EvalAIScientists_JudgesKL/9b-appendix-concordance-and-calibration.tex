@@ -31,10 +31,6 @@ A dedicated follow-up (Experiment~11) confirms that four-fold cross-fitting of S
 Directly training all 78 softmax weights via mean squared error (MSE) also fixes Pearson's scale drift ($0.0076$--$0.0118$ RPS excess at $n=2{,}048$), yet still underperforms validation-tuned CE ($0.0007$--$0.0036$) because MSE constrains only the conditional mean.
 Moreover, whereas properly regularized 12-parameter Stage-2 CE heads slightly edge out unconstrained 78-weight CE when concentration $\kappa$ is constant ($0.0015$--$0.0022$ vs.\ $0.0027$--$0.0029$ RPS excess in Scenarios~C and~D at $n=2{,}048$), they remain bounded well above CE whenever disagreement $\kappa(x)$ varies ($0.0078$--$0.0079$ vs.\ $0.0007$ in Scenario~A; $0.0071$--$0.0074$ vs.\ $0.0036$ in Scenario~B).
 
-\paragraph{Correction to restart descriptions (11-26-2026).}
-The earlier descriptions said ``100 seeds'', ``best-of-9'' and ``9 starts''; the stored experiment 07 records instead contain 30 seeds and five starts per correlation objective (the original start plus four random ones, chosen by the training objective; one CE start), with 540 records in total, and the figure image already stated this.
-The figure caption, the paragraph after it and the caption of Table~\ref{tab:restarts-conv} were updated on 11-28-2026 to the stored values.
-
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig_restarts_vs_n.png}

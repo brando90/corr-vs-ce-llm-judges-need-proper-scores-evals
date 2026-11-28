@@ -144,7 +144,7 @@ Taking the square root of a mean RPS does not change how judges are ranked, but 
 \item \textbf{Order matters.} Ratings are ordered; RPS charges more for larger misses.
 CE and the categorical Brier score treat ratings as unordered labels.
 \item \textbf{It targets the whole distribution.} Being strictly proper, RPS is minimized only by the true conditional rating distribution.
-Correlation ignores calibration and spread, and mean squared error identifies only the conditional mean.
+Correlation ignores level and scale, and mean squared error identifies only the conditional mean.
 \item \textbf{It works with sparse ratings.} Each observed rating is scored directly through the CDF, so artifacts with one to three ratings contribute without estimating a histogram, and empty rating categories do not distort the score.
 \item \textbf{It is bounded.} RPS lies in $[0,1]$ and cannot be dominated by one rating that received near-zero probability.
 CE can: in our retrospective human-rating analysis (archived experiment~11), judge mixtures had higher held-out CE than a constant forecast of the training ratings ($5.43$ vs $1.85$ nats), driven by the $10^{-6}$ probability floor, while their held-out RPS was lower ($0.137$ vs $0.183$).

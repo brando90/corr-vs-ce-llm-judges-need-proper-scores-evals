@@ -6,6 +6,8 @@
 
 **As of:** 11-27-2026 (Friday, Pacific time). CPU, \$0, no model calls. Protocol frozen first: [PROTOCOL.md](PROTOCOL.md), commit fe2e7a7.
 
+> **Note 11-28-2026 (display only; numbers unchanged).** A Holm-adjusted p of exactly zero (21 of the 32 values; no bootstrap draw crossed zero) was printed as "<0.001" in `results/skill_tables.md`. That label overstated what 2,000 draws support: the bootstrap p is a tail fraction with resolution 1/2,000, and with the plus-one convention of Experiment 46 the smallest adjusted p over 16 views would be 32/2001 = 0.016 (the smallest nonzero value in the table is 0.011). `scripts/make_tables.py` now prints "0*" and explains it in the caption. `results/skill_reanalysis.json` and every other number are unchanged; the preregistered Holm test (p < 0.05) is decided on the stored values, and a stored zero would stay below 0.05 under the plus-one convention (at most 0.016).
+
 ## Question
 
 The advisor's note S8 on the abstract asked for skill-score differences in place of the maximum raw RPS gap, so readers can judge whether 0.128 is large. It also pointed out the circularity of the comparison.

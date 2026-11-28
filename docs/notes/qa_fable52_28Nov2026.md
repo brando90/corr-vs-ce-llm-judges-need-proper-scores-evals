@@ -1,5 +1,7 @@
 # Mega QA, Fable 5.2 reviewer (28 Nov 2026): NOT RUN
 
+> **Superseded on 28 Nov 2026 (11:54 PST).** The Fable 5.2 (max) review did run later that day, from the main session as a read-only reviewer; its report and disposition table are in `qa_fable52_mega_28Nov2026.md`. The text below is kept as the record of why the first attempt, on the Mac, could not run.
+
 Brando authorized running Claude Code (`claude -p`, Fable 5.2, max effort) on his own Mac with any of his Anthropic CLI accounts (7:27 AM PT, 28 Nov 2026). It could not run:
 
 - default config (`~/.claude`): `claude auth status` reports not logged in;

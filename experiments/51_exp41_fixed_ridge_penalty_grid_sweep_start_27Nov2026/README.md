@@ -38,7 +38,7 @@ Full tables (raw gap, matched gap, and CE-trained head vs constant at every λ):
 
 ## Does this support or undercut the thesis?
 
-It supports the thesis.
+These fitted-head comparisons measure the risk difference that recalibration removes; Experiments 46 and 58 supply the frozen-judge evidence.
 - **The proper-score penalty of correlation training is robust.** It is present at every penalty strength and comes from the forecast's unidentified scale.
 - **In-domain calibration removes it** at every penalty from λ = 1e-4 up, consistent with Experiment 41.
 - **The one blemish:** nearly unregularized heads on POPQUORN politeness keep a matched gap of up to 0.008 nRPS, the one view where these heads carry real signal (best skill over the constant 0.07).

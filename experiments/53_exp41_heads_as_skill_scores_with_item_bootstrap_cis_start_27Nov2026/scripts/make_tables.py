@@ -4,14 +4,14 @@ import json
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent / "results"
 d = json.loads((R / "skill_reanalysis.json").read_text())
-pf = lambda p: "<0.001" if p < 0.001 else f"{p:.3g}"
+pf = lambda p: "0*" if p == 0 else f"{p:.3g}"
 f = lambda x: f"{x['mean_over_seeds']:+.4f} [{x['lo']:+.4f}, {x['hi']:+.4f}]"
 L = ["# Experiment 53: Experiment 41's heads as skill scores over the human base rate", "",
      "Held-out test items of Experiment 41's preregistered K-sweep (ridge 0.01, at most 35 L-BFGS iterations), five group-level split seeds. "
      "Skill = 1 - nRPS(head)/nRPS(base rate); nRPS = ranked probability score divided by K - 1 (0 to 1, lower is better); base rate = training-split marginal. "
      "Skill: 1 = perfect, 0 = base rate, negative = worse than the base rate. Values are means over the five seeds; brackets are item-clustered percentile bootstrap 95% intervals "
      "(2,000 draws, test items resampled within each seed, paired across heads). Differences are CE-trained head minus Pearson-trained head (positive = CE-trained better). "
-     "'raw' = the head's own forecast; 'cal' = the head's scalar mean through its own validation-fitted multinomial-logit map. Holm p across 16 views (bootstrap p; '<0.001' means no bootstrap draw crossed zero).", "",
+     "'raw' = the head's own forecast; 'cal' = the head's scalar mean through its own validation-fitted multinomial-logit map. Holm p across 16 views (two-sided bootstrap tail fraction 2 min(P(b <= 0), P(b >= 0)) over 2,000 draws, then Holm; '0*' means no bootstrap draw crossed zero, which is below the resolution of the bootstrap and is not a claim that p < 0.001: with the plus-one convention of Experiment 46 the smallest adjusted p over 16 views would be 32/2001 = 0.016).", "",
      "| view | base-rate nRPS | skill CE-trained raw | skill Pearson-trained raw | skill difference raw (CE minus Pearson) | Holm p | skill CE-trained cal | skill Pearson-trained cal | skill difference cal (CE minus Pearson) | Holm p | raw nRPS gap (Pearson minus CE) |",
      "|---|---|---|---|---|---|---|---|---|---|---|"]
 for v, r in d["rows"].items():

@@ -34,11 +34,11 @@ with open(res / "label_budget_tables.md", "w") as f:
     for design in ("R1", "RA"):
         f.write(f"## Design {design}: G(n) mean (SD)\n\n| view | signal | n_val | " + " | ".join(f"n={n}" for n in NS) + " | n\\* (G <= 0.0024) |\n|" + "---|" * (len(NS) + 4) + "\n")
         for line in [l for l in summ if l["design"] == design]:
-            f.write(f"| {line['view']} | {'yes' if line['signal'] else 'no'} | {line['n_val']} | " + " | ".join(
+            f.write(f"| {line['view'].replace('|K', ' K=')} | {'yes' if line['signal'] else 'no'} | {line['n_val']} | " + " | ".join(
                 f"{line['cells'][str(n)]['G_mean']:+.4f} ({line['cells'][str(n)]['G_sd_seed_draw']:.4f})" for n in NS) + f" | {line['n_star']} |\n")
         f.write(f"\n## Design {design}: M(n) mean (SD)\n\n| view | " + " | ".join(f"n={n}" for n in NS) + " |\n|" + "---|" * (len(NS) + 1) + "\n")
         for line in [l for l in summ if l["design"] == design]:
-            f.write(f"| {line['view']} | " + " | ".join(f"{line['cells'][str(n)]['M_mean']:+.4f} ({line['cells'][str(n)]['M_sd_seed_draw']:.4f})" for n in NS) + " |\n")
+            f.write(f"| {line['view'].replace('|K', ' K=')} | " + " | ".join(f"{line['cells'][str(n)]['M_mean']:+.4f} ({line['cells'][str(n)]['M_sd_seed_draw']:.4f})" for n in NS) + " |\n")
         f.write("\n")
 fig, axes = plt.subplots(1, 2, figsize=(13, 5))
 for ax, design in zip(axes, ("R1", "RA")):

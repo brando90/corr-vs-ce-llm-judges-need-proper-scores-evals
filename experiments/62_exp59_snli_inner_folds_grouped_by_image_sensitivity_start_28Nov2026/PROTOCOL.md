@@ -18,7 +18,9 @@ Experiment 59 selects one of five frontier judges from a small labeled pool and 
 
 ## Integrity check (reported first, must pass before any other output is read)
 
-The replayed path A regret, path C regret, oracle pick, oracle skill and the original-fold path B regret must equal Experiment 59's `results/draws.csv` for all 800 SNLI draws: identical picks and absolute differences of at most 1e-12 in the regrets. If this fails, the run is invalid and nothing else is reported.
+The replayed path A regret, path C regret, oracle pick, oracle skill and the original-fold path B regret must equal Experiment 59's `results/draws.csv` for all 800 SNLI draws: identical picks, and regrets and oracle skill identical after the same rounding that `frozen.write_csv` applies (ten significant digits, `f"{v:.10g}"`). If this fails, the run is invalid and nothing else is reported.
+
+**Amendment 11-28-2026 (before the successful run; changes only the equality test).** The first run of `run_exp62.py` used the tolerance "absolute differences of at most 1e-12" written above and reported `integrity FAILED, max abs diff 5.00e-11` with all 800 picks identical. The cause is that `draws.csv` stores ten significant digits, so a value near 0.2 is rounded by up to 5e-11, a limit I had not looked up when writing the tolerance. The test is therefore changed to equality after the same ten-digit rounding. No other part of this protocol, no draw and no outcome definition changed, and that first run reported no other output.
 
 ## Outcomes (descriptive; all on the 200 draws per budget)
 

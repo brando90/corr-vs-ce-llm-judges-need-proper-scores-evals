@@ -1,0 +1,413 @@
+#!/usr/bin/env python3
+"""Deterministically builds results/screening_log.csv and results/systematic_census.csv
+for Experiment 64 from results/arxiv_raw_queries.json and primary-source full-text audits.
+
+Strata (frozen in PROTOCOL.md):
+  - Stratum A: Systematic 2025-2026 LLM-as-a-Judge arXiv corpus, screened sequentially until N = 40
+  - Stratum B: Systematic 2024-10..2026-11 Agent-as-a-Judge arXiv corpus (deduped from A), until N = 20
+  - Stratum C: Named Late-2026 Anchor & Trilogy Cohort (kept outside Stratum A/B denominators)
+"""
+from __future__ import annotations
+
+import csv
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RESULTS = ROOT / "results"
+RESULTS.mkdir(parents=True, exist_ok=True)
+RAW = json.loads((RESULTS / "arxiv_raw_queries.json").read_text())
+
+# Sequential Stratum A decisions (index -> (include_bool, reason_if_excluded_or_note))
+# Coding tuple when included:
+#   (judge_kind, scale_encoding, read_depth, C, A, K, R, P_div, P_strict_human, Ps,
+#    M1, M2, M3, M4, M5, M6, evidence_quote)
+STRATUM_A_DECISIONS: dict[int, tuple] = {
+    0: ("INCLUDE", ("llm_judge", "mixed", "full_text", 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1,
+        "2611.33065 Sec 3/Table 3: Pearson r between BIASSCOPE factors and human-derived bias factors + agreement shift")),
+    1: ("EXCLUDE", "no_human_judge_validation: fault injection against deterministic clinical AgentBench grader"),
+    2: ("EXCLUDE", "no_human_judge_validation: GRPO reward-hacking loophole exposure vs synthetic eval accuracy"),
+    3: ("INCLUDE", ("llm_judge", "binary_pairwise", "full_text", 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1,
+        "2611.26881 Sec 3: directional label bias validated against two-annotator human consensus on 200 items via accuracy & agreement")),
+    4: ("EXCLUDE", "no_human_reference: studies internal numerical scoring topology consistency/AUROC without human validation"),
+    5: ("INCLUDE", ("llm_judge", "ordinal_likert", "full_text", 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0,
+        "2611.26073 Sec 2-4: AltRA-Test evaluates LLM replacement via mixed human-LLM Krippendorff's alpha, Fleiss kappa, and % agreement")),
+    6: ("INCLUDE", ("llm_judge", "ordinal_likert", "full_text", 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1,
+        "2611.25588 Sec 4: SummEval and BiGGen-Bench use standard Kendall tau_b against human ratings + reversal agreement")),
+    7: ("EXCLUDE", "no_judge_human_benchmark: closed-book QA RL policy memorization; human audit on 93% is appendix QA of grader"),
+    8: ("INCLUDE", ("llm_judge", "ordinal_likert", "full_text", 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1,
+        "2611.24849 Abstract/Sec 4: ordinal Krippendorff's alpha, binary alpha >= 1, and TREC NIST rank Kendall's tau 0.87-0.94")),
+    9: ("EXCLUDE", "no_human_reference: inorganic synthesis experimental temperature/purity ground truth"),
+    10: ("EXCLUDE", "no_human_reference: safety guardrail prompt optimization on attack/benign benchmarks"),
+    11: ("INCLUDE", ("llm_judge", "binary_pairwise", "full_text", 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0,
+        "2611.19840 Table 1/Sec 3: calibrated speech/flavor judges checked against human rater (0.75) and blind human win rate 0.833")),
+    12: ("INCLUDE", ("agent_judge", "binary_pairwise", "full_text", 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1,
+        "2611.14581 Abstract/Sec 3: tau2-bench native vs LLM judges evaluated on human labels + ICC 0.457-0.565 and verdict accuracy")),
+    13: ("INCLUDE", ("llm_judge", "rubric_score", "full_text", 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0,
+        "2611.11030 Abstract/Sec 2: PET chemical extraction LLM-as-a-judge benchmarked against manual evaluation (85.7% agreement)")),
+    14: ("EXCLUDE", "no_human_reference: synthetic copied news confirmation test"),
+    15: ("INCLUDE", ("llm_judge", "rubric_score", "full_text", 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0,
+        "2611.07126 Sec 4: soft-prompt-tuned judges evaluated on FairBotBench human policy via Krippendorff's alpha & accuracy (CE used only for SFT token training)")),
+    16: ("INCLUDE", ("llm_judge", "ordinal_likert", "full_text", 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1,
+        "2611.07123 Abstract/Sec 4: PromptOps iterative judge optimization evaluated via human-alignment MAE and precision on FairBotBench")),
+    17: ("INCLUDE", ("llm_judge", "ordinal_likert", "full_text", 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1,
+        "2611.05556 Sec 3-5: AGORA IRT-GRM judge reliability aggregation evaluated via Spearman correlation and accuracy vs human sets")),
+    18: ("INCLUDE", ("llm_judge", "mixed", "full_text", 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1,
+        "2611.04627 Abstract/Sec 4: counterspeech evaluation uses linear-weighted Cohen's kappa_l=0.19, Spearman rho=0.42 (pointwise), kappa=0.25 (pairwise)")),
+    19: ("EXCLUDE", "no_human_labels: explicitly states 'We measure consistency only; no human labels are used'"),
+    20: ("INCLUDE", ("llm_judge", "binary_pairwise", "full_text", 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1,
+        "2611.04090 Abstract/Sec 4: median Cohen's kappa=0.22 with human votes; Kendall tau_b (0.17-0.89) and Spearman rho for system rankings")),
+    21: ("EXCLUDE", "no_judge_human_benchmark: checks spurious filename bias on Refine.ink submissions"),
+    22: ("EXCLUDE", "no_human_reference: deterministic legal document currency record lookup"),
+    23: ("INCLUDE", ("llm_judge", "binary_pairwise", "full_text", 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1,
+        "2611.00505 Abstract/Table 1: Decision models vs LLM judges on MT-Bench human/JudgeBench/LLMBar report accuracy, Pearson r, ECE (0.019), and Brier (0.119)")),
+    24: ("INCLUDE", ("llm_judge", "mixed", "full_text", 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1,
+        "2611.00491 Sec 4: VoirDire evaluated on SummEval, HelpSteer2, Summarize from Feedback using RMSE, Spearman rho, and binary accuracy")),
+    25: ("INCLUDE", ("llm_judge", "ordinal_likert", "full_text", 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1,
+        "2611.00447 Sec 3-5: Streaming Quantile Matching reports marginal 1-Wasserstein (EMD), KL divergence, Spearman, MAE/accuracy (pooled, not item-level proper)")),
+    26: ("INCLUDE", ("llm_judge", "rubric_score", "full_text", 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1,
+        "2610.41149 Sec 4: evaluates counterfactual pairwise augmentation on Aegis 2.0/TruthfulQA via criterion-averaged pointwise macro-F1 (90.4)")),
+    27: ("INCLUDE", ("llm_judge", "rubric_score", "full_text", 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1,
+        "2610.38402 Sec 2-4: predicts real USMLE Rasch IRT item difficulty evaluated via Spearman rho=0.447, Pearson r=0.27, and RMSE")),
+    28: ("INCLUDE", ("llm_judge", "mixed", "full_text", 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1,
+        "2610.38076 Sec 3: Prompt Lottery reports Overlap %, Average Pairwise Cohen's kappa, Fleiss kappa, Krippendorff's alpha, and human rank shifts")),
+    29: ("INCLUDE", ("llm_judge", "mixed", "full_text", 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1,
+        "2610.37868 Sec 4: Human-Residual Steering evaluates annotation-level ordinal RPS and nominal Brier/CE + JSD + Spearman/MAE on 14 human sets")),
+    30: ("EXCLUDE", "no_human_reference: traffic anomaly VQA benchmark with objective BERTScore/regex F1"),
+    31: ("INCLUDE", ("llm_judge", "ordinal_likert", "full_text", 1, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1,
+        "2610.31172 Abstract/Sec 4: multilingual study evaluates SSA-MTE/SummEval/WMT-MQM via Spearman rho, Pearson r, and inter-judge Fleiss kappa")),
+    32: ("EXCLUDE", "no_human_labels: Arena-Hard judge sensitivity across prompts without human validation"),
+    33: ("EXCLUDE", "no_direct_human_eval: automated metamorphic test suite SANE (cites FaithBench Spearman rho only in background)"),
+    34: ("INCLUDE", ("llm_judge", "ordinal_likert", "full_text", 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1,
+        "2610.28826 Abstract/Sec 3: clinical Jev vs LLM judges evaluated on 118 pediatric answers + HealthBench using Gwet's AC2, ICC(3,2), and agreement")),
+    35: ("INCLUDE", ("llm_judge", "binary_pairwise", "full_text", 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1,
+        "2610.24971 Sec 4: Shapley checklist attribution validated on SummEdits and RAGTruth human labels using balanced accuracy & precision/recall")),
+    36: ("EXCLUDE", "no_human_validation_labels: evaluates inter-judge Krippendorff alpha and safety score vs hallucination Spearman without human gold"),
+    37: ("EXCLUDE", "no_human_ground_truth: explicitly titled 'Without Ground Truth'; Spearman consistency across hosted judges only"),
+    38: ("EXCLUDE", "no_human_reference: synthetic position/verbosity perturbation accuracy benchmark"),
+    39: ("EXCLUDE", "no_human_judge_validation: mechanical Lean autoformalization verifier"),
+    40: ("EXCLUDE", "no_judge_human_validation: safety alignment of Portuguese 1B model using custom judge"),
+    41: ("INCLUDE", ("llm_judge", "ordinal_likert", "full_text", 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1,
+        "2611.09938 Abstract/Sec 3: DramaGrow audits judges across human-disagreement regimes using preference accuracy (85.1%) and constraint F1 (89.5%)")),
+    42: ("INCLUDE", ("llm_judge", "rubric_score", "full_text", 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1,
+        "2610.19314 Sec 3: PersEvalBench evaluates 5 LLM judges against human annotations (83.5% agreement, weighted kappa=0.709, Cohen kappa=0.72)")),
+    43: ("INCLUDE", ("llm_judge", "binary_pairwise", "full_text", 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1,
+        "2610.18108 Sec 2/App D: CaLLM multicalibrates pairwise judges on human preference benchmarks and explicitly evaluates accuracy AND strictly proper log loss")),
+    44: ("EXCLUDE", "no_human_reference: adversarial robustness benchmark of Jev/LLM safety classifiers"),
+    45: ("EXCLUDE", "no_human_labels: explicitly states 'Agreement is measured against UltraFeedback GPT-4 scores, not human labels'"),
+    46: ("EXCLUDE", "no_human_labels: synthetic adversarial score-hijacking defense evaluation"),
+    47: ("INCLUDE", ("llm_judge", "binary_pairwise", "full_text", 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1,
+        "2610.15938 Sec 3/Tables: evaluates source-exposure blind spots on human-annotated RAGTruth & LLM-AggreFact via F1, balanced accuracy, Spearman rho=0.646")),
+    48: ("INCLUDE", ("llm_judge", "ordinal_likert", "full_text", 1, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1,
+        "2610.13303 Sec 4: label-free rubric repair evaluated on SummEval, HealthBench & USR via inter-judge Krippendorff's alpha and human Kendall's tau (-0.007)")),
+    49: ("INCLUDE", ("llm_judge", "binary_pairwise", "full_text", 0, 1, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1,
+        "2610.12083 Sec 3/App C: 4-facet Generalizability-theory variance study on pairwise judges alongside verdict accuracy against benchmark/human labels")),
+    50: ("INCLUDE", ("llm_judge", "ordinal_likert", "full_text", 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1,
+        "2610.09554 Sec 4.4: biomedical Entity Alignment LLM judge validated against blinded human gold (102 pairs, kappa=0.902) via Spearman rho, Pearson r, MAE, accuracy")),
+    51: ("EXCLUDE", "primarily_synthetic_perturbation_profile: evaluates JUDGEREVA synthetic error-perturbation accuracy profiles plus secondary benchmark table re-aggregation"),
+    52: ("INCLUDE", ("llm_judge", "binary_pairwise", "full_text", 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1,
+        "2610.08923 Sec 4/App A.3: AdaGuard safety guardrail LLM judge validated via human annotations, Gwet's AC1 (0.862), accuracy, and F1")),
+    53: ("INCLUDE", ("llm_judge", "ordinal_likert", "full_text", 1, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1,
+        "2610.08055 Abstract/Sec 3: counseling-quality LLM judges predict expert ratings across 3 German corpora measured by Spearman rho=0.533 and reference ICC")),
+    54: ("INCLUDE", ("llm_judge", "ordinal_likert", "full_text", 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1,
+        "2610.07109 Sec 4/App Table 28: JudgeMoE distributional pooling uses Spearman correlation with human labels as primary metric + scalar-normalized ECE + accuracy")),
+    55: ("EXCLUDE", "no_human_validation: online verdict-reliability adaptation evaluated on synthetic/model-verified feedback without human study"),
+    56: ("INCLUDE", ("llm_judge", "mixed", "full_text", 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1,
+        "2610.05094 Abstract/Sec 3: compares prompts/scales against human ground truth using Krippendorff's alpha (0.86, 0.68), accuracy, and human-level benchmarks")),
+    57: ("INCLUDE", ("llm_judge", "ordinal_likert", "full_text", 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1,
+        "2610.02877 Sec 3-5: Cong et al. fit Many-Facet Rasch IRT model to 17 open judges on human SummEval + report Pearson/agreement/kappa")),
+    58: ("INCLUDE", ("llm_judge", "binary_pairwise", "full_text", 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1,
+        "2610.02622 Abstract/Sec 4: CuBEs evaluates human vs LLM annotator cultural agreement & pairwise win rates across 12 cultures")),
+    59: ("INCLUDE", ("llm_judge", "ordinal_likert", "full_text", 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1,
+        "2610.02492 Abstract/Sec 3: O*NET-BENCH (45,796 worker ratings) shows 33 judge configs agree in Spearman rank order while biased on acceptance scale/macro-F1/ICC")),
+    60: ("INCLUDE", ("llm_judge", "mixed", "full_text", 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1,
+        "2610.14029 Sec 4: SCUR uses inter-judge cross-entropy as an uncertainty feature, evaluated on 5 human/objective benchmarks by AUROC & human-intervention accuracy")),
+    61: ("INCLUDE", ("llm_judge", "binary_pairwise", "full_text", 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1,
+        "2610.00406 Sec 5: adapts Ragas for Romanian and validates comparative LLM ranking by 90% pairwise agreement rate with human judgments")),
+    62: ("EXCLUDE", "active_policy_learning_not_judge_eval: trains policy via active preference learning using biased LLM judge + held-out human CE policy regret"),
+    63: ("INCLUDE", ("llm_judge", "binary_pairwise", "full_text", 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1,
+        "2609.38792 Fig 1/Sec 4: trains criterion-selective LLM judges via self-distillation and evaluates on human preference RM-Bench accuracy")),
+}
+
+# Stratum B (Agent-as-a-Judge / agentic/multi-agent judge corpus, sorted submittedDate desc, deduped against Stratum A)
+STRATUM_B_DECISIONS: dict[int, tuple] = {
+    0: ("EXCLUDE", "theory_error_transport_only: derives asymptotic bias of trajectory-dependent judge error; no empirical new human judge audit"),
+    1: ("EXCLUDE", "no_llm_judge: human-factors air traffic control agent transparency user study"),
+    2: ("INCLUDE", ("agent_judge", "mixed", "full_text", 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1,
+        "2611.22949 Sec 4-5: contact-center classification/agent-compliance judges evaluated by accuracy, Cohen's kappa, and Spearman rho (pointwise 1-5)")),
+    3: ("EXCLUDE", "survey_or_position: 'A Survey on Agent-as-a-Judge' (no new empirical human benchmark validation)"),
+    4: ("EXCLUDE", "no_human_reference: ALFWorld environment-milestone evaluation of JEV actor/judge without human validation"),
+    5: ("EXCLUDE", "no_judge_validation: uses judge signals to synthesize SFT rollouts, no judge-vs-human validation study"),
+    6: ("EXCLUDE", "duplicate_of_stratum_A: already coded as A[12] (2611.14581)"),
+    7: ("INCLUDE", ("agent_judge", "rubric_score", "full_text", 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1,
+        "2611.13254 Sec 4: Who&When long-horizon trajectory judge audited against human fault-origin labels via agreement within 1 step (66%) & accuracy")),
+    8: ("INCLUDE", ("agent_judge", "binary_pairwise", "full_text", 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1,
+        "2611.05662 Abstract/Table 6: Agent-as-a-Judge confirmation bias study measures verdict flips and aggregate accuracy against benchmark/human targets")),
+    9: ("EXCLUDE", "no_human_reference: formal input-assurance checkers on packet rendering"),
+    10: ("EXCLUDE", "no_human_reference: biomedical execution-verified fast controller"),
+    11: ("EXCLUDE", "no_judge_validation: privacy enforcement in synthetic MAPLE-Bench"),
+    12: ("INCLUDE", ("agent_judge", "binary_pairwise", "full_text", 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0,
+        "2610.29609 Sec 4: GUI-agent completion trace auditor evaluated against dual human annotators c*, y* using precision, recall, and F1 (0.77-0.81)")),
+    13: ("INCLUDE", ("agent_judge", "binary_pairwise", "full_text", 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1,
+        "2610.26828 Table 7: computer-use agent environment quality gates validated against human judgments via Cohen's kappa and % agreement")),
+    14: ("EXCLUDE", "no_human_reference: synthetic agent passive-monitoring privacy leakage bounds"),
+    15: ("EXCLUDE", "infrastructure_only: AuditKIT unified software spine without empirical human-judge validation table"),
+    16: ("EXCLUDE", "no_human_reference: compaction summary agent evaluation on OfficeBench execution pass3/accuracy"),
+    17: ("EXCLUDE", "no_human_reference: already seen as A[39] (2610.20573 mechanical Lean verification)"),
+    18: ("EXCLUDE", "no_human_reference: USACO-Judge execution-verified competitive programming verdicts"),
+    19: ("EXCLUDE", "no_human_judge_validation: label-free KL distillation for MCQ benchmarks"),
+    20: ("EXCLUDE", "no_human_reference: KnowForge RAG QA accuracy/F1 vs answer keys"),
+    21: ("EXCLUDE", "no_human_reference: SWEeper-Bench interactive software bug recall"),
+    22: ("INCLUDE", ("agent_judge", "binary_pairwise", "full_text", 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1,
+        "2610.11050 Sec 3.4: AgentHorizon evaluates agentic judges on OSWorld/human-verified computer-use trajectories via balanced accuracy (80.9%) & precision")),
+    23: ("EXCLUDE", "no_human_reference: LongMemEval personal memory retrieval recall"),
+    24: ("EXCLUDE", "no_human_reference: Bermudan stopping Monte-Carlo duality bounds"),
+    25: ("EXCLUDE", "no_human_reference: MAS security deterministic rules + validator panels"),
+    26: ("EXCLUDE", "no_human_reference: stopping decision retrieval benchmark with F1 >= 0.6 oracle"),
+    27: ("INCLUDE", ("agent_judge", "rubric_score", "full_text", 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0,
+        "2610.04832 Sec 3: evaluates coding-agent skill directive adherence grader against 2 human annotators via Cohen's kappa=0.70, accuracy=0.76, precision/recall")),
+    28: ("INCLUDE", ("agent_judge", "ordinal_likert", "full_text", 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 0,
+        "2609.39958 Table 2/App J: evaluates banking agentic harness judges via ICC(A,1)=0.77-0.78, Cohen's kappa, Spearman rho, and descriptive G-theory variance")),
+    29: ("EXCLUDE", "no_human_judge_benchmark: JEV vs generative trace security classifiers evaluated by positive-class F1 on security datasets"),
+    30: ("INCLUDE", ("agent_judge", "binary_pairwise", "full_text", 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1,
+        "2609.34198 Sec 4-5: evaluates SWE-bench, tau-bench, and 1,106 expert-labeled AgentRewardBench trajectories via Spearman (+0.944), Cohen's kappa (0.667-0.795), and Youden contrast")),
+    31: ("EXCLUDE", "no_human_reference: test-time trajectory judge optimization evaluated on execution-derived benchmark MAE"),
+    32: ("INCLUDE", ("agent_judge", "rubric_score", "full_text", 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1,
+        "2609.33955 Sec 2-4: production multi-turn business agent LLM judges evaluated via human-labeled precision/recall/F1/NDR and Krippendorff's alpha")),
+    33: ("EXCLUDE", "no_human_reference: open-weight safety judgment vs action internal-probe study"),
+    34: ("EXCLUDE", "no_human_reference: multi-agent code judge measured against test-suite accuracy without human ratings"),
+    35: ("EXCLUDE", "no_human_reference: closed-loop red teaming framework"),
+    36: ("EXCLUDE", "no_human_reference: financial factor mining anytime statistical referee"),
+    37: ("EXCLUDE", "no_human_reference: memory-poisoning defense benign utility/accuracy overhead"),
+    38: ("INCLUDE", ("agent_judge", "ordinal_likert", "full_text", 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1,
+        "2609.13422 Table 1/Sec 3: patent-drafting agent judge compared against professional patent attorney using Pearson r (0.717), Spearman rho, MAE, and bias")),
+    39: ("INCLUDE", ("agent_judge", "ordinal_likert", "full_text", 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1,
+        "2609.12191 Sec 4: GAUGE validates user-simulated task-oriented agent judges against 150x3 human annotators via Krippendorff's alpha=0.79, ICC=0.87, Spearman rho=0.92, and disagreement rate")),
+    40: ("EXCLUDE", "no_human_judge_validation: conformal consensus intervals over judge scores without human rating distribution validation"),
+    41: ("EXCLUDE", "no_human_reference: federated graph safety training on MAS communication graphs"),
+    42: ("EXCLUDE", "position_and_synthetic_guardrails: argues judges need deterministic guardrails on synthetic mutation cases"),
+    43: ("EXCLUDE", "no_human_judge_validation: multi-agent debate T2I safety jailbreak attack"),
+    44: ("INCLUDE", ("agent_judge", "ordinal_likert", "full_text", 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1,
+        "2609.00646 Sec 4.3: DramaChain Bench compares multi-agent drama judge against human annotators (22 models) using MAE & accuracy within tolerance")),
+    45: ("INCLUDE", ("agent_judge", "ordinal_likert", "full_text", 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1,
+        "2608.30373 Abstract/Table 1: Multi-Agent Debate judge vs single judge against human reference scores evaluated exclusively via RMSE and Spearman correlation")),
+    46: ("EXCLUDE", "no_human_reference: deterministic injected-fault benchmark explicitly avoiding human labels ('We avoid this by construction')"),
+    47: ("INCLUDE", ("agent_judge", "rubric_score", "full_text", 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1,
+        "2608.26623 Sec 3/App G: AgentJudgeBench validates tool-calling judges via 120-record human study reporting aggregate agreement and Spearman rank correlation")),
+    48: ("EXCLUDE", "no_human_judge_validation: multi-agent candidate supply/selection evaluated on MMLU/medical QA answer accuracy"),
+    49: ("INCLUDE", ("agent_judge", "mixed", "full_text", 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1,
+        "2608.24314 Abstract/Sec 4: benchmarks GPT-4.1 & GPT-5 voice-agent judges against human raters using Pearson r, Spearman rho, weighted kappa (0.17-0.86), and % agreement")),
+    50: ("INCLUDE", ("agent_judge", "leaderboard", "full_text", 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1,
+        "2608.22432 Abstract/Sec 4: calibrates 8-language Agent-as-a-Judge backbones measuring pairwise Kendall tau rank correlation and human gold agreement (68.7% -> 76.6%)")),
+    51: ("INCLUDE", ("agent_judge", "rubric_score", "full_text", 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1,
+        "2608.20432 Abstract/Sec 4: ProofJudge agentic Lean proof quality judge validated against human Mathlib PR acceptance preferences (pairwise agreement/correlation)")),
+    52: ("INCLUDE", ("agent_judge", "rubric_score", "full_text", 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1,
+        "2608.14905 Table 2: human-calibrated artifact-aware Agent-as-a-Judge validated on 50 AutoResearch validation trajectories reaches Cohen's kappa=0.75/0.83 vs single LLM 0.53/0.62 + accuracy")),
+    53: ("INCLUDE", ("agent_judge", "binary_pairwise", "full_text", 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1,
+        "2608.11434 Abstract/Sec 3: MobileJudgeBench (931 human-annotated trajectories, 6 judge methods) validates via Spearman rank fidelity rho_s, MAE, accuracy, precision/recall")),
+}
+
+# Stratum C: Named Late-2026 Anchor & Trilogy Cohort (kept OUTSIDE Stratum A/B denominators)
+# Note: auto_arena=2405.20267, dr_arena=2601.10504, prophet_arena=2510.17638, prompt_lottery=2610.38076, drozdov=2610.00609, will_judge_flip=2610.07115
+STRATUM_C_SPECS = [
+    ("2211.02570", "The 'Problem' of Human Label Variation: On Ground Truth in Data, Modeling and Evaluation", "2022", "2022-11-04", "critique_or_meta", "mixed", "full_text",
+     1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0,
+     "2211.02570 (EMNLP 2022): predates modern LLM-as-a-Judge; surveys soft-label CE/JSD alongside Uma et al. entropy correlation (Pearson r); does not establish proper scoring against LLM judges"),
+    ("2410.03775", "Beyond correlation: The Impact of Human Uncertainty in Measuring the Effectiveness of Automatic Evaluation and LLM-as-a-Judge", "2025", "2024-10-03", "critique_or_meta", "mixed", "full_text",
+     1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1,
+     "2410.03775 (ICLR 2025): critiques unstratified rho/alpha/kappa & proposes binned JS_b (pooled bin distribution, not item-level proper score) while still recommending kappa/alpha when stratified"),
+    ("2510.00263", "Judging with Confidence: Calibrating Autoraters to Preference Distributions", "2026", "2025-09-30", "critique_or_meta", "binary_pairwise", "full_text",
+     0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1,
+     "2510.00263 (Findings EMNLP 2026): trains binary pairwise autoraters with Brier/log rewards; PandaLM OOD uses hard majority agreement/F1, App D.5 Table 9 reports human vote MSE 0.1029; ordinal left to App E future work"),
+    ("2610.37868", "Human-Residual Steering: Aligning Frozen LLM Judges with Human Judgment Distributions", "2026", "2026-10-27", "llm_judge", "mixed", "full_text",
+     1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1,
+     "2610.37868 (Oct 2026): trains steering with ordinal RPS & nominal CE on individual annotations and evaluates JSD, annotation-level RPS/Brier, and Spearman across 14 sets"),
+    ("2606.00093", "Agreement Metrics for LLM-as-Judge Evaluation: What to Report and Why", "2026", "2026-05-25", "critique_or_meta", "mixed", "full_text",
+     1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1,
+     "2606.00093 (Rao & Callison-Burch, May 2026): codes 24 papers (Tables 1-3: 11 graded, 13 categorical/binary), proves binary r=rho=tau_b=phi=MCC, shows 0.551->0.899 protocol swing; stays inside agreement/kappa"),
+    ("2410.10934", "Agent-as-a-Judge: Evaluate Agents with Agents", "2025", "2024-10-14", "agent_judge", "binary_pairwise", "full_text",
+     0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1,
+     "2410.10934 (Zhuge et al., DevAI 55 tasks / 365 requirements): validates Agent-as-a-Judge purely by hard alignment rate (86.6%-92.1% table / ~90% human consensus vs ~70% LLM-as-a-Judge)"),
+    ("2405.20267", "Auto-Arena: Automating LLM Evaluations with Agent Peer Battles and Committee Discussions", "2025", "2024-05-30", "agent_judge", "leaderboard", "full_text",
+     1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1,
+     "2405.20267 (ACL 2025, not ACL 2026): validates 15-LLM agent committee leaderboard via 92.14% Spearman correlation with LMSYS human preferences"),
+    ("2601.10504", "DR-Arena: an Automated Evaluation Framework for Deep Research Agents", "2026", "2026-01-15", "agent_judge", "leaderboard", "full_text",
+     1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1,
+     "2601.10504 (ACL 2026 oral): validates 6-DR-agent arena via LMSYS Search Arena Spearman rho=0.94, Pearson r=0.74 (Table 4), plus % agreement and inter-judge Cohen's kappa (Table 7)"),
+    ("2506.22316", "Evaluating Scoring Bias in LLM-as-a-Judge", "2026", "2025-06-27", "llm_judge", "ordinal_likert", "full_text",
+     1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1,
+     "2506.22316 (DASFAA 2026): selects GPT-4.1 as 'golden LLM score' via highest BiGGen/FLASK human Spearman rho (0.6048/0.6401) & Pearson r (0.6360/0.6823)"),
+    ("2608.29517", "LLM Judges as Raters: A Pre-Registered Audit of Severity, Halo, Reliability, and Version Instability in LLM Essay Scoring on Public Corpora", "2026", "2026-08-30", "llm_judge", "ordinal_likert", "full_text",
+     1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1,
+     "2608.29517 (Sunkavalli, Aug 2026): audits essay LLM judges via Many-Facet Rasch MFRM, G-theory, ICC, Krippendorff alpha, and Pearson/Spearman"),
+    ("2610.02877", "Evaluating LLM-as-a-Judge Beyond Score Alignment: A Psychometric Analysis of Residual Judging Difficulty", "2026", "2026-10-02", "llm_judge", "ordinal_likert", "full_text",
+     1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1,
+     "2610.02877 (Cong et al., AACL-IJCNLP 2026): fits Many-Facet Rasch IRT on 17 open judges evaluating residual difficulty alignment with humans alongside QWK/Pearson"),
+    ("2611.26073", "AltRA-Test: An Alternative Annotator Test for LLM Judges Without Shared Annotators", "2026", "2026-11-19", "critique_or_meta", "mixed", "full_text",
+     0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0,
+     "2611.26073 (Omar et al., Nov 2026): statistical LLM replacement test comparing mixed human-LLM Krippendorff's alpha R_m vs all-human R_h across 18 judges/multimodal tasks"),
+    ("2610.38076", "Prompt Lottery in LLM-as-a-Judge: Measuring and Mitigating Sensitivity to Syntactic Rephrasing", "2026", "2026-10-27", "llm_judge", "mixed", "full_text",
+     1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1,
+     "2610.38076 (Subasic et al., Oct 2026): evaluates paraphrastic judge instability via Overlap %, pairwise Cohen's kappa, Fleiss' kappa, and Krippendorff's alpha"),
+    ("2611.25146", "EverydayBench: Evaluating Satisfactory Completion of Live User-Facing Digital Work", "2026", "2026-11-18", "agent_judge", "rubric_score", "full_text",
+     0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0,
+     "2611.25146 (Huang et al., Nov 2026): validates agent grounding & 1/3/5 rubric judges via linearly weighted Cohen's kappa (0.709 vs HH 0.810; 0.628 vs HH 0.642) & 87.4% pairwise ordering"),
+    ("2610.19992", "SoK: Grading Open-Text Legal Answers, from Law School Exams to Trustworthy Rubric Judges", "2026", "2026-10-14", "critique_or_meta", "rubric_score", "full_text",
+     1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1,
+     "2610.19992 (Nagl, Oct 2026): documents legal rubric judges & flags non-like-for-like majority vs human-human kappa in Drozdov et al. 2026 (2610.00609: kappa 0.708-0.726 vs HH 0.644)"),
+    ("2510.17638", "LLM-as-a-Prophet: Understanding Predictive Intelligence with Prophet Arena", "2026", "2025-10-20", "critique_or_meta", "mixed", "full_text",
+     0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0,
+     "2510.17638 (Yang et al., ICLR 2026 Prophet Arena): event forecasting benchmark using Brier score + Murphy calibration/resolution decomposition, separate from LLM-as-a-Judge"),
+]
+
+
+def main() -> int:
+    a_entries = {i: e for i, e in enumerate(RAW["queries"]["stratum_a"]["entries"])}
+    b_entries = {i: e for i, e in enumerate(RAW["queries"]["stratum_b"]["entries"])}
+
+    # Build lookup for named IDs + named searches for Stratum C titles
+    c_meta = {}
+    for e in RAW["queries"]["named_ids"]["entries"]:
+        c_meta[e["arxiv_id"]] = e
+    for v in RAW["queries"]["named_searches"].values():
+        for e in v["entries"]:
+            c_meta[e["arxiv_id"]] = e
+
+    screening_rows = []
+    census_rows = []
+
+    a_count = 0
+    for idx in sorted(STRATUM_A_DECISIONS):
+        e = a_entries[idx]
+        dec, payload = STRATUM_A_DECISIONS[idx]
+        if dec == "INCLUDE":
+            a_count += 1
+            screening_rows.append({
+                "stratum": "A_LLM_JUDGE",
+                "api_rank": idx,
+                "arxiv_id": e["arxiv_id"],
+                "published_date": e["published"],
+                "title": e["title"],
+                "decision": "INCLUDED",
+                "reason_or_note": f"Included (#A{a_count:02d})",
+            })
+            (jk, enc, rd, c_f, a_f, k_f, r_f, pdiv_f, pstr_f, ps_f, m1, m2, m3, m4, m5, m6, quote) = payload
+            census_rows.append({
+                "stratum": "A_LLM_JUDGE",
+                "arxiv_id": e["arxiv_id"],
+                "title": e["title"],
+                "year": e["published"][:4],
+                "published_date": e["published"],
+                "judge_kind": jk,
+                "scale_encoding": enc,
+                "read_depth": rd,
+                "C": c_f, "A": a_f, "K": k_f, "R": r_f,
+                "P_div": pdiv_f, "P_strict_human": pstr_f, "Ps": ps_f,
+                "M1_point_estimate_output": m1,
+                "M2_sparse_human_labels": m2,
+                "M3_system_level_elo": m3,
+                "M4_algebraic_redundancy": m4,
+                "M5_human_interchangeability_framing": m5,
+                "M6_legacy_baseline_reuse": m6,
+                "evidence_quote": quote,
+            })
+        else:
+            screening_rows.append({
+                "stratum": "A_LLM_JUDGE",
+                "api_rank": idx,
+                "arxiv_id": e["arxiv_id"],
+                "published_date": e["published"],
+                "title": e["title"],
+                "decision": "EXCLUDED",
+                "reason_or_note": payload,
+            })
+
+    b_count = 0
+    for idx in sorted(STRATUM_B_DECISIONS):
+        e = b_entries[idx]
+        dec, payload = STRATUM_B_DECISIONS[idx]
+        if dec == "INCLUDE":
+            b_count += 1
+            screening_rows.append({
+                "stratum": "B_AGENT_JUDGE",
+                "api_rank": idx,
+                "arxiv_id": e["arxiv_id"],
+                "published_date": e["published"],
+                "title": e["title"],
+                "decision": "INCLUDED",
+                "reason_or_note": f"Included (#B{b_count:02d})",
+            })
+            (jk, enc, rd, c_f, a_f, k_f, r_f, pdiv_f, pstr_f, ps_f, m1, m2, m3, m4, m5, m6, quote) = payload
+            census_rows.append({
+                "stratum": "B_AGENT_JUDGE",
+                "arxiv_id": e["arxiv_id"],
+                "title": e["title"],
+                "year": e["published"][:4],
+                "published_date": e["published"],
+                "judge_kind": jk,
+                "scale_encoding": enc,
+                "read_depth": rd,
+                "C": c_f, "A": a_f, "K": k_f, "R": r_f,
+                "P_div": pdiv_f, "P_strict_human": pstr_f, "Ps": ps_f,
+                "M1_point_estimate_output": m1,
+                "M2_sparse_human_labels": m2,
+                "M3_system_level_elo": m3,
+                "M4_algebraic_redundancy": m4,
+                "M5_human_interchangeability_framing": m5,
+                "M6_legacy_baseline_reuse": m6,
+                "evidence_quote": quote,
+            })
+        else:
+            screening_rows.append({
+                "stratum": "B_AGENT_JUDGE",
+                "api_rank": idx,
+                "arxiv_id": e["arxiv_id"],
+                "published_date": e["published"],
+                "title": e["title"],
+                "decision": "EXCLUDED",
+                "reason_or_note": payload,
+            })
+
+    for spec in STRATUM_C_SPECS:
+        (aid, title_fallback, yr, pdate, jk, enc, rd, c_f, a_f, k_f, r_f, pdiv_f, pstr_f, ps_f,
+         m1, m2, m3, m4, m5, m6, quote) = spec
+        meta = c_meta.get(aid, {})
+        census_rows.append({
+            "stratum": "C_ANCHOR_TRILOGY",
+            "arxiv_id": aid,
+            "title": meta.get("title", title_fallback),
+            "year": yr,
+            "published_date": meta.get("published", pdate),
+            "judge_kind": jk,
+            "scale_encoding": enc,
+            "read_depth": rd,
+            "C": c_f, "A": a_f, "K": k_f, "R": r_f,
+            "P_div": pdiv_f, "P_strict_human": pstr_f, "Ps": ps_f,
+            "M1_point_estimate_output": m1,
+            "M2_sparse_human_labels": m2,
+            "M3_system_level_elo": m3,
+            "M4_algebraic_redundancy": m4,
+            "M5_human_interchangeability_framing": m5,
+            "M6_legacy_baseline_reuse": m6,
+            "evidence_quote": quote,
+        })
+
+    assert a_count == 40, f"Expected 40 in Stratum A, got {a_count}"
+    assert b_count == 20, f"Expected 20 in Stratum B, got {b_count}"
+
+    with (RESULTS / "screening_log.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(screening_rows[0]))
+        w.writeheader()
+        w.writerows(screening_rows)
+
+    with (RESULTS / "systematic_census.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(census_rows[0]))
+        w.writeheader()
+        w.writerows(census_rows)
+
+    print(f"Wrote screening_log.csv ({len(screening_rows)} screened) and systematic_census.csv (A={a_count}, B={b_count}, C={len(STRATUM_C_SPECS)})")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

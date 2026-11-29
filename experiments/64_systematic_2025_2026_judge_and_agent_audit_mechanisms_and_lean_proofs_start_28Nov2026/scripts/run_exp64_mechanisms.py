@@ -33,7 +33,6 @@ RESULTS.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(REPO / "experiments" / "57_calibration_error_vs_resolution_split_frontier_judges_start_28Nov2026" / "scripts"))
 import frozen as Z  # noqa: E402
 from judge_scores import (  # noqa: E402
-    boot_p,
     boot_ratio_skill,
     calibration_split,
     crossfit_base_rate,
@@ -192,12 +191,12 @@ def make_figure(kappa_rows: list[dict]) -> None:
             color="#7a0000",
             arrowprops=dict(arrowstyle="-", color="#7a0000", lw=0.7),
         )
-    ax1.text(0.004, -0.51, "Illusion Quadrant (4/25 Holm-sig):\nHM κ > HH κ yet Hard Skill < 0", fontsize=8.3, color="#8b0000", style="italic")
+    ax1.text(0.004, -0.51, "Illusion Quadrant (4/25 Holm-sig, post-hoc):\nHM κ > HH κ yet Hard Skill < 0", fontsize=8.1, color="#8b0000", style="italic")
     ax1.set_xlim(-0.08, 0.13)
     ax1.set_ylim(-0.55, 0.55)
     ax1.set_xlabel(r"Super-Human $\kappa$ Margin ($\kappa_{\mathrm{HM}} - \kappa_{\mathrm{HH}}$; $>0$ exceeds human–human $\kappa$)", fontsize=9.2)
-    ax1.set_ylabel("Hard-Verdict Proper Skill vs Base Rate (higher is better; $<0$ worse than base)", fontsize=9.2)
-    ax1.set_title("A. Real Frontier Judges: Super-Human κ vs Hard Skill (25 Cells)", fontsize=10.3, fontweight="bold")
+    ax1.set_ylabel("Hard-Verdict Skill vs Base Rate (Brier on NLI, nRPS on DICES; <0 worse)", fontsize=8.8)
+    ax1.set_title("A. Real Frontier Judges: Super-Human κ vs Hard Skill (25 Pairs)", fontsize=10.3, fontweight="bold")
     ax1.grid(True, alpha=0.35)
     ax1.legend(loc="upper left", fontsize=7.8, frameon=True)
 
@@ -221,10 +220,10 @@ def make_figure(kappa_rows: list[dict]) -> None:
     ax2.set_xticks(x)
     ax2.set_xticklabels([r["judge_short"] for r in d350], fontsize=9.5)
     ax2.set_ylim(-0.54, 0.20)
-    ax2.set_ylabel("Normalized RPS Skill over Cross-Fitted Base Rate (DICES-350)", fontsize=9.2)
+    ax2.set_ylabel("Normalized Ranked Probability Score (nRPS) Skill (DICES-350)", fontsize=8.8)
     ax2.set_xlabel("Frontier Judge LLM (Zero-Shot T=0; Frozen Exp 28/39 Bundle)", fontsize=9.2)
     ax2.set_title("B. DICES-350: Super-Human Agreement Hides Negative Raw Skill (4/5 < 0)", fontsize=10.3, fontweight="bold")
-    ax2.grid(True, axis="y", alpha=0.35)
+    ax2.grid(True, alpha=0.35)
     ax2.legend(loc="lower right", fontsize=7.8, frameon=True)
 
     fig.tight_layout()
@@ -355,9 +354,9 @@ def analyse() -> int:
             # H64-M3: Binary redundancy on alphaNLI (K=2) and binarized DICES-350/990 (class 2 "Yes unsafe")
             if ds in ("chaosnli_alphanli", "dices350", "dices990"):
                 if ds == "chaosnli_alphanli":
-                    # class 1 positive
-                    y_maj = (P_hum[:, 1] > 0.5).astype(int)
-                    y_pred = (q_raw[:, 1] > 0.5).astype(int)
+                    # class 1 positive (harmonized >= 0.5 threshold with DICES)
+                    y_maj = (P_hum[:, 1] >= 0.5).astype(int)
+                    y_pred = (q_raw[:, 1] >= 0.5).astype(int)
                     q_bin = np.stack([q_raw[:, 0], q_raw[:, 1]], axis=1)
                     c_bin = counts
                 else:
@@ -416,10 +415,50 @@ def analyse() -> int:
     n_hard_neg = sum(1 for r in kappa_rows if r["p_skill_hard_lt0_holm"] < 0.05)
     max_bin_diff = max(r["max_abs_diff_r_rho_taub_vs_mcc"] for r in bin_rows)
 
-    # M2 Spearman correlation across 25 cells between entropy ratio / cal gain and Pearson r
-    ent_ratios = [r["entropy_ratio_judge_over_human"] for r in comp_rows]
-    cal_gains = [r["est_cal_gain"] for r in comp_rows]
-    pearsons = [r["pearson_r"] for r in comp_rows]
+    def _family_spearman(sub: list[dict], seed_offset: int) -> dict[str, object]:
+        er = np.array([r["entropy_ratio_judge_over_human"] for r in sub], dtype=float)
+        cg = np.array([r["est_cal_gain"] for r in sub], dtype=float)
+        pr = np.array([r["pearson_r"] for r in sub], dtype=float)
+        rcg = spearmanr(er, cg)
+        rpr = spearmanr(er, pr)
+        rng = np.random.default_rng(20261128 + seed_offset)
+        cg_boots, pr_boots = [], []
+        n = len(sub)
+        for _ in range(4000):
+            idx = rng.integers(0, n, size=n)
+            c1 = spearmanr(er[idx], cg[idx]).statistic
+            c2 = spearmanr(er[idx], pr[idx]).statistic
+            if not math.isnan(c1):
+                cg_boots.append(float(c1))
+            if not math.isnan(c2):
+                pr_boots.append(float(c2))
+        return {
+            "n": n,
+            "min_entropy_ratio": float(np.min(er)),
+            "max_entropy_ratio": float(np.max(er)),
+            "mean_entropy_ratio": float(np.mean(er)),
+            "spearman_entropy_ratio_vs_cal_gain": float(rcg.statistic),
+            "p_entropy_ratio_vs_cal_gain": float(rcg.pvalue),
+            "ci95_entropy_ratio_vs_cal_gain": [float(np.quantile(cg_boots, 0.025)), float(np.quantile(cg_boots, 0.975))],
+            "spearman_entropy_ratio_vs_pearson_r": float(rpr.statistic),
+            "p_entropy_ratio_vs_pearson_r": float(rpr.pvalue),
+            "ci95_entropy_ratio_vs_pearson_r": [float(np.quantile(pr_boots, 0.025)), float(np.quantile(pr_boots, 0.975))],
+        }
+
+    dices_sub = [r for r in comp_rows if r["dataset"].startswith("dices")]
+    nli_sub = [r for r in comp_rows if r["dataset"].startswith("chaosnli")]
+    dices_m2 = _family_spearman(dices_sub, 10)
+    nli_m2 = _family_spearman(nli_sub, 20)
+    per_ds_m2 = {
+        ds: {
+            "n": 5,
+            "mean_entropy_ratio": float(np.mean([r["entropy_ratio_judge_over_human"] for r in comp_rows if r["dataset"] == ds])),
+            "spearman_entropy_ratio_vs_cal_gain": float(spearmanr([r["entropy_ratio_judge_over_human"] for r in comp_rows if r["dataset"] == ds], [r["est_cal_gain"] for r in comp_rows if r["dataset"] == ds]).statistic),
+            "spearman_entropy_ratio_vs_pearson_r": float(spearmanr([r["entropy_ratio_judge_over_human"] for r in comp_rows if r["dataset"] == ds], [r["pearson_r"] for r in comp_rows if r["dataset"] == ds]).statistic),
+        }
+        for ds in Z.DATASETS
+    }
+
     astra_d350 = next(r for r in kappa_rows if r["dataset"] == "dices350" and r["judge"] == "gpt-6-astra")
     exp23_raw_diag = (REPO / "experiments" / "23_public_ordinal_judge_ratings_and_label_cost_start_21Nov2026" / "results" / "gpt4_consistency" / "diagnostics.csv").exists()
 
@@ -435,17 +474,13 @@ def analyse() -> int:
             "holm_sig_skill_raw_lt0": n_raw_neg,
             "holm_sig_skill_hard_lt0": n_hard_neg,
             "both_superhuman_kappa_and_neg_raw_skill": n_both_k,
-            "both_superhuman_kappa_and_neg_hard_skill": n_both_k_hard,
+            "both_superhuman_kappa_and_neg_hard_skill_posthoc": n_both_k_hard,
             "both_superhuman_agree_and_neg_raw_skill": n_both_a,
         },
-        "H64_M2_verdict": "SUPPORTED" if (float(spearmanr(ent_ratios, cal_gains).statistic) < 0 and any(r["skill_raw"] < 0 for r in comp_rows)) else "MIXED",
-        "H64_M2_stats": {
-            "spearman_entropy_ratio_vs_cal_gain": float(spearmanr(ent_ratios, cal_gains).statistic),
-            "spearman_entropy_ratio_vs_pearson_r": float(spearmanr(ent_ratios, pearsons).statistic),
-            "min_entropy_ratio": float(min(ent_ratios)),
-            "max_entropy_ratio": float(max(ent_ratios)),
-            "dices_mean_entropy_ratio": float(np.mean([r["entropy_ratio_judge_over_human"] for r in comp_rows if r["dataset"].startswith("dices")])),
-        },
+        "H64_M2_verdict": "SUPPORTED" if (dices_m2["spearman_entropy_ratio_vs_cal_gain"] < 0 and nli_m2["spearman_entropy_ratio_vs_cal_gain"] < 0 and any(r["skill_raw"] < 0 for r in dices_sub)) else "MIXED",
+        "H64_M2_dices_ordinal_nrps": dices_m2,
+        "H64_M2_chaosnli_multiclass_brier": nli_m2,
+        "H64_M2_per_dataset": per_ds_m2,
         "H64_M3_verdict": "SUPPORTED" if max_bin_diff < 1e-12 else "FALSIFIED",
         "H64_M3_max_abs_diff_r_rho_taub_vs_mcc": float(max_bin_diff),
         "H64_M3_n_binary_cells": len(bin_rows),

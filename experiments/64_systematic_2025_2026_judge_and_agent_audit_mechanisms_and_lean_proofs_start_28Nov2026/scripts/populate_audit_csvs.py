@@ -30,7 +30,7 @@ STRATUM_A_DECISIONS: dict[int, tuple] = {
     3: ("INCLUDE", ("llm_judge", "binary_pairwise", "full_text", 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1,
         "2611.26881 Sec 3: directional label bias validated against two-annotator human consensus on 200 items via accuracy & agreement")),
     4: ("EXCLUDE", "no_human_reference: studies internal numerical scoring topology consistency/AUROC without human validation"),
-    5: ("INCLUDE", ("llm_judge", "ordinal_likert", "full_text", 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0,
+    5: ("INCLUDE", ("critique_or_meta", "mixed", "full_text", 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0,
         "2611.26073 Sec 2-4: AltRA-Test evaluates LLM replacement via mixed human-LLM Krippendorff's alpha, Fleiss kappa, and % agreement")),
     6: ("INCLUDE", ("llm_judge", "ordinal_likert", "full_text", 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1,
         "2611.25588 Sec 4: SummEval and BiGGen-Bench use standard Kendall tau_b against human ratings + reversal agreement")),

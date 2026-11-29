@@ -4,31 +4,25 @@
 Toolchain: `leanprover/lean4:v4.36.0` (see `lean-toolchain`).
 Build: `elan run leanprover/lean4:v4.36.0 lean AgreementKappaAudit.lean`
 
-Exact scope:
-1. T1 (`binary_concordance_det_identity`, `binary_pearson_cov_eq_det`, `kappa_eq_phi_when_marginals_equal`, `kappa_ne_phi_witness`):
-   General over arbitrary `Int` contingency counts `a b c d : Int` for algebraic identities, plus closed exact witness showing Cohen's kappa differs from phi/MCC/Pearson/Spearman/Kendall when row and column marginals mismatch.
+Exact scope (9 public theorems, all audited by `#print axioms`):
+1. T1 (`binary_det_cov_identity`, `kappa_eq_phi_when_marginals_equal`, `kappa_ne_phi_witness`):
+   General over arbitrary `Int` contingency counts `a b c d : Int` for the 2x2 centered covariance-determinant identity and equal-marginal `kappa = phi` numerator/denominator reduction, plus closed witness showing `kappa^2 = 1/25 != 1/21 = phi^2` when row and column marginals mismatch (Spearman mid-rank `rho` and Kendall `tau_b` equality are checked in `scripts/check_math_numerics.py` over 500 tables).
 2. T2 (`threshold_verdict_invariance`, `binary_blindness_brier_separation_witness`):
-   General over arbitrary integer thresholds/predictions that agreement and all contingency-table counts depend only on the binary indicator `1[q > D/2]`, plus exact Brier separation witness.
+   General over arbitrary integer thresholds/predictions that binary verdicts `1[D < 2*q]` match whenever threshold side matches, plus explicit `itemBrierNum` witness comparing `p=6/10, q1=6/10, q2=9/10` (`240/1000 = 6/25 < 33/100 = 330/1000`).
 3. T3 (`hm_agreement_ge_hh_per_item`, `hm_agreement_gt_hh_strict`, `superhuman_kappa_negative_brier_skill_witness`):
-   General over arbitrary integer-scaled human rate `0 <= p <= D`, proving expected human-machine agreement of a deterministic Bayes-mode judge is always >= expected human-human pairwise agreement (strictly > whenever `0 < p < D` and `2*p != D`), plus exact 2-stratum witness where Cohen's `kappa_HM = 5 * kappa_HH` (`1/5 > 1/25`) while Brier skill is `-3/5 < 0` vs truthful Brier skill `+1/25`.
+   General over arbitrary `0 <= p <= D`, proving Bayes-mode human-machine agreement `max(p, D-p)/D >= (p^2 + (D-p)^2)/D^2` (strict iff `0 < p < D` and `2*p != D`), plus explicit `itemBrierNum` 2-stratum witness `(p1=6/10, p2=4/10)` derived from stratum probabilities where `kappa_HM = 5 * kappa_HH` (`1/5 > 1/25`) while hard-verdict Brier is strictly worse than base rate (`skill = -3/5 < 0`) and truthful Brier is strictly better (`skill = +1/25 > 0`).
 4. T4 (`perfect_system_corr_negative_item_skill_witness`):
-   Exact 3-system x 4-item binary witness with exact system-level ordering and correlation `r_sys^2 = 1` while pooled item-level Brier score `7/20` is worse than the marginal base-rate Brier `99/400` (`skill = -41/99 < 0`).
+   Explicit 3-system x 4-item list (`12` items, `D=20`) computing system human/judge sums, `cov`, `vh`, `vj`, marginal `p_bar = 108/240 = 9/20`, base-rate Brier `99/400`, and `itemBrierNum` mean judge Brier `7/20` directly from the 12 item pairs (`r_sys^2 = 1`, `skill = -41/99 < 0`).
 -/
 
 namespace AgreementKappaAudit
 
-/-- Non-negative square lemma for any integer `x`. -/
-theorem int_mul_self_nonneg (x : Int) : 0 ≤ x * x := by
-  cases Int.le_total 0 x with
-  | inl hx => exact Int.mul_nonneg hx hx
-  | inr hx =>
-    have hnx : 0 ≤ -x := by omega
-    have h1 : x * x = (-x) * (-x) := by simp [Int.neg_mul, Int.mul_neg]
-    rw [h1]
-    exact Int.mul_nonneg hnx hnx
+/-- Expected binary Brier score scaled by `D^3` for ground-truth rate `p / D` and prediction `q / D`:
+    `D^3 * ((p/D)*(1 - q/D)^2 + (1 - p/D)*(q/D)^2) = p*(D - q)^2 + (D - p)*q^2`. -/
+def itemBrierNum (D p q : Int) : Int :=
+  p * (D - q) * (D - q) + (D - p) * q * q
 
-/-- Product of non-positive and non-negative, or explicit expanded difference for T3a (mode=p vs D-p). -/
-theorem expand_quad_high (D p : Int) :
+private theorem expand_quad_high (D p : Int) :
     D * p - (p * p + (D - p) * (D - p)) = (D - p) * (2 * p - D) := by
   have h1 : (D - p) * (D - p) = D * D - D * p - p * D + p * p := by
     rw [Int.sub_mul, Int.mul_sub, Int.mul_sub]
@@ -46,7 +40,7 @@ theorem expand_quad_high (D p : Int) :
   have hpD : p * D = D * p := Int.mul_comm p D
   omega
 
-theorem expand_quad_low (D p : Int) :
+private theorem expand_quad_low (D p : Int) :
     D * (D - p) - (p * p + (D - p) * (D - p)) = p * (D - 2 * p) := by
   have h1 : (D - p) * (D - p) = D * D - D * p - p * D + p * p := by
     rw [Int.sub_mul, Int.mul_sub, Int.mul_sub]
@@ -87,10 +81,8 @@ theorem hm_agreement_gt_hh_strict (D p : Int) (hp0 : 0 < p) (hpD : p < D) (hne :
     have hpos : 0 < p * (D - 2 * p) := Int.mul_pos hp0 (by omega)
     omega
 
-/-- T1 algebraic identity: For a 2x2 table (a,b,c,d) with N = a+b+c+d,
-    the centered covariance numerator N * (a - (a+b)*(a+c)/N) equals (a*d - b*c).
-    This simultaneously proves Pearson r, Spearman rho, Kendall tau_b (S = C - D = a*d - b*c),
-    phi, and MCC all share the exact numerator `(a*d - b*c)` and squared value `(a*d - b*c)^2 / ((a+b)(c+d)(a+c)(b+d))`. -/
+/-- T1 algebraic identity: For a 2x2 table `(a,b,c,d)` with `N = a+b+c+d`,
+    centered covariance numerator `N * a - (a+b)*(a+c)` equals `a*d - b*c`. -/
 theorem binary_det_cov_identity (a b c d : Int) :
     (a + b + c + d) * a - (a + b) * (a + c) = a * d - b * c := by
   have h1 : (a + b) * (a + c) = a * a + a * c + (b * a + b * c) := by
@@ -101,8 +93,7 @@ theorem binary_det_cov_identity (a b c d : Int) :
   have hda : d * a = a * d := Int.mul_comm d a
   omega
 
-/-- T1 kappa marginal-match denominator identity:
-    when column sums equal row sums (`b = c`), Cohen's kappa equals phi/MCC. -/
+/-- T1 kappa marginal-match denominator identity (`b = c`). -/
 theorem kappa_eq_phi_when_marginals_equal (a b d : Int) :
     ((a + b + b + d) * (a + d) - ((a + b) * (a + b) + (b + d) * (b + d)))
       = 2 * (a * d - b * b) := by
@@ -121,7 +112,7 @@ theorem kappa_eq_phi_when_marginals_equal (a b d : Int) :
   have hda : d * a = a * d := Int.mul_comm d a
   omega
 
-/-- Closed exact T1 counterexample: when row & column marginals mismatch (40,10,30,20),
+/-- Closed exact T1 witness: when row & column marginals mismatch `(40,10,30,20)`,
     `kappa^2 = 1/25 != 1/21 = phi^2 = r^2 = rho^2 = tau_b^2 = MCC^2`. -/
 theorem kappa_ne_phi_witness :
     let a := 40; let b := 10; let c := 30; let d := 20
@@ -134,8 +125,7 @@ theorem kappa_ne_phi_witness :
     21 ≠ 25 := by
   decide
 
-/-- General T2: Binary hard verdicts (and therefore all contingency counts `a,b,c,d`, accuracy,
-    `r, rho, tau_b, phi, MCC, kappa`) depend on forecast `q` only through `D < 2 * q`. -/
+/-- General T2: binary hard verdicts depend on forecast `q` only through `D < 2 * q`. -/
 theorem threshold_verdict_invariance (D q1 q2 : Int)
     (hsame : (D < 2 * q1) ↔ (D < 2 * q2)) :
     (if D < 2 * q1 then (1 : Int) else 0) = (if D < 2 * q2 then 1 else 0) := by
@@ -145,56 +135,93 @@ theorem threshold_verdict_invariance (D q1 q2 : Int)
   · have h2 : ¬ (D < 2 * q2) := fun x => h1 (hsame.mpr x)
     simp only [h1, h2, ↓reduceIte]
 
-/-- Closed T2 witness: two forecasts `(9/10, 1/10)` and `(3/5, 2/5)` induce identical hard verdicts `(1, 0)`
-    while expected Brier (`scaled * 100`) strictly prefers truthful `(3/5, 2/5)`: `24 < 33` per stratum. -/
+/-- Closed T2 witness via `itemBrierNum`: at `D=10`, `p=6/10`, forecasts `q1=6/10` and `q2=9/10`
+    induce identical hard verdicts (`1`) while `itemBrierNum 10 6 6 = 240 < 330 = itemBrierNum 10 6 9`
+    (`6/25 < 33/100`). -/
 theorem binary_blindness_brier_separation_witness :
-    -- Stratum p = 6/10:
-    -- Truth q1 = 6/10 -> expected squared err * 100 = 6*(4^2) + 4*(6^2) = 96 + 144 = 240 -> 0.24
-    -- Overconfident q2 = 9/10 -> 6*(1^2) + 4*(9^2) = 6 + 324 = 330 -> 0.33
-    -- Hard verdict 1[q > 1/2] = 1 for both.
-    (if 10 < 2 * 6 then 1 else 0) = (if 10 < 2 * 9 then 1 else 0) ∧
-    6 * (10 - 6) * (10 - 6) + 4 * 6 * 6 < 6 * (10 - 9) * (10 - 9) + 4 * 9 * 9 := by
+    let D := 10
+    let p := 6
+    let q1 := 6
+    let q2 := 9
+    (if D < 2 * q1 then (1 : Int) else 0) = (if D < 2 * q2 then 1 else 0) ∧
+    itemBrierNum D p q1 = 240 ∧
+    itemBrierNum D p q2 = 330 ∧
+    itemBrierNum D p q1 < itemBrierNum D p q2 := by
   decide
 
-/-- Exact T3b witness (5x super-human kappa with strictly negative Brier skill = -3/5):
-    Balanced binary population: p1 = 3/5, p2 = 2/5. Base rate = 1/2, Brier_base = 1/4 (= 25/100).
-    Human-human agreement A_HH = 13/25, kappa_HH = 1/25.
-    Bayes-mode hard judge: A_HM = 3/5, kappa_HM = 1/5 (= 5 * kappa_HH),
-    yet Brier_hard = 2/5 (= 40/100) > 25/100 = Brier_base (`skill_hard = -3/5 < 0`),
-    while truthful probabilistic forecast achieves Brier_truth = 6/25 (= 24/100) < 25/100 (`skill_truth = +1/25 > 0`). -/
+/-- Exact T3b witness computed directly from stratum probabilities `p1 = 6/10 = 3/5`, `p2 = 4/10 = 2/5` (`D = 10`):
+    Balanced population has `p_bar = (p1 + p2)/2 = 5/10 = 1/2`, `pe = 1/2`.
+    Bayes-mode hard judge (`q_hard1 = 10`, `q_hard2 = 0`) achieves `A_HM = 3/5 > 13/25 = A_HH` and
+    `kappa_HM = 1/5 = 5 * kappa_HH` (`kappa_HH = 1/25`), yet `itemBrierNum` proves
+    `Brier_hard = 2/5 > 1/4 = Brier_base` (`skill_hard = -3/5 < 0`) while truthful
+    `Brier_truth = 6/25 < 1/4 = Brier_base` (`skill_truth = +1/25 > 0`). -/
 theorem superhuman_kappa_negative_brier_skill_witness :
-    let a_hh_num := (3 * 3 + 2 * 2) + (2 * 2 + 3 * 3) -- / 50 = 26/50 = 13/25
-    let pe_num := 1 -- 1/2 = 25/50
-    let a_hm_num := (3 + 3) * 5 -- 30/50 = 3/5
-    let brier_base_x100 := 25
-    let brier_hard_x100 := 40 -- (2*100 + 2*100)/10 = 40 -> 2/5
-    let brier_truth_x100 := 24 -- (3*4 + 2*9)/... -> 6/25
-    -- exact cross-multiplied inequalities:
-    a_hh_num = 26 ∧ a_hm_num = 30 ∧
-    (a_hm_num - 25) = 5 * (a_hh_num - 25) ∧ -- so kappa_HM = 5 * kappa_HH (common pe = 1/2)
-    pe_num = 1 ∧
-    brier_truth_x100 < brier_base_x100 ∧
-    brier_base_x100 < brier_hard_x100 := by
+    let D := 10
+    let p1 := 6
+    let p2 := 4
+    let p_bar := (p1 + p2) / 2
+    -- Pair agreements scaled by `2 * D^2 = 200`:
+    let a_hh_200 := (p1 * p1 + (D - p1) * (D - p1)) + (p2 * p2 + (D - p2) * (D - p2))
+    let pe_hh_200 := 2 * (p_bar * p_bar + (D - p_bar) * (D - p_bar))
+    let qh1 := if D < 2 * p1 then D else 0
+    let qh2 := if D < 2 * p2 then D else 0
+    let a_hm_200 := D * (p1 + (D - p2))
+    let pe_hm_200 := D * D
+    -- Expected Brier across both strata scaled by `2 * D^3 = 2000`:
+    let brier_base_2000 := 2 * itemBrierNum D p_bar p_bar
+    let brier_hard_2000 := itemBrierNum D p1 qh1 + itemBrierNum D p2 qh2
+    let brier_truth_2000 := itemBrierNum D p1 p1 + itemBrierNum D p2 p2
+    qh1 = 10 ∧ qh2 = 0 ∧
+    pe_hh_200 = 100 ∧ pe_hm_200 = 100 ∧
+    a_hh_200 = 104 ∧ a_hm_200 = 120 ∧
+    (a_hm_200 - pe_hm_200) = 5 * (a_hh_200 - pe_hh_200) ∧
+    brier_truth_2000 = 480 ∧
+    brier_base_2000 = 500 ∧
+    brier_hard_2000 = 800 ∧
+    brier_truth_2000 < brier_base_2000 ∧
+    brier_base_2000 < brier_hard_2000 := by
   decide
 
-/-- Exact T4 witness: 3 systems x 4 items each -> system win rates (3/10, 9/20, 3/5),
-    judge predicted rates (1/4, 1/2, 3/4) give exact Pearson r_sys = +1 (`cov^2 = var_h * var_j` with `cov > 0`),
-    yet item-level Brier `7/20 = 140/400 > 99/400 = Brier_base` (`skill = -41/99 < 0`). -/
+/-- Exact T4 witness computed directly from 12 item `(p_num, q_num)` pairs at denominator `D = 20`:
+    3 systems x 4 items yield system human rates `(3/10, 9/20, 3/5)` and judge rates `(1/4, 1/2, 3/4)`
+    with exact `r_sys^2 = 1` and strict monotone agreement `h0 < h1 < h2` & `j0 < j1 < j2`,
+    while pooled `itemBrierNum` mean `33600 / (12 * 20^3) = 7/20` strictly exceeds
+    marginal base-rate Brier `(108/240)*(132/240) = 99/400` (`skill = -41/99 < 0`). -/
 theorem perfect_system_corr_negative_item_skill_witness :
-    -- Scale system rates by 20: human = (6, 9, 12), mean = 9; deviations = (-3, 0, 3)
-    -- Scale judge rates by 4: judge = (1, 2, 3), mean = 2; deviations = (-1, 0, 1)
-    let cov := (-3) * (-1) + 0 * 0 + 3 * 1
-    let vh := (-3) * (-3) + 0 * 0 + 3 * 3
-    let vj := (-1) * (-1) + 0 * 0 + 1 * 1
-    -- Item Brier * 400:
-    -- p_bar = 27/60 = 9/20 -> Brier_base * 400 = 9 * 11 = 99
-    -- Brier_judge = 7/20 -> Brier_judge * 400 = 140
-    0 < cov ∧ cov * cov = vh * vj ∧ (99 : Int) < 140 := by
+    let D := 20
+    let sys0 : List (Int × Int) := [(12, 20), (12, 0), (0, 0), (0, 0)]
+    let sys1 : List (Int × Int) := [(12, 20), (12, 20), (12, 0), (0, 0)]
+    let sys2 : List (Int × Int) := [(12, 20), (12, 20), (12, 20), (12, 0)]
+    let h0 := sys0.foldl (fun acc pq => acc + pq.1) 0
+    let h1 := sys1.foldl (fun acc pq => acc + pq.1) 0
+    let h2 := sys2.foldl (fun acc pq => acc + pq.1) 0
+    let j0 := sys0.foldl (fun acc pq => acc + pq.2) 0
+    let j1 := sys1.foldl (fun acc pq => acc + pq.2) 0
+    let j2 := sys2.foldl (fun acc pq => acc + pq.2) 0
+    let hm3 := h0 + h1 + h2
+    let jm3 := j0 + j1 + j2
+    let cov := (3 * h0 - hm3) * (3 * j0 - jm3) + (3 * h1 - hm3) * (3 * j1 - jm3) + (3 * h2 - hm3) * (3 * j2 - jm3)
+    let vh := (3 * h0 - hm3) * (3 * h0 - hm3) + (3 * h1 - hm3) * (3 * h1 - hm3) + (3 * h2 - hm3) * (3 * h2 - hm3)
+    let vj := (3 * j0 - jm3) * (3 * j0 - jm3) + (3 * j1 - jm3) * (3 * j1 - jm3) + (3 * j2 - jm3) * (3 * j2 - jm3)
+    let allItems := sys0 ++ sys1 ++ sys2
+    let nItems : Int := 12
+    let pSum := allItems.foldl (fun acc pq => acc + pq.1) 0
+    let judgeBrierScaled := allItems.foldl (fun acc pq => acc + itemBrierNum D pq.1 pq.2) 0
+    -- Cross-multiplied Brier comparison (`mean_judge = judgeBrierScaled / (12*D^3)` vs
+    -- `base = pSum*(12*D - pSum) / (12*D)^2`): multiply both sides by `12*D^2 * (12*D)` ->
+    -- `12 * judgeBrierScaled` vs `D * pSum * (12 * D - pSum)`:
+    let lhsJudge := nItems * judgeBrierScaled
+    let rhsBase := D * pSum * (nItems * D - pSum)
+    h0 < h1 ∧ h1 < h2 ∧
+    j0 < j1 ∧ j1 < j2 ∧
+    0 < cov ∧ cov * cov = vh * vj ∧
+    lhsJudge = 403200 ∧
+    rhsBase = 285120 ∧
+    rhsBase < lhsJudge := by
   decide
 
 end AgreementKappaAudit
 
-#print axioms AgreementKappaAudit.int_mul_self_nonneg
 #print axioms AgreementKappaAudit.hm_agreement_ge_hh_per_item
 #print axioms AgreementKappaAudit.hm_agreement_gt_hh_strict
 #print axioms AgreementKappaAudit.binary_det_cov_identity

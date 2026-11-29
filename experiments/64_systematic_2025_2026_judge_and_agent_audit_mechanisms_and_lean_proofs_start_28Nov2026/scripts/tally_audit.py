@@ -70,7 +70,7 @@ def make_fig1(stats_a: dict, stats_b: dict, stats_ab: dict) -> None:
 
     # Panel A: Metric family prevalence in Stratum A (LLM judges, n=40) vs Stratum B (Agent judges, n=20)
     cats = [
-        ("CAK w/o\nStrict Proper", "CAK_without_P_strict_human"),
+        ("Corr./Agree./κ\nw/o Strict Proper", "CAK_without_P_strict_human"),
         ("Correlation\n(r, ρ, τ)", "C"),
         ("Agreement /\nAcc. / F1", "A"),
         ("κ / α / ICC", "K"),
@@ -101,7 +101,7 @@ def make_fig1(stats_a: dict, stats_b: dict, stats_ab: dict) -> None:
     ax1.set_ylim(0, 118)
     ax1.set_ylabel("Share of Audited Papers (% with Wilson 95% CI)", fontsize=9.5)
     ax1.set_title("A. Systematic 2025–2026 Validation Metrics (N = 60)", fontsize=10.5, fontweight="bold")
-    ax1.grid(True, axis="y", alpha=0.35)
+    ax1.grid(True, alpha=0.35)
     ax1.legend(loc="upper right", fontsize=8.0, frameon=True)
 
     # Panel B: Structural Mechanism Tags across Strata A+B (n=60), sorted descending by count
@@ -126,7 +126,7 @@ def make_fig1(stats_a: dict, stats_b: dict, stats_ab: dict) -> None:
     ax2.set_xlim(0, 122)
     ax2.set_xlabel("Share of Empirical Judge Papers Exhibiting Mechanism (% with Wilson 95% CI)", fontsize=9.2)
     ax2.set_title("B. Why Correlation/Agreement Persist (Mechanisms, N = 60)", fontsize=10.5, fontweight="bold")
-    ax2.grid(True, axis="x", alpha=0.35)
+    ax2.grid(True, alpha=0.35)
 
     fig.tight_layout()
     fig.savefig(RESULTS / "fig1_systematic_audit_and_mechanisms.png", dpi=220)

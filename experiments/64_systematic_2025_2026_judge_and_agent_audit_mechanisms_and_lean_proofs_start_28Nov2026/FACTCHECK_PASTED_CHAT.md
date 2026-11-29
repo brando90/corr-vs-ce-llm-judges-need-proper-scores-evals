@@ -1,14 +1,14 @@
 # Primary-Source Fact-Check of Pasted 2025–2026 AI Chat Audit (2026-11-28)
 
-**Date:** `2026-11-28`  
-**Experiment:** `64_systematic_2025_2026_judge_and_agent_audit_mechanisms_and_lean_proofs_start_28Nov2026`  
-**Scope:** Primary-source verification (PDF full texts + ACL Anthology + arXiv metadata + local frozen repository experiments `43, 45, 46, 57–63`) of every empirical paper, metric claim, trilogy critique, and novelty-gap claim in the user's pasted AI chat.
+**Date:** `2026-11-28`
+**Experiment:** `64_systematic_2025_2026_judge_and_agent_audit_mechanisms_and_lean_proofs_start_28Nov2026`
+**Scope:** Primary-source verification (PDF full texts + ACL Anthology + arXiv metadata + local frozen repository experiments `43, 45, 46, 57–63`) of every empirical paper, metric claim, trilogy critique, and novelty-gap claim in the user's pasted AI chat. Primary PDFs for `Stratum A/B` and `Stratum C` trace to `results/arxiv_raw_queries.json`; three secondary follow-up PDFs cited during deep-dive verification (`arXiv:2610.00609` Drozdov et al., `arXiv:2610.07115` Shaik et al., and ACL Anthology `2026.findings-emnlp.2093` Li et al.) were fetched directly by arXiv/ACL identifier during the verification pass.
 
 ---
 
 ## Executive Takeaway
 
-**Verdict:** The pasted AI chat's core directional observation—that 2025–2026 LLM-as-a-Judge and Agent-as-a-Judge papers overwhelmingly validate evaluators with correlation ($r, \rho, \tau$), raw agreement/accuracy/$F_1$, and chance-adjusted coefficients ($\kappa, \alpha, \text{ICC}$) rather than item-level strictly proper scoring rules—is **confirmed** and **strengthened** by Experiment 64's pre-registered systematic census (`37/40 = 92.5%` Stratum A LLM-judge papers; `20/20 = 100.0%` Stratum B Agent-judge papers; `57/60 = 95.0%` combined).  
+**Verdict:** The pasted AI chat's core directional observation—that 2025–2026 LLM-as-a-Judge and Agent-as-a-Judge papers overwhelmingly validate evaluators with correlation ($r, \rho, \tau$), raw agreement/accuracy/$F_1$, and chance-adjusted coefficients ($\kappa, \alpha, \text{ICC}$) rather than item-level strictly proper scoring rules—is **confirmed** and **strengthened** by Experiment 64's pre-registered systematic census (`37/40 = 92.5%` Stratum A LLM-judge papers; `20/20 = 100.0%` Stratum B Agent-judge papers; `57/60 = 95.0%` combined).
 However, primary-source checking uncovers **four substantive inaccuracies / overstatements** in the pasted chat:
 1. **`Auto-Arena` (`arXiv:2405.20267`) is ACL 2025, not ACL 2026**, whereas `DR-Arena` (`arXiv:2601.10504`) is ACL 2026 oral (`\rho = 0.94`, `r = 0.74`, plus `% Agreement` and inter-judge Cohen's $\kappa$).
 2. **Two citations are UNVERIFIED on arXiv (`0` matches):** `"Search Query Parsing (Jul 2025)"` and `"Nov 2026 AACL findings showing 82% position-swap verdict flips on challenging JudgeBench pairs"` (the nearest late-2026 JudgeBench position-flip paper is `arXiv:2610.07115`, a NeurIPS `JUDGE` workshop paper reporting `60–69%` non-flip AB reference agreement across `534` JudgeBench pairs).

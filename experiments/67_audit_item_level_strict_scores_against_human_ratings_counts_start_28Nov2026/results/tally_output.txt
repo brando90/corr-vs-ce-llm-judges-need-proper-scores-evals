@@ -1,0 +1,22 @@
+Papers coded (Experiment 43): 49
+Broad distributional-comparison code P (Experiment 43/54): 6/49; none: 43/49 (88%)
+Item-level strictly proper score (Experiment 54 recode): 5/49; none: 44/49 (90%)
+... against human ratings, frozen preprint coding: 4/49; none: 45/49 (92%)
+... against human ratings, with the Li et al. proceedings version (App. D.5, Table 9): 5/49; none: 44/49 (90%)
+Per paper (strict item-level papers):
+  - Validating LLM-as-a-Judge under Rating Indeterminacy (Guerdan et al.) (2503.05965): against human ratings, preprint coding: yes; with proceedings: yes. Guerdan et al.: per-item KL and cross-entropy between human and judge response distributions (Experiment 54 evidence).
+  - Distributional LLM-as-a-Judge (Chen et al.) (2505.12301): against human ratings, preprint coding: yes; with proceedings: yes. Chen et al.: per-item KL from the human rating distribution on SNLI/MNLI and SummEval (Experiment 54 evidence).
+  - Improving LLM-as-a-Judge Inference with the Judgment Distribution (Wang, Zhang & Choi) (2503.03064): against human ratings, preprint coding: yes; with proceedings: yes. Wang, Zhang and Choi: squared error to the averaged human preference (Experiment 54 evidence).
+  - Judging with Confidence: Calibrating Autoraters to Preference Distributions (Li et al.) (2510.00263): against human ratings, preprint coding: no; with proceedings: yes. Li et al.: preprint targets are Gemini-2.5-Flash persona votes, not human (Sec. 4; Experiment 54 evidence); the proceedings version adds a human evaluation, App. D.5, Table 9 (50 prompts, five annotators, squared error to human vote fractions).
+  - Human-Residual Steering (Lyu, Do & Pergola) (2610.37868): against human ratings, preprint coding: yes; with proceedings: yes. Lyu, Do and Pergola: annotation-level ranked probability score on ordinal labels (Experiment 54 evidence).
+Papers whose flag differs between the two codings: ['2510.00263']
+
+PASS 43 of 49 report no broad distributional comparison
+PASS 5 of 49 report an item-level strictly proper score, so 44 of 49 report none
+PASS frozen preprint coding: 4 of 49 score against human ratings, so 45 of 49 report none
+PASS with the proceedings version of Li et al.: 5 of 49 score against human ratings, so 44 of 49 report none
+PASS the two codings differ in exactly one paper, Li et al. (2510.00263)
+PASS claimed-false: 'four of the five against human ratings' holds under the proceedings coding; it does not (five of five)
+PASS claimed-false: '45 report none' holds under the proceedings coding; it does not (44)
+PASS rounded percentages quoted in the supplement: 88%, 90%, 92%
+ALL CHECKS PASS (every check ran)

@@ -1,7 +1,7 @@
 \begin{abstract}
 \noindent
 % CS197 move 1: context (S1, S4): judge--human agreement.
-Large language model (LLM) judges are usually validated against human ratings $Y$ by correlation or agreement (kappa).
+Large language model (LLM) judges are usually validated against human ratings $Y$ by correlation or agreement (accuracy, kappa).
 % CS197 move 2: conditional target (S3).
 We target rating distributions $p^*$ conditional on item, rater pool and rubric (Pavlick and Kwiatkowski, 2019; Plank, 2022).
 % CS197 move 3: prior distributional comparisons and practice audit (S2, S8, Warning 1).
@@ -18,7 +18,7 @@ Estimating absolute divergence from $p^*$ generally needs independent repeat rat
 Pearson's $r^2=1-\min_{a,b}\mathbb{E}[(Y-a-bS)^2]/\mathrm{Var}(Y)$ ignores level and scale when thresholding scores $S$ or comparing judges.
 Mean-based correlations tie forecasts sharing item means.
 % CS197 move 7: sampled-score theorem with both sources of variation (S4).
-A draw from $p^*$, independent of $Y$ given the item, correlates less with $Y$ than the item mean when within-item ratings and item means vary.
+A draw from $p^*$, independent of $Y$ given the item, has lower Pearson correlation with $Y$ than the item mean when within-item ratings and item means vary.
 % CS197 move 8: preregistered comparisons on frontier judges (S9, Warning 2; Experiments 46 and 59).
 Preregistered tests found no significant Pearson/proper-score rank reversal among five frontier judges.
 After recalibration, selecting by Pearson yielded lower mean regret than selecting by cross-validated calibrated proper risk in 20/20 dataset--budget settings.

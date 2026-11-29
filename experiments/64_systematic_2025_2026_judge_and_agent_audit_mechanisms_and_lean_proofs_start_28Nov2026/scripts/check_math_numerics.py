@@ -87,6 +87,7 @@ def main() -> int:
 
     # T1: Binary redundancy over 500 random 2x2 contingency tables
     t1_ok = True
+    t1_bicond_ok = True
     t1_kappa_matches = 0
     for _ in range(500):
         a = rng.randint(1, 30)
@@ -96,13 +97,13 @@ def main() -> int:
         st = stats_2x2(a, b, c, d)
         if not (st["phi_sq"] == st["pearson_sq"] == st["spearman_sq"] == st["tau_b_sq"]):
             t1_ok = False
-        if b == c and (a * d - b * c) != 0:
-            if st["kappa"] * st["kappa"] != st["phi_sq"]:
-                t1_ok = False
-        if b != c and (a * d - b * c) != 0:
-            if st["kappa"] * st["kappa"] != st["phi_sq"]:
+        if (a * d - b * c) != 0:
+            eq_k_phi = (st["kappa"] * st["kappa"] == st["phi_sq"])
+            if eq_k_phi != (b == c):
+                t1_bicond_ok = False
+            if b != c and not eq_k_phi:
                 t1_kappa_matches += 1
-    all_ok &= check(t1_ok and t1_kappa_matches > 0, "T1_binary_equivalence_500_tables", f"skewed_diffs={t1_kappa_matches}")
+    all_ok &= check(t1_ok and t1_bicond_ok and t1_kappa_matches > 0, "T1_binary_equivalence_500_tables", f"skewed_diffs={t1_kappa_matches}")
     # Claimed-false check for T1: "Cohen's kappa always equals MCC/phi"
     st_skew = stats_2x2(40, 10, 30, 20)
     all_ok &= check(
@@ -110,21 +111,36 @@ def main() -> int:
         "T1_claimed_false_kappa_eq_phi_counterexample_found",
         f"kappa={st_skew['kappa']} phi^2={st_skew['phi_sq']}",
     )
+    # Claimed-false check for unguarded biconditional when ad - bc = 0: (4, 2, 6, 3) has b != c yet kappa = phi = 0
+    st_zero = stats_2x2(4, 2, 6, 3)
+    all_ok &= check(
+        st_zero["kappa"] == 0 and st_zero["phi_sq"] == 0 and 2 != 6,
+        "T1_claimed_false_biconditional_without_nonzero_det",
+        f"(4,2,6,3) gives kappa={st_zero['kappa']}, phi^2={st_zero['phi_sq']} despite b!=c",
+    )
 
-    # T2: Binary threshold blindness vs strict Brier propriety (400 distributions)
+    # T2: Binary threshold blindness vs strict Brier propriety (all 400 distributions checked)
     t2_ok = True
+    t2_checked = 0
     for _ in range(400):
         p = Fraction(rng.randint(1, 19), 20)
-        q1 = Fraction(rng.randint(11, 19), 20) if p > Fraction(1, 2) else Fraction(rng.randint(1, 9), 20)
-        q2 = Fraction(1, 1) if p > Fraction(1, 2) else Fraction(0, 1)
-        if q1 == p:
-            continue
+        if p > Fraction(1, 2):
+            q1 = Fraction(rng.randint(11, 19), 20)
+            if q1 == p:
+                q1 = Fraction(11, 20) if p != Fraction(11, 20) else Fraction(12, 20)
+            q2 = Fraction(1, 1)
+        else:
+            q1 = Fraction(rng.randint(1, 9), 20)
+            if q1 == p:
+                q1 = Fraction(1, 20) if p != Fraction(1, 20) else Fraction(2, 20)
+            q2 = Fraction(0, 1)
         brier_p = p * (1 - p)
         brier_q1 = (p - q1) ** 2 + p * (1 - p)
         brier_q2 = (p - q2) ** 2 + p * (1 - p)
         if not (brier_p < brier_q1 and brier_p < brier_q2):
             t2_ok = False
-    all_ok &= check(t2_ok, "T2_binary_threshold_blindness_vs_brier_400_laws")
+        t2_checked += 1
+    all_ok &= check(t2_ok and t2_checked == 400, "T2_binary_threshold_blindness_vs_brier_400_laws", f"checked={t2_checked}")
 
     # T3a: Per-item max(p, 1-p) >= p^2 + (1-p)^2 over 600 rational p in [0,1]
     t3a_ok = True

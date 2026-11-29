@@ -65,18 +65,18 @@ A_LLM_JUDGE,62,2609.38860,2026-09-30,Optimal Design for Active Preference Learni
 A_LLM_JUDGE,63,2609.38792,2026-09-30,Training LLM Judges from Language Feedback via Position-Selective Self-Distillation,INCLUDED,Included (#A40)
 B_AGENT_JUDGE,0,2611.30742,2026-11-23,Transport-Safe Evaluation of LLM Agents: Trajectory-Dependent Judge Error and Anytime-Valid Auditing,EXCLUDED,theory_error_transport_only: derives asymptotic bias of trajectory-dependent judge error; no empirical new human judge audit
 B_AGENT_JUDGE,1,2611.24791,2026-11-18,"Towards Transparent Computational Agents for Air Traffic Control: Explainability, Interpretability and Trust",EXCLUDED,no_llm_judge: human-factors air traffic control agent transparency user study
-B_AGENT_JUDGE,2,2611.22949,2026-11-17,Can Decision Models Replace LLMs in Real-World Contact Center Classification and Judging Tasks?,INCLUDED,Included (#B01)
+B_AGENT_JUDGE,2,2611.22949,2026-11-17,Can Decision Models Replace LLMs in Real-World Contact Center Classification and Judging Tasks?,EXCLUDED,no_human_judge_validation: 2611.22949 Sec 4 evaluates judges against GPT-6.1-Sol/Claude-Sonnet-5.5 reference judges and undocumented/synthetic labels
 B_AGENT_JUDGE,3,2611.18067,2026-11-13,Agent-as-a-Judge,EXCLUDED,survey_or_position: 'A Survey on Agent-as-a-Judge' (no new empirical human benchmark validation)
 B_AGENT_JUDGE,4,2611.17167,2026-11-12,"Actor, Judge, or Teacher? Understanding Decision Models in Long-Horizon Agents",EXCLUDED,no_human_reference: ALFWorld environment-milestone evaluation of JEV actor/judge without human validation
 B_AGENT_JUDGE,5,2611.16174,2026-11-12,JudgeMix: Judge-Guided Mixed-Rollout Data Synthesis for LLM Agents,EXCLUDED,"no_judge_validation: uses judge signals to synthesize SFT rollouts, no judge-vs-human validation study"
 B_AGENT_JUDGE,6,2611.14581,2026-11-10,"When Evaluators of AI Agents Disagree: An Empirical Study of Native Scoring, LLM Judges, and Commit-Boundary Checks on tau2-bench",EXCLUDED,duplicate_of_stratum_A: already coded as A[12] (2611.14581)
-B_AGENT_JUDGE,7,2611.13254,2026-11-09,Dependable Long-Horizon LLM Agents: A Trajectory-Centered Empirical Study of Where Errors Enter and Which Controls Reach Them,INCLUDED,Included (#B02)
-B_AGENT_JUDGE,8,2611.05662,2026-11-03,Grounded but Not Immune: Confirmation Bias in Agent-as-a-judge,INCLUDED,Included (#B03)
+B_AGENT_JUDGE,7,2611.13254,2026-11-09,Dependable Long-Horizon LLM Agents: A Trajectory-Centered Empirical Study of Where Errors Enter and Which Controls Reach Them,INCLUDED,Included (#B01)
+B_AGENT_JUDGE,8,2611.05662,2026-11-03,Grounded but Not Immune: Confirmation Bias in Agent-as-a-judge,INCLUDED,Included (#B02)
 B_AGENT_JUDGE,9,2611.02676,2026-11-02,Does the Judge See What the Evaluation Requires? Input Assurance for LLM Agent Evaluation,EXCLUDED,no_human_reference: formal input-assurance checkers on packet rendering
 B_AGENT_JUDGE,10,2610.41350,2026-10-30,Operon-S1: a fast decision controller for long-horizon biomedical agents,EXCLUDED,no_human_reference: biomedical execution-verified fast controller
 B_AGENT_JUDGE,11,2610.39532,2026-10-29,Judging Before Propagation: Task-Graph Contextual Integrity for Multi-Agent Privacy,EXCLUDED,no_judge_validation: privacy enforcement in synthetic MAPLE-Bench
-B_AGENT_JUDGE,12,2610.29609,2026-10-21,Who Verifies the Agent's Success Claim? Self-Report Leakage in GUI-Agent Completion Judging,INCLUDED,Included (#B04)
-B_AGENT_JUDGE,13,2610.26828,2026-10-19,Agent World Model in the Wild: Computer-Use Agent Environment Synthesis,INCLUDED,Included (#B05)
+B_AGENT_JUDGE,12,2610.29609,2026-10-21,Who Verifies the Agent's Success Claim? Self-Report Leakage in GUI-Agent Completion Judging,INCLUDED,Included (#B03)
+B_AGENT_JUDGE,13,2610.26828,2026-10-19,Agent World Model in the Wild: Computer-Use Agent Environment Synthesis,EXCLUDED,"no_human_judge_validation: 2610.26828 Table 6 compares synthesized verifier against agent-as-a-judge model majority (95% inter-judge agreement), not human ratings"
 B_AGENT_JUDGE,14,2610.25032,2026-10-18,Don't Judge an Agent by Its Messages: Private-State Leakage under Passive Monitoring of Agent Communication,EXCLUDED,no_human_reference: synthetic agent passive-monitoring privacy leakage bounds
 B_AGENT_JUDGE,15,2610.22511,2026-10-15,"AuditKIT: A Unified Evaluation Spine for Benchmarking, Judging, and Comparing Large Language Models and Agentic Systems",EXCLUDED,infrastructure_only: AuditKIT unified software spine without empirical human-judge validation table
 B_AGENT_JUDGE,16,2610.20927,2026-10-14,"Prune the Summary, Not the History: Source-Judged Compaction for Long-Horizon Agents",EXCLUDED,no_human_reference: compaction summary agent evaluation on OfficeBench execution pass3/accuracy
@@ -85,35 +85,51 @@ B_AGENT_JUDGE,18,2610.18760,2026-10-13,Beyond the Verdict: Agentic Code Judging 
 B_AGENT_JUDGE,19,2610.17175,2026-10-12,FunDM: Cheap & Label-Free Decision Models from Frozen Language Models,EXCLUDED,no_human_judge_validation: label-free KL distillation for MCQ benchmarks
 B_AGENT_JUDGE,20,2610.13128,2026-10-09,"Locate, Judge, Read: Role-Specialized Tool Agents over a Knowledge-Point Index for Open-Domain Multimodal Document QA",EXCLUDED,no_human_reference: KnowForge RAG QA accuracy/F1 vs answer keys
 B_AGENT_JUDGE,21,2610.14096,2026-10-08,SWEeper-Bench: Can Agents Discover Bugs in Interactive Software?,EXCLUDED,no_human_reference: SWEeper-Bench interactive software bug recall
-B_AGENT_JUDGE,22,2610.11050,2026-10-08,AgentHorizon: Evaluating Agentic Judges for Long-Horizon Computer-Use Tasks,INCLUDED,Included (#B06)
+B_AGENT_JUDGE,22,2610.11050,2026-10-08,AgentHorizon: Evaluating Agentic Judges for Long-Horizon Computer-Use Tasks,INCLUDED,Included (#B04)
 B_AGENT_JUDGE,23,2610.10265,2026-10-07,"Stale, Misattributed, or Late: Where Personal Memory Fails Before Generation",EXCLUDED,no_human_reference: LongMemEval personal memory retrieval recall
 B_AGENT_JUDGE,24,2610.14063,2026-10-07,Auditing LLM Program Search for Bermudan Stopping with Primal--Dual Certificates,EXCLUDED,no_human_reference: Bermudan stopping Monte-Carlo duality bounds
 B_AGENT_JUDGE,25,2610.07657,2026-10-06,Where Rules End and Judges Begin: Measuring the Judgment Boundary in Multi-Agent Systems Security,EXCLUDED,no_human_reference: MAS security deterministic rules + validator panels
 B_AGENT_JUDGE,26,2610.06191,2026-10-05,"Judged Useless, Queried Anyway: Tool-Using Agents Rarely Turn Their Own Evidence Judgments into Stopping Decisions",EXCLUDED,no_human_reference: stopping decision retrieval benchmark with F1 >= 0.6 oracle
-B_AGENT_JUDGE,27,2610.04832,2026-10-04,Agent Skill Evolution: How Revisions Affect Coding Agents,INCLUDED,Included (#B07)
-B_AGENT_JUDGE,28,2609.39958,2026-09-30,Better Deck or Different Judge? Evaluating Agentic Harness Gains in Corporate and Investment Banking,INCLUDED,Included (#B08)
+B_AGENT_JUDGE,27,2610.04832,2026-10-04,Agent Skill Evolution: How Revisions Affect Coding Agents,EXCLUDED,deterministic_string_grader: 2610.04832 Sec 3.2 directive compliance 'is a literal string test' (kappa=0.70/acc=0.76 is a separate Markdown content classifier)
+B_AGENT_JUDGE,28,2609.39958,2026-09-30,Better Deck or Different Judge? Evaluating Agentic Harness Gains in Corporate and Investment Banking,EXCLUDED,"no_human_anchors: 2609.39958 Sec 2 explicitly states 'Our retrospective study measures repeated scores during presentation development, without human anchors'"
 B_AGENT_JUDGE,29,2609.34862,2026-09-28,JEV as a Judge for Agent Trace Security: An Empirical Comparison with Generative LLM Judges,EXCLUDED,no_human_judge_benchmark: JEV vs generative trace security classifiers evaluated by positive-class F1 on security datasets
-B_AGENT_JUDGE,30,2609.34198,2026-09-28,"Frozen Judges, Moving Agents: Version-Dependent LLM-Judge Error and the Limits of Judge-Assisted Agent Evaluation",INCLUDED,Included (#B09)
+B_AGENT_JUDGE,30,2609.34198,2026-09-28,"Frozen Judges, Moving Agents: Version-Dependent LLM-Judge Error and the Limits of Judge-Assisted Agent Evaluation",INCLUDED,Included (#B05)
 B_AGENT_JUDGE,31,2609.34126,2026-09-28,JET: Judge-Guided Evolution at Test Time for Agent Programs,EXCLUDED,no_human_reference: test-time trajectory judge optimization evaluated on execution-derived benchmark MAE
-B_AGENT_JUDGE,32,2609.33955,2026-09-27,Designing Reliable LLM-as-a-Judge Measurement Systems for Multi-Turn Business Agents,INCLUDED,Included (#B10)
+B_AGENT_JUDGE,32,2609.33955,2026-09-27,Designing Reliable LLM-as-a-Judge Measurement Systems for Multi-Turn Business Agents,INCLUDED,Included (#B06)
 B_AGENT_JUDGE,33,2609.35870,2026-09-26,"Says Block, Still Acts: Why LLM Safety Judgments Fail to Govern Action in LLM Agents",EXCLUDED,no_human_reference: open-weight safety judgment vs action internal-probe study
 B_AGENT_JUDGE,34,2609.30328,2026-09-23,"When Is a Multi-Agent Code Judge Actually Grounded? Two Label-Free Measurements, and a Judge That Declines to Guess",EXCLUDED,no_human_reference: multi-agent code judge measured against test-suite accuracy without human ratings
 B_AGENT_JUDGE,35,2609.27336,2026-09-23,CART: Closed-Loop Adaptive Red Teaming for Large Language Models,EXCLUDED,no_human_reference: closed-loop red teaming framework
 B_AGENT_JUDGE,36,2609.27051,2026-09-22,"Propose, Don't Judge: An Anytime-Valid Referee for LLM Agents That Mine Investment Factors",EXCLUDED,no_human_reference: financial factor mining anytime statistical referee
 B_AGENT_JUDGE,37,2609.22818,2026-09-19,The Price of Safety: Benign-Case Utility and Token Overhead of Memory-Poisoning Defenses in LLM Agents,EXCLUDED,no_human_reference: memory-poisoning defense benign utility/accuracy overhead
-B_AGENT_JUDGE,38,2609.13422,2026-09-11,Vibe Patenting: Evaluating LLM Judges for Professional Patent-Drafting Agents,INCLUDED,Included (#B11)
-B_AGENT_JUDGE,39,2609.12191,2026-09-10,GAUGE: When Not to Trust LLM-as-a-Judge in User-Simulated Evaluation of Task-Oriented Agents,INCLUDED,Included (#B12)
+B_AGENT_JUDGE,38,2609.13422,2026-09-11,Vibe Patenting: Evaluating LLM Judges for Professional Patent-Drafting Agents,INCLUDED,Included (#B07)
+B_AGENT_JUDGE,39,2609.12191,2026-09-10,GAUGE: When Not to Trust LLM-as-a-Judge in User-Simulated Evaluation of Task-Oriented Agents,INCLUDED,Included (#B08)
 B_AGENT_JUDGE,40,2609.06367,2026-09-06,Robust Conformal Consensus: Multi-Agent LLM-as-a-Judge Interval Evaluation with Conformal Prediction,EXCLUDED,no_human_judge_validation: conformal consensus intervals over judge scores without human rating distribution validation
 B_AGENT_JUDGE,41,2609.02967,2026-09-02,Privacy-Preserving Topology-Guided Safety for LLM-Based Multi-Agent Systems via Federated Graph Learning,EXCLUDED,no_human_reference: federated graph safety training on MAS communication graphs
 B_AGENT_JUDGE,42,2609.02246,2026-09-02,LLM-as-a-Judge Is Not an Oracle: Why Self-Improving Agents Need Deterministic Guardrails,EXCLUDED,position_and_synthetic_guardrails: argues judges need deterministic guardrails on synthetic mutation cases
 B_AGENT_JUDGE,43,2609.01168,2026-09-01,Jailbreaking Text-to-Image Models Through Cracks: Navigating Heterogeneous Safety Filters via Multi-Agent Debate,EXCLUDED,no_human_judge_validation: multi-agent debate T2I safety jailbreak attack
-B_AGENT_JUDGE,44,2609.00646,2026-09-01,DramaChain Bench: An End-to-End Benchmark for Short-Drama Generation,INCLUDED,Included (#B13)
-B_AGENT_JUDGE,45,2608.30373,2026-08-31,Beyond Consensus: Downward Bias and Role Asymmetry in Multi-Agent LLM Judges for Subjective Evaluation,INCLUDED,Included (#B14)
+B_AGENT_JUDGE,44,2609.00646,2026-09-01,DramaChain Bench: An End-to-End Benchmark for Short-Drama Generation,INCLUDED,Included (#B09)
+B_AGENT_JUDGE,45,2608.30373,2026-08-31,Beyond Consensus: Downward Bias and Role Asymmetry in Multi-Agent LLM Judges for Subjective Evaluation,INCLUDED,Included (#B10)
 B_AGENT_JUDGE,46,2609.00038,2026-08-29,trajectory-judge: What Outcome-Only LLM Judges Miss on Agent Trajectories,EXCLUDED,no_human_reference: deterministic injected-fault benchmark explicitly avoiding human labels ('We avoid this by construction')
-B_AGENT_JUDGE,47,2608.26623,2026-08-27,AgentJudgeBench: A Multi-Difficulty Benchmark for Evaluating LLM Judges on Agentic Tool-Calling,INCLUDED,Included (#B15)
+B_AGENT_JUDGE,47,2608.26623,2026-08-27,AgentJudgeBench: A Multi-Difficulty Benchmark for Evaluating LLM Judges on Agentic Tool-Calling,INCLUDED,Included (#B11)
 B_AGENT_JUDGE,48,2608.25937,2026-08-26,Candidate supply and answer selection shape the value of LLM judging in multi-agent systems,EXCLUDED,no_human_judge_validation: multi-agent candidate supply/selection evaluated on MMLU/medical QA answer accuracy
-B_AGENT_JUDGE,49,2608.24314,2026-08-25,"Benchmarking LLM Judges for Voice-Agent Evaluation: Reliability, Calibration, and Human Oversight",INCLUDED,Included (#B16)
-B_AGENT_JUDGE,50,2608.22432,2026-08-23,Rank Reversal in Multilingual LLM Judges: A Label-Free Double-Centering Calibrator,INCLUDED,Included (#B17)
-B_AGENT_JUDGE,51,2608.20432,2026-08-20,ProofJudge: Tool-Grounded LLM Evaluation of Formal Proof Quality in Mathlib,INCLUDED,Included (#B18)
-B_AGENT_JUDGE,52,2608.14905,2026-08-14,How Do Agents Fail on AutoResearch: End-to-End Diagnostic Evaluation on 100 Real-World Frontier Research Tasks,INCLUDED,Included (#B19)
-B_AGENT_JUDGE,53,2608.11434,2026-08-11,Benchmarking LLM Judges for Mobile Agent Evaluation,INCLUDED,Included (#B20)
+B_AGENT_JUDGE,49,2608.24314,2026-08-25,"Benchmarking LLM Judges for Voice-Agent Evaluation: Reliability, Calibration, and Human Oversight",INCLUDED,Included (#B12)
+B_AGENT_JUDGE,50,2608.22432,2026-08-23,Rank Reversal in Multilingual LLM Judges: A Label-Free Double-Centering Calibrator,INCLUDED,Included (#B13)
+B_AGENT_JUDGE,51,2608.20432,2026-08-20,ProofJudge: Tool-Grounded LLM Evaluation of Formal Proof Quality in Mathlib,INCLUDED,Included (#B14)
+B_AGENT_JUDGE,52,2608.14905,2026-08-14,How Do Agents Fail on AutoResearch: End-to-End Diagnostic Evaluation on 100 Real-World Frontier Research Tasks,INCLUDED,Included (#B15)
+B_AGENT_JUDGE,53,2608.11434,2026-08-11,Benchmarking LLM Judges for Mobile Agent Evaluation,INCLUDED,Included (#B16)
+B_AGENT_JUDGE,54,2608.09273,2026-08-10,Entropy-based Code Adversarial Translation for Real-world Repository Migration,EXCLUDED,no_human_judge_validation: ECAT code migration discriminator evaluated against compilation/test execution only
+B_AGENT_JUDGE,55,2608.08392,2026-08-09,CAP: A Scalable Benchmark for Evaluating Cross-Site Browser Agents with Complex Actions and Perception,EXCLUDED,no_judge_validation: CAP browser-agent benchmark without LLM/agent judge evaluation study
+B_AGENT_JUDGE,56,2608.05573,2026-08-06,SkillTV-Bench: Benchmarking How Well Judges Perform on Skill-Augmented Agentic Execution,EXCLUDED,no_human_judge_validation: 2608.05573 SkillTV-Bench uses execution verification artifacts with zero human judge validation ratings
+B_AGENT_JUDGE,57,2608.04463,2026-08-05,The Judge is Part of the Experiment: Auditing Peer Context Sensitivity in LLM-Based Evaluation,EXCLUDED,no_human_judge_validation: 2608.04463 studies peer-context sensitivity on synthetic/multi-agent tasks without new human rating validation
+B_AGENT_JUDGE,58,2608.02046,2026-08-03,"CompanionBench: A Theory-Anchored, Real-World-Grounded Benchmark for AI Emotional Companionship",EXCLUDED,no_human_judge_validation: CompanionBench simulator fidelity validated via de-identified chats rather than judge-vs-human validation metrics
+B_AGENT_JUDGE,59,2608.00785,2026-08-01,HIERA: Hierarchical Multi-Agent Relevance Assessment for Content Discovery Systems,INCLUDED,Included (#B17)
+B_AGENT_JUDGE,60,2607.28840,2026-07-30,Benchmarks Are Not Validation: A System-Level View of Financial LLM Applications,EXCLUDED,survey_or_position: position paper on validation of financial LLM systems with no empirical judge audit
+B_AGENT_JUDGE,61,2609.20211,2026-07-25,Silence Is Endorsement: Verification-Status Laundering in LLM Agent Pipelines,EXCLUDED,no_human_judge_validation: theoretical/synthetic analysis of verification-status laundering in safety monitors
+B_AGENT_JUDGE,62,2607.19793,2026-07-22,Silent Failures in Multimodal Agentic Search:A Diagnostic Taxonomy and Cross-Judge Evaluation,EXCLUDED,no_human_judge_validation: silent failures in multimodal agentic search evaluated by programmatic answer keys
+B_AGENT_JUDGE,63,2607.19238,2026-07-21,FinanceComplexQA: Benchmarking Agentic Reasoning on Industrial-grade Financial Documents,EXCLUDED,no_judge_validation: FinanceComplexQA agent reasoning benchmark without judge validation study
+B_AGENT_JUDGE,64,2607.18529,2026-07-20,"EduPanel: A Three-Agent LLM Judge for Teaching Videos -- Reliability, Complementarity, and Human Trust Calibration",INCLUDED,Included (#B18)
+B_AGENT_JUDGE,65,2607.14340,2026-07-15,The Prover Is the Judge: Verified Security Software from AI Coding Agents in Ada/SPARK,EXCLUDED,formal_prover_not_llm_judge: Ada/SPARK GNATprove formal verification loop ('the prover is the judge')
+B_AGENT_JUDGE,66,2607.07985,2026-07-08,A Reliability Assessment of LALM Audio Judges for Full-Duplex Voice Agents,INCLUDED,Included (#B19)
+B_AGENT_JUDGE,67,2607.07436,2026-07-08,The Blind Curator: How a Biased Judge Silently Disables Skill Retirement in Self-Evolving Agents,EXCLUDED,no_human_judge_validation: corrupted-reward simulation of skill retirement in self-evolving agents
+B_AGENT_JUDGE,68,2606.30975,2026-06-29,When Regulation Has Memory: Hysteresis and Control Burden in Artificial Agency,EXCLUDED,no_llm_judge: computational adaptive uncertainty regulation study without LLM judge validation
+B_AGENT_JUDGE,69,2606.30887,2026-06-29,Training Therapeutic Judges and Multi-Agent Systems for Human-Aligned Mental Health Support,INCLUDED,Included (#B20)

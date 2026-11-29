@@ -401,9 +401,14 @@ def analyse() -> int:
         row["both_superhuman_kappa_and_neg_hard_skill"] = bool(pk_adj[i] < 0.05 and psh_adj[i] < 0.05)
         row["both_superhuman_agree_and_neg_skill"] = bool(pa_adj[i] < 0.05 and psr_adj[i] < 0.05)
 
-    Z.write_csv(RESULTS / "kappa_vs_skill_real.csv", kappa_rows)
-    Z.write_csv(RESULTS / "compression_vs_skill_real.csv", comp_rows)
-    Z.write_csv(RESULTS / "binary_redundancy_real.csv", bin_rows)
+    for p in (RESULTS / "kappa_vs_skill_real.csv", RESULTS / "compression_vs_skill_real.csv", RESULTS / "binary_redundancy_real.csv"):
+        if p == RESULTS / "kappa_vs_skill_real.csv":
+            Z.write_csv(p, kappa_rows)
+        elif p == RESULTS / "compression_vs_skill_real.csv":
+            Z.write_csv(p, comp_rows)
+        else:
+            Z.write_csv(p, bin_rows)
+        p.write_text(p.read_text().replace("\r\n", "\n"))
     make_figure(kappa_rows)
 
     n_both_k = sum(1 for r in kappa_rows if r["both_superhuman_kappa_and_neg_skill"])
@@ -481,10 +486,11 @@ def analyse() -> int:
         "H64_M2_dices_ordinal_nrps": dices_m2,
         "H64_M2_chaosnli_multiclass_brier": nli_m2,
         "H64_M2_per_dataset": per_ds_m2,
+        "H64_M2_inference_note": "Exploratory descriptive Spearman correlations across dependent judge-dataset pairs; pair-bootstrap 95% CIs do not adjust for shared judges/benchmarks.",
         "H64_M3_verdict": "SUPPORTED" if max_bin_diff < 1e-12 else "FALSIFIED",
         "H64_M3_max_abs_diff_r_rho_taub_vs_mcc": float(max_bin_diff),
         "H64_M3_n_binary_cells": len(bin_rows),
-        "H64_M4_status": "EXPLORATORY_SUMMEVAL_DIAGNOSTICS_PRESENT" if exp23_raw_diag else "UNAVAILABLE_LOCALLY",
+        "H64_M4_status": "EXPLORATORY_SUMMEVAL_DIAGNOSTICS_CACHED_EXP49_REUSE" if exp23_raw_diag else "UNAVAILABLE_LOCALLY",
     }
     (RESULTS / "mechanisms_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))

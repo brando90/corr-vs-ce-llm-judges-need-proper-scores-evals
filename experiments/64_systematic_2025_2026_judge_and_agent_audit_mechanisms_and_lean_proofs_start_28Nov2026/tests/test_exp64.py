@@ -35,10 +35,12 @@ def test_exact_numerics_script_matches_saved_output_deterministically() -> None:
     assert r1.stdout == saved
     assert "[PASS] T1_binary_equivalence_500_tables" in r1.stdout
     assert "[PASS] T1_claimed_false_kappa_eq_phi_counterexample_found" in r1.stdout
-    assert "[PASS] T2_binary_threshold_blindness_vs_brier_400_laws" in r1.stdout
+    assert "[PASS] T1_claimed_false_biconditional_without_nonzero_det" in r1.stdout
+    assert "[PASS] T2_binary_threshold_blindness_vs_brier_400_laws -- checked=400" in r1.stdout
     assert "[PASS] T3a_per_item_hm_ge_hh_601_grid" in r1.stdout
     assert "[PASS] T3b_superhuman_kappa_negative_brier_skill_exact" in r1.stdout
     assert "[PASS] T4_perfect_system_corr_negative_item_skill_exact" in r1.stdout
+    assert len([ln for ln in r1.stdout.splitlines() if ln.startswith("[PASS]")]) == 9
     assert "FAIL" not in r1.stdout
 
 
@@ -73,9 +75,15 @@ def test_census_screening_and_readme_consistency() -> None:
     assert "12/16" not in readme_txt
     assert "6/25 < 33/100" in readme_txt
     assert "7/50" not in readme_txt
+    assert "checked=400" in readme_txt
 
     rows = list(csv.DictReader((RESULTS / "systematic_census.csv").open()))
     assert len(rows) == 76
+    stratum_b_ids = {r["arxiv_id"] for r in rows if r["stratum"] == "B_AGENT_JUDGE"}
+    for excluded_id in ("2611.22949", "2610.26828", "2610.04832", "2609.39958"):
+        assert excluded_id not in stratum_b_ids
+    for repl_id in ("2608.00785", "2607.18529", "2607.07985", "2606.30887"):
+        assert repl_id in stratum_b_ids
 
     by_stratum_id = {(r["stratum"], r["arxiv_id"]): r for r in rows}
     strict_c = sorted(r["arxiv_id"] for r in rows if r["stratum"] == "C_ANCHOR_TRILOGY" and int(r["P_strict_human"]) == 1)

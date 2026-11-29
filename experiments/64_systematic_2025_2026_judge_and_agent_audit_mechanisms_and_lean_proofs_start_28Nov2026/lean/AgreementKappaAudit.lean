@@ -93,24 +93,40 @@ theorem binary_det_cov_identity (a b c d : Int) :
   have hda : d * a = a * d := Int.mul_comm d a
   omega
 
-/-- T1 kappa marginal-match denominator identity (`b = c`). -/
+/-- T1 equal-marginal (`b = c`) Cohen's kappa numerator and denominator identities:
+    with `N = a + 2*b + d`, row/col sums `s1 = a+b`, `s0 = b+d`,
+    `N^2 * (p_o - p_e) = 2*(a*d - b^2)` and `N^2 * (1 - p_e) = 2*(a + b)*(b + d)`.
+    Their quotient directly gives `kappa = (a*d - b^2) / ((a + b)*(b + d)) = phi` whenever `(a + b)*(b + d) != 0`. -/
 theorem kappa_eq_phi_when_marginals_equal (a b d : Int) :
     ((a + b + b + d) * (a + d) - ((a + b) * (a + b) + (b + d) * (b + d)))
-      = 2 * (a * d - b * b) := by
+      = 2 * (a * d - b * b) ∧
+    ((a + b + b + d) * (a + b + b + d) - ((a + b) * (a + b) + (b + d) * (b + d)))
+      = 2 * (a + b) * (b + d) := by
   have h1 : (a + b + b + d) * (a + d) =
       (a + b + b + d) * a + (a + b + b + d) * d := Int.mul_add _ a d
   have h1a : (a + b + b + d) * a = a * a + b * a + b * a + d * a := by
     rw [Int.add_mul, Int.add_mul, Int.add_mul]
   have h1d : (a + b + b + d) * d = a * d + b * d + b * d + d * d := by
     rw [Int.add_mul, Int.add_mul, Int.add_mul]
+  have hN : (a + b + b + d) = (a + b) + (b + d) := by omega
+  have hsqN : ((a + b) + (b + d)) * ((a + b) + (b + d)) =
+      (a + b) * (a + b) + (a + b) * (b + d) + ((b + d) * (a + b) + (b + d) * (b + d)) := by
+    have hsq1 : (a + b) * ((a + b) + (b + d)) = (a + b) * (a + b) + (a + b) * (b + d) := Int.mul_add _ _ _
+    have hsq2 : (b + d) * ((a + b) + (b + d)) = (b + d) * (a + b) + (b + d) * (b + d) := Int.mul_add _ _ _
+    rw [Int.add_mul, hsq1, hsq2]
   have h2 : (a + b) * (a + b) = a * a + a * b + (b * a + b * b) := by
     rw [Int.add_mul, Int.mul_add, Int.mul_add]
   have h3 : (b + d) * (b + d) = b * b + b * d + (d * b + d * d) := by
     rw [Int.add_mul, Int.mul_add, Int.mul_add]
+  have hcomm_s : (b + d) * (a + b) = (a + b) * (b + d) := Int.mul_comm (b + d) (a + b)
+  have hmul2 : 2 * (a + b) * (b + d) = 2 * ((a + b) * (b + d)) := Int.mul_assoc 2 (a + b) (b + d)
   have hab : a * b = b * a := Int.mul_comm a b
   have hdb : d * b = b * d := Int.mul_comm d b
   have hda : d * a = a * d := Int.mul_comm d a
-  omega
+  constructor
+  · omega
+  · rw [hN, hsqN, hcomm_s, hmul2]
+    omega
 
 /-- Closed exact T1 witness: when row & column marginals mismatch `(40,10,30,20)`,
     `kappa^2 = 1/25 != 1/21 = phi^2 = r^2 = rho^2 = tau_b^2 = MCC^2`. -/

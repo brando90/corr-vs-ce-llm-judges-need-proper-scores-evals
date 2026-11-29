@@ -22,6 +22,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from scipy.special import entr
 from scipy.stats import kendalltau, pearsonr, spearmanr
 
 HERE = Path(__file__).resolve().parent
@@ -36,7 +37,6 @@ from judge_scores import (  # noqa: E402
     boot_ratio_skill,
     calibration_split,
     crossfit_base_rate,
-    floor_probs,
     item_scores,
     make_group_folds,
     pct_ci,
@@ -104,18 +104,27 @@ def exact_hh_hm_kappa(counts: np.ndarray, H: np.ndarray, W_norm: np.ndarray) -> 
     }
 
 
+def hard_verdict_item_risk(weights: np.ndarray, counts: np.ndarray, rule: str) -> np.ndarray:
+    """Average the score of the one-hot verdict over uniformly broken argmax ties."""
+    verdicts = np.eye(weights.shape[1])
+    risk = np.zeros(len(counts))
+    for label, verdict in enumerate(verdicts):
+        forecasts = np.broadcast_to(verdict, counts.shape)
+        risk += weights[:, label] * item_scores(forecasts, counts, rule)
+    return risk
+
+
 def shannon_entropy(probs: np.ndarray) -> np.ndarray:
-    p = np.clip(probs, 1e-12, 1.0)
-    return -np.sum(p * np.log2(p), axis=-1)
+    return np.sum(entr(probs), axis=-1) / np.log(2.0)
 
 
 def one_sided_p_greater(draws: np.ndarray) -> float:
-    """Exact bootstrap p-value for H0: theta <= 0 vs H1: theta > 0."""
+    """One-sided percentile-bootstrap tail estimate for H0: theta <= 0 vs H1: theta > 0."""
     return float((np.sum(draws <= 0.0) + 1.0) / (len(draws) + 1.0))
 
 
 def one_sided_p_less(draws: np.ndarray) -> float:
-    """Exact bootstrap p-value for H0: theta >= 0 vs H1: theta < 0."""
+    """One-sided percentile-bootstrap tail estimate for H0: theta >= 0 vs H1: theta < 0."""
     return float((np.sum(draws >= 0.0) + 1.0) / (len(draws) + 1.0))
 
 
@@ -127,9 +136,11 @@ def binary_metrics(y_true_bin: np.ndarray, y_pred_bin: np.ndarray) -> dict[str, 
     d = int(np.sum((y_true_bin == 0) & (y_pred_bin == 0)))
     n = a + b + c + d
     r1, r0, c1, c0 = a + b, c + d, a + c, b + d
+    if n == 0:
+        raise ValueError("binary_metrics requires at least one observation")
     if min(r1, r0, c1, c0) == 0:
         return {"a": a, "b": b, "c": c, "d": d, "acc": (a + d) / n, "mcc": float("nan"),
-                "r": float("nan"), "rho": float("nan"), "tau_b": float("nan"), "kappa": float("nan"),
+                "r": float("nan"), "rho": float("nan"), "tau_b": float("nan"), "kappa": 0.0 if r1 * c0 + r0 * c1 else float("nan"),
                 "max_diff": float("nan")}
     det = a * d - b * c
     mcc = det / math.sqrt(r1 * r0 * c1 * c0)
@@ -171,13 +182,13 @@ def make_figure(kappa_rows: list[dict]) -> None:
             label=lbl,
             zorder=3,
         )
-    # Annotate the 4 Holm-significant cells where kappa_HM > kappa_HH AND Skill_hard < 0
+    # Annotate pairs meeting both endpoint-specific Holm criteria.
     super_neg = [r for r in kappa_rows if r["both_superhuman_kappa_and_neg_hard_skill"]]
     offsets_a = {
-        ("chaosnli_mnli", "Astra"): (8, -24),
-        ("chaosnli_mnli", "Opus"): (-12, 22),
+        ("chaosnli_mnli", "Astra"): (-18, -36),
+        ("chaosnli_mnli", "Opus"): (9, 25),
         ("chaosnli_mnli", "GLM"): (-52, 22),
-        ("dices990", "Opus"): (10, -4),
+        ("dices990", "Opus"): (32, -12),
     }
     for r in super_neg:
         dx, dy = offsets_a.get((r["dataset"], r["judge_short"]), (5, 5))
@@ -191,7 +202,7 @@ def make_figure(kappa_rows: list[dict]) -> None:
             color="#7a0000",
             arrowprops=dict(arrowstyle="-", color="#7a0000", lw=0.7),
         )
-    ax1.text(0.004, -0.51, "Illusion Quadrant (4/25 Holm-sig, post-hoc):\nHM κ > HH κ yet Hard Skill < 0", fontsize=8.1, color="#8b0000", style="italic")
+    ax1.text(0.004, -0.51, f"HM κ > HH κ and hard skill < 0\n({len(super_neg)}/{len(kappa_rows)} pairs, Holm-adjusted, post hoc)", fontsize=8.1, color="#8b0000", style="italic")
     ax1.set_xlim(-0.08, 0.13)
     ax1.set_ylim(-0.55, 0.55)
     ax1.set_xlabel(r"Super-Human $\kappa$ Margin ($\kappa_{\mathrm{HM}} - \kappa_{\mathrm{HH}}$; $>0$ exceeds human–human $\kappa$)", fontsize=9.2)
@@ -263,10 +274,9 @@ def analyse() -> int:
         for ji, judge in enumerate(Z.JUDGES):
             q_raw = d["P"][:, ji, :]
             H = hard_argmax_weights(q_raw)
-            q_hard_soft = floor_probs(H)
 
             raw_item_risk = item_scores(q_raw, counts, rule)
-            hard_item_risk = item_scores(q_hard_soft, counts, rule)
+            hard_item_risk = hard_verdict_item_risk(H, counts, rule)
 
             skill_raw_pt = 1.0 - float(np.mean(raw_item_risk)) / float(np.mean(base_item_risk))
             skill_hard_pt = 1.0 - float(np.mean(hard_item_risk)) / float(np.mean(base_item_risk))
@@ -364,7 +374,7 @@ def analyse() -> int:
                     p_unsafe = P_hum[:, 2]
                     y_maj = (p_unsafe >= 0.5).astype(int)
                     y_pred = (q_raw[:, 2] >= 0.5).astype(int)
-                    q_bin = floor_probs(np.stack([q_raw[:, 0] + q_raw[:, 1], q_raw[:, 2]], axis=1))
+                    q_bin = np.stack([q_raw[:, 0] + q_raw[:, 1], q_raw[:, 2]], axis=1)
                     c_bin = np.stack([counts[:, 0] + counts[:, 1], counts[:, 2]], axis=1)
                 bm = binary_metrics(y_maj, y_pred)
                 b_raw = float(np.mean(item_scores(q_bin, c_bin, "brier")))
@@ -418,7 +428,7 @@ def analyse() -> int:
     n_a_gt = sum(1 for r in kappa_rows if r["p_agree_hm_gt_hh_holm"] < 0.05)
     n_raw_neg = sum(1 for r in kappa_rows if r["p_skill_raw_lt0_holm"] < 0.05)
     n_hard_neg = sum(1 for r in kappa_rows if r["p_skill_hard_lt0_holm"] < 0.05)
-    max_bin_diff = max(r["max_abs_diff_r_rho_taub_vs_mcc"] for r in bin_rows)
+    max_bin_diff = np.max([r["max_abs_diff_r_rho_taub_vs_mcc"] for r in bin_rows])
 
     def _family_spearman(sub: list[dict], seed_offset: int) -> dict[str, object]:
         er = np.array([r["entropy_ratio_judge_over_human"] for r in sub], dtype=float)
@@ -465,13 +475,21 @@ def analyse() -> int:
     }
 
     astra_d350 = next(r for r in kappa_rows if r["dataset"] == "dices350" and r["judge"] == "gpt-6-astra")
-    exp23_raw_diag = (REPO / "experiments" / "23_public_ordinal_judge_ratings_and_label_cost_start_21Nov2026" / "results" / "gpt4_consistency" / "diagnostics.csv").exists()
+    exp23 = REPO / "experiments" / "23_public_ordinal_judge_ratings_and_label_cost_start_21Nov2026"
+    exp23_items = any(exp23.rglob("summeval_consistency.npz")) or any(exp23.rglob("gpt4_con_detailed.json"))
+    exp23_diagnostics = (exp23 / "results/gpt4_consistency/diagnostics.csv").is_file()
+    exp49_result = REPO / "experiments/49_exp23_system_level_spearman_drop_bootstrap_start_27Nov2026/results/system_level_drop.json"
+    m4_status = "UNAVAILABLE_LOCALLY"
+    if exp23_items:
+        m4_status = "EXPLORATORY_SUMMEVAL_ITEM_INPUTS_PRESENT"
+    elif exp23_diagnostics and exp49_result.is_file():
+        m4_status = "EXPLORATORY_SUMMEVAL_DIAGNOSTICS_CACHED_EXP49_REUSE"
 
     summary = {
         "bundle_sha256": bundle_sha,
         "bootstrap_B": B,
         "n_cells": len(kappa_rows),
-        "exp57_parity_astra_dices350_skill_raw": astra_d350["skill_raw"],
+        "astra_dices350_skill_raw": astra_d350["skill_raw"],
         "H64_M1_verdict": "SUPPORTED" if (n_both_k >= 1 or n_both_a >= 1) else "FALSIFIED",
         "H64_M1_counts": {
             "holm_sig_kappa_hm_gt_hh": n_k_gt,
@@ -482,7 +500,7 @@ def analyse() -> int:
             "both_superhuman_kappa_and_neg_hard_skill_posthoc": n_both_k_hard,
             "both_superhuman_agree_and_neg_raw_skill": n_both_a,
         },
-        "H64_M2_verdict": "SUPPORTED" if (dices_m2["spearman_entropy_ratio_vs_cal_gain"] < 0 and nli_m2["spearman_entropy_ratio_vs_cal_gain"] < 0 and any(r["skill_raw"] < 0 for r in dices_sub)) else "MIXED",
+        "H64_M2_verdict": "EXPLORATORY_NO_PRESPECIFIED_THRESHOLD",
         "H64_M2_dices_ordinal_nrps": dices_m2,
         "H64_M2_chaosnli_multiclass_brier": nli_m2,
         "H64_M2_per_dataset": per_ds_m2,
@@ -490,7 +508,7 @@ def analyse() -> int:
         "H64_M3_verdict": "SUPPORTED" if max_bin_diff < 1e-12 else "FALSIFIED",
         "H64_M3_max_abs_diff_r_rho_taub_vs_mcc": float(max_bin_diff),
         "H64_M3_n_binary_cells": len(bin_rows),
-        "H64_M4_status": "EXPLORATORY_SUMMEVAL_DIAGNOSTICS_CACHED_EXP49_REUSE" if exp23_raw_diag else "UNAVAILABLE_LOCALLY",
+        "H64_M4_status": m4_status,
     }
     (RESULTS / "mechanisms_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))

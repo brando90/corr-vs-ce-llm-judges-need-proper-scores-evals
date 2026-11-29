@@ -28,6 +28,12 @@ def test_kendall_and_spearman_reproduce_the_printed_values():
     assert r.spearman_rho(r.T5_MEDIAN, r.T5_POOR) == pytest.approx(0.87, abs=5e-3)
 
 
+def test_constant_ranks_have_undefined_correlation():
+    constant = [2, 2, 2]
+    assert math.isnan(r.spearman_rho(r.T5_MEDIAN, constant))
+    assert math.isnan(r.kendall_tau_b(r.T5_MEDIAN, constant))
+
+
 def test_printed_binned_values_are_the_natural_log_square_root_distance():
     good = r.table6_row(r.T5_GOOD)
     poor = r.table6_row(r.T5_POOR)
@@ -110,8 +116,9 @@ def test_the_script_output_is_identical_on_two_runs_and_exits_zero():
     assert lines1[-1] == "ALL CHECKS PASS (every check ran)"
 
 
-def test_the_script_exits_nonzero_when_a_check_fails(monkeypatch):
-    monkeypatch.setitem(r.A7_PRINTED, "bin2", 0.9)
+@pytest.mark.parametrize(("field", "value"), [("bin2", 0.9), ("total", 0.40)])
+def test_the_script_exits_nonzero_when_a_check_fails(monkeypatch, field, value):
+    monkeypatch.setitem(r.A7_PRINTED, field, value)
     code, lines = run_main()
     assert code == 1
     assert any(line.startswith("FAIL ") for line in lines)

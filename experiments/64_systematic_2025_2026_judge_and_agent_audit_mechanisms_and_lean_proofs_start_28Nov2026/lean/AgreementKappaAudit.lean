@@ -10,7 +10,7 @@ Exact scope (9 public theorems, all audited by `#print axioms`):
 2. T2 (`threshold_verdict_invariance`, `binary_blindness_brier_separation_witness`):
    General over arbitrary integer thresholds/predictions that binary verdicts `1[D < 2*q]` match whenever threshold side matches, plus explicit `itemBrierNum` witness comparing `p=6/10, q1=6/10, q2=9/10` (`240/1000 = 6/25 < 33/100 = 330/1000`).
 3. T3 (`hm_agreement_ge_hh_per_item`, `hm_agreement_gt_hh_strict`, `superhuman_kappa_negative_brier_skill_witness`):
-   General over arbitrary `0 <= p <= D`, proving Bayes-mode human-machine agreement `max(p, D-p)/D >= (p^2 + (D-p)^2)/D^2` (strict iff `0 < p < D` and `2*p != D`), plus explicit `itemBrierNum` 2-stratum witness `(p1=6/10, p2=4/10)` derived from stratum probabilities where `kappa_HM = 5 * kappa_HH` (`1/5 > 1/25`) while hard-verdict Brier is strictly worse than base rate (`skill = -3/5 < 0`) and truthful Brier is strictly better (`skill = +1/25 > 0`).
+   General over arbitrary `0 <= p <= D`, proving Bayes-mode human-machine agreement `max(p, D-p)/D >= (p^2 + (D-p)^2)/D^2` (normalization requires `D > 0`; strict when `0 < p < D` and `2*p != D`), plus explicit `itemBrierNum` 2-stratum witness `(p1=6/10, p2=4/10)` derived from stratum probabilities where `kappa_HM = 5 * kappa_HH` (`1/5 > 1/25`) while hard-verdict Brier is strictly worse than base rate (`skill = -3/5 < 0`) and truthful Brier is strictly better (`skill = +1/25 > 0`).
 4. T4 (`perfect_system_corr_negative_item_skill_witness`):
    Explicit 3-system x 4-item list (`12` items, `D=20`) computing system human/judge sums, `cov`, `vh`, `vj`, marginal `p_bar = 108/240 = 9/20`, base-rate Brier `99/400`, and `itemBrierNum` mean judge Brier `7/20` directly from the 12 item pairs (`r_sys^2 = 1`, `skill = -41/99 < 0`).
 -/
@@ -54,8 +54,7 @@ private theorem expand_quad_low (D p : Int) :
   have hDD : D * (D - p) = D * D - D * p := Int.mul_sub D D p
   omega
 
-/-- General T3a: for any scale `D >= 0` and any `0 <= p <= D`,
-    Bayes-mode human-machine agreement `max(p, D-p) / D` is >= human-human agreement `(p^2 + (D-p)^2) / D^2`. -/
+/-- General T3a proves the cross-multiplied agreement inequality for any integers `0 <= p <= D`. Dividing by `D^2` requires `D > 0`. -/
 theorem hm_agreement_ge_hh_per_item (D p : Int) (hp0 : 0 ≤ p) (hpD : p ≤ D) :
     p * p + (D - p) * (D - p) ≤ D * (if D - p ≤ p then p else D - p) := by
   by_cases h : D - p ≤ p
@@ -129,7 +128,7 @@ theorem kappa_eq_phi_when_marginals_equal (a b d : Int) :
     omega
 
 /-- Closed exact T1 witness: when row & column marginals mismatch `(40,10,30,20)`,
-    `kappa^2 = 1/25 != 1/21 = phi^2 = r^2 = rho^2 = tau_b^2 = MCC^2`. -/
+    cross-multiplied squared kappa and phi give `kappa^2 = 1/25 != 1/21 = phi^2`. -/
 theorem kappa_ne_phi_witness :
     let a := 40; let b := 10; let c := 30; let d := 20
     let det := a * d - b * c

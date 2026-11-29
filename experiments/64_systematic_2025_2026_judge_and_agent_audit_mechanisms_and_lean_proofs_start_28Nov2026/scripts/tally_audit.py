@@ -53,7 +53,7 @@ def summarize_group(rows: list[dict]) -> dict:
     out["CAK_without_P_strict_human"] = {"k": cak_no_strict, "n": n, "rate": round(p, 4), "wilson_lo": round(lo, 4), "wilson_hi": round(hi, 4)}
 
     cak_no_any_p = sum(
-        1 for r in rows if (int(r["C"]) or int(r["A"]) or int(r["K"])) and int(r["P_strict_human"]) == 0 and int(r["P_div"]) == 0
+        1 for r in rows if (int(r["C"]) or int(r["A"]) or int(r["K"])) and int(r["P_strict_human"]) == 0 and int(r["P_div"]) == 0 and int(r["Ps"]) == 0
     )
     p2, lo2, hi2 = wilson_ci(cak_no_any_p, n)
     out["CAK_without_any_P_or_div"] = {"k": cak_no_any_p, "n": n, "rate": round(p2, 4), "wilson_lo": round(lo2, 4), "wilson_hi": round(hi2, 4)}
@@ -87,7 +87,7 @@ def make_fig1(stats_a: dict, stats_b: dict, stats_ab: dict) -> None:
              [(stats_b[k]["wilson_hi"] - stats_b[k]["rate"]) * 100.0 for _, k in cats]]
 
     b1 = ax1.bar(x - w / 2, vals_a, width=w, yerr=err_a, capsize=3, color="#1f77b4", label=f"LLM Judges (Stratum A, n={stats_a['n']})")
-    b2 = ax1.bar(x + w / 2, vals_b, width=w, yerr=err_b, capsize=3, color="#ff7f0e", label=f"Agent Judges (Stratum B, n={stats_b['n']})")
+    b2 = ax1.bar(x + w / 2, vals_b, width=w, yerr=err_b, capsize=3, color="#ff7f0e", label=f"Agentic / agent-evaluation (B, n={stats_b['n']})")
     for bar, (_, k), st in zip(b1, cats, [stats_a] * len(cats)):
         ax1.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + (st[k]["wilson_hi"] - st[k]["rate"]) * 100.0 + 2.0,
                  f"{st[k]['k']}/{st['n']}", ha="center", va="bottom", fontsize=7.5)
@@ -95,7 +95,7 @@ def make_fig1(stats_a: dict, stats_b: dict, stats_ab: dict) -> None:
         ax1.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + (st[k]["wilson_hi"] - st[k]["rate"]) * 100.0 + 2.0,
                  f"{st[k]['k']}/{st['n']}", ha="center", va="bottom", fontsize=7.5)
 
-    ax1.axhline(80.0, color="#666666", linestyle="--", linewidth=0.9, label="80% PREREG H64-A1/A2 threshold")
+    ax1.axhline(80.0, color="#666666", linestyle="--", linewidth=0.9, label="80% protocol threshold")
     ax1.set_xticks(x)
     ax1.set_xticklabels([lbl for lbl, _ in cats], fontsize=8.5)
     ax1.set_ylim(0, 118)
@@ -109,7 +109,7 @@ def make_fig1(stats_a: dict, stats_b: dict, stats_ab: dict) -> None:
         ("M2: Sparse / Agg.\nHuman Labels", "M2_sparse_human_labels"),
         ("M6: Legacy\nBaseline Inertia", "M6_legacy_baseline_reuse"),
         ("M1: Point-Estimate\nVerdict Output", "M1_point_estimate_output"),
-        ("M4: Algebraic\nMetric Redundancy", "M4_algebraic_redundancy"),
+        ("M4: Multiple Agreement /\nCorrelation Metrics", "M4_algebraic_redundancy"),
         ("M5: Human-Rater\nInterchangeability", "M5_human_interchangeability_framing"),
         ("M3: System-Level\nRank Proxy", "M3_system_level_elo"),
     ], key=lambda item: (-stats_ab[item[1]]["k"], item[0]))
@@ -124,8 +124,8 @@ def make_fig1(stats_a: dict, stats_b: dict, stats_ab: dict) -> None:
     ax2.set_yticks(y)
     ax2.set_yticklabels([lbl for lbl, _ in mechs], fontsize=8.8)
     ax2.set_xlim(0, 122)
-    ax2.set_xlabel("Share of Empirical Judge Papers Exhibiting Mechanism (% with Wilson 95% CI)", fontsize=9.2)
-    ax2.set_title("B. Why Correlation/Agreement Persist (Mechanisms, N = 60)", fontsize=10.5, fontweight="bold")
+    ax2.set_xlabel("Share of Coded Papers with Tag (% with Wilson 95% CI)", fontsize=9.2)
+    ax2.set_title("B. Descriptive Paper Characteristics (N = 60)", fontsize=10.5, fontweight="bold")
     ax2.grid(True, alpha=0.35)
 
     fig.tight_layout()
@@ -165,17 +165,15 @@ def main() -> int:
     stats_ab = summarize_group(rows_ab)
     stats_c = summarize_group(rows_c)
 
-    # Pre-registered hypotheses
-    h_a1 = stats_a["CAK_without_P_strict_human"]["rate"] >= 0.80 and stats_a["CAK_without_P_strict_human"]["wilson_lo"] > 0.65
-    h_a2 = stats_b["CAK_without_P_strict_human"]["rate"] >= 0.80
-    h_a3 = stats_ab["M1_or_M2_among_non_proper"]["rate"] >= 0.70
-    h_a4 = stats_ab["M4_algebraic_redundancy"]["rate"] >= 0.25
-
+    # The retained A cohort includes an exam-performance proxy; B also includes
+    # single-model judges of agents. M4 codes multiple metrics without testing
+    # algebraic identity. Counts describe the coded cohorts, not the registered
+    # populations and endpoint.
     verdicts = {
-        "H64_A1_llm_judges_ge80pct_without_strict_proper": "SUPPORTED" if h_a1 else "FALSIFIED",
-        "H64_A2_agent_judges_ge80pct_without_strict_proper": "SUPPORTED" if h_a2 else "FALSIFIED",
-        "H64_A3_m1_or_m2_ge70pct_of_non_proper": "SUPPORTED" if h_a3 else "FALSIFIED",
-        "H64_A4_m4_redundancy_ge25pct": "SUPPORTED" if h_a4 else "FALSIFIED",
+        "H64_A1_llm_judges_ge80pct_without_strict_proper": "NOT_TESTED_AS_REGISTERED",
+        "H64_A2_agent_judges_ge80pct_without_strict_proper": "NOT_TESTED_AS_REGISTERED",
+        "H64_A3_m1_or_m2_ge70pct_of_non_proper": "NOT_TESTED_AS_REGISTERED",
+        "H64_A4_m4_redundancy_ge25pct": "NOT_TESTED_AS_REGISTERED",
     }
 
     overlap = exp43_overlap_check(census_rows)
@@ -205,7 +203,7 @@ def main() -> int:
         f"Screening A: {screen_summary['A_LLM_JUDGE']} | B: {screen_summary['B_AGENT_JUDGE']}",
         f"Stratum A (LLM-as-a-Judge, n={stats_a['n']}): CAK_no_strict_proper = {stats_a['CAK_without_P_strict_human']['k']}/{stats_a['n']} ({stats_a['CAK_without_P_strict_human']['rate']:.1%}, Wilson [{stats_a['CAK_without_P_strict_human']['wilson_lo']:.1%}, {stats_a['CAK_without_P_strict_human']['wilson_hi']:.1%}])",
         f"  C={stats_a['C']['k']}/{stats_a['n']}, A={stats_a['A']['k']}/{stats_a['n']}, K={stats_a['K']['k']}/{stats_a['n']}, R={stats_a['R']['k']}/{stats_a['n']}, P_div={stats_a['P_div']['k']}/{stats_a['n']}, P_strict_human={stats_a['P_strict_human']['k']}/{stats_a['n']}",
-        f"Stratum B (Agent-as-a-Judge, n={stats_b['n']}): CAK_no_strict_proper = {stats_b['CAK_without_P_strict_human']['k']}/{stats_b['n']} ({stats_b['CAK_without_P_strict_human']['rate']:.1%}, Wilson [{stats_b['CAK_without_P_strict_human']['wilson_lo']:.1%}, {stats_b['CAK_without_P_strict_human']['wilson_hi']:.1%}])",
+        f"Stratum B (agentic / agent-evaluation judges, n={stats_b['n']}): CAK_no_strict_proper = {stats_b['CAK_without_P_strict_human']['k']}/{stats_b['n']} ({stats_b['CAK_without_P_strict_human']['rate']:.1%}, Wilson [{stats_b['CAK_without_P_strict_human']['wilson_lo']:.1%}, {stats_b['CAK_without_P_strict_human']['wilson_hi']:.1%}])",
         f"  C={stats_b['C']['k']}/{stats_b['n']}, A={stats_b['A']['k']}/{stats_b['n']}, K={stats_b['K']['k']}/{stats_b['n']}, R={stats_b['R']['k']}/{stats_b['n']}, P_div={stats_b['P_div']['k']}/{stats_b['n']}, P_strict_human={stats_b['P_strict_human']['k']}/{stats_b['n']}",
         f"Combined Strata A+B (N={stats_ab['n']}): CAK_no_strict_proper = {stats_ab['CAK_without_P_strict_human']['k']}/{stats_ab['n']} ({stats_ab['CAK_without_P_strict_human']['rate']:.1%}, Wilson [{stats_ab['CAK_without_P_strict_human']['wilson_lo']:.1%}, {stats_ab['CAK_without_P_strict_human']['wilson_hi']:.1%}])",
         f"  P_strict_human = {stats_ab['P_strict_human']['k']}/{stats_ab['n']} ({stats_ab['P_strict_human']['rate']:.1%}, Wilson [{stats_ab['P_strict_human']['wilson_lo']:.1%}, {stats_ab['P_strict_human']['wilson_hi']:.1%}])",

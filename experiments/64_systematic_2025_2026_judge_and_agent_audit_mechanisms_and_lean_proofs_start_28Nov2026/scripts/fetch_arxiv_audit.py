@@ -2,11 +2,12 @@
 """Fetch pre-registered Stratum A (LLM-as-a-Judge), Stratum B (Agent-as-a-Judge),
 and Stratum C (Named Late-2026 Anchor & Trilogy Cohort) metadata from arXiv API.
 
-Saves deterministic raw metadata receipts to ../results/arxiv_raw_queries.json.
+Writes a new metadata receipt. The checked-in receipt fixes the original API order.
 Follows arXiv API etiquette (explicit User-Agent, >=3s between requests).
 """
 from __future__ import annotations
 
+import argparse
 import json
 import time
 import urllib.parse
@@ -18,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 RESULTS.mkdir(parents=True, exist_ok=True)
 
-ARXIV_API = "http://export.arxiv.org/api/query"
+ARXIV_API = "https://export.arxiv.org/api/query"
 UA = "correlation-not-trust-judges-audit/1.0 (mailto:research-audit@example.org)"
 
 STRATUM_A_QUERY = '(ti:"LLM-as-a-Judge" OR ti:"LLM-as-Judge" OR ti:"LLM judge" OR ti:"LLM judges")'
@@ -70,7 +71,7 @@ def parse_entries(xml_text: str) -> list[dict]:
         arxiv_id = arxiv_id_ver.split("v")[0]
         title = " ".join((entry.find("a:title", ns).text or "").split())
         if title == "Error":
-            continue
+            raise ValueError(f"arXiv returned an error entry: {entry.findtext('a:summary', namespaces=ns)}")
         published = (entry.find("a:published", ns).text or "")[:10]
         updated = (entry.find("a:updated", ns).text or "")[:10]
         summary = " ".join((entry.find("a:summary", ns).text or "").split())
@@ -109,6 +110,12 @@ def query_arxiv(search_query: str, max_results: int = 50, sort_by: str = "submit
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=RESULTS / "arxiv_raw_queries.json",
+                        help="new receipt path; an existing receipt is never overwritten")
+    dest = parser.parse_args().output
+    if dest.exists():
+        parser.error(f"{dest} already exists; pass --output with a new path for a fresh query")
     out: dict[str, object] = {
         "fetched_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "queries": {},
@@ -152,8 +159,8 @@ def main() -> int:
         time.sleep(3.2)
     out["queries"]["named_searches"] = named_searches_out
 
-    dest = RESULTS / "arxiv_raw_queries.json"
-    dest.write_text(json.dumps(out, indent=2) + "\n")
+    with dest.open("x") as receipt:
+        receipt.write(json.dumps(out, indent=2) + "\n")
     print(
         f"Saved {dest} | Stratum A in window: {len(stratum_a_window)} | Stratum B in window: {len(stratum_b_window)} | Named IDs: {len(named_entries)}"
     )

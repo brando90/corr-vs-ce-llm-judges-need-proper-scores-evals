@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import ast
 import csv
+import copy
 import importlib.util
 import json
 import re
@@ -11,6 +12,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 EXP_DIR = Path(__file__).resolve().parents[1]
 SCRIPTS = EXP_DIR / "scripts"
@@ -58,7 +60,7 @@ def test_lean_file_has_zero_sorry_and_all_public_theorems_in_compile_log() -> No
         assert f"AgreementKappaAudit.{thm}" in log_txt
 
 
-def test_census_screening_and_readme_consistency() -> None:
+def test_census_screening_and_readme_consistency(tmp_path, monkeypatch) -> None:
     summary = json.loads((RESULTS / "audit_summary.json").read_text())
     assert summary["screening"]["A_LLM_JUDGE"]["included"] == 40
     assert summary["screening"]["B_AGENT_JUDGE"]["included"] == 20
@@ -67,18 +69,49 @@ def test_census_screening_and_readme_consistency() -> None:
     assert summary["combined_ab_systematic"]["n"] == 60
     assert summary["stratum_c_named_anchors"]["n"] == 16
     assert summary["stratum_c_named_anchors"]["C"]["k"] == 11
-    for key, val in summary["hypotheses"].items():
-        assert val == "SUPPORTED", f"Hypothesis {key} unexpectedly {val}"
-
+    tally = _load_mod("tally_audit", SCRIPTS / "tally_audit.py")
+    census = list(csv.DictReader((RESULTS / "systematic_census.csv").read_text().splitlines()))
     readme_txt = (EXP_DIR / "README.md").read_text()
-    assert "11/16 (68.8%)" in readme_txt
-    assert "12/16" not in readme_txt
+    metrics = ("CAK_without_P_strict_human", "C", "A", "K", "R", "P_div", "P_strict_human")
+    for name, strata, label in (
+        ("stratum_a_llm_judge", {"A_LLM_JUDGE"}, "Stratum A"),
+        ("stratum_b_agent_judge", {"B_AGENT_JUDGE"}, "Stratum B"),
+        ("combined_ab_systematic", {"A_LLM_JUDGE", "B_AGENT_JUDGE"}, "Combined Systematic"),
+        ("stratum_c_named_anchors", {"C_ANCHOR_TRILOGY"}, "Stratum C"),
+    ):
+        group = tally.summarize_group([r for r in census if r["stratum"] in strata])
+        assert group == summary[name]
+        row = next(line for line in readme_txt.splitlines() if line.startswith(f"| **{label}"))
+        displayed = re.findall(r"(\d+)/(\d+) \(([.\d]+)%\)", row)
+        expected = [(str(group[m]["k"]), str(group["n"]), f'{100 * group[m]["k"] / group["n"]:.1f}')
+                    for m in metrics]
+        assert displayed == expected, label
+    assert len(summary["hypotheses"]) == 4
+    for key, val in summary["hypotheses"].items():
+        assert val == "NOT_TESTED_AS_REGISTERED", f"Hypothesis {key} unexpectedly {val}"
+
     assert "6/25 < 33/100" in readme_txt
     assert "7/50" not in readme_txt
     assert "checked=400" in readme_txt
 
     rows = list(csv.DictReader((RESULTS / "systematic_census.csv").open()))
     assert len(rows) == 76
+    coding = _load_mod("populate_audit_csvs", SCRIPTS / "populate_audit_csvs.py")
+    monkeypatch.setattr(coding, "RESULTS", tmp_path)
+    assert coding.main() == 0
+    for name in ("screening_log.csv", "systematic_census.csv"):
+        assert (tmp_path / name).read_bytes() == (RESULTS / name).read_bytes()
+    shuffled = copy.deepcopy(coding.RAW)
+    entries = shuffled["queries"]["stratum_a"]["entries"]
+    entries[0], entries[1] = entries[1], entries[0]
+    with pytest.raises(ValueError, match="screened paper versions/order"):
+        coding.check_screened_versions(shuffled)
+
+    fetcher = _load_mod("fetch_arxiv_audit", SCRIPTS / "fetch_arxiv_audit.py")
+    error_feed = ('<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>error</id>'
+                  '<title>Error</title><summary>invalid query</summary></entry></feed>')
+    with pytest.raises(ValueError, match="invalid query"):
+        fetcher.parse_entries(error_feed)
     stratum_b_ids = {r["arxiv_id"] for r in rows if r["stratum"] == "B_AGENT_JUDGE"}
     for excluded_id in ("2611.22949", "2610.26828", "2610.04832", "2609.39958"):
         assert excluded_id not in stratum_b_ids
@@ -89,7 +122,7 @@ def test_census_screening_and_readme_consistency() -> None:
     strict_c = sorted(r["arxiv_id"] for r in rows if r["stratum"] == "C_ANCHOR_TRILOGY" and int(r["P_strict_human"]) == 1)
     assert strict_c == ["2510.00263", "2610.37868"]
     ps_c = sorted(r["arxiv_id"] for r in rows if r["stratum"] == "C_ANCHOR_TRILOGY" and int(r["Ps"]) == 1)
-    assert ps_c == ["2510.17638"]
+    assert ps_c == []  # Prophet Arena scores markets within events.
 
     # Check ALL metadata & flag columns match for overlapping Strata A & C arXiv IDs
     shared_cols = [
@@ -128,16 +161,28 @@ def test_kappa_and_binary_metrics_match_lean_t1_t3b() -> None:
     assert res_inf["k_hm"] > 4.9 * res_inf["k_hh"]
 
 
+def test_hard_ties_and_degenerate_binary_verdicts() -> None:
+    mech = _load_mod("run_exp64_mechanisms", SCRIPTS / "run_exp64_mechanisms.py")
+    counts = np.array([[1, 0, 0], [0, 0, 1]])
+    weights = mech.hard_argmax_weights(np.array([[0.5, 0.0, 0.5], [0, 0, 1]]))
+    # The first outcome is equally likely to be a correct verdict or the opposite extreme.
+    np.testing.assert_allclose(mech.hard_verdict_item_risk(weights, counts, "brier"), [1., 0.])
+    np.testing.assert_allclose(mech.hard_verdict_item_risk(weights, counts, "nrps"), [0.5, 0.])
+    np.testing.assert_array_equal(mech.shannon_entropy(np.eye(3)), np.zeros(3))
+    constant_predictions = mech.binary_metrics(np.array([0, 1]), np.array([1, 1]))
+    assert constant_predictions["kappa"] == 0 and np.isnan(constant_predictions["mcc"])
+
+
 def test_real_mechanisms_outputs_and_two_axis_gridlines() -> None:
     msum = json.loads((RESULTS / "mechanisms_summary.json").read_text())
     assert msum["n_cells"] == 25
     assert msum["bootstrap_B"] == 4000
     assert msum["H64_M1_verdict"] == "SUPPORTED"
-    assert msum["H64_M2_verdict"] == "SUPPORTED"
+    assert msum["H64_M2_verdict"] == "EXPLORATORY_NO_PRESPECIFIED_THRESHOLD"
     assert msum["H64_M3_verdict"] == "SUPPORTED"
     assert msum["H64_M3_max_abs_diff_r_rho_taub_vs_mcc"] < 1e-12
     assert "H64_M2_dices_ordinal_nrps" in msum and "H64_M2_chaosnli_multiclass_brier" in msum
-    assert abs(msum["exp57_parity_astra_dices350_skill_raw"] - (-0.14244500126070214)) < 1e-9
+    assert abs(msum["astra_dices350_skill_raw"] - (-0.14244500126070214)) < 1e-9
 
     # Enforce repository rule: matplotlib axes use two-axis .grid(True, ...) without single-axis restriction
     for fname in ("tally_audit.py", "run_exp64_mechanisms.py"):

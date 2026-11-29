@@ -84,10 +84,20 @@ def pearson(joint):
     return float(cov) / math.sqrt(float(vx * vy))
 
 
-def spearman(joint):
+def spearman_parts(joint):
     rx, ry = midrank(marginal(joint, 0)), midrank(marginal(joint, 1))
-    cov, vx, vy = pearson_parts(joint, lambda x: rx[x], lambda y: ry[y])
+    return pearson_parts(joint, lambda x: rx[x], lambda y: ry[y])
+
+
+def spearman(joint):
+    cov, vx, vy = spearman_parts(joint)
     return float(cov) / math.sqrt(float(vx * vy))
+
+
+def spearman_order_key(joint):
+    """Signed squared correlation preserves the order and is rational on these laws."""
+    cov, vx, vy = spearman_parts(joint)
+    return cov * abs(cov) / (vx * vy)
 
 
 def kendall(joint):
@@ -142,8 +152,8 @@ def reversal_search(seed=77, draws=3000):
         if len(marginal(mean, 0)) < 2 or len(marginal(sampled, 0)) < 2:
             continue
         valid += 1
-        a, b = spearman(sampled), spearman(mean)
-        if abs(a - b) < 1e-12:
+        a, b = spearman_order_key(sampled), spearman_order_key(mean)
+        if a == b:
             equal += 1
         elif a > b:
             higher += 1
@@ -207,9 +217,9 @@ def main(out=print):
         f"Cov(S,Y) = Cov(item mean,Y) = Var(item mean), Var(S) = Var(Y), r(S)^2 = rho^2, r(item mean)^2 = rho, and r(S) < r(item mean) whenever rho < 1")
     check("the Pearson identities hold exactly on every seeded random finite law", identities_ok and checked > 200)
     valid, higher, equal = reversal_search()
-    out(f"seeded search (seed 77, 3000 draws): of {valid} valid random small laws, the sampled score has a higher Spearman correlation than the item mean on {higher}, "
+    out(f"seeded search (seed 77, 3000 draws): of {valid} valid draws, the sampled score has a higher Spearman correlation than the item mean on {higher}, "
         f"an equal one on {equal} and a lower one on {valid - higher - equal}")
-    check("a seeded search finds further laws on which the sampled score has the higher Spearman correlation", higher >= 1)
+    check("a seeded search finds draws with higher Spearman correlation for the sampled score", higher >= 1)
     if fails:
         out("FAILED: " + "; ".join(fails))
         return 1

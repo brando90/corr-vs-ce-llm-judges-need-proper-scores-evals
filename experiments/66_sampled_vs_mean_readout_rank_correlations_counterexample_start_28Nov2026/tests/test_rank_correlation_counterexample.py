@@ -77,9 +77,7 @@ def test_pearson_theorem_exact_on_random_finite_laws():
 
 def test_seeded_search_finds_further_rank_reversals():
     valid, higher, equal = r.reversal_search(seed=77, draws=3000)
-    assert valid > 2500
-    assert higher >= 10  # the Pearson ordering does not carry over to Spearman on small laws (rare, but not unique)
-    assert higher + equal < valid  # and on most laws the sampled score is lower, so the example is an exception, not the rule
+    assert (valid, higher, equal) == (2911, 15, 5)  # outcomes across draws with replacement
 
 
 def test_script_identity_check_agrees_with_the_inline_check():

@@ -27,7 +27,7 @@ T5_POOR = [1, 3, 4]  # "Poor model"
 T5_SCALE = [1, 2, 3, 4]
 # ---- Table 6 as printed (App. A.8, p. 21): (good, poor) ----
 T6_PRINTED = {"kendall": (0.00, 0.82), "spearman": (0.00, 0.87), "alpha": (-0.06, -0.06), "jsb": (0.56, 0.65)}
-# ---- Table 4 (App. A.7, p. 19): the worked example; model gives two labels for items A and B ----
+# ---- Table 4 (App. A.7, p. 19): the worked example; model gives two labels per item ----
 T4_HUMAN = [[2, 2, 3], [1, 2, 2], [2, 3, 3]]
 T4_MODEL = [[3, 2], [1, 1], [2, 2]]
 T4_SCALE = [1, 2, 3]
@@ -91,7 +91,7 @@ def pearson(a, b):
     ma, mb = sum(a) / len(a), sum(b) / len(b)
     num = sum((x - ma) * (y - mb) for x, y in zip(a, b))
     den = math.sqrt(sum((x - ma) ** 2 for x in a) * sum((y - mb) ** 2 for y in b))
-    return num / den if den else 0.0
+    return num / den if den else math.nan
 
 
 def spearman_rho(a, b):
@@ -114,7 +114,7 @@ def kendall_tau_b(a, b):
             else:
                 discordant += 1
     den = math.sqrt((concordant + discordant + ties_a) * (concordant + discordant + ties_b))
-    return (concordant - discordant) / den if den else 0.0
+    return (concordant - discordant) / den if den else math.nan
 
 
 def krippendorff_alpha(units, metric):
@@ -199,14 +199,14 @@ def main(out=print):
         out(f"  Krippendorff alpha ordinal                    {row['alpha_ordinal']:+.4f}")
         out(f"  Krippendorff alpha interval                   {row['alpha_interval']:+.4f}")
     check("Table 6 Kendall tau-b: the printed 0.00 and 0.82 are reproduced",
-          close(good["kendall"], 0.00) and close(poor["kendall"], 0.82))
+          all(close(row["kendall"], printed) for row, printed in zip((good, poor), T6_PRINTED["kendall"])))
     check("Table 6 Spearman rho: the printed 0.00 and 0.87 are reproduced",
-          close(good["spearman"], 0.00) and close(poor["spearman"], 0.87))
+          all(close(row["spearman"], printed) for row, printed in zip((good, poor), T6_PRINTED["spearman"])))
     check("Table 6 binned JSD: the printed 0.56 and 0.65 are the natural-log square-root distance",
-          close(good["jsb_sqrt_natural_log"], 0.56) and close(poor["jsb_sqrt_natural_log"], 0.65))
+          all(close(row["jsb_sqrt_natural_log"], printed) for row, printed in zip((good, poor), T6_PRINTED["jsb"])))
     check("claimed-false 'the printed 0.56 and 0.65 are Eq. 2's base-2 divergence' fails: Eq. 2 gives 0.46 and 0.64",
           close(good["jsb_base2_divergence"], 0.46) and close(poor["jsb_base2_divergence"], 0.64)
-          and not close(good["jsb_base2_divergence"], 0.56))
+          and all(not close(row["jsb_base2_divergence"], printed) for row, printed in zip((good, poor), T6_PRINTED["jsb"])))
     out("")
 
     out("== 2. Krippendorff alpha under four data arrangements (printed value: -0.06 for both judges) ==")
@@ -218,7 +218,8 @@ def main(out=print):
             out(f"   {name:<5} " + "  ".join(f"{m}={krippendorff_alpha(units, m):+.4f}" for m in ("nominal", "ordinal", "interval")))
     for label in alpha_arrangements(T5_GOOD):
         for metric in ("nominal", "ordinal", "interval"):
-            if all(close(krippendorff_alpha(alpha_arrangements(m)[label], metric), -0.06) for m in (T5_GOOD, T5_POOR)):
+            if all(close(krippendorff_alpha(alpha_arrangements(m)[label], metric), printed)
+                   for m, printed in zip((T5_GOOD, T5_POOR), T6_PRINTED["alpha"])):
                 reproduced.append((label, metric))
     check("claimed-false 'the printed alpha of -0.06 for both judges is reproduced' fails: no arrangement and no metric gives it", not reproduced)
     out("")
@@ -228,11 +229,12 @@ def main(out=print):
     out(f"  per-bin natural-log square-root distance: bin 2 = {ex['sqrt_bins'][2]:.6f}, bin 3 = {ex['sqrt_bins'][3]:.6f}")
     out(f"  weighted total, natural-log square-root distance: {ex['sqrt_total']:.6f}")
     out(f"  weighted total, Eq. 2 base-2 divergence:          {ex['base2_total']:.6f}")
-    out(f"  weighted sum of the rounded bin values 2/3 x 0.31 + 1/3 x 0.56 = {2 / 3 * 0.31 + 1 / 3 * 0.56:.4f}")
+    rounded_bin_total = (2 * round(ex['sqrt_bins'][2], 2) + round(ex['sqrt_bins'][3], 2)) / 3
+    out(f"  weighted sum of the rounded bin values 2/3 x 0.31 + 1/3 x 0.56 = {rounded_bin_total:.4f}")
     check("A.7: the printed bin values 0.31 and 0.56 are the natural-log square-root distances",
           close(ex["sqrt_bins"][2], A7_PRINTED["bin2"], 0.005) and close(ex["sqrt_bins"][3], A7_PRINTED["bin3"], 0.005))
-    check("A.7: the printed total 0.39 is the weighted square-root distance (0.3956 unrounded; 0.3933 from the rounded bins), not Eq. 2's base-2 divergence",
-          close(ex["sqrt_total"], A7_PRINTED["total"], 0.01) and not close(ex["base2_total"], A7_PRINTED["total"], 0.01))
+    check("A.7: weighting the rounded bin distances gives 0.39 to two decimals; weighting the unrounded distances gives 0.40",
+          round(rounded_bin_total, 2) == A7_PRINTED["total"] and round(ex["sqrt_total"], 2) == 0.40)
     check("A.7: the weighted square-root distance is 0.395605 and the weighted base-2 divergence is 0.246276",
           abs(ex["sqrt_total"] - 0.395605) < 5e-7 and abs(ex["base2_total"] - 0.246276) < 5e-7)
     out("")

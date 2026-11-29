@@ -29,7 +29,7 @@ RECODE = strict_tally.RECODE
 AGAINST_HUMAN = {
     "2503.05965": (True, True, "Guerdan et al.: per-item KL and cross-entropy between human and judge response distributions (Experiment 54 evidence)."),
     "2505.12301": (True, True, "Chen et al.: per-item KL from the human rating distribution on SNLI/MNLI and SummEval (Experiment 54 evidence)."),
-    "2503.03064": (True, True, "Wang, Zhang and Choi: squared error to the averaged human preference (Experiment 54 evidence)."),
+    "2503.03064": (True, True, "Wang, Zhang and Choi: squared error to mean encoded human preference on MT-Bench (ties scored 0.5; Section 4, Appendix D). This targets win probability with ties split evenly, not the three-way win/tie/loss distribution."),
     "2510.00263": (False, True, "Li et al.: preprint targets are Gemini-2.5-Flash persona votes, not human (Sec. 4; Experiment 54 evidence); the proceedings "
                                 "version adds a human evaluation, App. D.5, Table 9 (50 prompts, five annotators, squared error to human vote fractions)."),
     "2610.37868": (True, True, "Lyu, Do and Pergola: annotation-level ranked probability score on ordinal labels (Experiment 54 evidence)."),
@@ -52,7 +52,8 @@ def main(out=print):
     broad = [r for r in R if "P" in r[5].split(",")]
     strict = [r for r in broad if RECODE[r[6]][0] == "P_strict"]
     ids_strict = {r[6] for r in strict}
-    assert set(AGAINST_HUMAN) == ids_strict, "Experiment 54's strict set changed; update AGAINST_HUMAN"
+    if set(AGAINST_HUMAN) != ids_strict:
+        raise ValueError("Experiment 54's strict set changed; update AGAINST_HUMAN")
     human_preprint = [r for r in strict if AGAINST_HUMAN[r[6]][0]]
     human_proceedings = [r for r in strict if AGAINST_HUMAN[r[6]][1]]
 

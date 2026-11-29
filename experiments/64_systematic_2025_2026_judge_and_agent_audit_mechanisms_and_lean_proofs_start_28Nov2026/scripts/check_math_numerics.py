@@ -38,7 +38,13 @@ def stats_2x2(a: int, b: int, c: int, d: int) -> dict[str, Fraction]:
     denom = r1 * r0 * c1 * c0
     phi_sq = (det * det) / denom
 
-    # Exact Pearson r^2, Spearman rho^2, Kendall tau_b^2 from binary vectors:
+    # Population Pearson from the moments of the two binary verdicts.
+    mean_x, mean_y = c1 / n, r1 / n
+    cov = Fraction(a, n) - mean_x * mean_y
+    var_x, var_y = mean_x * (1 - mean_x), mean_y * (1 - mean_y)
+    pearson_sq = cov ** 2 / (var_x * var_y)
+
+    # Spearman rho^2 and Kendall tau_b^2 from binary vectors:
     # For binary vectors X, Y in {0,1}^N:
     # Cov(X,Y) = det / N^2; Var(X) = c1*c0 / N^2; Var(Y) = r1*r0 / N^2 -> r^2 = det^2 / denom.
     # Ranks on binary vectors preserve linear affine map -> rho^2 == r^2 identically.
@@ -49,7 +55,7 @@ def stats_2x2(a: int, b: int, c: int, d: int) -> dict[str, Fraction]:
     tau_b_sq = (S_kendall * S_kendall) / denom
 
     # Mid-ranks for Spearman on {0,1}:
-    # y=1 gets fixed mid-rank (c0+r0? wait: count(y=0)=r0, so y=0 rank=(r0+1)/2, y=1 rank=r0+(r1+1)/2, diff=N/2)
+    # With ties, the mean rank for each value is the midpoint of its occupied ranks.
     ry0 = (r0 + 1) / 2
     ry1 = r0 + (r1 + 1) / 2
     cx0 = (c0 + 1) / 2
@@ -71,7 +77,7 @@ def stats_2x2(a: int, b: int, c: int, d: int) -> dict[str, Fraction]:
     kappa = (acc - pe) / (1 - pe)
     return {
         "phi_sq": phi_sq,
-        "pearson_sq": phi_sq,
+        "pearson_sq": pearson_sq,
         "spearman_sq": rho_sq,
         "tau_b_sq": tau_b_sq,
         "kappa": kappa,
@@ -134,10 +140,10 @@ def main() -> int:
             if q1 == p:
                 q1 = Fraction(1, 20) if p != Fraction(1, 20) else Fraction(2, 20)
             q2 = Fraction(0, 1)
-        brier_p = p * (1 - p)
-        brier_q1 = (p - q1) ** 2 + p * (1 - p)
-        brier_q2 = (p - q2) ** 2 + p * (1 - p)
-        if not (brier_p < brier_q1 and brier_p < brier_q2):
+        # Compute the score against both rating outcomes, independently of its excess-risk identity.
+        brier_p, brier_q1, brier_q2 = [p * (1 - q) ** 2 + (1 - p) * q ** 2 for q in (p, q1, q2)]
+        verdicts = [q > Fraction(1, 2) for q in (p, q1, q2)]
+        if not (verdicts[0] == verdicts[1] == verdicts[2] and brier_p < brier_q1 and brier_p < brier_q2):
             t2_ok = False
         t2_checked += 1
     all_ok &= check(t2_ok and t2_checked == 400, "T2_binary_threshold_blindness_vs_brier_400_laws", f"checked={t2_checked}")
@@ -150,7 +156,7 @@ def main() -> int:
         a_hh = p * p + (1 - p) * (1 - p)
         if a_hm < a_hh:
             t3a_ok = False
-        if p not in (Fraction(0), Fraction(1, 2), Fraction(1)) and not (a_hm > a_hh):
+        if (a_hm > a_hh) != (p not in (Fraction(0), Fraction(1, 2), Fraction(1))):
             t3a_ok = False
     all_ok &= check(t3a_ok, "T3a_per_item_hm_ge_hh_601_grid")
     # Claimed-false check: "strict inequality holds at p = 1/2" -> counterexample found
@@ -210,8 +216,10 @@ def main() -> int:
     # Sys 0: [1, 0, 0, 0] -> pred rate = 1/4 (0.25)
     # Sys 1: [1, 1, 0, 0] -> pred rate = 1/2 (0.50)
     # Sys 2: [1, 1, 1, 0] -> pred rate = 3/4 (0.75)
-    sys_human = [Fraction(3, 10), Fraction(9, 20), Fraction(3, 5)]
-    sys_judge = [Fraction(1, 4), Fraction(1, 2), Fraction(3, 4)]
+    item_probs = [Fraction(3, 5), Fraction(3, 5), 0, 0, Fraction(3, 5), Fraction(3, 5), Fraction(3, 5), 0, Fraction(3, 5), Fraction(3, 5), Fraction(3, 5), Fraction(3, 5)]
+    judge_preds = [1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0]
+    sys_human = [sum(item_probs[i:i + 4]) / 4 for i in range(0, 12, 4)]
+    sys_judge = [Fraction(sum(judge_preds[i:i + 4]), 4) for i in range(0, 12, 4)]
     mh = sum(sys_human) / 3
     mj = sum(sys_judge) / 3
     cov = sum((h - mh) * (j - mj) for h, j in zip(sys_human, sys_judge))
@@ -224,8 +232,6 @@ def main() -> int:
     # Judge preds on the 9 items with p=3/5: 6 get y_hat=1 (loss 2/5), 3 get y_hat=0 (loss 3/5).
     # On the 3 items with p=0: all 3 get y_hat=0 (loss 0).
     # Mean Brier = (6*(2/5) + 3*(3/5) + 0) / 12 = (21/5)/12 = 7/20 = 0.35 > 99/400!
-    item_probs = [Fraction(3, 5), Fraction(3, 5), 0, 0, Fraction(3, 5), Fraction(3, 5), Fraction(3, 5), 0, Fraction(3, 5), Fraction(3, 5), Fraction(3, 5), Fraction(3, 5)]
-    judge_preds = [1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0]
     p_bar_t4 = sum(Fraction(x) for x in item_probs) / 12
     brier_base_t4 = p_bar_t4 * (1 - p_bar_t4)
     brier_judge_t4 = sum(p * (1 - y) + (1 - p) * y for p, y in zip(item_probs, judge_preds)) / 12

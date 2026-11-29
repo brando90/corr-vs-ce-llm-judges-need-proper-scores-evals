@@ -80,7 +80,7 @@ def test_script_refuses_when_the_strict_set_changes(monkeypatch):
     arxiv_id = "2503.03064"
     recode[arxiv_id] = ("P_div",) + tuple(recode[arxiv_id][1:])
     monkeypatch.setattr(t, "RECODE", recode)
-    with pytest.raises(AssertionError):
+    with pytest.raises(ValueError, match="strict set changed"):
         run_main()
 
 

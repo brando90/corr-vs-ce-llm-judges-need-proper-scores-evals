@@ -1,33 +1,66 @@
 {
-  "deck": "Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution — Slides",
+  "deck": "Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution \u2014 Slides",
   "google_slides_url": "https://docs.google.com/presentation/d/1q8mMb8Sz2CeSwYttd0EitcJlE9gojnKyzDYGPjz9UeI/edit",
   "google_slides_id": "1q8mMb8Sz2CeSwYttd0EitcJlE9gojnKyzDYGPjz9UeI",
   "google_slides_deck_slides": "1-17",
+  "google_slides_sync_note": "Slides 1\u201317 come from the local export of the named Google Slides source. The PPTX and its companions contain the Mid QA revisions. The live presentation was outside the revision scope.",
   "repo": "brando90/judges-dont-need-psychometrics-or-corr",
-  "repo_commit": "f2254904b640f9ff4026a6aad60ef25b9d3a56dc",
-  "generated_at": "2026-11-29T12:22:41-08:00",
+  "repo_commit": "f63bc83a1bc0fea82c942f026656779e1664b63f",
+  "repo_commit_scope": "Scientific source and Phase 1 baseline; Stage 2 deliverables are working-tree files.",
+  "generated_at": "2026-11-29T15:05:27-08:00",
   "slide_count": 17,
   "files": {
     "judges-psychometrics-corr-slides.pptx": {
-      "sha256": "d18659416f595e57fc5a5c74c4f9895943c37a304640ee57a0e48b6b5a21c99b",
-      "bytes": 415908
+      "sha256": "c0e8d86033cf4cec61bcdb3efe849f26fdf26df7ab13d4ae0da4fa29ca6e2435",
+      "bytes": 401760
     },
-    "judges-psychometrics-corr-slides.pdf": {
-      "sha256": "4a05587b20376fe1f14271f7bd0f3a503f13d82e6c54b88713e6d920ce9d3f3f",
-      "bytes": 254654
+    "judges-psychometrics-corr-slides.pptx.pdf": {
+      "sha256": "fb3fda37352e353a22c7167878b8b05650c6ecb08162d9f4c744720e76c08e9f",
+      "bytes": 1017994
+    },
+    "judges-psychometrics-corr-slides.pptx.md": {
+      "sha256": "65cdc89e349fc08d91b9e1bdb31ed93ba8647af5904cf18b435e83cb230337b1",
+      "bytes": 68075
     },
     "judges-psychometrics-corr-slides.txt": {
-      "sha256": "240da78a3f3be63a96ab3420ee25da96ba72a72d217a85db2c0b9083f740fc3e",
-      "bytes": 49728
-    },
-    "judges-psychometrics-corr-slides.google-contact.jpg": {
-      "sha256": "ee89a3db7e2fa7e10ccc7d98c9feb0e994304e2078bc3ab8e035c949a48455e6",
-      "bytes": 895229
+      "sha256": "93469d119d424ce07adc9859525f58e8956b51c72b50e40a6c98b7a1037551ee",
+      "bytes": 69350
     }
   },
   "qa": {
-    "office_validate": "OK (0 issues)",
-    "numbers_checked_against_tex": "all slide-face numbers found in paper .tex/README/bib",
-    "citations_checked_against_bib": "00_main.bib"
+    "review": "Mid QA \u2014 Stage 1 agy gemini-pro-orchestrator, Stage 2 Codex gpt-6.2-astra ultra",
+    "stage_2_fixes_by_severity": {
+      "critical": [
+        "Slide 16: the sustained DICES-350/990 advantage at 64/128 ratings belongs to recalibrated Pearson, while the 4\u20138 result favors CE against raw Pearson."
+      ],
+      "major": [
+        "Slides 3, 4, 13: strict propriety singles out the true law in expectation; distinct wrong forecasts may tie.",
+        "Slides 3, 7, 15: hard-label accuracy, chance-corrected kappa, individual agreement and agreement with a panel majority measure different things.",
+        "Slides 3, 4, 10, 12, 13: signed Pearson, squared Pearson and rank association have different invariances. The affine minimum is normalized squared error.",
+        "Slides 3, 4, 9, 12, 17: distinguish the finite-law Lean results, binary polynomial identities and witnesses, numerical checks and cited log-score result.",
+        "Slides 9 and 13: distinguish unbiased risk, uncertain rankings, independent repeat ratings for absolute excess risk, and calibration estimates from a fitted map.",
+        "Slides 2, 13, 17: the 49-unit convenience sample includes a tool; the 60 coded papers are all from 2026 within a 2025\u20132026 search. Descriptive eligibility and coding limits apply.",
+        "Slide 16: KonIQ's threshold depends on the comparator and rating depth; six ratings cleared raw Pearson alone at one grade per image.",
+        "Slide 16: summarize the separate raw, smoothed and four-bin-calibrated SummEval comparisons.",
+        "Slides 8, 12, 13, 15: specify base-risk-normalized selection regret and paired split uncertainty; distinguish 19 lower random-comparator means from 17 intervals below zero.",
+        "Slides 8, 13, 15: separate the primary Pearson significance test from point reversals, secondary Spearman reversals, post-hoc comparisons and sensitivity analyses.",
+        "Slides 8 and 11: 100 calibration ratings was the first tested budget with positive mean skill in every cell, not a necessary sample size.",
+        "Slides 8, 11, 13, 15: transfer effects varied; 53/82 met the reopening rule and 0/10 reopened between DICES sets.",
+        "Slide 15: fifteen point estimates exceeded five percentage points; thirteen had a full interval above five.",
+        "Slide 7: the preregistration allowed either the kappa branch (0/25) or the raw-agreement branch (7/25) with negative soft skill; the 4/25 hard-skill comparison was post hoc."
+      ],
+      "minor": [
+        "Slides 1 and 12: distinguish the anonymous unsubmitted manuscript, passed workshop deadline, and open length decision.",
+        "Slide 17: distinguish Elangovan's stated Jensen\u2013Shannon divergence from the square-root distance used in the worked example and implementation.",
+        "Slides 5, 6, 14 and 16: label fixed-grid expectations and validation selections, training budgets, synthetic setting and endpoint redraw, and attribute interval estimates to the selectors.",
+        "Across the deck: expand acronyms and supply scientific definitions, units, directions, and revision-pinned links in the speaker notes.",
+        "Rendering: correct the five native table frame extents, separate the slide 3 takeaway from its table and fit the revised subtitles.",
+        "Companions: correct the Mid QA provenance and source scope and export native PowerPoint line breaks as ordinary text."
+      ]
+    },
+    "zip_integrity": "OK",
+    "visual_inspection": "17/17 slides PNG-inspected via LibreOffice 26.8.3.1 + pdftoppm",
+    "numbers_checked_against_tex": "Faces and notes checked against the paper and the underlying experiment records; numerical disagreements resolved using the experiment tables.",
+    "citations_checked_against_bib": "00_main.bib, primary publication records, and Experiment 65 for Jensen\u2013Shannon distance versus divergence."
   }
 }

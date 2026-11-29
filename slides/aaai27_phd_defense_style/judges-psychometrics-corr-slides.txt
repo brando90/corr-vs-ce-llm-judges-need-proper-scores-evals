@@ -1,46 +1,59 @@
 Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution — Slides
 Stanford PhD-defense-style deck (12 main + 5 backup slides)
-Live Google Slides: https://docs.google.com/presentation/d/1q8mMb8Sz2CeSwYttd0EitcJlE9gojnKyzDYGPjz9UeI/edit (slides 1-17)
-Paper repo: https://github.com/brando90/judges-dont-need-psychometrics-or-corr @ f2254904b640f9ff4026a6aad60ef25b9d3a56dc
-Sources: paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/ (.tex sections, 00_main.bib)
+Original Google Slides source (local deck revised separately): https://docs.google.com/presentation/d/1q8mMb8Sz2CeSwYttd0EitcJlE9gojnKyzDYGPjz9UeI/edit (slides 1-17)
+Paper repo: https://github.com/brando90/judges-dont-need-psychometrics-or-corr @ f63bc83a1bc0fea82c942f026656779e1664b63f
+Sources: paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/ (.tex sections, bibliography), docs/STATE_OF_EVIDENCE.md, docs/LEAN_TODO.md, and experiment records linked in the notes
 
 ========================================================================
 SLIDE 1
 ========================================================================
-Correlation Alone Does Not Identify a Judge's
+Correlation Alone Does Not
+Identify a Judge's
 Conditional Rating Distribution
 Brando Miranda, Sanmi Koyejo
-Stanford University · November 2026
-Ongoing work: AAAI-27 Workshop Draft · Why LLM Judges Need Proper Scores
+Stanford University · November 29, 2026
+AAAI-27 workshop draft · Evaluating large language model judges
+1
 github.com/brando90/judges-dont-need-psychometrics-or-corr
 --- Speaker notes ---
-Title: Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution (exact \title in 00_main_aaai_2027.tex; the venue PDF is an anonymous double-blind submission).
-Authors on slide: Brando Miranda and Sanmi Koyejo (Stanford). The repo README asks to confirm the final author roster with Brando Miranda and Sanmi Koyejo (plus any additional contributors) before submission; the ICML-format tech memo lists Brando Miranda as sole author.
-LLM = large language model. Repo: https://github.com/brando90/judges-dont-need-psychometrics-or-corr (commit f225490). Paper sources: https://github.com/brando90/judges-dont-need-psychometrics-or-corr/tree/main/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL. PDF: https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/00_main_aaai_2027.pdf
+Title: Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution (exact \title in 00_main_aaai_2027.tex; the anonymous venue-format manuscript is an unsubmitted draft).
+Authors on slide: Brando Miranda and Sanmi Koyejo (Stanford). The paper-directory README asks to confirm the final author roster with Brando Miranda and Sanmi Koyejo (plus any additional contributors) before submission; the ICML-format tech memo lists Brando Miranda as sole author.
+AAAI stands for the Association for the Advancement of Artificial Intelligence. This talk uses the first 17 slides of the original presentation; the manuscript byline and submission status are described above.
+Sources at the reviewed revision:
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/00_main_aaai_2027.tex
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/README.md
 
 ========================================================================
 SLIDE 2
 ========================================================================
-LLM judges are validated by correlation or agreement,
-rarely by how well they forecast human ratings
-Practice audit: 49 purposively sampled LLM-judge papers (a convenience sample, not a systematic review).
-Direct-score & benchmark papers that report correlation
+2
+Most audited works report correlation or agreement
+without a strictly proper score for human-rating forecasts
+Separate coded sample: 57/60 papers from 2026 (95.0%) lacked an item-level strictly proper score against human ratings.
+Direct-score and benchmark works reporting correlation
 29 / 30
-Of the 43 papers without a distributional comparison; all 13 pairwise papers report agreement, accuracy, or kappa
-Papers that use an item-level strictly proper score
+Among the 43 without a broad distributional comparison, all 13 pairwise works also reported an agreement measure.
+Works using an item-level strictly proper score
 5 / 49
-44 report none; 4 of the 5 score against human ratings
-Yet raw judge scores gate data by level (AlpaGasus keeps ≥ 4.5 of 5; FineWeb-Edu thresholds at 3 of 5): shifts that correlation cannot see.
-Source: “Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution” (AAAI-27 workshop draft), github.com/brando90/judges-dont-need-psychometrics-or-corr @ f225490, Abstract & Introduction (contribution 1). LLM = large language model.
+Four scored against human ratings in the frozen audit. Counting Li et al.’s proceedings version raises that to five.
+Data filters use score levels: AlpaGasus keeps scores ≥ 4.5/5. FineWeb-Edu keeps rounded classifier scores ≥ 3/5.
+49 purposively selected works (Exps. 43, 54, 67). The separate 60-paper count is descriptive (Exp. 64).  ·  Source revision f63bc83.
 MOTIVATION
 --- Speaker notes ---
-Practice gap (Introduction, contribution 1): in a 49-paper audit (a purposive convenience sample), 43 do not meet a broad distributional-comparison code; the six that do are 2025–2026 distribution-aware papers, five of them with an item-level strictly proper score (44 papers report none) and four of those five against human ratings under the frozen preprint coding (45 report none, or 44 with the Li et al. proceedings paper). Of the other 43, 29 of 30 direct-score and benchmark papers report correlation and all 13 pairwise papers report agreement, accuracy or kappa.
-Level matters: AlpaGasus keeps data at LLM-judge scores of at least 4.5 of 5; FineWeb-Edu thresholds at 3 of 5 a classifier trained on LLM-judge scores (Chen et al., 2024; Penedo et al., 2024). A mean judge score keeps model order under shift/positive rescaling but not its value; correlation is blind to such shifts.
-Source: https://github.com/brando90/judges-dont-need-psychometrics-or-corr/tree/main/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/2-introduction.tex and 1-abstract.tex (commit f225490). Audit details: https://github.com/brando90/judges-dont-need-psychometrics-or-corr/tree/main/experiments (Experiment 43).
+Practice gap (Introduction, contribution 1): in a purposive audit of 49 works (including the AlpacaEval repository and leaderboard), 43 do not meet a broad distributional-comparison code; the six that do are 2025–2026 distribution-aware papers, five of them with an item-level strictly proper score (44 works report none) and four of those five against human ratings under the frozen preprint coding (45 report none, or 44 with the Li et al. proceedings paper). Of the other 43, 29 of 30 direct-score and benchmark papers report correlation and all 13 pairwise papers report agreement, accuracy or kappa.
+Level matters: AlpaGasus keeps data at LLM-judge scores of at least 4.5 of 5; FineWeb-Edu thresholds the rounded 0–5 scores at 3 from a classifier trained on LLM-judge scores (Chen et al., 2024; Penedo et al., 2024). A mean judge score keeps model order under shift/positive rescaling but not its value; correlation is blind to such shifts.
+Experiment 64 searched a 2025–2026 window. All 60 coded papers were from 2026. The counts are 37/40 large language model judge papers and 20/20 agentic or agent-output papers, or 57/60 (95.0%, Wilson 95% reference interval 86.3–98.3%). Codes include human–human reliability or system rankings, so reporting a metric need not mean using it directly for judge validation. The audit included empirical exam difficulty and single-model evaluators of agent outputs. One coder marked 54/60 as giving point verdicts, 59/60 as using sparse or aggregated labels, and 57/57 of the works without a strict human score as meeting at least one condition. All four literature hypotheses are NOT_TESTED_AS_REGISTERED because of eligibility and coding deviations. The counts describe the recorded sample.
+Sources at the reviewed revision:
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/2-introduction.tex
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/43_llm_judge_validation_practice_survey_start_27Nov2026/README.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/54_exp43_audit_strictly_proper_item_level_recode_start_27Nov2026/README.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/64_systematic_2025_2026_judge_and_agent_audit_mechanisms_and_lean_proofs_start_28Nov2026/README.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/67_audit_item_level_strict_scores_against_human_ratings_counts_start_28Nov2026/README.md
 
 ========================================================================
 SLIDE 3
 ========================================================================
+3
 Target vs. ruler: the target is a rating distribution;
 the question is which ruler can certify a judge
 Fix the rater pool P and rubric ρ first; the judge forecasts q(r | x); score it on held-out human ratings.
@@ -51,51 +64,63 @@ p*(r | x, P, ρ): distribution of a rating of item x from rater pool P under rub
 Its mean μq(x) = Σ r·q(r | x) drives correlation; its mode is the hard verdict.
 ►
 3 · Score with a proper rule
-Strictly proper scores (Brier, ranked probability score RPS, cross-entropy CE) rank p* strictly first.
-Validation ruler | What it can identify | Forecasts it cannot separate
-Pearson / Spearman / Kendall correlation | Conditional mean μq | Any that share item means
-Squared error (MSE) | Conditional mean E[R | x] | Any that share item means
-Agreement, accuracy, kappa (hard verdict) | Mode only | Any that share the mode
-Strictly proper score (Brier, RPS, CE) | Full conditional distribution | None: p* is ranked strictly first
-Correlation keeps resolution and discards calibration: it is blind to level and scale.
-Source: “Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution” (AAAI-27 workshop draft), github.com/brando90/judges-dont-need-psychometrics-or-corr @ f225490, “What Scalar Criteria Identify”.
+The true distribution p* uniquely minimizes expected Brier score, ranked probability score (RPS) and cross-entropy (CE).
+Validation ruler | What the criterion measures | Forecasts it cannot separate
+Pearson / Spearman / Kendall correlation | Linear association / rank association | Any that share item means
+Mean squared error (MSE) | Conditional mean E[R | x] | Any that share item means
+Agreement, accuracy, kappa (hard verdict) | Hard labels (κ adjusts for chance) | Same hard verdict on every item
+Strictly proper score (Brier, RPS, CE) | Full law via lowest expected loss | Different wrong forecasts can tie
+Pearson correlation is unchanged by offsets and positive rescaling.
+Paper, “What Scalar Criteria Identify.” κ denotes Cohen’s kappa. Correlations here use forecast means.  ·  Source revision f63bc83.
 FRAMEWORK
 --- Speaker notes ---
 Target vs. ruler (Introduction; What Scalar Criteria Identify). The target p*(r | x, P, rho) is set by a stated rater pool and rubric; changing them can change p*, so the choice is the construct and is fixed before any score is computed. That the target is a distribution is the established human-label-variation point (Pavlick & Kwiatkowski, 2019; Plank, 2022), adopted, not claimed. Our subject is the ruler.
-What each ruler identifies: Pearson measures linear association between scalar summaries; Spearman/Kendall ordering; forecasts that share mu_q cannot be separated by them. Squared error identifies the conditional mean (E[(a−R)^2|x] = (a−E[R|x])^2 + Var(R|x)). Agreement of a hard verdict with an individual rating depends on the forecast only through its mode (README; core-Lean check). Every strictly proper score ranks the true distribution strictly ahead (Gneiting & Raftery, 2007). With two categories the mean fixes the distribution, so the tie needs three or more.
-RPS = ranked probability score; CE = cross-entropy; MSE = mean squared error. Correlation keeps a form of resolution and discards calibration (calibration appendix).
-Source: https://github.com/brando90/judges-dont-need-psychometrics-or-corr/tree/main/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/3-problem.tex, 2-introduction.tex; https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/README.md (commit f225490).
+A distinction throughout the talk is between a forecast’s mean readout and a sampled readout. For mean readouts, Pearson measures linear association, whereas Spearman and Kendall measure rank association. Point2.FinLaw.same_mean_tie gives the finite-law tie, including scalar mean squared error (MSE). Two different forecasts can share an item mean on scales with at least three distinct rating values. Two-category forecasts are fixed by their means. Expected squared error is minimized at the conditional mean. With a fixed tie rule, forecasts issuing the same hard labels tie on accuracy and Cohen’s kappa. Accuracy against an individual rating is maximized by a population mode (Point1.agrees_iff_mode covers the strict-mode case). Kappa also uses marginal label frequencies. A strictly proper loss uniquely minimizes expected loss at p*; two incorrect forecasts may have equal risk. Finite-category Brier and ordinal RPS strict propriety are Lean-checked per item in Point2/Encodings.lean. Log-score propriety is cited to Gibbs’ inequality (Gneiting and Raftery, 2007).
+Here p* denotes the conditional human-rating law. Strictly lower expected loss concerns forecasts that differ on items of positive probability. Finite held-out losses can tie or rank the oracle second.
+Sources at the reviewed revision:
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/3-problem.tex
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/docs/notes/point2_support_27Nov2026/lean/Point2/Ranks.lean
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/docs/notes/point2_support_27Nov2026/lean/Point2/Encodings.lean
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/docs/notes/point1_support_27Nov2026/Point1Checks.lean
 
 ========================================================================
 SLIDE 4
 ========================================================================
-Identification: forecasts with the same mean tie on
-correlation and MSE; proper scores separate them
-Two classical identities, restated for judge validation and machine-checked in Lean 4.
-Same-mean tie (needs ≥ 3 rating categories)
-Forecasts sharing μq tie on Pearson, Spearman, Kendall and scalar MSE whatever p* is; every strictly proper score ranks p* strictly ahead of them. With 2 categories the mean fixes the distribution.
+4
+Forecasts with the same item means tie on correlation
+and scalar error. Strict propriety identifies the true law.
+The following statements concern finite laws and real-valued scores. The two Pearson results are Lean-checked.
+Distinct forecasts with the same mean (≥ 3 categories)
+Equal forecast means on every item give identical correlations and mean squared errors. The true law alone minimizes expected strictly proper loss.
 Sampled-score theorem
 A judge whose score is one draw from p* (independent of the human rating given the item) has lower Pearson correlation than a judge that outputs the item mean, whenever item means differ and ratings vary within items.
-Squared Pearson = affine-refit error
-r² = 1 − mina,b E[(Y − a − bS)²] / Var(Y)
-Any miscalibration that an affine map can remove is invisible to correlation: it ignores level and scale.
-Lean-checked for finite laws with positive variances (Point2.FinLaw.r_sq_identity).
-Source: “Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution” (AAAI-27 workshop draft), github.com/brando90/judges-dont-need-psychometrics-or-corr @ f225490, Introduction (contribution 2), “What Scalar Criteria Identify”, calibration appendix.
-Non-identification in general, not a claim that correlation is always misleading.
+Best affine refit of a scalar score
+r² = 1 − mina,b
+E[(Y − a − bS)²] / Var(Y)
+S is the score and Y the human rating. Both variances must be positive.
+Adding an offset or multiplying by a positive scale leaves Pearson r unchanged.
+Source: “Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution” (AAAI-27 workshop draft), github.com/brando90/judges-dont-need-psychometrics-or-corr @ f63bc83, Introduction (contribution 2), “What Scalar Criteria Identify”, calibration appendix.
+A sampled rating and a forecast mean are different readouts of the same law.
 CORE THESIS
 --- Speaker notes ---
 Identification result (Introduction, contribution 2). With positive variances, squared Pearson correlation is one minus the error of the best affine refit over the rating variance (classical; Murphy, 1988). Forecasts that share a conditional mean tie on Pearson, Spearman, Kendall and scalar MSE whatever the human distribution is, while every strictly proper score ranks the true distribution strictly ahead of any other forecast that shares its mean. Non-identification in general, not a claim that correlation is always misleading; with two categories the mean fixes the distribution, so the tie needs three or more.
-Sampled-score theorem: for a judge that samples its score from p* independently of the human rating given the item, Pearson prefers the judge that outputs the conditional mean whenever the conditional mean varies across items and ratings vary within them (Lean-checked for finite laws, Point2.Sampled.Model.anti_proper; cf. ensemble mean vs single member, Kumar 2000; classical test theory, Lord & Novick 1968). Neither identity is new; the contribution is their statement for judge validation with a machine check.
-r^2 identity Lean-checked: Point2.FinLaw.r_sq_identity (calibration appendix). Strict propriety is Lean-checked per item for Brier and RPS and cited for the log score; averaging over items is argued by hand (README).
-Source: https://github.com/brando90/judges-dont-need-psychometrics-or-corr/tree/main/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/2-introduction.tex, 3-problem.tex, 9c-appendix-calibration.tex; https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/README.md (commit f225490).
+Point2.Sampled.Model.anti_proper (SampledReadout.lean) is Lean-checked for finite laws. The judge draws independently of the human given the item. When between-item mean variance and mean within-item variance are both positive, Pearson correlation favors outputting the item mean. The comparison is classical (Kumar and Hoerling, 2000; Lord and Novick, 1968). Experiment 66 is numerically checked, Lean pending. Its finite counterexample gives Spearman +0.0357 for a draw vs −0.1890 for the item mean, and Kendall tau-b +0.0323 vs −0.1796. It rules out the analogous universal ordering for those rank correlations.
+Point2.FinLaw.r_sq_identity proves the affine minimum exists and equals Var(Y)(1−r²); Point2.FinLaw.r_sq_eq_one_sub_min gives the normalized identity. An affine slope below zero flips signed r but leaves r² unchanged. Point2.FinLaw.same_mean_tie checks the finite-law mean-readout result. Point2.brier_strictly_proper and Point2.rps_strictly_proper check finite-scale per-item claims; the averaging argument is analytical, and log-score propriety is cited. Separately, Experiment 64’s AgreementKappaAudit.lean checks nine integer identities, inequalities and witnesses. These cover the binary covariance–determinant identity, equal-marginal kappa numerator and denominator, a skewed-table counterexample, threshold-invariant verdicts and one separated Brier pair, the per-item mode agreement inequality, fivefold human–human kappa with negative hard Brier skill, and perfect system rankings with negative item skill. Full binary correlation-ratio equivalences were checked with exact fractions in Python. The compiled file used Lean 4.36.0, no sorry and standard axioms only.
+Sources at the reviewed revision:
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/docs/notes/point2_support_27Nov2026/lean/Point2/Moments.lean
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/docs/notes/point2_support_27Nov2026/lean/Point2/SampledReadout.lean
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/64_systematic_2025_2026_judge_and_agent_audit_mechanisms_and_lean_proofs_start_28Nov2026/lean/AgreementKappaAudit.lean
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/66_sampled_vs_mean_readout_rank_correlations_counterexample_start_28Nov2026/README.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/docs/LEAN_TODO.md
 
 ========================================================================
 SLIDE 5
 ========================================================================
+5
 Controlled counterexample: five forecasts share every
 mean, so correlation ties them; proper scores do not
-p(r | t) = Binomial(5, t); qλ adds endpoint mass at the same mean 5t. Exact expectations; lower is better.
-Candidate forecast | CE | Brier | RPS | nMSE
+Binomial(5, t) truth. Mixtures keep mean 5t. Exact test losses; lower is better.
+Candidate forecast | CE | Brier (unnorm.) | RPS | nMSE
 q0 (oracle, λ = 0) | 1.328 | .699 | .104 | .038
 q.25 | 1.446 | .733 | .109 | .038
 q.50 | 1.689 | .835 | .125 | .038
@@ -103,140 +128,169 @@ q.75 | 2.164 | 1.004 | .152 | .038
 q.95 | 3.348 | 1.188 | .181 | .038
 Reversed conditional | 4.215 | 1.113 | .384 | .282
 249 / 256
-replications in which CE picks the oracle from one rating per item (Brier, RPS: 245 / 256)
+replications where validation CE picks the oracle using one rating per item (Brier and RPS: 245 each)
 5 of 5
-mixtures tied by Pearson, Spearman, Kendall and nMSE in every replication
+mixtures tied on Pearson, Spearman, Kendall and nMSE in every replication
 2.887 nats
 conditional KL of the reversed forecast, despite identical marginals
 All five mixtures share nMSE .038, yet CE ranges from 1.328 to 3.348.
-CE = cross-entropy (nats); nMSE = normalized mean squared error (ratings ÷ 5); KL = Kullback–Leibler divergence. 256 replications, 3 ratings per item, 96/48/48 train/val/test items. Source: “Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution” (AAAI-27 workshop draft), github.com/brando90/judges-dont-need-psychometrics-or-corr @ f225490, “Controlled Conditional Identification”, Table 1.
+CE = cross-entropy in nats. RPS = normalized ranked probability score. nMSE = mean squared error after dividing ratings by 5. KL = Kullback–Leibler divergence. Brier is unnormalized (0–2). Paper, Table 1; Exp. 01.  ·  Source revision f63bc83.
 CONTROLLED STUDY
 --- Speaker notes ---
-Controlled Conditional Identification. p(r|t) = Binomial(5,t) on a fixed symmetric grid inside [0.1, 0.9]; q_lambda(r|t) = (1−lambda) p(r|t) + lambda[(1−t) delta_0 + t delta_5] for lambda in {0, .25, .5, .75, .95}: every forecast has mean 5t, so all five receive identical scalar correlations and squared errors on every realized dataset. Excess Brier and RPS losses scale as lambda^2.
+Controlled Conditional Identification. p(r|t) = Binomial(5,t) on a fixed symmetric grid inside [0.1, 0.9]; q_lambda(r|t) = (1−lambda) p(r|t) + lambda[(1−t) delta_0 + t delta_5] for lambda in {0, .25, .5, .75, .95}: every forecast has mean 5t, so all five receive identical scalar correlations and squared errors on every realized dataset. On these mixtures, the reported excess Brier and RPS losses scale as lambda² (exact test-grid study).
 Table 1 (exact expectations on the fixed synthetic test grid; CE in nats; nMSE divides ratings by five): q0 1.328/.699/.104/.038; q.25 1.446/.733/.109/.038; q.50 1.689/.835/.125/.038; q.75 2.164/1.004/.152/.038; q.95 3.348/1.188/.181/.038; reversed conditional 4.215/1.113/.384/.282. Brier column is the unnormalized sum of squared errors (twice the normalized score).
-Selection: 12 symmetric parameter-band families; 6/3/3 families (96/48/48 items) for train/validation/test; nine-candidate pool. 256 independent replications with three ratings per item; 768 conditions and 5,376 selections, none missing. With one rating CE selects the oracle in 249/256; Brier and RPS each 245/256. All three proper losses select it in 256/256 with two and three ratings. Pearson, Spearman, Kendall and nMSE retain all five mixtures in every replication (full tie set, tolerance 1e-12); their exact test CE spans 1.328–3.348; uniform tie-breaking has expected CE 1.995. The reversed conditional has identical marginals but conditional KL 2.887 nats. Pearson with a future individual rating is 0.786 although correlation with the population conditional mean is 1.
-Source: https://github.com/brando90/judges-dont-need-psychometrics-or-corr/tree/main/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/5-toy-counterexample.tex (commit f225490).
+Selection: 12 symmetric parameter-band families; 6/3/3 families (96/48/48 items) for train/validation/test; nine-candidate pool. 256 independent replications with three ratings per item; 768 conditions and 5,376 selections, none missing. With one validation rating per item CE selects the oracle in 249/256; Brier and RPS each 245/256. All three proper losses select it in 256/256 with two and three ratings. Pearson, Spearman, Kendall and nMSE retain all five mixtures in every replication (full tie set, tolerance 1e-12); their exact test CE spans 1.328–3.348; uniform tie-breaking has expected CE 1.995. The reversed conditional has identical marginals but conditional KL 2.887 nats. Pearson with a future individual rating is 0.786 although correlation with the population conditional mean is 1.
+Sources at the reviewed revision:
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/5-toy-counterexample.tex
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/01_conditional_binomial_distribution_identification_start_08Nov2026/results/population_metrics.csv
 
 ========================================================================
 SLIDE 6
 ========================================================================
-Learning from sparse ratings: CE training beats Pearson
-training from 12 ratings when the mean is informative
-Held-out RPS excess vs. the true distribution at 2,048 training tasks (3 ratings each), 100 seeds per size.
+6
+On three synthetic targets, cross-entropy training gives
+lower test loss from 12 training ratings
+Held-out excess ranked probability score (RPS) at 2,048 training tasks, three ratings each. Lower is better.
 Key findings
-B, C, D: CE-trained judge significantly better at every tested size from 12 ratings.
+B, C, D: With fixed ridge, cross-entropy (CE) beats Pearson on test RPS at every tested size from 12 ratings.
 A (mean barely moves): Pearson wins up to 96 ratings; CE better from 192.
-At 2,048 tasks: Pearson training reaches correlations 0.85–0.99 yet is worse than the constant forecast.
-Both arms are scored by a proper rule, so this compares training objectives, not evaluation metrics.
-Source: “Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution” (AAAI-27 workshop draft), github.com/brando90/judges-dont-need-psychometrics-or-corr @ f225490, “Learning a Judge from Sparse Ratings”, Fig. 2.
+At 2,048 tasks: Pearson fits correlate 0.85–0.99 with the true item means, yet have higher test RPS than the constant.
+Both objectives fit the same model and are compared on the same test loss.
+Endpoint redraw from the paper’s “Learning a Judge from Sparse Ratings,” Fig. 1 and accompanying text. Fixed ridge; 100 seeds per size.  ·  Source revision f63bc83.
 RESULT · TRAINING
 --- Speaker notes ---
-Learning a Judge from Sparse Ratings (synthetic). x ~ Unif[−1,1]; R|x ~ BetaBin(5, mu kappa, (1−mu) kappa). Targets: (A) nearly constant mean mu = 0.5 + 0.08x with ~80-fold varying concentration; (B) nonlinear mean with the same varying concentration; (C) B's mean with constant kappa = e^1.5; (D) linear mean mu = 0.5 + 0.35x with constant kappa. Judge: softmax over six ratings of a linear map of 13 cosine/sine features (78 weights), trained on n tasks x 3 ratings by CE, RPS, or Pearson; penalty (1/n)||W||^2; L-BFGS-B (400 iterations, 600 evaluations); scored on 500 fresh tasks against the true distribution; 100 seeds per size; paired 95% percentile bootstrap (10,000 draws).
-Chart values (raw RPS excess vs truth at 2,048 tasks, A–D): Pearson 0.025, 0.095, 0.089, 0.052; constant training-histogram forecast 0.010, 0.067, 0.064, 0.045; CE 0.0007, 0.0037, 0.0032, 0.0028; Pearson reached correlations 0.85–0.99. In B, C, D CE significantly lower held-out RPS at every tested size from 12 ratings; Pearson wins only in A up to 96 ratings, CE better from 192.
-Caveats: these are training-objective comparisons (both arms scored with a proper rule, which the proper-loss arm is fitted for), not evaluation evidence. Pearson objectives are non-convex; none of 360 Pearson fits at 32–1,024 tasks converged within 400 iterations; raising limits and best-of-5 starts left every crossover unchanged. With tuned ridge the crossover moved to 96 ratings in A and 48 in D.
-Chart redrawn from the numbers in https://github.com/brando90/judges-dont-need-psychometrics-or-corr/tree/main/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/5b-learning-study.tex (commit f225490); paper figure: figures/fig_ratings_needed.pdf.
+Learning a Judge from Sparse Ratings (synthetic). x ~ Unif[−1,1]; R|x ~ BetaBin(5, mu kappa, (1−mu) kappa). Targets: (A) nearly constant mean mu = 0.5 + 0.08x with ~80-fold varying concentration; (B) nonlinear mean with the same varying concentration; (C) B's mean with constant kappa = e^1.5; (D) linear mean mu = 0.5 + 0.35x with constant kappa. Judge: softmax over six ratings of a linear map of 13 cosine/sine features (78 weights), trained on n tasks x 3 ratings by CE, RPS, or Pearson; penalty (1/n)||W||^2; limited-memory Broyden–Fletcher–Goldfarb–Shanno optimizer with bounds (L-BFGS-B; 400 iterations, 600 evaluations), initialized at the perturbed training histogram; scored on 500 fresh tasks against the true distribution; 100 seeds per size; paired 95% percentile bootstrap (10,000 draws).
+Chart values (raw RPS excess vs truth at 2,048 tasks, A–D): Pearson 0.025, 0.095, 0.089, 0.052; constant training-histogram forecast 0.010, 0.067, 0.064, 0.045; CE 0.0007, 0.0037, 0.0032, 0.0028; Pearson reached correlations 0.85–0.99 with the population item means. The chart shows held-out normalized ranked probability score (RPS) excess over the oracle (0–1; smaller is better) at the largest budget, not the full published learning curve. In B, C, D CE significantly lower held-out RPS at every tested size from 12 ratings; Pearson wins only in A up to 96 ratings, CE better from 192.
+Caveats: these are training-objective comparisons (both arms scored with a proper rule, CE trains the probabilities, while test RPS evaluates their cumulative probabilities), not evaluation evidence. Pearson objectives are non-convex; none of 360 Pearson fits at 32–1,024 tasks converged within 400 iterations; raising limits and best-of-5 starts left every crossover unchanged. With tuned ridge the crossover moved to 96 ratings in A and 48 in D.
+Sources at the reviewed revision:
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/5b-learning-study.tex
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/08_toy_target_complexity_and_tuned_regularization_vs_ratings_needed_start_14Nov2026/README.md
 
 ========================================================================
 SLIDE 7
 ========================================================================
+7
 Agreement hides miscalibration: on DICES-350, near-equal
 agreement can mean very different forecast skill
-Five frontier judges: skill = 1 − judge risk / base-rate risk; below 0 = worse than the base rate.
-Same agreement, different skill
-0.001 → 0.175
-Two judges whose top-1 agreement differs by 0.001 differ by 0.175 in normalized-RPS skill.
-Four judges with 80–82% top-1 agreement are below the base rate in skill.
+Five frontier judges on safety ratings. Skill = 1 − judge risk / base-rate risk. Higher is better.
+Agreement with the human majority
++0.001 vs. −0.175
+Astra minus Opus on DICES-350: top-1 agreement versus skill on the normalized ranked probability score.
+Four of five judges agreed with the majority on 80–82% of items and scored below the base rate.
 Level is off: forecast vs. human “unsafe” rate
 ≤ 24.0% vs. 32.7%
-Mean forecast probability of “unsafe” (all five judges) vs. the human rate.
-Raw implied event rate off by > 5 points (interval above 5) in 13 of 25 judge-set cells.
-Correlation and agreement are blind to level and scale; a proper score with base-rate skill exposes both.
-Sets: DICES-350/990 safety ratings (Aroyo et al., 2023), SNLI, MNLI, alphaNLI (NLI = natural language inference). Source: “Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution” (AAAI-27 workshop draft), github.com/brando90/judges-dont-need-psychometrics-or-corr @ f225490, Introduction (contribution 4), Discussion; Exp. 58.
+Mean forecast probability of “unsafe” (all five judges) vs. item-weighted human rate.
+Across five datasets, 13/25 judge–dataset pairs had a 95% interval entirely above 5 percentage points of absolute error.
+Across 25 pairs, 7 beat human–human agreement on individual ratings yet scored below base rate on raw forecasts.
+DICES = Diversity in Conversational AI Evaluation for Safety (Aroyo et al., 2023). Experiments 46, 58 and 64. Intervals and decision rules in notes.  ·  Source revision f63bc83.
 RESULT · REAL JUDGES
 --- Speaker notes ---
-Evidence on real judges (Introduction, contribution 4; Discussion). On DICES-350 (Elangovan et al., 2025 report one judge struggles there) four judges with 80–82% top-1 agreement are below the base rate in normalized-RPS skill, and two judges whose agreement differs by 0.001 differ by 0.175 in it.
+On DICES-350, four judges with 80–82% top-1 agreement with the human majority scored below the marginal base rate in raw normalized ranked probability score (nRPS) skill. GPT-6 Astra minus Claude Opus 5.5 was +0.001 [−0.022, +0.023] in agreement and −0.175 [−0.200, −0.152] in skill (paired 95% group-cluster bootstrap, 4,000 draws, Experiment 46). Here AI means artificial intelligence. The ChaosNLI natural language inference (NLI) benchmarks are Stanford NLI (SNLI), matched Multi-Genre NLI (MNLI-m) and abductive NLI (alphaNLI).
 Level: on DICES-350 the five judges give mean forecast probabilities of 'unsafe' of at most 24.0% (at most 13.8% for the four below base rate in skill) where the human rate is 32.7%; across the 25 judge-set cells the raw implied rate of the protocol's event ('unsafe' on DICES, entailment on SNLI and MNLI, label 0 on alphaNLI) is off by more than 5 points, with the interval above 5, in 13 (Experiment 58).
-Skill score (Murphy, 1989): 1 − R(judge)/R(base rate), base rate = marginal rating distribution; 0 = as good as base rate, negative = worse, at most 1. Consistent rather than unbiased (ratio of risks).
-Interpretation guard: after per-judge recalibration on held-out ratings no significant reversal remains (next slide).
-Source: https://github.com/brando90/judges-dont-need-psychometrics-or-corr/tree/main/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/2-introduction.tex, 7-discussion.tex, 9c-appendix-calibration.tex (commit f225490).
+Skill score (Murphy & Epstein, 1989): 1 − R(judge)/R(base rate), base rate = marginal rating distribution; 0 = as good as base rate, negative = worse, at most 1. Consistent rather than unbiased (ratio of risks).
+Experiment 64 used the same 25 frozen judge–benchmark pairs, 4,000 group-cluster bootstrap draws and Holm–Bonferroni correction across 25 cells. The judge’s hard verdict is compared to an individual rating; the human baseline is agreement between two distinct raters of the same item. The preregistration allowed either greater raw agreement or greater Cohen’s kappa together with negative raw soft skill. The kappa branch gave 0/25. The raw agreement branch gave 7/25, all on DICES: judge–human 0.628–0.689 vs human–human 0.567–0.601, raw soft nRPS skill −0.178 to −0.087. Post hoc, 4/25 showed higher kappa and negative hard-verdict skill (−0.344 to −0.313; three matched Multi-Genre NLI cells scored with Brier and one DICES-990 cell with nRPS). Across the ten DICES cells the exploratory mean judge-to-empirical-human entropy ratio was 0.747 (range 0.560–0.966).
+Sources at the reviewed revision:
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/46_real_llm_judge_rank_reversal_corr_vs_proper_scores_start_27Nov2026/README.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/58_pass_rate_decisions_raw_vs_hard_vs_calibrated_frontier_judges_start_28Nov2026/README.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/64_systematic_2025_2026_judge_and_agent_audit_mechanisms_and_lean_proofs_start_28Nov2026/README.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/64_systematic_2025_2026_judge_and_agent_audit_mechanisms_and_lean_proofs_start_28Nov2026/PROTOCOL.md
 
 ========================================================================
 SLIDE 8
 ========================================================================
+8
 Honest null: preregistered tests find no significant
 Pearson-vs-proper-score rank reversal on frontier judges
-Five frontier judges, public multi-annotator sets · Results run against our preregistered hypotheses
+Five frozen judges on five datasets. Selection and recalibration shared a budget of up to 200 ratings.
 What it means
-With in-domain labels, correlation-based selection is not contradicted once judges are recalibrated.
-100 single held-out ratings per dataset is the smallest tested budget at which every judge's recalibrated skill clears the base rate.
-Calibration does not transfer: maps moved across datasets or rubrics reopen the gap.
-Regret = excess calibrated test risk over the best of the five judges; budgets ≤ 200 single ratings. Source: “Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution” (AAAI-27 workshop draft), github.com/brando90/judges-dont-need-psychometrics-or-corr @ f225490, Conclusion; Exps. 46, 48, 59.
-Preregistered comparison | Outcome
-Pearson vs. primary proper score | No significant rank reversal (nor top-1 agreement, kappa)
-Spearman / Brier skill | 2 Holm-significant reversals (one pair: SNLI & MNLI)
-Select by Pearson, then recalibrate (20 cells) | Lower mean regret than calibrated proper-score selection in 20 / 20 (17 with CI < 0)
-Proper-score selector vs. random pick (post hoc) | Higher mean regret in 11 / 20 cells
-Raw proper-score selection (sensitivity path) | Beat correlation on all 8 DICES cells
-Calibration maps moved across sets (82) | Reopen gap in 53; worse than none in 33; worse than in-domain in 78
-RESULT · PREREGISTERED
+With in-domain labels, selecting by Pearson then recalibrating had lower mean regret than selecting by cross-validated calibrated proper risk.
+At 100 calibration ratings, all 25 judge–dataset pairs had positive mean skill for the first time on the tested grid.
+Transfer depended on the source and target. No gap reopened in 10 transfers between the two DICES sets.
+Regret = (chosen − best calibrated test risk) / base-rate risk. Negative Pearson-selector minus cross-validated-selector regret favors Pearson. Unadjusted paired 95% intervals across splits. Exps. 46, 48, 56, 59, 61.  ·  Source revision f63bc83.
+Comparison | Outcome
+Primary: Pearson vs. proper-score skill | No significant rank reversal (nor top-1 agreement, kappa)
+Secondary: Spearman vs. Brier skill | 2 Holm-significant reversals (one pair: SNLI & MNLI)
+Select by Pearson, then recalibrate (20 cells) | Lower mean regret in 20/20; interval below zero in 17
+Cross-validated selector vs. random (post hoc) | Higher mean regret in 11 / 20 cells
+Raw proper-score selection (sensitivity path) | Lower mean regret than Pearson in all 8 DICES cells
+Calibration maps moved across sets (82) | Gap reopened in 53/82; worse than none in 33, worse than in-domain in 78
+RESULT · JUDGE SELECTION
 --- Speaker notes ---
-Preregistered evidence (Introduction contribution 4; Conclusion; Exps. 46, 48, 59). Among five frontier judges on public multi-annotator sets, the preregistered test (Pearson against the primary proper score; both correlations code the three NLI labels as ordered, an assumption) finds no significant rank reversal, and neither do top-1 agreement or kappa; Spearman and Brier skill give two Holm-significant reversals (one pair, SNLI and MNLI). After per-judge recalibration no significant reversal remains, though point reversals remain (on calibrated MNLI both correlations pick a different best judge than the proper score).
-Selection: with in-domain labels and at most 200 single ratings, choosing by correlation then recalibrating had lower mean regret than choosing by a cross-validated recalibrated proper score in all 20 budget-set cells (17 with unadjusted paired 95% interval below zero), against our preregistered hypotheses. Post hoc: correlation selection beat a random pick in 17/20; the proper-score selector had higher mean regret than random in 11 (9 with interval above zero). Choosing by the raw proper score (sensitivity path, no preregistered decision) did better than correlation on all eight DICES cells.
-Budget and transfer: 100 single held-out ratings per dataset is the smallest tested budget at which every judge's mean recalibrated skill over 50 draws is above base rate (with 25, 21 of 25 judge-set means fall below the uncalibrated judge; preregistered criterion of within 0.01 skill of a full-pool map by 200 ratings met in 5 of 23). Maps moved to other datasets, rubrics or pooled sources (80 on five judges, 2 on G-Eval GPT-4) reopen the gap under a frozen rule in 53 of 82, are significantly worse than no calibration in 33 (21 between NLI sets and DICES) and significantly worse than in-domain maps in 78.
-Source: https://github.com/brando90/judges-dont-need-psychometrics-or-corr/tree/main/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/2-introduction.tex, 7-discussion.tex, 13-supplementary-calibration-level-selection.tex (commit f225490).
+Preregistered evidence (Introduction contribution 4; Conclusion; Exps. 46, 48, 59). Among five frontier judges on public multi-annotator sets, the preregistered test (Pearson against the primary proper score; both correlations assume an order for the three categories of SNLI and MNLI-m; alphaNLI is binary) finds no significant rank reversal, and neither do top-1 agreement or kappa; the secondary Spearman and Brier skill comparison gives two Holm-significant reversals (one pair, SNLI and MNLI). After per-judge recalibration no significant reversal remains, though point reversals remain (on calibrated MNLI both correlations pick a different best judge than the proper score).
+Selection: with in-domain labels and at most 200 single ratings, choosing by correlation then recalibrating had lower mean regret than choosing by a cross-validated recalibrated proper score in all 20 budget-set cells (17 with unadjusted paired 95% interval below zero), against our preregistered hypotheses. Experiment 59 used 4,000 paired bootstrap draws over 200 random labeled-pool/test splits of the fixed data, conditional on the observed items. Regret is in skill units. The nominal 200-label budget was capped at 175 on DICES-350. All paths refit the chosen judge’s map using its labeled pool and scored separate test items. On SNLI the primary inner folds grouped by item, while outer splits grouped by image; regrouping inner folds by image preserved the sign at all budgets (Exp. 62). Post hoc: correlation selection had lower mean regret than a random pick in 19/20, with an interval wholly below zero in 17/20; the proper-score selector had higher mean regret than random in 11 (9 with interval above zero). Choosing by the raw proper score (sensitivity path, no preregistered decision) did better than correlation on all eight DICES cells.
+Budget and transfer: 100 single in-domain calibration ratings per dataset is the smallest tested budget at which every judge's mean recalibrated skill over 50 draws is above base rate (with 25, 21 of 25 judge-set means fall below the uncalibrated judge; preregistered criterion of within 0.01 skill of a full-pool map by 200 ratings met in 5 of 23). Maps moved to other datasets, rubrics or pooled sources (80 on five judges, 2 on G-Eval GPT-4) reopen the gap in 53 of 82 under the frozen rule: less than half the in-domain gain survives and the paired interval for transferred minus in-domain risk is wholly positive, are significantly worse than no calibration in 33 (21 between NLI sets and DICES) and significantly worse than in-domain maps in 78.
+Sources at the reviewed revision:
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/46_real_llm_judge_rank_reversal_corr_vs_proper_scores_start_27Nov2026/ERRATUM_11-27-2026.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/48_calibration_under_dataset_rubric_and_rater_pool_shift_start_27Nov2026/README.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/56_frontier_judge_calibration_label_budget_sweep_start_27Nov2026/README.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/59_select_by_correlation_then_calibrate_vs_select_by_proper_score_start_28Nov2026/README.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/61_post_hoc_convention_and_comparator_checks_for_exps_58_59_60_start_28Nov2026/README.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/62_exp59_snli_inner_folds_grouped_by_image_sensitivity_start_28Nov2026/README.md
 
 ========================================================================
 SLIDE 9
 ========================================================================
+9
 What judges need instead: a strictly proper score,
 a base-rate skill, and calibration—beside correlation
-Protocol from one rating per held-out item; it ranks judges up to sampling error.
+A held-out rating per item estimates mean loss without bias. A comparison of judges still has sampling error.
 1 · Score held-out ratings
-Normalized Brier for categories, RPS for ordinal ratings (CRPS for continuous). One rating per item gives an unbiased mean loss.
+Use normalized Brier for categories and normalized ranked probability score (RPS) for ordered labels. Both range from 0 to 1; lower is better.
 On hard predictions, RPS equals normalized absolute error.
 2 · Skill + agreement strata
 Skill = 1 − R(judge) / R(base rate): 0 = base rate, < 0 = worse.
-Stratify items with ≥ 4 ratings by human agreement, measured on a held-out half.
+With ≥ 4 ratings per item, form agreement strata on one random half. Score forecasts on the other half.
 3 · Calibration & resolution
-Fit a cross-fitted calibration map, name it, and report calibration error and resolution. 
-The distance to p* needs ≥ 2 ratings per item.
+Fit a calibration map on other folds. Report the change in held-out risk and the recalibrated skill.
+Absolute excess risk over the true law generally requires independent repeat ratings.
 Keep correlation as a diagnostic, not the certificate: report proper scores beside it.
-CRPS = continuous ranked probability score. Source: “Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution” (AAAI-27 workshop draft), github.com/brando90/judges-dont-need-psychometrics-or-corr @ f225490, “Evaluate Conditional Probability Forecasts” and Discussion (judge validation checklist).
+Continuous ratings: continuous ranked probability score (CRPS), using the scale of the outcome. Paper, “Evaluate Conditional Probability Forecasts” and calibration appendix.  ·  Source revision f63bc83.
 PROTOCOL
 --- Speaker notes ---
-Protocol (Evaluate Conditional Probability Forecasts; Discussion checklist): 1) Define p* by its rater pool and rubric. 2) Score held-out target ratings with the normalized Brier score for categories or the RPS for ordinal ratings (README: CRPS for continuous ratings). 3) Report skill over the base-rate forecast with item-clustered intervals. 4) Estimate calibration error and resolution with a cross-fitted calibration map, and name the map (Murphy, 1973; Bröcker, 2009). 5) State whether each item has one rating (unbiased estimate of expected score; ranks judges up to sampling error) or several (needed for the distance to p*, which needs at least two ratings per item).
-On a hard forecast normalized Brier equals 0–1 error and RPS equals normalized absolute error |a−r|/5. Agreement strata follow Elangovan et al. (2025): items with at least four ratings, agreement measured on one random half and every score computed on the other half.
-Source: https://github.com/brando90/judges-dont-need-psychometrics-or-corr/tree/main/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/4-proposal.tex, 7-discussion.tex; https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/README.md (commit f225490).
+Fix the rater pool, rubric and forecast before evaluation. When rating counts are fixed independently of outcomes, averaging individual losses equally within items and then across items estimates expected risk without bias; a score ranking has sampling error. Use normalized Brier on categories or normalized RPS on ordered labels. Compare against the marginal base rate with item-clustered intervals. Skill is a ratio of estimated risks and requires positive base-rate risk. A fitted map gives estimated calibration gain (raw minus calibrated risk, divided by base-rate risk) and calibrated skill (one minus calibrated risk divided by base-rate risk). They approximate population calibration error and resolution only to the extent that the map estimates the true conditional law given the forecast. Identify the map and the held-out folds.
+For a hard forecast a and observed rank r on K categories coded 0 through K−1, normalized Brier equals 0–1 error and normalized RPS equals |a−r|/(K−1). Lean-checked special case: K=2 through 8, including the six-point example (HalfBrierRps.lean). For unrestricted item laws, a single rating generally cannot estimate the oracle loss without bias. Two conditionally independent ratings of an item give a pair estimator. Experiment 63 checks the Brier pair identity for all finite K, the RPS pair identity for K=3, and a binary one-rating impossibility witness in Lean; the general-K RPS pair formula was checked numerically for K=2–6. The agreement strata are motivated by Elangovan et al. (2025); splitting ratings into two halves is this paper’s design. In Experiment 63, MegaQA.decomposition_any_score is a Lean-checked identity on finite types for any finite real-valued score. Per-item Brier and RPS divergence nonnegativity follow from their Lean-checked propriety results. Cross-entropy nonnegativity uses the cited Gibbs inequality; a general formalization is pending.
+Sources at the reviewed revision:
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/4-proposal.tex
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/8-appendix-rps.tex
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/9c-appendix-calibration.tex
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/63_claim_checks_after_second_mega_qa_start_28Nov2026/lean/MegaQA28Nov.lean
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/docs/LEAN_TODO.md
 
 ========================================================================
 SLIDE 10
 ========================================================================
+10
 Discussion: keep psychometrics, drop correlation as the
 certificate—use a ruler matched to the target
 What the evidence supports, and where correlation and psychometric methods remain the right tools.
 Where correlation falls short
-Correlation keeps a form of resolution and discards calibration; it is blind to level and scale.
-Level matters wherever scores are thresholded or averaged (AlpaGasus ≥ 4.5 of 5; FineWeb-Edu at 3 of 5; MT-Bench mean scores).
+Pearson measures linear association. A shift or positive rescaling can change score levels without changing correlation.
+Level matters for AlpaGasus’s 4.5/5 filter, FineWeb-Edu’s rounded classifier threshold of 3/5 and MT-Bench mean scores.
 Optimize scalar correlation only for mean ranking; when outputs serve as distributions, train and evaluate with proper losses.
 Psychometrics stays complementary
 Construct validity (Cronbach & Meehl, 1955), ordinal rater-facet models (Linacre, 1989) and variance-component design still decide whose ratings to model and how to allocate raters.
 Generalizability coefficients alone do not identify distributions.
-Correlation still suits ranking: Pearson selection plus in-domain recalibration had lower regret than proper-score selection in 20 of 20 cells.
+After in-domain recalibration, choosing by Pearson gave lower mean regret than choosing by cross-validated calibrated risk in 20/20 cells.
 Choose the rater pool and rubric first; then certify the judge with a proper score, skill, and calibration.
-Source: “Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution” (AAAI-27 workshop draft), github.com/brando90/judges-dont-need-psychometrics-or-corr @ f225490, “What Scalar Criteria Identify”, Discussion, reliability appendix.
+Source: “Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution” (AAAI-27 workshop draft), github.com/brando90/judges-dont-need-psychometrics-or-corr @ f63bc83, “What Scalar Criteria Identify”, Discussion, reliability appendix.
 DISCUSSION
 --- Speaker notes ---
-Discussion. Correlation retains a form of resolution and discards calibration (calibration appendix): r^2 Var(Y) never exceeds the resolution and equals it exactly when the calibration curve is affine. Raw judge scores are used where level and scale matter: AlpaGasus keeps data at LLM-judge scores ≥ 4.5 of 5; FineWeb-Edu thresholds at 3 of 5 a classifier trained on LLM-judge scores; a mean score such as MT-Bench's keeps model order under shift/positive rescaling but not its value or its comparison with another judge's mean (Introduction).
+Discussion. For scalar squared error, the finite-law Lean identity Point2.FinLaw.r_sq_resolution implies the following analytical corollary: r^2 Var(Y) never exceeds the resolution and equals it exactly when the calibration curve is affine. Raw judge scores are used where level and scale matter: AlpaGasus keeps data at LLM-judge scores ≥ 4.5 of 5; FineWeb-Edu uses a threshold of 3/5 on rounded scores from a classifier trained on large language model judge scores; a mean score such as MT-Bench's keeps model order under shift/positive rescaling but not its value or its comparison with another judge's mean (Introduction).
 The paper is explicit that these limitations do not establish that psychometric methods are unnecessary: construct validity (Cronbach & Meehl, 1955), ordinal rater-facet likelihood models (Linacre, 1989), and variance-component design allocation remain complementary; the reliability appendix shows generalizability coefficients alone fail to identify distributions while guiding rater allocation. Choosing whose judgments to model and whether the task measures the intended construct remain necessary even with a proper probability loss.
 Scope recommendation (Scope and Limitations): optimize scalar correlation only for mean ranking; when outputs serve as distributions, train and evaluate with proper losses alongside correlation and bias. Conclusion: selecting by correlation then recalibrating had lower mean regret than a cross-validated recalibrated proper-score selector in 20/20 cells.
 Note on the repo name (judges-dont-need-psychometrics-or-corr): the paper's own claim is narrower — correlation alone does not identify the conditional rating distribution, and psychometrics remains complementary.
-Source: https://github.com/brando90/judges-dont-need-psychometrics-or-corr/tree/main/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/3-problem.tex, 7-discussion.tex, 9-appendix-reliability.tex, 2-introduction.tex (commit f225490).
+Sources at the reviewed revision:
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/3-problem.tex
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/9-appendix-reliability.tex
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/9c-appendix-calibration.tex
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/docs/notes/point2_support_27Nov2026/lean/Point2/Murphy.lean
 
 ========================================================================
 SLIDE 11
 ========================================================================
+11
 Limitations & open questions: synthetic oracle, shared
-pools, and calibration that does not transfer
+pools and the cost of transferring calibration
 From the paper's Scope and Limitations section and Conclusion.
 1 · Synthetic scope
 The construction includes the oracle and varies shape at a fixed mean.
@@ -249,74 +303,90 @@ Rater-pool analyses (11–139 raters, two DICES sets) found no detectable pool e
 Contested items: little or negative skill even where correlation stays high.
 Open: how to split a fixed rating budget between items and ratings per item under drift.
 4 · Label budgets
-Recalibration needs 100 single ratings per dataset (smallest tested budget).
-Moved maps are worse than no calibration in 33 of 82 transfers.
-Source: “Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution” (AAAI-27 workshop draft), github.com/brando90/judges-dont-need-psychometrics-or-corr @ f225490, Scope and Limitations; Conclusion.
+All 25 judge–dataset mean skills were positive at 100 calibration ratings, the first tested budget where this held.
+A transferred map scored significantly worse than the raw forecast in 33 of 82 transfers.
+Source: “Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution” (AAAI-27 workshop draft), github.com/brando90/judges-dont-need-psychometrics-or-corr @ f63bc83, Scope and Limitations; Conclusion.
 LIMITATIONS
 --- Speaker notes ---
 Scope and Limitations (7-discussion.tex). The synthetic construction deliberately includes the oracle and varies distribution shape without changing the mean; it demonstrates scalar nonidentification rather than natural-judge prevalence, omits rater dependence, and transfers parameter bands rather than new tasks. Retrospective theorem-judge tests share one 75-artifact pool; public benchmarks (HelpSteer2, KonIQ, SummEval) isolate prompt-disjoint generalization though pretrained LLM exposure to public corpora is unknown.
-With 2–3 raters per item, constant rater offsets are small (≈ 0.1 points, 2% of within-artifact variance); rater-by-item interaction stays confounded with ambiguity. Non-convex Pearson optimization reflects finite AdamW/L-BFGS-B budgets. Rater-pool analyses of five frozen frontier judges found no detectable pool effect on scores or rankings in two DICES sets (pools of 11 to 139 raters): a statement about power, not evidence that the pool never matters. Stratified by agreement, the same judges have little or negative skill on contested items even where correlation stays high; the training-objective gap was not concentrated on contested items, contrary to prediction.
-Recalibrated on held-out ratings, every frontier judge's mean skill is above base rate at 100 single ratings per dataset (smallest tested budget); a map fitted on another dataset, rubric or pool is significantly worse than no calibration in 33 of 82 transfers (21 between NLI and DICES). How to split a fixed rating budget between items and ratings per item when the judge or task drifts is future work.
-Source: https://github.com/brando90/judges-dont-need-psychometrics-or-corr/tree/main/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/7-discussion.tex (commit f225490).
+With 2–3 raters per item, constant rater offsets are small (≈ 0.1 points, 2% of within-artifact variance); rater-by-item interaction stays confounded with ambiguity. Non-convex Pearson optimization reflects the finite budgets of the adaptive gradient and limited-memory quasi-Newton optimizers used in these experiments. Rater-pool analyses of five frozen frontier judges found no detectable pool effect on scores or rankings in two DICES sets (pools of 11 to 139 raters): a statement about power, not evidence that the pool never matters. Stratified by agreement, the same judges have little or negative skill on contested items even where correlation stays high; the training-objective gap was not concentrated on contested items, contrary to prediction.
+Recalibrated on held-out ratings, every frontier judge's mean skill is above base rate at 100 single calibration ratings per dataset (smallest tested budget with positive mean skill in every cell); a map fitted on another dataset, rubric or pool is significantly worse than no calibration in 33 of 82 transfers (21 between NLI and DICES). How to split a fixed rating budget between items and ratings per item when the judge or task drifts is future work.
+Sources at the reviewed revision:
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/7-discussion.tex
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/48_calibration_under_dataset_rubric_and_rater_pool_shift_start_27Nov2026/README.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/56_frontier_judge_calibration_label_budget_sweep_start_27Nov2026/README.md
 
 ========================================================================
 SLIDE 12
 ========================================================================
+12
 Conclusions & next steps: certify LLM judges as
 forecasters of human ratings, not only as rankers
 1
-Conclusion: correlation alone does not identify a judge's conditional rating distribution; it measures linear discrimination.
+Conclusion: Pearson measures linear association between scalar scores. Forecasts with the same item means can give different probabilities to human ratings.
 2
-Practice: report a bounded strictly proper score, base-rate skill with item-clustered intervals, and calibration error and resolution beside correlation.
+Practice: report a bounded strictly proper score, base-rate skill with item-clustered intervals, and estimated calibration error and resolution beside correlation.
 3
-Next: allocate rating budgets (items vs. ratings per item) under drift; Lean-check the CE and RPS decompositions; restructure to the 4-page workshop limit.
+Next: Study rating budgets under drift. Formalize the log-score divergence result and the rank-correlation counterexample. Decide whether to shorten the draft.
 Thank you — Questions?
 github.com/brando90/judges-dont-need-psychometrics-or-corr
 NEXT STEPS
 --- Speaker notes ---
-Conclusion (7-discussion.tex): correlation alone does not identify a conditional rating distribution. It measures linear discrimination; on five frontier judges the preregistered test found no significant rank reversal against a strictly proper score. With in-domain labels and at most 200 single ratings, choosing by correlation then recalibrating had lower mean regret than choosing by a cross-validated recalibrated proper score in all 20 budget-set cells (17 with interval below zero), against preregistered hypotheses. Recommendation: report, beside correlation, a bounded strictly proper score with estimates of its calibration error and resolution.
-Next steps grounded in the repo: rating-budget allocation between items and ratings per item under drift is stated future work (Scope and Limitations); the proper-score decomposition for CE and RPS is 'numerically checked, Lean pending' (calibration appendix); the AAAI-27 workshop call allows 2–4 pages and the current main body runs past page 4 'until the restructure' (paper README).
-Source: https://github.com/brando90/judges-dont-need-psychometrics-or-corr/tree/main/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/7-discussion.tex, 9c-appendix-calibration.tex, README.md (commit f225490).
+Conclusion (7-discussion.tex): correlation alone does not identify a conditional rating distribution. Pearson measures linear discrimination; on five frontier judges the preregistered test found no significant rank reversal against a strictly proper score. With in-domain labels and at most 200 single ratings, choosing by correlation then recalibrating had lower mean regret than choosing by a cross-validated recalibrated proper score in all 20 budget-set cells (17 with interval below zero), against preregistered hypotheses. Recommendation: report, beside correlation, a bounded strictly proper score with estimates of its calibration error and resolution.
+Rating-budget allocation under drift remains open. The finite-type, real-valued score identity MegaQA.decomposition_any_score (Exp. 63), per-item Point2.brier_strictly_proper and Point2.rps_strictly_proper, and the nine binary identities, inequalities and witnesses in Exp. 64 are Lean-checked. The CE (cross-entropy) and RPS decomposition numerics pass. For CE, Gibbs’ inequality is cited; formal nonnegativity for CE/general score divergence is pending. The rank-correlation counterexample in Exp. 66 is numerically checked, Lean pending. The anonymous workshop-format draft’s conclusion begins on page 6 and continues onto page 7. The position-paper limit was four main-text pages; the November 27 workshop deadline passed without a submission. Whether to shorten the draft remains open.
+Sources at the reviewed revision:
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/README.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/7-discussion.tex
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/docs/LEAN_TODO.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/63_claim_checks_after_second_mega_qa_start_28Nov2026/README.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/64_systematic_2025_2026_judge_and_agent_audit_mechanisms_and_lean_proofs_start_28Nov2026/README.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/66_sampled_vs_mean_readout_rank_correlations_counterexample_start_28Nov2026/README.md
 
 ========================================================================
 SLIDE 13
 ========================================================================
-Backup summary: correlation ranks judges;
-proper scores certify them as forecasters
+13
+Correlation can rank judges by association.
+Proper scores evaluate their probability forecasts.
 Main takeaways from “Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution”.
 1 · Correlation alone cannot certify
-Forecasts that share item means tie on Pearson, Spearman, Kendall and MSE; strictly proper scores rank p* strictly first.
-Practice gap: only 5 of 49 audited papers use an item-level proper score.
+Equal item means tie on correlations and scalar MSE. The true law alone minimizes expected strictly proper loss.
+Only 5 of 49 audited works reported an item-level strictly proper score.
 2 · Why: level & scale are invisible
-r² = 1 − best affine-refit error / Var(Y): correlation keeps resolution, discards calibration.
+With positive variances, r² = 1 − minimum affine-refit MSE / Var(Y). Offsets and positive scales leave r unchanged.
 On DICES-350, judges forecast ≤ 24.0% “unsafe” vs. 32.7% for humans.
 3 · What to report instead
-A bounded strictly proper score (Brier / RPS), base-rate skill, and calibration error & resolution, beside correlation.
-One held-out rating per item suffices to rank judges.
-Correlation tests who ranks items; proper scores test who forecasts humans.
+A bounded strictly proper score (Brier / RPS), base-rate skill, and estimated calibration error & resolution, beside correlation.
+One held-out rating per item gives an unbiased loss estimate. Rankings have sampling error.
+A judge can rank items correctly and still misstate how often people choose a rating.
 4 · Boundary: an honest null
-No significant Pearson-vs-proper rank reversal among five frontier judges; Pearson selection + in-domain recalibration had lower regret in 20 / 20 cells.
-Calibration maps do not transfer across datasets.
-Source: “Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution” (AAAI-27 workshop draft), github.com/brando90/judges-dont-need-psychometrics-or-corr @ f225490. MSE = mean squared error; RPS = ranked probability score.
+No significant Pearson reversal. After recalibration, Pearson selection had lower mean regret in 20/20 cells (17 intervals below zero).
+Transferred maps scored worse than raw forecasts in 33/82 cases.
+MSE = mean squared error. RPS = ranked probability score. Regret comparison: Pearson vs. cross-validated calibrated proper risk; paired 95% intervals over splits.  ·  Source revision f63bc83.
 BACKUP · 1/5
 --- Speaker notes ---
-BACKUP 1/5 — Main takeaways. (1) Identification: forecasts sharing conditional means tie on Pearson, Spearman, Kendall and scalar MSE; every strictly proper score ranks the true distribution strictly first (Lean-checked per item for Brier and RPS). Practice audit: five of 49 purposively sampled papers used item-level strictly proper scores. (2) Squared Pearson = 1 − best affine-refit MSE / Var(Y): correlation keeps a form of resolution and discards calibration; DICES-350 mean 'unsafe' forecasts ≤ 24.0% vs a 32.7% human rate. (3) Protocol: bounded strictly proper score matched to label encoding, base-rate skill with item-clustered intervals, cross-fitted calibration error and resolution, reported beside correlation; one held-out rating per item gives unbiased mean losses and ranks judges up to sampling error. (4) Boundary: preregistered tests found no significant Pearson/proper-score rank reversal among five frontier judges; after recalibration, selecting by Pearson had lower mean regret than calibrated proper-risk selection in 20/20 dataset–budget settings; moved calibration maps are significantly worse than no calibration in 33/82.
-The closing line is an interpretive summary of the paper's scope statement ('Optimize scalar correlation only for mean ranking; when outputs serve as distributions, train and evaluate with proper losses').
-Source: https://github.com/brando90/judges-dont-need-psychometrics-or-corr/tree/main/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL (1-abstract.tex, 2-introduction.tex, 7-discussion.tex; commit f225490).
+BACKUP 1/5 — Main takeaways. (1) Identification: forecasts sharing conditional means tie on Pearson, Spearman, Kendall and scalar MSE; every strictly proper score ranks the true distribution strictly first in expected loss (Lean-checked per item for finite-category Brier and ordinal RPS; log-score propriety is cited). Practice audit: five of 49 purposively sampled works used item-level strictly proper scores. (2) Squared Pearson = 1 − best affine-refit mean squared error (MSE) / Var(Y), where Y is the human rating: Pearson is unchanged by shifts and positive rescaling; DICES-350 mean 'unsafe' forecasts ≤ 24.0% versus a 32.7% item-weighted human rate. (3) Protocol: bounded strictly proper score matched to label encoding, base-rate skill with item-clustered intervals, map-based estimates of calibration error and resolution, reported beside correlation; one held-out rating per item gives unbiased mean losses and ranks judges up to sampling error. (4) Boundary: preregistered tests found no significant Pearson/proper-score rank reversal among five frontier judges; after recalibration, selecting by Pearson had lower mean regret than cross-validated calibrated proper-risk selection in 20/20 dataset–budget settings (17 unadjusted paired 95% intervals wholly below zero); moved calibration maps are significantly worse than no calibration in 33/82.
+When the application reads a probability or applies an absolute threshold, the level of the forecast matters alongside the ordering. With finite samples, a strictly proper scoring rule does not guarantee that the observed ranking recovers the population optimum.
+Sources at the reviewed revision:
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/1-abstract.tex
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/7-discussion.tex
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/docs/notes/point2_support_27Nov2026/lean/Point2/Moments.lean
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/59_select_by_correlation_then_calibrate_vs_select_by_proper_score_start_28Nov2026/README.md
 
 ========================================================================
 SLIDE 14
 ========================================================================
+14
 Result 1: in a controlled study, correlation keeps all
 five same-mean forecasts tied; proper scores find the oracle
-Oracle-selection rate over 256 rating replications (fixed items; 9-candidate pool; 96/48/48 train/val/test items).
+256 replications per validation rating depth · 9 candidates · 96 training, 48 validation and 48 test items
 Cost of the tie
-Tied forecasts' exact test CE spans 1.328–3.348; uniform tie-breaking expects 1.995.
+Tied mixtures’ exact test CE spans 1.328–3.348 nats. Uniform tie-breaking averages 1.995 nats.
 Reversed conditional: identical marginals, but conditional KL 2.887 nats.
-Mixtures correlate 1.0 with the population mean, but only 0.786 with a future individual rating.
-Agreement with the mean ≠ agreement with noisy ratings.
-nMSE = normalized mean squared error; KL = Kullback–Leibler divergence. Procedure and source hashes committed before measurement; 5,376 selections, none missing. Source: “Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution” (AAAI-27 workshop draft), github.com/brando90/judges-dont-need-psychometrics-or-corr @ f225490, Sec. “Controlled Conditional Identification”.
-Selection criterion | 1 rating / item | 2–3 ratings / item
+Pearson r of the forecast mean is 1.0 with the true item mean and 0.786 with a future individual rating.
+The correlation depends on which human outcome is used.
+nMSE = mean squared error of ratings scaled to 0–1. KL = Kullback–Leibler divergence; lower CE and KL are better. The fixed-grid study completed all 5,376 selections. Paper, Table 1; Exp. 01.  ·  Source revision f63bc83.
+Selection criterion | 1 rating / item | 2 and 3 ratings, each
 Cross-entropy (CE) | 249 / 256 | 256 / 256
 Brier score | 245 / 256 | 256 / 256
 Ranked probability score (RPS) | 245 / 256 | 256 / 256
@@ -324,79 +394,101 @@ Pearson, Spearman, Kendall, nMSE | Tie all 5 mixtures | Tie all 5 mixtures
 BACKUP · 2/5
 --- Speaker notes ---
 BACKUP 2/5 — Controlled identification (5-toy-counterexample.tex). With one rating, CE selects the oracle in 249/256 replications; Brier and RPS each in 245/256. All three proper losses select it in 256/256 two- and three-rating replications (which does not prove zero selection error beyond these replications). Pearson, Spearman, Kendall and nMSE retain all five mixture candidates in every replication (full tie set enumerated at tolerance 1e-12). Their exact test CE spans 1.328–3.348; uniform tie-breaking has expected CE 1.995; a tie policy that always picks the oracle attains 1.328, so superiority is not independent of tie policy.
-Reversed conditional: identical marginal probabilities but conditional KL 2.887 nats. The five mixtures have zero normalized mean bias, mean 0.5, normalized individual-rating MAE 0.157; correlations with the population conditional mean are all one, but Pearson with a future individual rating is 0.786.
-Mean exact test CE of selected forecasts: 1.331 [1.329, 1.334] and 1.333 [1.330, 1.336] (95% Student-t Monte Carlo intervals; no hypothesis test specified).
-Source: https://github.com/brando90/judges-dont-need-psychometrics-or-corr/tree/main/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/5-toy-counterexample.tex (commit f225490).
+Reversed conditional: identical marginal probabilities but conditional KL 2.887 nats. The five mixtures have zero normalized mean bias, mean 0.5, normalized individual-rating mean absolute error 0.157; correlations with the population conditional mean are all one, but Pearson with a future individual rating is 0.786.
+Using one validation rating per item, the CE selector’s mean exact test cross-entropy was 1.331 nats [1.329, 1.334]. Brier and RPS selection each gave 1.333 nats [1.330, 1.336]. These are 95% Student-t Monte Carlo intervals over independent rating replications on fixed items. No hypothesis test was specified. The table reports a synthetic selection experiment rather than an inference about natural judges.
+Sources at the reviewed revision:
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/5-toy-counterexample.tex
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/01_conditional_binomial_distribution_identification_start_08Nov2026/results/summary.json
 
 ========================================================================
 SLIDE 15
 ========================================================================
-Result 2: on frontier judges, agreement misses level;
-preregistered tests find no rank reversal
-Five frontier judges on public multi-annotator sets (DICES-350/990, SNLI, MNLI, alphaNLI).
+15
+Five frontier judges: near-equal majority agreement,
+different skill and no significant Pearson reversal
+Five frontier judges on two dialogue-safety sets and three natural language inference sets.
 Agreement ≠ skill
-Four judges with 80–82% top-1 agreement on DICES-350 are below the base rate in normalized-RPS skill.
-Two judges 0.001 apart in agreement are 0.175 apart in skill.
+Four judges agreed with the DICES-350 human majority on 80–82% of items but had negative raw skill.
+Astra minus Opus: +0.001 in majority agreement, −0.175 in normalized ranked probability score skill.
 Level is off
-Mean “unsafe” forecast ≤ 24.0% vs. a 32.7% human rate (DICES-350).
-Raw implied event rate off by > 5 points in 13 of 25 judge-set cells.
-Preregistered null
-No significant Pearson-vs-proper rank reversal; Spearman / Brier skill: 2 Holm-significant (SNLI & MNLI).
-Pearson selection + recalibration: lower regret in 20 / 20 cells (17 with CI < 0).
-Maps moved across sets: worse than none in 33 / 82.
+All five judges forecast ≤ 24.0% unsafe on average. The item-weighted human rate was 32.7%.
+Absolute rate error exceeded 5 percentage points in 15/25 cells; the whole 95% interval exceeded 5 in 13/25.
+Judge rankings and selection
+Primary: no significant Pearson reversal. Secondary: two Holm-significant Spearman/Brier reversals.
+Pearson selection had lower mean regret in 20/20 cells; 17 intervals lay below zero.
+Transferred maps scored worse than raw forecasts in 33/82 cases.
 Agreement and correlation can look fine while forecasts miss the human rate.
-Skill = 1 − judge risk / base-rate risk. Source: “Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution” (AAAI-27 workshop draft), github.com/brando90/judges-dont-need-psychometrics-or-corr @ f225490, Introduction (contribution 4), Conclusion; Exps. 46, 48, 58, 59.
+Skill = 1 − judge risk / base-rate risk (higher is better). Regret difference: Pearson selector minus cross-validated calibrated proper-risk selector; 95% paired intervals across splits. Exps. 46, 48, 58, 59, 61.  ·  Source revision f63bc83.
 BACKUP · 3/5
 --- Speaker notes ---
-BACKUP 3/5 — Real frontier judges. On DICES-350 four judges with 80–82% top-1 agreement are below the base rate in normalized-RPS skill; two judges whose agreement differs by 0.001 differ by 0.175 in it. Mean 'unsafe' forecasts at most 24.0% (13.8% for the four below base rate) vs a 32.7% human rate; raw implied event rate off by more than 5 points (interval above 5) in 13 of 25 judge-set cells.
-Preregistered: no significant Pearson vs primary-proper-score rank reversal (nor top-1 agreement or kappa); Spearman and Brier skill give two Holm-significant reversals (one pair, SNLI and MNLI). After recalibration, Pearson-based selection had lower mean regret than cross-validated calibrated proper-risk selection in 20/20 cells (17 with interval below zero), against preregistered hypotheses; the proper-score selector was worse than a random pick in 11/20 (post hoc); raw proper-score selection beat correlation on all eight DICES cells. Calibration maps moved across datasets/rubrics: reopen gap in 53/82, worse than none in 33, worse than in-domain in 78.
-Source: https://github.com/brando90/judges-dont-need-psychometrics-or-corr/tree/main/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/2-introduction.tex, 7-discussion.tex (commit f225490).
+BACKUP 3/5 — Real frontier judges. On DICES-350 four judges with 80–82% top-1 agreement with the human majority are below the base rate in normalized-RPS skill; two judges whose agreement differs by 0.001 differ by 0.175 in it. Mean 'unsafe' forecasts at most 24.0% (13.8% for the four below base rate) vs a 32.7% item-weighted human rate; raw implied event rate off by more than 5 points (interval above 5) in 13 of 25 judge-set cells.
+Preregistered: no significant Pearson vs primary-proper-score rank reversal (nor top-1 agreement or kappa); the secondary comparison of Spearman and Brier skill gives two Holm-significant reversals (one pair, SNLI and MNLI). After recalibration, Pearson-based selection had lower mean regret than cross-validated calibrated proper-risk selection in 20/20 cells (17 unadjusted 95% intervals below zero for Pearson-selector minus cross-validated-selector regret; 4,000 bootstrap draws over 200 paired splits), against preregistered hypotheses; the proper-score selector was worse than a random pick in 11/20 (Exp. 61, post hoc); raw proper-score selection beat correlation on all eight DICES cells. Calibration maps moved across datasets/rubrics: reopen gap in 53/82, worse than none in 33, worse than in-domain in 78. DICES stands for Diversity in Conversational AI Evaluation for Safety. The three ChaosNLI benchmarks are Stanford, matched Multi-Genre and abductive natural language inference. Raw and calibrated risk use normalized ranked probability score on DICES and multiclass Brier on the inference sets.
+Sources at the reviewed revision:
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/46_real_llm_judge_rank_reversal_corr_vs_proper_scores_start_27Nov2026/ERRATUM_11-27-2026.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/48_calibration_under_dataset_rubric_and_rater_pool_shift_start_27Nov2026/README.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/58_pass_rate_decisions_raw_vs_hard_vs_calibrated_frontier_judges_start_28Nov2026/results/rates.csv
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/59_select_by_correlation_then_calibrate_vs_select_by_proper_score_start_28Nov2026/README.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/61_post_hoc_convention_and_comparator_checks_for_exps_58_59_60_start_28Nov2026/README.md
 
 ========================================================================
 SLIDE 16
 ========================================================================
-Result 3: proper-loss training wins from few ratings,
-in synthetic targets and on real rating sets
-Training-objective comparisons: the same judge trained by cross-entropy (CE) vs. by Pearson correlation.
+16
+Cross-entropy often wins before calibration.
+On DICES, recalibration can favor the Pearson fit.
+Cross-entropy (CE) and Pearson fits, compared by held-out ranked probability score (RPS).
 Synthetic (4 targets, 100 seeds)
-CE beats Pearson at every tested size from 12 ratings in the three targets with an informative mean; Pearson wins only where the mean barely moves (up to 96 ratings).
+With fixed ridge, CE had lower test RPS from 12 ratings on three targets. On the fourth, Pearson won through 96 ratings.
 At 2,048 tasks Pearson's RPS excess (0.025–0.095) exceeds even a constant forecast, at correlations 0.85–0.99.
 Real rating sets
-KonIQ (2,015 images): CE 0.1068 vs. Pearson 0.3072 RPS at 6,144 ratings, despite Pearson r 0.685 vs. 0.645.
-Five frontier judges, ChaosNLI & DICES: CE clears Pearson after 4–8 ratings (d = 1) in 25 / 25 dataset–judge pairs.
+KonIQ, 2,015 test images: CE 0.1068 vs. Pearson 0.3072 RPS at 6,144 training ratings. Their test correlations were 0.645 and 0.685, respectively.
+Raw CE won from 4–8 ratings in 25/25 pairs. Recalibrated Pearson had lower mean RPS from 64 ratings on DICES-350 and 128 on DICES-990.
 Caveat
-Training wins are not evaluation evidence
-Both arms are scored by a proper rule, which the CE arm is fitted for. After calibration, the largest five-seed mean gap between linear heads is 0.0024 normalized RPS (0.0098 skill).
-d = ratings per item in Exp. 28. Source: “Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution” (AAAI-27 workshop draft), github.com/brando90/judges-dont-need-psychometrics-or-corr @ f225490, “Learning a Judge from Sparse Ratings”, “Human-Rating Evidence”, Discussion; Exps. 23, 28.
+Training and evaluation ask different questions
+CE fits probabilities; test RPS scores them. Across 16 linear-head views, the largest five-seed mean gap after calibration was 0.0024 RPS (0.0098 in base-rate skill).
+RPS is normalized to 0–1; lower is better. The DICES thresholds average five frozen judges at one training rating per item. Experiments 23, 28, 41 and 53.  ·  Source revision f63bc83.
 Fit judges to the target distribution with proper losses; evaluate them with proper scores.
 BACKUP · 4/5
 --- Speaker notes ---
 BACKUP 4/5 — Training from sparse ratings. Synthetic (5b-learning-study.tex): in targets B, C, D (informative mean) the CE-trained judge has significantly lower held-out RPS than the Pearson-trained judge at every tested size from 12 ratings; Pearson training wins only in A (mean nearly constant) up to 96 ratings, with CE better from 192. At 2,048 tasks raw Pearson RPS excess (0.025, 0.095, 0.089, 0.052 across A–D) exceeds the constant forecast (0.010, 0.067, 0.064, 0.045) and CE (0.0007, 0.0037, 0.0032, 0.0028) despite correlations 0.85–0.99.
-Real ratings (6-case-study.tex): in prompt-disjoint sets (Exp. 23), discrete CE cleared Pearson from 12 crowd grades on KonIQ (2,015 images; 0.1068 vs 0.3072 RPS at 6,144 ratings despite r = 0.685 vs 0.645), whereas unseen SummEval bins favored Pearson until Jeffreys pseudocounts and 4-bin calibration matched CE. Exp. 28: on ChaosNLI and DICES-350/990, CE clears Pearson after 4–8 (d = 1) or 10–20 (d = 5) ratings in all 25/25 dataset–judge pairs (on DICES the sustained mean RPS advantage at d = 1 starts at 64 ratings for DICES-350 and 128 for DICES-990).
-Caveat (Discussion): CE- vs Pearson-trained linear heads — CE better before calibration on 15 of 16 views — is circular as evaluation evidence; after calibration the largest five-seed mean gap is 0.0024 normalized RPS (0.0098 in skill). The red-banner line is an interpretive summary.
-Source: https://github.com/brando90/judges-dont-need-psychometrics-or-corr/tree/main/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/5b-learning-study.tex, 6-case-study.tex, 7-discussion.tex (commit f225490).
+KonIQ (Konstanz Natural Image Quality) uses image-disjoint train and test data. In the raw discrete search, CE first beat Pearson alone at 6 training ratings with one grade per image, including crossed resampling (12 at three grades per image). Beating both Pearson and uniform required 12 ratings, or 24 with crossed resampling. At 6,144 training ratings the 2,015 test images gave CE-fit RPS 0.1068, Pearson-fit RPS 0.3072; test Pearson r was 0.645 (CE) and 0.685 (Pearson). A four-bin calibrated Pearson fit scored 0.0922. For SummEval consistency, the unsmoothed raw comparison favored Pearson; an exploratory half-count per model grade reversed the raw comparison. Calibrated Pearson still beat the smoothed CE fit at 768 ratings (0.0552 vs 0.0900 RPS). Experiment 28 selected transformations of five frozen judges’ forecasts. In all 25 judge–dataset pairs, CE-fit beat uncalibrated Pearson-fit and uniform from 4–8 training ratings at one per item, or 10–20 at five per item. Against CE-fit, the separately calibrated Pearson-fit had lower five-judge mean test RPS from 64 ratings on DICES-350 and 128 on DICES-990 at one per item. These are different comparisons. The saved test-score tables establish those thresholds; the original held-out ratings were unavailable for fresh rescoring.
+The linear-head comparison is a separate study on seven datasets with 16 dataset/label views. CE had lower held-out normalized RPS before calibration in 15/16 views. After calibration, the largest five-seed mean advantage was 0.0024 in normalized RPS (Pearson-trained minus CE-trained loss) or 0.0098 in skill (CE-trained minus Pearson-trained skill). Both scores are evaluated on the same held-out ratings. These comparisons address how to train once a loss is chosen. DICES means Diversity in Conversational AI Evaluation for Safety; ChaosNLI concerns human disagreement on natural language inference.
+Sources at the reviewed revision:
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/5b-learning-study.tex
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/23_public_ordinal_judge_ratings_and_label_cost_start_21Nov2026/RESULTS_11-21-2026.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/28_public_rating_sets_chaosnli_dices_frontier_judges_ce_vs_pearson_start_23Nov2026/QA_CORRECTIONS_11-26-2026.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/28_public_rating_sets_chaosnli_dices_frontier_judges_ce_vs_pearson_start_23Nov2026/results/scores_absolute.csv
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/41_output_space_k_sweep_g_d_study_sufficiency_and_label_dollars_start_27Nov2026/README.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/53_exp41_heads_as_skill_scores_with_item_bootstrap_cis_start_27Nov2026/README.md
 
 ========================================================================
 SLIDE 17
 ========================================================================
+17
 Related work & novelty: the distributional target is
 established; we test the ruler used to validate judges
 Five literature streams cited in the paper, and what this paper adds to each.
 Stream | Prior work (as cited in the paper) | What is new here
 Human label variation | Pavlick & Kwiatkowski 2019; Plank 2022: the target is a distribution over ratings | Adopted, not claimed: the target is fixed as p*(r | x, P, ρ)
-Validating LLM judges | G-Eval (Liu et al. 2023): correlation; MT-Bench / Chatbot Arena (Zheng et al. 2023): agreement and judge biases | 49-paper audit: 29 / 30 report correlation; 5 / 49 use an item-level proper score
-Distributional judging | Elangovan et al. 2025 (binned JSD); Li et al. 2026 (Brier / log); Wang et al. 2025; Guerdan et al. 2025 (KL, CE); Chen et al. 2025 (KL); Lyu et al. 2026 (RPS, Brier) | Evidence on when proper scores change conclusions about real judges (preregistered)
-Proper scores & verification | Brier 1950; Epstein 1969; Gneiting & Raftery 2007; Murphy 1973, 1988; Bröcker 2009 | Identification of correlation for judge validation, machine-checked in Lean 4
+Validating LLM judges | G-Eval (Liu et al. 2023): correlation; MT-Bench / Chatbot Arena (Zheng et al. 2023): agreement and judge biases | 29/30 direct-score or benchmark works without a broad distributional comparison report correlation; 5/49 works use an item-level strictly proper score
+Distributional judging | Elangovan 2025 (binned JS); Li 2026 (vote-fraction MSE); Wang 2025 (Brier-type); Guerdan 2025 (KL, CE); Chen 2025 (KL); Lyu 2026 (RPS, Brier) | Preregistered judge comparisons, including the primary Pearson null
+Proper scores & verification | Brier 1950; Epstein 1969; Gneiting & Raftery 2007; Murphy 1973, 1988; Bröcker 2009 | Finite-law Lean proofs for the mean-readout tie and the sampled Pearson comparison
 Psychometrics & agreement | Cronbach & Meehl 1955; Lord & Novick 1968; Linacre 1989; Lin 1989; McGraw & Wong 1996 | Kept complementary; G-coefficients alone do not identify distributions
-JSD = Jensen–Shannon divergence; KL = Kullback–Leibler divergence; G-coefficients = generalizability coefficients. Source: “Correlation Alone Does Not Identify a Judge's Conditional Rating Distribution” (AAAI-27 workshop draft), github.com/brando90/judges-dont-need-psychometrics-or-corr @ f225490, 00_main.bib.
+JS = Jensen–Shannon. MSE = mean squared error. KL = Kullback–Leibler divergence. CE = cross-entropy. RPS = ranked probability score. LLM = large language model. G-coefficients = generalizability coefficients. Paper bibliography.  ·  Source revision f63bc83.
 Contributions: practice audit · identification result (Lean-checked) · proper-score protocol · preregistered evidence on frontier judges
 BACKUP · 5/5
 --- Speaker notes ---
 BACKUP 5/5 — Related work vs. novelty (all citations as in 2-introduction.tex, 3-problem.tex, 4-proposal.tex, 9c-appendix-calibration.tex; years from 00_main.bib).
-Human label variation: Pavlick, E. & Kwiatkowski, T. (2019) Inherent Disagreements in Human Textual Inferences (TACL); Plank, B. (2022) The 'Problem' of Human Label Variation (EMNLP).
-Judge validation: Liu, Y. et al. (2023) G-Eval (EMNLP); Zheng, L. et al. (2023) Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (NeurIPS D&B).
-Distributional judging: Elangovan, A. et al. (2025) Beyond Correlation (ICLR) — binned Jensen–Shannon divergence; Li, Z. et al. (2026) Judging with Confidence (Findings of EMNLP 2026) — squared error to teacher/human vote fractions, Brier and log rewards; Wang, V. et al. (2025) Improving LLM-as-a-Judge Inference with the Judgment Distribution (Findings of EMNLP 2025); Guerdan, L. et al. (2025) Validating LLM-as-a-Judge Systems under Rating Indeterminacy (NeurIPS) — KL and CE; Chen, L. et al. (2025) Distributional LLM-as-a-Judge (NeurIPS) — KL; Lyu, C. et al. (2026) Human-Residual Steering (arXiv:2610.37868) — annotation-level RPS and Brier.
-Proper scores: Brier, G. W. (1950) Monthly Weather Review; Epstein, E. S. (1969) J. Applied Meteorology; Gneiting, T. & Raftery, A. E. (2007) JASA; Murphy, A. H. (1973) vector partition; Murphy, A. H. (1988) Monthly Weather Review; Bröcker, J. (2009) reliability decomposition.
+Human label variation: Pavlick, E. & Kwiatkowski, T. (2019) Inherent Disagreements in Human Textual Inferences (Transactions of the Association for Computational Linguistics); Plank, B. (2022) The 'Problem' of Human Label Variation (Empirical Methods in Natural Language Processing, EMNLP).
+Judge validation: Liu, Y. et al. (2023) G-Eval (EMNLP); Zheng, L. et al. (2023) Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (Neural Information Processing Systems, Datasets and Benchmarks track).
+Elangovan et al., Beyond Correlation (International Conference on Learning Representations, 2025): Eq. 2 defines a binned Jensen–Shannon divergence, while Appendix A.7 implements the square-root distance; Experiment 65 reproduces the printed values with that distance. Li et al., Judging with Confidence (Findings of the Association for Computational Linguistics: EMNLP 2026): the preprint scores teacher-vote fractions; the proceedings also score human-vote fractions (Appendix D.5, Table 9, mean squared error 0.1029). Brier and logarithmic scores are separate reinforcement-learning rewards. Wang et al. (Findings of EMNLP 2025) use a Brier-type comparison. Guerdan et al. (NeurIPS 2025) use KL and cross-entropy, Chen et al. (NeurIPS 2025) use KL, and Lyu et al., Human-Residual Steering (arXiv:2610.37868, 2026 preprint), use annotation-level ordinal RPS and nominal Brier.
+Proper scores: Brier, G. W. (1950) Monthly Weather Review; Epstein, E. S. (1969) J. Applied Meteorology; Gneiting, T. & Raftery, A. E. (2007) Journal of the American Statistical Association; Murphy, A. H. (1973) vector partition; Murphy, A. H. (1988) Monthly Weather Review; Bröcker, J. (2009) reliability decomposition.
 Psychometrics & agreement: Cronbach, L. J. & Meehl, P. E. (1955) Psychological Bulletin; Lord, F. M. & Novick, M. R. (1968) Statistical theories of mental test scores; Linacre, J. M. (1989) Many-facet Rasch measurement (MESA Press); Lin, L. I-K. (1989) Biometrics; McGraw, K. O. & Wong, S. P. (1996) Psychological Methods.
-Paper's novelty statement: 'We adopt these scores; what we add is evidence on when they change conclusions about real judges, an identification analysis of correlation, and a practice audit.' Contributions: practice gap, identification result, protocol, evidence on real judges.
-Source: https://github.com/brando90/judges-dont-need-psychometrics-or-corr/tree/main/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/00_main.bib, 2-introduction.tex (commit f225490).
+The authors write: ‘We adopt these scores; what we add is evidence on when they change conclusions about real judges, an identification analysis of correlation, and a practice audit.’ Experiment 67 counts 45/49 purposively audited works without item-level strictly proper human scores under frozen preprint coding, or 44/49 using Li’s proceedings version and holding all other codes fixed. Separately, Experiment 64 searched a 2025–2026 window. Its 60 coded papers were all from 2026. Of these, 57/60 (37/40 and 20/20 by stratum) lacked an item-level strictly proper human score. All four literature hypotheses were NOT_TESTED_AS_REGISTERED; these are descriptive counts. The nine Experiment 64 binary results are distinct from Point2’s finite-law correlation results. Experiment 66’s rank-correlation counterexample is numerically checked, Lean pending.
+Sources at the reviewed revision:
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/00_main.bib
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/11-supplementary-related-work.tex
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/43_llm_judge_validation_practice_survey_start_27Nov2026/README.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/64_systematic_2025_2026_judge_and_agent_audit_mechanisms_and_lean_proofs_start_28Nov2026/README.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/65_elangovan_table6_recompute_binned_jsd_and_alpha_start_28Nov2026/README.md
+https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/f63bc83a1bc0fea82c942f026656779e1664b63f/experiments/67_audit_item_level_strict_scores_against_human_ratings_counts_start_28Nov2026/README.md

@@ -1,0 +1,21 @@
+SEED=20261130; random checks=500 per randomized group; standardized MSE tolerance=1e-11, W1 tolerance=1e-12
+CHECK C1_mse_zero_implies_equal_dist_and_converse_fails: PASS
+CHECK C2_C3_noisy_mse_floor_gt_zero_and_collapses_dist: PASS
+CHECK C4_C5_standardized_mse_identity_and_corr_zero_fails: PASS
+CHECK C6_exact_mse_decomp_and_centered_shift_counterexample: PASS
+CHECK C7_page2_iid_paradox_cov_zero_and_diff_dist: PASS
+CHECK C8_corr_one_keeps_higher_moments_while_same_mean_differs: PASS
+CHECK C9_cov_max_shift_scale_bang_bang_beats_truth: PASS
+CHECK T6_brier_excess_eq_l2_sq_with_pos_risk_and_k2_boundary: PASS
+WITNESSES: finite counts [1,1]/2 recover the fair binary law; independent fair draws MSE=1/2, conditional mean MSE=1/4; paired noiseless 0,2 MSE=0.
+WITNESSES: iid Uniform{0,2}: E[X]E[Y]=1, covariance=0, MSE=2; independent X in {0,1}, Y in {10,20}: correlation=0 with different laws.
+WITNESSES: [1,1,1,1]/4 and [0,3,0,1]/4 share mean 3/2; fixed target, equal contexts with second law [0,0,2,2]/4: covariance=1/4, correlation=1/2, scalar MSE=3/4. [1,1,0]/2 and [3,0,1]/4 share mean 1/2. Both pairs differ in standardized skewness and kurtosis.
+POPULATION: normalized W1 Brier=0, scalar point mass=0.2650, covariance endpoints=0.3500; truthful Brier risk=0.5425, optimal scalar MSE=0.4700
+SYNTHETIC: K=3, 60 paired training samples/N. Mean normalized W1 [pointwise 95% interval]: normal approximation for Brier and scalar; exact binomial for covariance.
+  N=  10 | brier=0.1554 [0.1409, 0.1699] | mse=0.2905 [0.2806, 0.3004] | cov=0.3800 [0.3613, 0.4115]
+  N=  50 | brier=0.0668 [0.0594, 0.0741] | mse=0.2815 [0.2770, 0.2859] | cov=0.3500 [0.3500, 0.3679]
+  N= 200 | brier=0.0319 [0.0290, 0.0347] | mse=0.2720 [0.2697, 0.2742] | cov=0.3500 [0.3500, 0.3679]
+  N=1000 | brier=0.0137 [0.0124, 0.0151] | mse=0.2677 [0.2668, 0.2685] | cov=0.3500 [0.3500, 0.3679]
+  N=5000 | brier=0.0062 [0.0056, 0.0068] | mse=0.2666 [0.2662, 0.2670] | cov=0.3500 [0.3500, 0.3679]
+FIGURE_SAVED: results/fig1_finite_n_brier_vs_scalar_mse_and_cov.png
+ALL_CHECKS: PASS

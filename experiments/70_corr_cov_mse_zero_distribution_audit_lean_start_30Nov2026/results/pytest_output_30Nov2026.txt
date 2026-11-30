@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.6, pytest-9.0.3, pluggy-1.6.0 -- /Users/brandomiranda/uv_envs/no-gold-ref-judge/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/brandomiranda/judges-dont-need-psychometrics-or-corr
+plugins: anyio-4.11.0, jaxtyping-0.3.9, langsmith-0.8.5
+collecting ... collected 9 items
+
+experiments/70_corr_cov_mse_zero_distribution_audit_lean_start_30Nov2026/tests/test_exp70.py::test_source_images_match_sha256sums PASSED [ 11%]
+experiments/70_corr_cov_mse_zero_distribution_audit_lean_start_30Nov2026/tests/test_exp70.py::test_all_eight_math_check_groups PASSED [ 22%]
+experiments/70_corr_cov_mse_zero_distribution_audit_lean_start_30Nov2026/tests/test_exp70.py::test_claimed_false_statements_explicitly_fail PASSED [ 33%]
+experiments/70_corr_cov_mse_zero_distribution_audit_lean_start_30Nov2026/tests/test_exp70.py::test_population_limits_and_finite_sample_distances PASSED [ 44%]
+experiments/70_corr_cov_mse_zero_distribution_audit_lean_start_30Nov2026/tests/test_exp70.py::test_w1_matches_independent_transport_implementation PASSED [ 55%]
+experiments/70_corr_cov_mse_zero_distribution_audit_lean_start_30Nov2026/tests/test_exp70.py::test_covariance_fit_maximizes_training_covariance_with_ties_and_empty_contexts PASSED [ 66%]
+experiments/70_corr_cov_mse_zero_distribution_audit_lean_start_30Nov2026/tests/test_exp70.py::test_covariance_monte_carlo_interval_with_no_observed_reversals PASSED [ 77%]
+experiments/70_corr_cov_mse_zero_distribution_audit_lean_start_30Nov2026/tests/test_exp70.py::test_script_runs_deterministically_twice PASSED [ 88%]
+experiments/70_corr_cov_mse_zero_distribution_audit_lean_start_30Nov2026/tests/test_exp70.py::test_script_cannot_skip_checks_under_python_optimization PASSED [100%]
+
+============================== 9 passed in 8.33s ===============================

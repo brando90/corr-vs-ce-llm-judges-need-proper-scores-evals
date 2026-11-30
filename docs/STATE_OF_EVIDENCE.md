@@ -4,7 +4,7 @@
 
 **TLDR:** One line per follow-up experiment, with its strongest number, its uncertainty and its cumulative API spend. The API ceiling is \$2,000 total, a ceiling and not a target, shared with Claude Code's overnight runs. Claude/Codex subscription credits are never used. Other workers: append your own section and spend rows; do not rewrite these.
 
-**As of:** 11-29-2026 (Pacific time; earlier sections retain their dates). Maintained by Grok Bot for Brando Miranda.
+**As of:** 11-30-2026 (Pacific time; earlier sections retain their dates). Maintained by Grok Bot for Brando Miranda.
 
 ## Experiments 46–52 (folder `experiments/NN_*_start_27Nov2026/`)
 
@@ -80,3 +80,4 @@ As of 11-28-2026 (Saturday, Pacific time). The protocols for Experiments 57–60
 | 11-28-2026 | Experiment 64 (systematic 2025–2026 LLM + agentic/agent-eval audit, fact-check, Lean 4 proofs `T1`–`T4`, real-data mechanisms across 25 judge-benchmark pairs, paper appendix) | Public arXiv/ACL PDFs, frozen Exp 28/39 bundle, CPU + core Lean 4.36.0 (`$0.00` extra spend; 57/60 coded without an item-level strictly proper score against human ratings, including all 20 agentic/agent-evaluation papers. Descriptive counts: the sample includes exam performance and single-model judges of agents; 0/25 pre-registered $\kappa_{\mathrm{HM}}>\kappa_{\mathrm{HH}} \land \mathrm{Skill}_{\mathrm{raw}}<0$, 7/25 super-human agreement + negative raw skill, 4/25 post-hoc super-human $\kappa$ + negative hard skill) | 0.00 | 0.00 |
 | 11-28-2026 | Experiments 65–67 and Fable 5.2 review fixes (`f225490`) | CPU only, exact arithmetic and read-only audit tallies: Exp 65 Elangovan Table 6 / App. A.7 recomputation (10 tests), Exp 66 sampled-vs-mean rank-correlation counterexample (9 tests; restored "Pearson" in abstract, 219 words), Exp 67 49-paper human-ratings audit tally (8 tests); no API call | 0.00 | 0.00 |
 | 11-29-2026 | Light QA (`463b6e3`) and cross-company Stage 2/3 Mega QA (`qa_agy_mega_29Nov2026.md`) on Exps 64–67, paper, and docs | Subscription CLIs only (`agy` `gemini-pro-orchestrator` + `codex` `gpt-6.2-astra` `ultra` + `agy` `gemini-4-carbon-high`), CPU + core Lean 4.36.0 (`9/9` public theorems), `35` pytest checks (`6, 12, 9, 8` across Exps 64–67); no API call | 0.00 | 0.00 |
+| 11-30-2026 | Experiment 70 (handwritten 3-page photo archive + core Lean `4.36.0` audit + synthetic finite-$N$ Wasserstein check + 3-stage Mega QA) | CPU + core Lean `4.36.0` (`30` public theorems, zero `sorry`, standard axioms only), `8/8` numerical groups twice, `9/9` pytest checks, SHA-256 verified photos & Drive `Agent Sync`; subscription CLIs only (`$0.00`) | 0.00 | 0.00 |

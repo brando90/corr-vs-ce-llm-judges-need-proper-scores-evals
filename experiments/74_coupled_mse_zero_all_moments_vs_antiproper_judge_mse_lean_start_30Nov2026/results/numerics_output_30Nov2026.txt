@@ -1,0 +1,8 @@
+Exact Fraction checks, seed=2026113074
+PASS coupled_mse_zero_moments_1_to_6_and_W2: diagonal=500/500, perturbed=500/500, zero-weight off-diagonal row has no effect
+PASS same_marginal_2nd_moments_diff_3rd: E[P]=E[Q]=0 Var=2 E[P^3]=0 E[Q^3]=2
+PASS positive_mse_same_joint_2nd_moments_diff_3rd: fixed Y uniform on {-1,1}, delta=1,1/2,1/10 and 100 seeded rational draws, Var(X)=1+2*delta^2, Cov=1, r^2=1/(1+2*delta^2)
+PASS judge_indep_mse_decomposition_and_floor: valid=498/500 (zero mass=2, noiseless=0), integer-mean witness point=1/2 < truth=1, point W2^2=1/2, noiseless truthful risk=0
+PASS false_claims_rejected: universal truth optimality, attainable zero under noise, positive MSE identifies third moment, universal strict improvement on fixed labels (binary tie=1/2, real mean risk=1/4)
+PASS indicator_mse_Brier_and_normalized_RPS: valid pairs=296/300 (zero mass=4), also truth on each; witness Brier truth=1/2, point=2; normalized RPS truth=1/4, point=1/2
+ALL 6 CHECK GROUPS PASSED

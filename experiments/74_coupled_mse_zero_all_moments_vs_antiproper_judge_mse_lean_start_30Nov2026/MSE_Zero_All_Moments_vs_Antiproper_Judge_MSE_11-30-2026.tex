@@ -1,0 +1,276 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+% Keep enlarged math delimiters readable when copying equations from the PDF.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\MSE}{\mathrm{MSE}}
+\newcommand{\Yh}{\widehat Y}
+\newcommand{\thmname}[1]{{\small\nolinkurl{#1}}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\raggedbottom
+
+\begin{document}
+
+{\LARGE\bfseries What Zero Coupled Mean Squared Error Identifies\\[0.15em]
+and What Independent Judge Samples Minimize\par}
+\medskip
+Brando Miranda \hfill Experiment 74 \(\cdot\) As of 11-30-2026\\
+{\small\texttt{judges-dont-need-psychometrics-or-corr}}\\
+{\footnotesize\nolinkurl{experiments/74_coupled_mse_zero_all_moments_vs_antiproper_judge_mse_lean_start_30Nov2026}}
+
+\section{What can squared error identify?}
+
+\textbf{A given coupling.}
+Let $(X,Y)$ be a pair of numeric observations from a finite joint law.
+Mean squared error (MSE) equals zero exactly when each positive-weight row has $X=Y$.
+Then the marginal distributions agree, as do all their raw moments.
+At positive MSE, even the MSE, both means, both variances, the covariance and the entire marginal law of $Y$, taken together, can fail to determine the third raw moment of $X$ (Section~\ref{sec:coupled}).
+
+\textbf{Independent samples given an item.}
+Given item $I=i$, draw a human rating $Y$ from $p_i^*$ and an independent judge rating $\Yh$ from forecast $q_i$.
+Write $m_i$ and $\mu_i$ for their respective conditional means and $V_i$ and $S_i$ for their conditional variances.
+For the forecast $q=(q_i)_i$, the population judge risk is
+\begin{equation}
+\boxed{R(q)=\E[(\Yh-Y)^2]=\E_I[(\mu_I-m_I)^2+S_I+V_I].}
+\label{eq:summary}
+\end{equation}
+If $\E_I V_I>0$, every judge has positive risk.
+Sampling from the true distribution costs $2\E_I V_I$.
+When the judge may output each item's mean exactly, always returning that mean costs $\E_I V_I$.
+With a fixed rating alphabet the mean may be unavailable, and even a noisy truthful sampler can tie for minimum risk (Section~\ref{sec:sample}).
+
+\textbf{Probability forecasts.}
+The multiclass Brier score compares a probability vector with category indicators.
+The ranked probability score (RPS) compares cumulative probabilities with threshold indicators.
+Both losses are strictly proper because the true conditional distribution uniquely minimizes expected risk, including when human disagreement keeps the minimum positive (Section~\ref{sec:scores}).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{@{}l L@{}}
+\toprule
+Symbol & Meaning in this note\\
+\midrule
+$I=i$ & Weight $u_i>0$, probability $u_i/\sum_j u_j$. Zero-weight items can be omitted.\\
+$(X,Y)$ & Numeric pair with a specified joint law. Its coupling may be dependent.\\
+$Y\sim p_i^*$, $\Yh\sim q_i$ & Human and judge draws given $i$. The independent pair $(\Yh,Y)$ has product law $q_i\otimes p_i^*$.\\
+$f(i)$, $\delta_a$ & Deterministic scalar prediction and point mass at the value $a$.\\
+$p^*_{ik},q_{ik}$ & Probabilities of label $k$ in human and forecast vectors on the same $K\ge2$ ordered labels $0,\ldots,K-1$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The examples use finite population laws.
+Section~\ref{sec:checks} gives the numerical domains and theorem names for the formal checks.
+This experiment makes no estimate of performance on human data.
+
+\clearpage
+\section{Coupled observations}\label{sec:coupled}
+
+\subsection*{Zero MSE forces agreement on the support}
+Suppose a nonempty finite joint table has rows $(w_\omega,x_\omega,y_\omega)$ of positive weight, with total $W=\sum_\omega w_\omega$.
+Remove zero-weight rows before referring to the support.
+Then
+\begin{align}
+\E[(X-Y)^2]=0
+&\iff \sum_\omega w_\omega(x_\omega-y_\omega)^2=0 && (W>0) \nonumber\\
+&\iff \forall\omega,\quad w_\omega(x_\omega-y_\omega)^2=0
+     && \text{(nonnegative summands)}\nonumber\\
+&\iff \forall\omega,\quad x_\omega=y_\omega
+     && \text{(positive weights).} \label{eq:zero}
+\end{align}
+Substitution gives the same weighted sum for $\phi(x_\omega)$ and $\phi(y_\omega)$ for every real-valued function $\phi$ on the finite support.
+Take $\phi(z)=\ind\{z=a\}$ for each atom to get $p_X=p_Y$, or $\phi(z)=z^k$ for any natural $k$ to get $\E[X^k]=\E[Y^k]$.
+
+For fixed marginal laws the squared 2-Wasserstein distance $W_2^2(p_X,p_Y)$ is the infimum of $\E_\pi[(X-Y)^2]$ over their joint couplings $\pi$.
+The specified coupling is feasible, so its MSE is an upper bound.
+Equal marginals allow a diagonal coupling, while another coupling of those same marginals can have positive MSE.
+
+\subsection*{Positive MSE can leave the third moment unidentified}
+The identity $\E[(X-Y)^2]=(\E X-\E Y)^2+\Var(X)+\Var(Y)-2\Cov(X,Y)$ involves only first and second moments.
+To see what these quantities can miss, let $Y$ be uniform on $\{-1,1\}$ and take noise $\varepsilon_j$ independent of $Y$ with the following probabilities.
+\begin{center}
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& \multicolumn{4}{c}{Probability at the noise value} & \multicolumn{3}{c}{Noise moments}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-8}
+& $-2$ & $-1$ & $0$ & $2$ & $\E[\varepsilon_j]$ & $\E[\varepsilon_j^2]$ & $\E[\varepsilon_j^3]$\\
+\midrule
+$\varepsilon_1$ & $1/4$ & $0$ & $1/2$ & $1/4$ & $0$ & $2$ & $0$\\
+$\varepsilon_2$ & $0$ & $2/3$ & $0$ & $1/3$ & $0$ & $2$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Set $X_j=Y+\delta\varepsilon_j$ for any positive rational scale $\delta$.
+Independence lets us factor the mixed moments. Since both variables are centered, $\E[Y\varepsilon_j]=0$, $\E[Y^2\varepsilon_j]=\E[Y^2]\E[\varepsilon_j]=0$ and $\E[Y\varepsilon_j^2]=\E[Y]\E[\varepsilon_j^2]=0$.
+\begin{align}
+\E[X_j]&=0, & \Var(X_j)&=1+2\delta^2, & \Cov(X_j,Y)&=1, \nonumber\\
+\E[(X_j-Y)^2]&=2\delta^2, & \operatorname{Corr}(X_j,Y)&=(1+2\delta^2)^{-1/2}, &
+\E[X_j^3]&=\delta^3\E[\varepsilon_j^3]. \label{eq:scaled}
+\end{align}
+The third raw moments are $0$ and $2\delta^3$, so the $X$ marginals differ.
+Taking $\delta=1/n$ for positive integers $n$ makes their common MSE arbitrarily small.
+This is an existence statement across finite laws with variable supports.
+
+\clearpage
+\section{Independent judge samples and scalar predictions}\label{sec:sample}
+
+For item $i$, let $\Yh$ and $Y$ be independent given $I=i$, with means $\mu_i,m_i$ and variances $S_i,V_i$ as in~\eqref{eq:summary}.
+Write $\E_i$ for conditional expectation given that item.
+Center each draw to obtain
+\begin{align}
+R_i(q_i)
+ &=\E_i\big[\big((\Yh-\mu_i)+(\mu_i-m_i)+(m_i-Y)\big)^2\big]\nonumber\\
+ &= S_i+(\mu_i-m_i)^2+V_i. \label{eq:indep}
+\end{align}
+Two cross terms vanish by centering, and the remaining cross term vanishes by conditional independence.
+Averaging over the items gives~\eqref{eq:summary}.
+Under truthful sampling $q_i=p_i^*$, the means agree and $S_i=V_i$, giving $R_i(p_i^*)=2V_i$.
+
+\subsection*{When the conditional mean is an available action}
+For an unrestricted deterministic scalar $f(i)$, substitution of $\mu_i=f(i)$ and $S_i=0$ gives
+\begin{equation}
+R_i(\delta_{f(i)})=(f(i)-m_i)^2+V_i.
+\end{equation}
+By~\eqref{eq:indep}, attaining the lower bound $V_i$ requires both $\mu_i=m_i$ and $S_i=0$, so $\delta_{m_i}$ is the unique minimizing law whenever $m_i$ is allowed.
+If all item means are available and $\E_I V_I>0$, the truthful sampler therefore has twice the minimum risk.
+Also $W_2^2(\delta_{m_i},p_i^*)=V_i$, since the first coordinate of every such coupling is constant.
+
+Knowing the optimal scalar alone generally leaves the distribution unidentified.
+On labels $\{0,1,2\}$, $(1/2,0,1/2)$ and $(0,1,0)$ have the same mean $1$ and different second moments ($2$ and $1$).
+On the binary labels $\{0,1\}$, the mean itself is the probability of label $1$.
+
+\subsection*{When judge samples must be rating labels}
+Let $A$ be a nonempty finite set of numeric labels and $q_i$ a distribution on $A$.
+Conditioning on the judge's sampled value $a$ gives
+\begin{equation}
+R_i(q_i)=V_i+\sum_{a\in A}q_i(a)(a-m_i)^2,\qquad
+\min_{q_i}R_i(q_i)=V_i+\min_{a\in A}(a-m_i)^2. \label{eq:grid}
+\end{equation}
+A weighted average of squared distances reaches their minimum exactly when every positive-mass action is nearest to $m_i$.
+If $Y$ is uniform on $\{0,1\}$, then $m_i=1/2$ and $V_i=1/4$.
+Both labels have squared distance $1/4$ to $m_i$, so \emph{every} binary judge law scores $1/2$, including the truthful law.
+
+The sampled score is \textbf{improper} on categorical forecasts if some human law admits a strictly better forecast than truth.
+In the two-item Lean witness both items have equal weight.
+Their human laws are $(1/2,0,1/2)$ and $(0,1,0)$, each with mean $1$.
+Returning label $1$ on both items costs $1/2$ on average, compared with $1$ for truthful sampling.
+This strict improvement for an admissible forecast is the sense of ``anti-proper'' in the witness.
+
+\clearpage
+\section{Probability forecasts scored against one rating}\label{sec:scores}
+
+Fix an item $i$ and write $p=p_i^*$ and $q=q_i$.
+For a binary indicator $Z$ with $\Pr(Z=1)=b$ and a forecast $a$, expanding the square gives
+\begin{equation}
+\E[(a-Z)^2]=a^2-2ab+b=(a-b)^2+b(1-b).
+\label{eq:bern}
+\end{equation}
+
+\textbf{Multiclass Brier score.}
+Let $\mathbf e_Y$ be the one-hot vector for the observed rating.
+Use $Z=\ind\{Y=k\}$, $b=p_k$ and $a=q_k$ in~\eqref{eq:bern} and sum over the $K$ labels.
+Since $\sum_k p_k=1$,
+\begin{equation}
+\boxed{\E\|q-\mathbf e_Y\|_2^2=\sum_{k=0}^{K-1}(q_k-p_k)^2+
+                   \underbrace{1-\sum_{k=0}^{K-1}p_k^2}_{\text{truthful Brier risk}}.}
+\label{eq:brier}
+\end{equation}
+For $p=(1/2,0,1/2)$, the truthful Brier risk is $1/2$. Predicting $q=(0,1,0)$ raises it to $2$.
+
+\textbf{Normalized ranked probability score.}
+For threshold $t$, write $F_q(t)=\sum_{k=0}^t q_k$.
+Use $Z=\ind\{Y\le t\}$, $b=F_p(t)$ and $a=F_q(t)$ in~\eqref{eq:bern}.
+Averaging over thresholds $t=0,\ldots,K-2$ gives
+\begin{equation}
+\boxed{\E[\mathrm{RPS}(q,Y)] =
+  \frac{1}{K-1}\sum_{t=0}^{K-2}
+ \big[(F_q(t)-F_p(t))^2+F_p(t)(1-F_p(t))\big].}
+\label{eq:rps}
+\end{equation}
+For the same three-label example, truthful RPS is $1/4$ and the point forecast scores $1/2$.
+At a noisy item at least one threshold has $0<F_p(t)<1$, hence positive truthful RPS.
+Brier excess vanishes exactly when every category probability agrees.
+RPS excess vanishes exactly when each threshold probability agrees, which determines the categories by successive differences and total mass one.
+Thus both scores identify every conditional moment by identifying $p$ itself.
+Averaging either excess over positive-weight items preserves this equality condition item by item.
+
+\subsection*{What the population minimum identifies}
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}L@{}}
+\toprule
+Objective & Lowest risk & Equality condition or optimizing forecast\\
+\midrule
+Choose a coupling of fixed marginals & $W_2^2(p_X,p_Y)$ & The minimum is zero exactly when the marginals agree. A zero-cost coupling has $X=Y$ on its support.\\
+Independent sample on $A$ & $V_i$ plus the squared distance from $m_i$ to the nearest label on $A$ & Support on nearest labels. If real actions are allowed, $\delta_{m_i}$ attains $V_i$.\\
+Real scalar $f(i)$ & $V_i$ & $f(i)=m_i$.\\
+Multiclass Brier & $1-\sum_k p_k^2$ & $q=p$ on all labels.\\
+Normalized RPS & $\frac1{K-1}\sum_t F_p(t)(1-F_p(t))$ & $F_q(t)=F_p(t)$ at every threshold, hence $q=p$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\clearpage
+\section{Which statements were machine-checked?}\label{sec:checks}
+\raggedright
+The 17 public theorems in \thmname{lean/MseMomentsAndJudgeAudit.lean} use core Lean 4.36.0.
+The compiler run emitted no warnings, and the reported axiom dependencies are confined to \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\textbf{Zero coupled MSE (Lean-checked).}
+\thmname{mse_zero_iff_eq_on_support},
+\thmname{mse_zero_implies_all_expectations_equal} and
+\thmname{mse_zero_implies_all_moments_equal} establish~\eqref{eq:zero} and equality of transform sums for $\phi:\mathbb Z\to\mathbb Z$ and natural powers on integer triples of positive weight.
+Normalization requires a nonempty table ($W>0$).
+Equality of real-valued transforms on finite support follows by substitution.
+
+\textbf{Positive coupled MSE (Lean-checked for positive rational scales).}
+\thmname{same_marginal_first_two_moments_diff_third_witness} and
+\thmname{positive_mse_same_joint_second_moments_diff_third_witness} check the integer noise tables and the joint witness at $\delta=1$.
+\thmname{scaled_positive_mse_diff_third} verifies the means, second moments, cross moment, MSE and distinct third moments for every rational $\delta>0$.
+The Pearson correlation follows from these moments.
+The witness therefore applies at arbitrarily small positive MSE.
+
+\textbf{Independent samples (Lean-checked).}
+\thmname{item_indep_mse_decomp_general},
+\thmname{item_indep_mse_ge_cond_var_general} and
+\thmname{item_indep_mse_truthful_eq_twice_var_general} give the per-item identities and bound.
+For nonnegative integer counts at integer-valued labels with totals $D_q,D_p>0$, the decomposition clears $D_q^2D_p^2$.
+\thmname{sampled_judge_mse_strictly_antiproper_general} gives the positive lower bound and twice-bound truthful risk when all count totals equal $D>0$, integer item weights are positive, and aggregate conditional variance is positive.
+The aggregate denominator is $D^2\sum_i u_i$.
+
+\textbf{Actions and witnesses (Lean-checked).}
+\thmname{item_indep_mse_point_mass_general} gives squared bias plus variance for rational action $a/b$ against integer-valued human ratings, clearing $D_p^2 b^2$ for $b>0$.
+Choosing the rational mean attains the bound when that action is allowed.
+\thmname{sampled_judge_mse_antiproper_concrete_witness} and \thmname{binary_label_tie_witness} check the strict two-item improvement and the fair binary tie respectively.
+\thmname{grid_nearest_risk_and_equality} gives~\eqref{eq:grid} on an integer alphabet by taking $z$ to be an allowed label nearest to the mean. A forecast ties $z$ exactly when every positive-count label is equally near. The Wasserstein statements follow from the definition by couplings.
+
+\textbf{Brier risk (Lean-checked).}
+\thmname{brier_raw_risk_decomp_general} clears $D^3$ in~\eqref{eq:brier} for equal-length category counts with common mass $D>0$.
+\thmname{brier_zero_excess_implies_all_cond_moments_equal} identifies these lists and their integer-valued category transforms at zero squared count discrepancy.
+\thmname{brier_positive_floor_yet_unique_witness} checks the three-label example.
+
+\textbf{RPS (Lean-checked in Experiment 40).}
+\href{https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/40_g_d_theory_dollar_pareto_crps_start_27Nov2026/theory/GTheory.lean}{\texttt{theory/GTheory.lean}} gives \thmname{exp_rpsTerm}, \thmname{rps_risk_decomposition} and \thmname{rps_strictly_proper} on finite rational vectors of total mass one.
+Dividing its threshold sum by $K-1>0$ gives~\eqref{eq:rps}.
+
+\textbf{Deterministic checks.}
+\thmname{scripts/check_mse_moments_and_antiproperness.py} uses exact fractions and seed \texttt{2026113074}.
+It checks 500 diagonal tables and 500 perturbations, the three scales $1,1/2,1/10$ and 100 seeded positive rational draws, 498 eligible noisy multi-item laws out of 500 draws, and 296 valid forecast/human pairs out of 300 draws.
+See \thmname{results/} for compiler, numerical and \texttt{pytest} receipts.
+
+\textbf{Related work in this repository.} Experiments 68 and 70 examine covariance and zero-MSE arguments. Experiment 73 compares $R^2$, MSE and squared correlation. Experiment 69 reports the separate real-data judge comparisons.
+
+\end{document}

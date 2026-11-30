@@ -1,0 +1,31 @@
+PASS C1 decomposition E(f-Y)^2 = E(f-m)^2 + E Var(Y|x) [exact, 500 random laws]
+PASS C1 unique argmin: risk(f) > risk(m) whenever f != m on a positive-mass x
+PASS C1 minimum risk E Var(Y|x) > 0 whenever some Var(Y|x) > 0
+PASS C1 Brier: S(q,p)-S(p,p) = sum_k (q_k-p_k)^2 [exact]
+PASS C1 Brier strictly proper: gap > 0 iff q != p [500 random pmfs]
+PASS C1 RPS: S(q,p)-S(p,p) = sum_k (Q_k-P_k)^2 over CDFs [exact]
+PASS C1 RPS strictly proper: gap > 0 iff q != p [500 random pmfs]
+PASS C2 iid Bernoulli(1/2): equal marginals, Cov = 0, E(X-Y)^2 = 1/2 = 2Var > 0
+PASS C2 claimed-false 'p_X=p_Y => Cov=Var' FAILS on iid example (Cov=0, Var=1/4)
+PASS C2 equal marginals: E(X-Y)^2 = 2Var - 2Cov and Cov <= Var [500 symmetric couplings]
+PASS C2 equal marginals: Cov = Var iff E(X-Y)^2 = 0 (X=Y a.s.)
+PASS C3 (1/n) sum (z_x - z_y)^2 = 2(1 - r) with 1/n standardization [500 random samples, tol 1e-9]
+PASS C3 Y = aX+b, a>0 => standardized MSE = 0 (r = 1)
+PASS C3 claimed-false 'corr=0 => MSE_z=0' FAILS: r=0 gives MSE_z = 2
+PASS C3 caveat: (n-1)-sd z-scores averaged by 1/n give 2(n-1)/n (1-r), not 2(1-r)
+PASS C4 Corr(f,Y) <= Corr(E[Y|x],Y) for 50 random f per law [300 laws, tol 1e-9]
+PASS C4 equality Corr(f,Y) = Corr(m,Y) only when f is a positive affine copy of m
+PASS C4 Corr(a m + b, Y) = Corr(m, Y) for a > 0
+PASS C4 Cov(s m, Y) = s Cov(m, Y) with Cov(m,Y) = Var(m) > 0, so unbounded in s
+PASS C4 a < 0 flips Corr sign (positivity of a is needed)
+PASS C4 Corr(f,Y) depends on p(y|x) only via m(x) and Var(Y): ratio law B / law A constant over f
+PASS C4 extra: Cov(f,Y) over f in [0,5] (grid) is maximized by the step f=(0,0,5,5), not by m
+PASS C4 extra: step's Cov = 5/2 > Cov(m,Y) = Var(m) = 5/4
+PASS C5a independent X~q, Y~p: E(X-Y)^2 = (E X - E Y)^2 + Var X + Var Y [exact, 500]
+PASS C5a perfect judge q=p: E(X-Y)^2 = 2 Var(Y)
+PASS C5a any judge: E(X-Y)^2 >= Var(Y)
+PASS C5a claimed-false 'E(X-Y)^2 >= 2 Var(Y) for every judge' FAILS (a judge below 2Var found)
+PASS C5a point mass at E Y attains Var(Y) < 2 Var(Y): raw sample MSE prefers a degenerate judge
+PASS C5b forecast-MSE argmin is E[Y|x] = 1 for two different laws with mean 1
+PASS C5c Brier = sum_k squared error of q_k on 1[Y=k]; indicator means p_k; K-1 of them determine p
+SUMMARY seed=20261130 checks=30 failures=0

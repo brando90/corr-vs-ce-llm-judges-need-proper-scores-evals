@@ -9,7 +9,7 @@ Two folders carry the number 11, one active and one archived. Experiment 32 was 
 
 {\small
 \begin{longtable}{@{}p{0.045\textwidth}p{0.05\textwidth}p{0.25\textwidth}p{0.55\textwidth}@{}}
-\caption{\textbf{Experiment index.} Metrics are held-out unless marked synthetic or exact; differences name the procedures and the favored sign.}\label{tab:index}\\
+\caption{\textbf{Experiment index: CE-trained judges lead in most studies, and the headline column marks the exceptions.} Metrics are held-out unless marked synthetic or exact; differences name the procedures and the favored sign.}\label{tab:index}\\
 \toprule
 Exp. & Start & Question & Headline result \\
 \midrule
@@ -44,8 +44,8 @@ Exp. & Start & Question & Headline result \\
 25 & 11-21 & HelpSteer2 scale and second model family & Calibrated Pearson-trained minus calibrated CE-trained test RPS: Qwen at 8{,}192 ratings $+0.0001$, no sustained win; Llama at 2{,}048 ratings $-0.0011$. Calibrated CE-trained Qwen test RPS $0.15080$ against the human leave-one-vote-out reference $0.14567$. \\
 26 & 11-23 & Five frontier judges on homework & CE-fit lower RPS in 35 of 35 cells; descending test passes for two judges (down to 8 ratings). \\
 27 & 11-23 & Identification preprint (deposited, frozen) & Propositions on affine invariance, dimension, strict propriety, moment control and recovery bounds; exact three-item example; Stanford Digital Repository DOI 10.25740/bh388th6008. \\
-28 & 11-23 & Five public multi-rater sets with five frontier judges & CE-fit beats Pearson-fit and uniform on held-out RPS after 4--8 ratings (1/item) or 10--20 (5/item) in 25 of 25 judge-by-set cells; Pearson-fit is better in 19 of 325 cells (18 at 10 ratings with 5/item, one at 4 ratings with 1/item). \\
-29 & 11-23 & Four-objective LoRA, $K=2$ control, calibration head & Pearson-trained minus CE-trained raw RPS $+0.0132$ to $+0.0761$ in 7 of 7 setups; squared error matches CE at $K=2$ and trails it at $K\ge3$; 1{,}401 of 1{,}401 runs. \\
+28 & 11-23 & Five public multi-rater sets with five frontier judges & CE-fit beats Pearson-fit and uniform on held-out RPS after 4--8 ratings (1/item) or 10--20 (5/item) in 25 of 25 judge-by-set cells; Pearson-fit has the lower point-estimate RPS in 25 of 325 cells and is significantly better (simultaneous one-sided 97.5\% bound) in 19 (18 at 10 ratings with 5/item, one at 4 ratings with 1/item). \\
+29 & 11-23 & Four-objective LoRA, $K=2$ control, calibration head & Pearson-trained minus CE-trained raw RPS $+0.0132$ to $+0.0761$ in 7 of 7 setups; at $K=2$ the squared-error minus CE difference is $+0.0003$ (crossed interval $[-0.0021,+0.0028]$, unresolved, no equivalence margin); at $K\ge3$ squared error trails CE in five of six comparisons; 1{,}401 of 1{,}401 runs. \\
 30 & 11-25 & Readable CE-versus-Pearson summary & No new experiment: tables and single-panel figures rebuilt from the saved results of experiments 26, 28 and 29. \\
 31 & 11-25 & Scaling laws for judges & A saturating power law $\mathrm{floor}+aN^{-b}$ fits the CE curve in 9 of 11 panels (across the frozen-judge cells of experiment 28 with an identified floor, median $b$ $0.66$ on RPS in 8 of 25 cells and $0.82$ on CE in 20 of 25) and the Pearson curve in 1 of 11 ($b=0.09$, extrapolated floor); the other Pearson curves fit poorly or are flat. \\
 32 & 11-25 & Results report in figures & No new experiment: six figures read from the committed results of experiments 24 to 29 (the exact counterexample, public-set learning curves, three metrics at 256 ratings, homework per judge, HelpSteer2 LoRA, four-objective LoRA); first numbered 30. \\

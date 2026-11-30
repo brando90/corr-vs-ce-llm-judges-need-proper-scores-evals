@@ -41,7 +41,7 @@ A single rating per item already gives an unbiased estimate of the judge's expec
 \paragraph{Five yes/no questions.}
 At each threshold $j$ the judge answers ``is the rating at most $j$?'' with probability $Q_j$, and the human rating supplies the answer.
 Each summand in \Cref{eq:rps-cdf} is the Brier score of one such binary forecast, so RPS is the average Brier score over the five threshold questions.
-Equation~\ref{eq:rps-sf} says the same for the chance that the rating exceeds each threshold.
+Equation~\eqref{eq:rps-sf} says the same for the chance that the rating exceeds each threshold.
 
 \paragraph{Distance between staircases.}
 The judge's CDF is a staircase that rises from 0 to 1, and the observed rating is a single step at $r$.
@@ -181,7 +181,7 @@ The $\ell_2$ distance between CDFs is the Cramér distance of \citet{bellemare20
 On this scale the excess also equals one tenth of the energy distance $2\E|X-Y|-\E|X-X'|-\E|Y-Y'|$ for independent draws $X\sim q$ and $Y\sim p$~\citep{szekely2013energy}.
 To see this, average \Cref{eq:rps-abs} over the human rating $r\sim p$ and subtract the same average for $q=p$: five times the excess equals $\E|X-Y|-\tfrac12\E|X-X'|-\tfrac12\E|Y-Y'|$, half the energy distance.
 The script also checks the identity to $2.2\times10^{-15}$.
-The square root of the excess is a true metric between rating distributions, a principled ``root RPS''.
+The square root of the excess is a metric between rating distributions, the ``root RPS''.
 In practice $p$ is unknown.
 With one rating per item and no further assumptions we cannot separate the excess from the disagreement floor, but the floor is the same for every judge.
 Differences in mean RPS between two judges are therefore unbiased estimates of the differences in their squared CDF gaps to the human distributions, scaled by $\frac15$.
@@ -197,7 +197,7 @@ We use RPS as the primary and common selection metric of the prospective evaluat
 \item \textbf{It targets the whole distribution.} RPS is strictly proper (\appref{app:rps-proper}), so only the true conditional rating distribution minimizes it. Correlation ignores calibration and spread, and mean squared error identifies only the conditional mean (\Cref{app:rps-mean}).
 \item \textbf{It works with sparse ratings.} Each observed rating is scored directly through the CDF, so items with one to three ratings contribute without a histogram estimate, and empty rating categories do not distort the score (\appref{app:rps-sparse}).
 \item \textbf{It is bounded.} RPS lies in $[0,1]$, so a single rating that received near-zero probability cannot dominate it. CE can be dominated this way. In archived experiment 11 (75 theorem artifacts from 25 tasks; repeated five-fold task-grouped cross-validation with 20 repeats; out-of-fold scores), the CE-trained mixture of judges has higher out-of-fold CE than a constant forecast of the training ratings: 5.427 against 1.848 nats (lower is better). The $10^{-6}$ probability floor dominates CE when a judge's histogram of three calls gives zero probability to a rating that the two or three human raters then choose. Yet the mixture's out-of-fold RPS is lower, 0.1367 against 0.1829. The paired difference of out-of-fold RPS, the CE-trained mixture minus the constant forecast, is $-0.0462$ (95\% task-bootstrap interval $[-0.0937,-0.0005]$, 10{,}000 draws); negative favors the mixture.
-\item \textbf{It is interpretable.} Five times RPS in its absolute-error form (\Cref{eq:rps-abs}) is in rating points, and \Cref{eq:rps-decomposition} separates the judge's error from the noise floor set by rater disagreement.
+\item \textbf{It is interpretable.} Five times RPS in its absolute-error form (\Cref{eq:rps-abs}) is in rating points, and \Cref{eq:rps-decomposition} separates the judge's error from the disagreement floor.
 \end{enumerate}
 
 \subsection{Limitations}

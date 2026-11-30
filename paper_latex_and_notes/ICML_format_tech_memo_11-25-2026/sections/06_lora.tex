@@ -4,11 +4,11 @@
 % Provenance: experiments 24, 25 (HelpSteer2) and 29 (ChaosNLI, DICES, HelpSteer2; 1,401 of 1,401 runs verified).
 Calibrating a frozen judge changes only its output map.
 To test whether the objective also changes what the judge learns, experiments 24, 25 and 29 fine-tune the weights.
-We adapt Qwen3-4B-Instruct-2507 and Llama-3.1-8B-Instruct with LoRA~\citep{hu2022lora} (rank 8, $\alpha=16$, top four transformer blocks, plus a rating read-out) on human ratings of HelpSteer2 helpfulness~\citep{wang2024helpsteer2} (five ordinal levels, 1{,}038 held-out responses from 519 held-out prompts), ChaosNLI, DICES and the two-class alphaNLI.
-We train four objectives: CE, RPS, mean squared error on the expected rating, and Pearson correlation.
+We adapt Qwen3-4B-Instruct-2507 and Llama-3.1-8B-Instruct with LoRA~\citep{hu2022lora} (rank 8, $\alpha=16$, top four transformer blocks, plus a rating read-out) on human ratings of HelpSteer2 helpfulness~\citep{wang2024helpsteer2} (five ordinal levels, 1{,}038 held-out responses from 519 held-out prompts), the three-class ChaosNLI parts (SNLI and MNLI-matched pooled), DICES and the two-class alphaNLI.
+We train four objectives: CE, RPS, MSE on the expected rating, and Pearson correlation.
 Model, prompt, optimizer (AdamW), three learning rates, mini-batch schedule and validation-RPS selection among four checkpoints are identical across them.
 A raw forecast is the network's output.
-A calibrated forecast adds a one-dimensional score calibration (1D) or a $(K+2)$-parameter logit calibration fitted on separate ratings, identically for every objective.
+A calibrated forecast adds a one-dimensional score calibration or a $(K+2)$-parameter logit calibration fitted on separate ratings, identically for every objective.
 Intervals are simultaneous maximum-$t$ 95\% cluster-bootstrap bands over held-out clusters with 4{,}000 draws, both conditional on the matched training draws and crossed with them (draw by held-out unit).
 
 \begin{figure*}[t]
@@ -30,12 +30,12 @@ No interval is drawn (crossed bands: \Cref{tab:exp29}).}
 At the largest budget in every one of the seven setups, the Pearson-trained judge has the higher held-out RPS.
 The test RPS of the Pearson-trained judge minus the test RPS of the CE-trained judge is positive in every setup, with a crossed simultaneous 95\% band above zero: $+0.0132$ to $+0.0761$ (\Cref{fig:exp29}; per-setup values in \appref{app:extra}).
 The RPS-trained judge is within $0.003$ of the CE-trained judge in absolute test RPS in every setup, as expected for two strictly proper scores; against the Pearson-trained judge, sustained crossed wins begin at 16 to 80 ratings for CE and at 64 to 1{,}024 for RPS, depending on the setup.
-Mean squared error is the instructive case.
-At $K=2$ (alphaNLI) the mean fixes the distribution, and the squared-error judge is close to CE: the test RPS of the squared-error judge minus that of the CE judge is $+0.0003$ (interval $[-0.0021,+0.0028]$ includes zero; no equivalence margin set).
-At $K\ge3$ the CE-trained judge beats the squared-error judge on five of six panels at the crossed 95\% level, by $0.003$ to $0.061$ RPS.
+MSE is the instructive case.
+At $K=2$ (alphaNLI) the mean fixes the distribution, and the MSE-trained judge is close to CE: the test RPS of the MSE-trained judge minus that of the CE-trained judge is $+0.0003$ (interval $[-0.0021,+0.0028]$ includes zero; no equivalence margin set).
+At $K\ge3$ the CE-trained judge beats the MSE-trained judge on five of six panels at the crossed 95\% level, by $0.003$ to $0.061$ RPS.
 The exception is Llama-3.1-8B on ChaosNLI ($+0.0025$ with crossed interval $[-0.0007,+0.0057]$).
-The squared-error judge beats the Pearson-trained judge on three of six.
-Shape information that squared error leaves unidentified is worth the most where disagreement is largest: on DICES, the squared-error judge scores $0.264$ and $0.267$ against $0.209$ and $0.206$ for CE.
+At the crossed 95\% level, the MSE-trained judge beats the Pearson-trained judge on three of six panels (in point estimate on five of six; the exception is Llama-3.1-8B on DICES).
+Shape information that squared error leaves unidentified is worth the most where disagreement is largest: on DICES, the MSE-trained judge scores $0.264$ and $0.267$ against $0.209$ and $0.206$ for CE.
 
 \paragraph{After calibration the gap nearly closes.}
 With one shared post-hoc one-dimensional calibration the difference between the two objectives shrinks to $0.0002$ to $0.0043$ test RPS across the seven setups of experiment 29 ($0.0004$ to $0.0033$ with the logit calibration), and the CE-trained judge stays ahead in point estimate in all seven.

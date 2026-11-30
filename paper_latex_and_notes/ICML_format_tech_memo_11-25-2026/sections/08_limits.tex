@@ -8,7 +8,7 @@ In experiment 28 it has the lower mean ranked probability score (RPS) in 25 of 3
 (2) When the mean says little and the spread carries the signal, the order reverses in the synthetic studies (scenario A), up to 96 ratings.
 (3) Selecting a single judge by Pearson matched or beat selecting it by CE among the 44 historical scalar-vote theorem judges, though not in the other three pools (Section~\ref{sec:frozen}; experiment 20).
 (4) A Pearson score followed by a proper-loss calibration into grade probabilities equals or beats the CE fit on DICES, KonIQ, SummEval, dialogue and MovieLens, and after one shared one-dimensional calibration the LoRA gap shrinks to $0.0002$ to $0.0043$ RPS.
-(5) Three of the five frontier judges on the homework answers do not clear the preregistered descending test at 256 ratings, and Claude Sonnet 5 never passes it.
+(5) Three of the five frontier judges of experiment 26 on the homework answers do not clear the preregistered descending test at 256 ratings, and Claude Sonnet 5, an additional judge from experiment 21, never passes it.
 (6) A strong frozen judge's own forecast is hard to beat with a fitted head: in experiment 28 it has significantly lower RPS than the CE-fit head in 156 of 325 cells and in 17 of 25 at eight ratings with one per item (Section~\ref{sec:frozen}).
 Where a distribution is needed, correlation alone was the weaker training signal in most of our comparisons; the gain comes from fitting the distribution with a proper loss, by whichever route.
 
@@ -26,10 +26,10 @@ The identification propositions concern population optimum sets, not the learnin
 \paragraph{Recommendations.}
 \begin{enumerate}
 \item \textbf{Fit judges on individual ratings with a proper loss} (CE, or RPS for ordinal scales) and report held-out RPS, CE and TVD, with correlations as secondary ranking diagnostics.
-\item \textbf{Keep the baselines in every table:} the uniform forecast, the training histogram and the unfitted judge.
+\item \textbf{Keep the baselines in every table:} the uniform forecast, the training histogram and the raw forecast of the judge.
 \item \textbf{Calibrate the distribution even when you select by ranking.} A ranking-selected score with a calibrated head is a strong, cheap comparator.
 \item \textbf{Report learning curves with simultaneous intervals} and name the data, the metric and the direction of every difference; do not report one correlation.
-\item \textbf{Eight ratings with one rating per item (twenty with five per item) suffice for a CE-fit head to beat a Pearson fit and the uniform forecast on a strong frozen judge} (the largest break-even budgets in experiment 28), but \textbf{keep the judge's raw forecast unless the head beats it on held-out ratings}: at eight ratings it did not in 21 of 25 cells.
+\item \textbf{Eight ratings with one rating per item (twenty with five per item) suffice for a CE-fit head to beat a Pearson fit and the uniform forecast on a strong frozen judge} (the largest break-even budgets in experiment 28), but \textbf{keep the judge's raw forecast unless the head beats it on held-out ratings}: at eight ratings it did not beat the raw forecast in point estimate in 21 of 25 cells (significantly worse in 17).
 Once the output is calibrated, \textbf{the training objective is a second-order choice}: the CE-trained and Pearson-trained LoRA judges differ by $0.0002$ to $0.0043$ RPS after one shared one-dimensional calibration (Section~\ref{sec:lora}).
 \end{enumerate}
 As the blog post argues~\citep{miranda2026bitter}, judges pose an ordinary supervised learning problem: choose a proper loss, hold out data and fit the learning curve.

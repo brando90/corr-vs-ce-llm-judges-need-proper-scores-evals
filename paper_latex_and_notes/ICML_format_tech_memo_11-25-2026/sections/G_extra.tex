@@ -1,7 +1,7 @@
 \section{Additional results, tables and figures}
 \label{app:extra}
 
-This appendix holds results that the main text summarizes in a sentence (\Cref{app:extra-controlled,app:extra-frozen,app:extra-lora}) and the tables and figures that support it (\Cref{app:extra-tables}).
+This appendix holds results that the main text summarizes in a sentence (\Cref{app:extra-controlled,app:extra-frozen,app:extra-lora}) and the tables and figures that support them (\Cref{app:extra-tables}).
 
 \subsection{Controlled studies in detail (Section~\ref{sec:controlled})}
 \label{app:extra-controlled}
@@ -14,7 +14,7 @@ This is the identification result of Section~\ref{sec:identification} at finite 
 
 \paragraph{Reliability is not accuracy (experiments 04 and 05).}
 A judge that is wrong on 3 of 11 artifacts has relative and absolute generalizability coefficients equal to 1, the same as the oracle, with RPS $0.228$ against $0.117$.
-Variance components are not useless. Restricted-maximum-likelihood decision-study allocation picked the best rating design in 256 of 256 simulated replications in each of two configurations. In the first configuration its held-out absolute error was $0.107$ lower than equal allocation (paired difference $-0.107$, 95\% interval $[-0.149,-0.065]$; negative favors the chosen design).
+Variance components are not useless. Restricted maximum likelihood (REML) decision-study allocation picked the best rating design in 256 of 256 simulated replications in each of two configurations. In the first configuration its held-out absolute error was $0.107$ lower than equal allocation (paired difference $-0.107$, 95\% interval $[-0.149,-0.065]$; negative favors the chosen design).
 The two toolkits answer different questions, and our argument is about the distribution of ratings, not against psychometric tools in their own role.
 
 \paragraph{Calibrated heads and squared error (experiments 11, 17 and 18).}
@@ -55,8 +55,8 @@ On MovieLens no budget from 6 to 768 ratings beat both Pearson and uniform, and 
 The consistent lesson is that the distributional calibration step carries the gain, and that without a strong forecast distribution to start from, a histogram of the training ratings is a hard baseline.
 
 \paragraph{Retrospective theorem judges (75 VeriBench artifacts).}
-The earliest human-rating evidence is 75 theorem artifacts, 25 tasks, 19 families and 195 expert ratings, reused by experiments 02, 09, 10, 12, 14, 16, 18, 19 and 20, so these are one body of evidence and not independent replications.
-Matched CE-trained and Pearson-trained mixtures of five cached judges (experiment 02) gave a test CE of the CE-trained mixture minus the test CE of the Pearson-trained mixture of $-0.260$ nats (95\% task-family bootstrap interval $[-1.458,+0.198]$; negative favors the CE-trained mixture). The interval includes zero, so the data do not establish an advantage.
+The earliest human-rating evidence is 75 theorem artifacts, 25 tasks, 19 families and 195 expert ratings, reused by experiments 02, 09, 10, 11 (archived), 12, 14, 15, 16, 18, 19 and 20, so these are one body of evidence and not independent replications.
+Matched CE-trained and Pearson-trained mixtures of five frontier judges (experiment 02) gave a test CE of the CE-trained mixture minus the test CE of the Pearson-trained mixture of $-0.260$ nats (95\% task-family bootstrap interval $[-1.458,+0.198]$; negative favors the CE-trained mixture). The interval includes zero, so the data do not establish an advantage.
 Test RPS was $0.139$ for the CE-trained mixture, $0.144$ for the Pearson-trained mixture and $0.187$ for the constant forecast.
 Later studies on the same ratings found CE and RPS mixtures better than the Pearson mixture at every training size.
 In experiment 18 the test RPS of the Pearson-trained mixture minus that of the CE-trained mixture is $+0.048$ to $+0.090$ on a 44-judge pool (significant in 8 of 8 settings) and $+0.003$ to $+0.019$ on the five-judge pool (significant at 4 and 8 training tasks only).
@@ -93,7 +93,7 @@ In experiment 24 (Qwen3-4B), calibrated CE LoRA reaches RPS $0.15200$ at 2{,}048
 Section~\ref{sec:lora} gives the difference and both intervals: the conditional interval excludes zero and the crossed interval includes it.
 In experiment 25A, up to 8{,}192 ratings and 20 draws, the calibrated difference is $+0.0001$ (conditional interval $[-0.0008,+0.0010]$) and no budget gives a sustained win.
 In experiment 25B (Llama-3.1-8B) calibrated Pearson LoRA has the lower point-estimate RPS at five of the tested budgets (32, 64, 128, 256 and 2{,}048 ratings), $-0.0011$ at 2{,}048 (conditional interval $[-0.0023,+0.0001]$).
-Calibrated CE LoRA at 8{,}192 ratings reaches RPS $0.15080$, only $0.0051$ above the human leave-one-vote-out reference, and beats the unmodified base judge calibrated on all 8{,}192 labels ($0.15481$) by $+0.0040$ (interval $[+0.0019,+0.0061]$).
+Calibrated CE LoRA of Qwen3-4B (experiment 25A) at 8{,}192 ratings reaches RPS $0.15080$, only $0.0051$ above the human leave-one-vote-out reference, and beats the unmodified base judge calibrated on all 8{,}192 labels ($0.15481$) by $+0.0040$ (interval $[+0.0019,+0.0061]$).
 A $(K+2)$-parameter logit calibration recovers shape that a one-dimensional calibration misses for the Pearson-trained judge in three of seven setups (ChaosNLI-Qwen with one and five ratings per item, $+0.0013$ and $+0.0037$; HelpSteer2, $+0.0007$) and in none of the others.
 In the one-dimensional calibration a sustained conditional advantage appears in alphaNLI from 16 ratings, ChaosNLI-Qwen from 32 ratings with one rating per item and from 320 with five, and HelpSteer2 from 2{,}048; the logit calibration adds ChaosNLI-Llama.
 
@@ -178,7 +178,7 @@ CE-fit and Pearson-fit choose among 27 calibration settings of each judge's six 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_exp29_curves.pdf}
-\caption{\textbf{Cross-entropy (CE) and ranked probability score (RPS) training track each other, squared error follows them at $K=2$ and falls behind at $K\ge3$, and the Pearson-trained curve lies above the CE curve at nearly every budget.}
+\caption{\textbf{Cross-entropy (CE) and ranked probability score (RPS) training track each other, squared error is not distinguishable from them at $K=2$ and falls behind at $K\ge3$ in five of six comparisons, and the Pearson-trained curve lies above the CE curve at nearly every budget.}
 Learning curves of four LoRA objectives (experiment 29).
 Vertical axis: held-out test RPS (0--1; lower is better) of raw forecasts; horizontal axis: development budget $B$ in human ratings (log scale; in experiment 29 half train the weights, a quarter select the checkpoint and a quarter calibrate), one rating per item unless the panel says five per item.
 LoRA of Qwen3-4B-Instruct-2507 or Llama-3.1-8B-Instruct on ChaosNLI, alphaNLI (two classes), DICES and HelpSteer2 (CE and Pearson from experiment 24); each point is a mean over ten nested training draws, and no band is drawn (bands for the largest budget are in \Cref{tab:exp29}).

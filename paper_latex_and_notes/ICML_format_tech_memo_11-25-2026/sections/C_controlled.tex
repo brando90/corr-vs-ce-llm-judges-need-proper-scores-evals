@@ -7,7 +7,7 @@
 This appendix documents the synthetic studies behind Section~\ref{sec:controlled}: the data models, the judge family, the objectives, the optimizer settings and the results at every training size.
 It ends with one plot of the retrospective comparison on theorem ratings.
 The synthetic design of \appref{app:controlled-design} is archived experiment 13, and archived experiments 11, 12 and 14 are retrospective comparisons on theorem ratings; the archived folders keep their original numbers (\Cref{tab:index}), and the active experiment 11 is a different, later study.
-\appref{app:extra-controlled} covers the other synthetic studies (experiments 01, 04, 05, 11, 15, 17 and 18).
+\appref{app:extra-controlled} covers the other controlled studies (experiments 01, 04, 05, 11, 17 and 18) and the rater-severity check of experiment 15 on theorem ratings.
 We score every synthetic judge exactly against the known true distribution on fresh tasks.
 Synthetic intervals are 95\% percentile bootstrap intervals over seeds with 10{,}000 draws and a fixed random seed.
 \texttt{make\_memo\_assets.py} recomputes them from each experiment's saved per-seed results, so the last printed digit can differ from the experiment's own report.
@@ -77,7 +77,7 @@ Both metrics are zero for a perfect judge, and lower is better.
 We use 100 seeds at each of 11 training sizes from 4 to 2{,}048 tasks, so 12 to 6{,}144 ratings.
 
 \paragraph{How each judge was chosen.}
-We fit each judge by L-BFGS-B with analytic gradients, at most 400 iterations and 600 function evaluations, with ridge weight $1/n$.
+We fit each judge by limited-memory BFGS with bounds (L-BFGS-B) and analytic gradients, at most 400 iterations and 600 function evaluations, with ridge weight $1/n$.
 The start reproduces the training-set marginal histogram at every $x$ (the intercept row holds its logarithm, clipped below at 0.001). It adds seeded Gaussian noise with standard deviation 0.01 to every weight. The noise breaks the tie of a constant score, for which Pearson correlation is undefined.
 The softmax CE objective with ridge is convex in $W$, so its minimizer is global, but the frozen implementation clips probabilities and returns an inconsistent gradient where the clip is active, and the solver supplies no optimality certificate; a rerun with the exact objective reproduces the reported scores (\appref{app:controlled-budget}).
 The RPS and correlation objectives are not convex and we have no certificate of global optimality, so every curve of a judge trained on them reflects this optimizer, start and budget.
@@ -85,7 +85,7 @@ The RPS and correlation objectives are not convex and we have no certificate of 
 \subsection{Learning curves: CE overtakes Pearson after twelve ratings when the mean is informative}
 \label{app:controlled-curves}
 
-\Cref{fig:exp13-curves} plots held-out test RPS excess and CE excess against training size, and \Cref{tab:exp13} lists the RPS-excess values.
+\Cref{fig:exp13-curves} plots held-out test RPS excess and CE excess against training size, and \Cref{tab:exp13} lists the RPS-excess values at seven of the eleven training sizes (4 to 128 and 2{,}048 tasks).
 In scenario B the CE-trained judge has lower RPS excess than the Pearson-trained judge at every size from 4 tasks (12 ratings), and the gap grows with size.
 In scenario A the Pearson-trained judge is slightly better at 4 to 32 tasks (12 to 96 ratings), by at most 0.0027 RPS excess (at 16 tasks).
 From 64 tasks (192 ratings) the CE-trained judge is significantly better at every size, on RPS excess and on CE excess.
@@ -185,6 +185,18 @@ In scenario B the differences become significant (paired lower bound above 0 at 
 In scenario B at 2{,}048 tasks the Spearman-trained judge's test Spearman correlation is 0.982 against 0.948 for the CE-trained judge, yet its RPS excess is 16.7 times as large.
 A likely reason for the small-sample gap, which we did not test, is that the CE-trained judge learns from every rating, while a correlation-trained judge sees one noisy mean per task.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig_brief_exp06_correlations.png}
+\caption{\textbf{Even when scored by correlation, the cross-entropy (CE)-trained judge is ahead until the data are plentiful.}
+Data: experiment 06, the six judges of \Cref{fig:exp06-rank} scored by held-out test Pearson correlation (left) and Spearman correlation (right) between the judge's expected rating and the true mean rating, on 500 fresh test tasks per seed (higher is better); rows are scenario A (mean nearly constant) and scenario B (monotone nonlinear mean).
+Horizontal axis: training tasks, three ratings each.
+Dashed vertical lines mark the size from which the CE-trained judge is significantly higher at every larger tested size; dotted gray lines mark the size from which the named correlation-trained judges are significantly higher at every larger tested size (paired 95\% bootstrap over seeds).
+We chose each judge by L-BFGS-B from the training-histogram start; the correlation objectives are not convex and we certified no fit.
+This is the original experiment 06 figure, which also appears in the 11-13-2026 meeting brief.}
+\label{fig:brief-exp06}
+\end{figure}
+
 \subsection{The crossovers survive larger optimizer budgets and restarts (experiment 07)}
 \label{app:controlled-budget}
 
@@ -268,6 +280,22 @@ The ratings needed therefore depend on \emph{where} the target's information lie
 Which scenario human ratings resemble is open.
 On the human-rating sets of experiment 28 the Pearson fit has lower held-out RPS than the CE fit, by a simultaneous one-sided 97.5\% bound, in 19 of 325 cells: 18 at 10 ratings with five per item and one at 4 ratings with one per item (Section~\ref{sec:frozen}).
 We did not test small-sample gains for correlation on other human ratings.
+
+\Cref{fig:brief-exp08} shows the same comparison on held-out correlation with the true mean rating.
+
+\begin{figure}[t]
+\centering
+\includegraphics[height=0.66\textheight,keepaspectratio]{figures/fig_brief_exp08_correlations.png}
+\caption{\textbf{On held-out correlation the cross-entropy (CE)-trained judge also leads at small sizes, and the Pearson-trained judge overtakes it only with plenty of data.}
+Data: experiment 08, scenarios A to D, held-out test Pearson correlation between the judge's expected rating and the true mean rating (higher is better); undefined correlations count as zero (scenario C at 4 tasks has 99 defined seeds and one undefined per Pearson variant).
+Horizontal axis: training tasks, three ratings each.
+Circled numbers in the figure label four of the plotted judges: 1 validation-tuned Pearson-trained, 2 fixed-ridge Pearson-trained, 3 validation-tuned CE-trained, 4 fixed-ridge CE-trained.
+Dashed vertical line: from that size the CE-trained judge is significantly higher at every larger tested size; dotted vertical line: from that size the Pearson-trained judge is significantly higher at every larger tested size.
+We chose each judge by L-BFGS-B (at most 400 iterations) from the training-histogram start; ridge weight $c$ is fixed at 1 or chosen by four-fold cross-validation.
+Bands: 95\% percentile bootstrap over 100 seeds.
+This is the original experiment 08 figure, which also appears in the 11-13-2026 meeting brief.}
+\label{fig:brief-exp08}
+\end{figure}
 
 \subsection{Why correlation is the wrong primary metric}
 \label{app:controlled-metric}

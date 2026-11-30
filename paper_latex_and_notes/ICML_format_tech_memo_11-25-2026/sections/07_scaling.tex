@@ -10,7 +10,7 @@ We fit a saturating power law to the saved learning curves of experiments 26, 28
 \end{equation}
 where $N$ is the number of human ratings spent on fitting, $a$ is the excess at the smallest $N$ tested, $b\in[0.02,3]$ and $\mathrm{floor},a\ge0$.
 The scaling-law literature~\citep{kaplan2020scaling,hoffmann2022training} treats cross-entropy as the quantity that falls smoothly with data, so we ask whether the curves of a CE-fit judge follow Equation~\eqref{eq:scaling} and whether those of a Pearson-fit judge do.
-We fit by weighted least squares with weights $1/\mathrm{SE}^2$ from the saved standard errors, exactly over a grid of 150 values of $b$, and take percentile 95\% intervals from 2{,}000 parametric bootstrap draws per curve.
+We fit by weighted least squares with weights $1/\mathrm{SE}^2$, where SE is the saved standard error of each point, exactly over a grid of 150 values of $b$, and take percentile 95\% intervals from 2{,}000 parametric bootstrap draws per curve.
 A curve is non-monotone if any step up exceeds 1.96 standard errors, flat if it declines by under two standard errors, and poorly fit if the root-mean-square residual exceeds 10\% of its range; its floor is not identified if the floor's interval is wider than that range.
 We do not fit curves with three budgets.
 
@@ -22,7 +22,7 @@ Held-out ranked probability score (RPS) against the number of human ratings, wit
 Vertical axis: held-out test RPS (0--1; lower is better); horizontal axis: number of human ratings $N$ used to fit (log scale).
 Left two panels: frozen frontier judges with a 27-setting head, mean over five judges, one rating per item, on DICES-990 and ChaosNLI MNLI-matched (experiment 28).
 Right two panels: raw (uncalibrated) forecasts of CE-trained and Pearson-trained LoRA judges, Qwen3-4B-Instruct on ChaosNLI and HelpSteer2 (experiment 29; 10 draws per budget).
-Blue: CE-fit or CE-trained, with the fitted $\mathrm{floor}+aN^{-b}$ (solid over the tested range, dotted beyond it); red dashed: Pearson-fit or Pearson-trained; dotted: uniform; dash-dotted green: the untuned model.
+Blue: CE-fit or CE-trained, with the fitted $\mathrm{floor}+a(N/N_{\min})^{-b}$ (solid over the tested range, dotted beyond it); red dashed: Pearson-fit or Pearson-trained; dotted: uniform; dash-dotted green: the judge's raw forecast.
 The CE judge is chosen by minimizing training cross-entropy within its family (exhaustive search for the head; AdamW with a validation-selected checkpoint for LoRA); the Pearson judge is chosen the same way with correlation as objective.
 No interval is drawn (fits with intervals: \Cref{tab:scaling}).}
 \label{fig:scaling}

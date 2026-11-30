@@ -4,9 +4,9 @@
 % ../../experiments/33_moment_derivation_checks_what_correlation_and_ce_identify_start_25Nov2026/verify_moment_derivation.py.
 % Its printed output is results/verify_moment_derivation_output.txt (copied into assets_log.txt by make_memo_assets.py).
 
-This appendix shows why a correlation objective constrains one conditional moment of the human rating distribution, while cross-entropy (CE) constrains all of them.
+This appendix shows why a correlation objective constrains one conditional moment of the human rating distribution, while cross-entropy (CE) constrains all of them in the population limit, when the forecast class contains the true distribution.
 \Cref{app:proofs} proves the identification statements of Section~\ref{sec:identification}.
-Here we add five derivations: (i) a tower-property factorization of the correlation with individual ratings; (ii) a bound that converts the CE gap into an error bound for every bounded moment; (iii) the equivalence of ``all moments'' with ``the distribution''; (iv) the logit gradient of every objective; (v) an exactly solvable finite-sample example.
+Here we add six derivations: (i) a tower-property factorization of the correlation with individual ratings; (ii) a bound that converts the CE gap into an error bound for every bounded moment; (iii) the equivalence of ``all moments'' with ``the distribution''; (iv) the logit gradient of every objective; (v) Pearson correlation as a squared error with level and scale removed; (vi) an exactly solvable finite-sample example.
 Experiment~33 checks each identity and bound on seeded random instances with exact finite sums, and each subsection reports the result of its check.
 No rating is sampled and no judge is fitted.
 
@@ -39,8 +39,9 @@ $\TVD(p,q)$ & $\tfrac12\sum_r|p(r)-q(r)|$ \\
 \subsection{Correlation sees one moment}
 \label{app:moments-tower}
 
-Section~\ref{sec:identification} correlates forecast means with item means.
+Section~\ref{sec:identification} correlates forecast means with item means (the item-mean Pearson correlation over $n$ items).
 A judge is also scored by its correlation with individual ratings, one rating per data point.
+Below, $\operatorname{Corr}$ is this population correlation over the joint law of $(X,R)$, with $\Var R>0$; equalities between random variables hold almost surely.
 Both versions factor through the conditional mean.
 
 \begin{proposition}[Correlation with individual ratings factors through the mean]
@@ -60,7 +61,7 @@ It is attained exactly when $m(X)=a+b\,\mu(X)$ with $b>0$, and it lies below one
 \begin{proof}
 Iterated expectation gives $\E[m(X)R]=\E[m(X)\mu(X)]$ and $\E R=\E\mu(X)$, so $\Cov(m(X),R)=\Cov(m(X),\mu(X))$.
 The law of total variance gives $\Var R=\Var\mu(X)+\E\sigma^2(X)$, which yields the second form of $\eta^2$.
-Divide the covariance by $\operatorname{sd}(m(X))\operatorname{sd}(R)$ and write $\operatorname{sd}(R)=\operatorname{sd}(\mu(X))/\eta$.
+Hence $\operatorname{Corr}(m(X),R)=\Cov(m(X),\mu(X))/(\operatorname{sd}(m(X))\operatorname{sd}(R))$; write $\operatorname{sd}(R)=\operatorname{sd}(\mu(X))/\eta$ to obtain $\operatorname{Corr}(m(X),\mu(X))\,\eta$.
 Cauchy--Schwarz bounds $\operatorname{Corr}(m(X),\mu(X))$ by one, with equality exactly for positive affine $m$.
 \end{proof}
 
@@ -97,8 +98,8 @@ For every $f:\{0,\dots,K-1\}\to\mathbb R$ with width $\Delta_f$,
 
 \begin{proof}
 Fix $x$ and write $p$ and $q$ for the conditional distributions.
-With $c=\tfrac12(\max f+\min f)$ we have $|f(r)-c|\le\Delta_f/2$, so $|\E_pf-\E_qf|=\bigl|\sum_r(p(r)-q(r))(f(r)-c)\bigr|\le\Delta_f\,\TVD(p,q)$.
-Pinsker's inequality (\Cref{app:proofs}) gives $\TVD(p,q)\le\sqrt{\KL(p\|q)/2}$.
+With $c=\tfrac12(\max f+\min f)$ we have $|f(r)-c|\le\Delta_f/2$, so $|\E_pf-\E_qf|=\bigl|\sum_r(p(r)-q(r))(f(r)-c)\bigr|\le\tfrac{\Delta_f}{2}\sum_r|p(r)-q(r)|=\Delta_f\,\TVD(p,q)$; the constant $c$ drops out of the sum because $\sum_r(p(r)-q(r))=0$.
+Pinsker's inequality (\Cref{app:proofs}), which rests on Gibbs' inequality $\KL\ge0$ with $0\log0=0$, gives $\TVD(p,q)\le\sqrt{\KL(p\|q)/2}$.
 Squaring and averaging over $X$ with \Cref{lem:cekl} proves Equation~\eqref{eq:bounded}.
 \end{proof}
 
@@ -118,7 +119,10 @@ Each $f_a(r)=(r-a)^2$ takes values in $[0,(K-1)^2]$, so $|\E_pf_a-\E_qf_a|\le(K-
 Squaring, applying Pinsker's inequality and averaging over $X$ finish the proof.
 \end{proof}
 
-The bounds run in one direction: a small CE gap forces small moment errors, with no assumption on the forecast beyond positivity.
+The bounds run in one direction: a small CE gap forces small moment errors.
+They need no assumption on the forecast: if it gives zero probability to a rating that occurs, CE is infinite and the bound is trivial.
+The variance bound carries the larger constant $(K-1)^4/2=312.5$ for $K=6$, which is why the observed ratio below is far from one.
+The bounds control bounded functionals of the rating, such as moments and the variance; standardized moments such as skewness are not controlled by them.
 The converse fails, because a forecast can match the mean and the variance and still differ in shape (\Cref{prop:vander}).
 The bounds are also loose.
 Across 5,000 random populations of nine items the left side reached at most $0.271$ of the right side of Equation~\eqref{eq:bounded} and $0.018$ of the variance bound.
@@ -130,9 +134,10 @@ The population bounds held in all 5,000 random populations.
 \subsection{All moments are the distribution}
 \label{app:moments-vander}
 
-\begin{proposition}[The first $K-1$ moments determine the distribution]
+\begin{proposition}[The total mass and the first $K-1$ moments determine the distribution]
 \label{prop:vander}
-On $K$ rating values the linear map $p\mapsto(\E_pR^j)_{j=0}^{K-1}$ is injective.
+On $K$ rating values the linear map $p\mapsto(\E_pR^j)_{j=0}^{K-1}$ is injective; here $j=0$ is the total mass, $0^0=1$, and $j=1,\dots,K-1$ are the first $K-1$ moments.
+This is a statement about a finite alphabet.
 Its matrix $V=(r^j)_{r,j=0}^{K-1}$ has determinant $\prod_{k=1}^{K-1}k!$, which equals $34{,}560$ for $K=6$.
 Matching the moments $j=0,\dots,s$ leaves an affine subspace of $\mathbb R^K$ of dimension $K-1-s$; matching the mean alone ($s=1$) leaves $K-2$ free directions.
 Within the probability simplex the set has this dimension when the matched moments are interior to their feasible set, and it is smaller on the boundary (for $K=3$ and mean $0$ only $(1,0,0)$ remains).
@@ -140,13 +145,14 @@ Within the probability simplex the set has this dimension when the matched momen
 
 \begin{proof}
 For the nodes $0,\dots,K-1$ the Vandermonde determinant is $\prod_{0\le i<j\le K-1}(j-i)=\prod_{j=1}^{K-1}j!\ne0$.
-The first $s+1$ columns of $V$ have rank $s+1$, so $s+1$ moment equations leave a solution set of dimension $K-(s+1)$.
+The first $s+1$ columns of $V$ have rank $s+1$, so $s+1$ moment equations leave a solution set of dimension $K-(s+1)$, and the full set of $K$ equations has the unique solution $p$.
+Within the simplex the dimension statement holds for the relative interior, because a linear map sends the relative interior of the simplex to the relative interior of its image.
 \end{proof}
 
 Three consequences follow.
 First, ``CE constrains every moment'' and ``CE identifies the distribution'' are one statement.
 Second, a mean-only objective leaves $K-2$ shape directions per item, which is the count $n(K-2)+2$ of Proposition~\ref{prop:dimension}.
-Third, the moment parameterization is ill-conditioned: $V$ has 2-norm condition number $5.77\times10^{4}$ for $K=6$.
+Third, the moment parameterization is ill-conditioned: $V$ has 2-norm condition number $5.77\times10^{4}$ for $K=6$ with raw nodes $0,\dots,5$ ($4.92\times10^{3}$ for the scaled nodes $r/(K-1)$ used below); the number depends on the basis, and an orthogonal-polynomial basis has condition number one.
 That is one practical reason to fit probabilities directly with a proper loss instead of matching moments one at a time.
 
 \paragraph{Check.}
@@ -175,7 +181,8 @@ Its gradient is $\E_{q_\theta}T$ and its Hessian is the covariance of $T$ under 
 
 With $T(r)=\bigl((r/(K-1))^j\bigr)_{j=1}^{K-1}$ the family contains every positive distribution, because the matrix of the monomials $1,\dots,(r/(K-1))^{K-1}$ is a Vandermonde matrix and $\log q$ can therefore be any vector up to a constant.
 Stationarity then asks for $K-1$ moment equations.
-The calibration head of Equation~\eqref{eq:head} is the same construction with $T=(u_k,u_k^2)$ at fixed temperature $t$.
+Matching all $K-1$ moments together with the total mass gives $V(q-p)=0$ for a Vandermonde matrix $V$ on the nodes $r/(K-1)$, so $q=p$ by \Cref{prop:vander}; this proves again that CE is minimized only at the true distribution.
+The calibration head of Equation~\eqref{eq:head} is the same construction with $T=(u_k,u_k^2)$ at fixed temperature $t$ and base measure $h(r)=\tilde q(r)^{t}$, that is, $q_\theta(r)\propto h(r)\exp(\theta^\top T(r))$; the proof above is unchanged, and the conditions hold per item $x$.
 For one observed rating $y$ its intercept and curvature gradients are $\E_qu-u(y)$ and $\E_qu^2-u(y)^2$.
 A continuous fit of $(b,c)$ at fixed temperature that reaches an interior stationary point therefore matches the average first two moments of the centered category index to the training ratings.
 The memo's head instead searches 27 discrete settings exhaustively, so its choice need not satisfy these equations; the identity describes the gradient and not the chosen setting.
@@ -188,7 +195,7 @@ For $n$ items the Pearson gradient is $\partial\rho/\partial u_i(r)=g_i\,q_i(r)(
 \end{proposition}
 
 \begin{table}[h]
-\caption{\textbf{Mean squared error (MSE) and Pearson move an item's logits only along the direction that changes its mean; the cross-entropy (CE), Brier and ranked probability score (RPS) gradients span all $K-1$ logit directions, including the $K-2$ that leave the mean unchanged.}
+\caption{\textbf{Mean squared error (MSE) and Pearson move an item's logits only along the direction that changes its mean; the cross-entropy (CE) gradient spans all $K-1$ logit directions, including the $K-2$ that leave the mean unchanged; the Brier and ranked probability score (RPS) rows list the other proper losses and their optimum.}
 Notation for one item and one observed rating $y$: $q=\mathrm{softmax}(u)$, $F_k=\sum_{s\le k}q(s)$, $e_y(r)=\Ind\{r=y\}$ and $a_r=\tfrac{2}{K-1}\sum_{k=r}^{K-2}(F_k-\Ind\{y\le k\})$.
 The population optimum is the forecast that minimizes the expected loss (maximizes $\rho$ for Pearson); $\mu$ is the true conditional mean.}
 \label{tab:losses}
@@ -210,6 +217,7 @@ Pearson & $-\rho(m,t)$ & $-g_i\,q_i(r)(r-m_i)$ & $m=a+b\mu$, $b>0$ \\
 The MSE and Pearson gradients are scalar multiples of $(q(r)(r-m))_r$, the gradient of the item's mean itself.
 A gradient step on either loss therefore changes an item's logits only along the one direction that changes its mean.
 The CE gradient $q-e_y$ takes one of $K$ values as $y$ varies, and these values span the whole $(K-1)$-dimensional space of logit directions modulo constants, of which only $K-2$ directions leave the item's mean unchanged; averaged over the ratings of one item it equals $q-\hat p$, the gap to the empirical rating histogram.
+The population optimum $q=p$ of the Brier and RPS rows follows from the same decomposition as for CE: with $P$ the true distribution and $G_k$ its cumulative distribution, $\E_P\sum_s(q_s-e_y(s))^2=\sum_s(q_s-P_s)^2+\sum_sP_s(1-P_s)$ and $\E_P(F_k-\Ind\{y\le k\})^2=(F_k-G_k)^2+G_k(1-G_k)$, and the first term is zero only at $q=P$.
 These are statements about logits.
 A network shares parameters across items and categories, its Jacobian mixes these directions, and a correlation gradient can therefore move shape indirectly; Sections~\ref{sec:controlled}--\ref{sec:scaling} measure whether it does.
 
@@ -236,7 +244,7 @@ Expand the squares and use $\frac1n\sum_iz_i^2=\frac1n\sum_i\zeta_i^2=1$ and $\f
 For the second identity, $\frac1n\sum_i(m_i-t_i)^2=(\bar m-\bar t)^2+s_m^2+s_t^2-2\rho s_ms_t$, and $s_m^2+s_t^2-2\rho s_ms_t=(s_m-s_t)^2+2s_ms_t(1-\rho)$.
 \end{proof}
 
-Maximizing Pearson correlation therefore minimizes a squared error after the level and the scale of the forecast are chosen freely.
+Maximizing Pearson correlation therefore minimizes a squared error after the level and the scale of the forecast are chosen freely: $\min_{a,b}\frac1n\sum_i(a+b\,m_i-t_i)^2=s_t^2(1-\rho^2)$, which is a decreasing function of $\rho^2$.
 It identifies what squared error identifies, the conditional mean (Proposition~\ref{prop:losses}), up to a positive affine map.
 
 \paragraph{Check.}
@@ -260,16 +268,24 @@ CE has the lower expected error exactly when $\pi>t_L/(t_L+t_H)$.
 \end{proposition}
 
 \begin{proof}
+Under $t_L$, $D\ne0$ has probability $t_L$, so the CE rule errs on low-spread items with probability $t_L$; under $t_H$, $D=0$ has probability $1-t_H$.
+The mean-only rule always picks $t_L$, so it errs on exactly the high-spread items, with probability $\pi$.
 For $D=\pm1$ the probability is $(t\pm m)/2$, so $(t_H\pm m)/2>(t_L\pm m)/2$ and the high spread has the larger likelihood, and for $D=0$ we have $1-t_H<1-t_L$.
 The CE error $(1-\pi)t_L+\pi(1-t_H)$ is below $\pi$ if and only if $t_L<\pi(t_L+t_H)$.
 \end{proof}
 
 For $t_L=0.4$ and $t_H=0.8$ the threshold is $1/3$, with $e_L=0.4$ and $e_H=0.2$.
-Wrongly picking the spread costs a squared variance error of $(t_H-t_L)^2=0.16$.
+Since $\E D=m$ and $\E D^2=t$, the rating variance is $\Var R=t-m^2$, so wrongly picking the spread costs a squared variance error of $(t_H-t_L)^2=0.16$.
+Here ``loses'' means the expected squared error in the variance estimate, not CE.
 At $\pi=1/3$ both rules lose $0.0533$ in expectation.
 At $\pi=0.3$ the mean-only rule loses $0.0480$ against $0.0544$ for CE, and at $\pi=0.4$ CE loses $0.0512$ against $0.0640$ for the mean-only rule.
-This is the break-even logic of Section~\ref{sec:controlled} at the smallest scale: with one rating and a prior that strongly favors one shape, ignoring shape is competitive, and once more than a third of the items have the high spread, CE wins (at exactly a third the two risks are equal).
+This is the break-even logic of Section~\ref{sec:controlled} at the smallest scale: with one rating and a prior that strongly favors one shape, ignoring shape is competitive.
+The threshold holds for a mean-only rule that always breaks the tie toward $t_L$ (at exactly a third the two risks are equal).
+A mean-only rule that breaks the tie toward the more frequent spread errs with probability $\min(\pi,1-\pi)$, and CE then wins only for $t_L/(t_L+t_H)<\pi<(1-t_L)/(2-t_L-t_H)$, which is $1/3<\pi<3/4$ here; at $\pi=0.8$ CE errs with probability $0.24$ against $0.20$.
+A tie broken at random errs with probability $1/2$, which CE beats at every $\pi$ for these numbers.
 The example is exact for one rating only.
+With $N$ ratings per item CE's two error probabilities tend to $0$, while a mean-only rule sees the same mean under both spreads at every $N$ and its error does not shrink.
+The one-rating case is the regime where ignoring shape can win.
 
 \paragraph{Check.}
 Exact rational arithmetic with five offsets ($m=-0.3,-0.1,0,0.2,0.3$) returns the same $e_L$, $e_H$ and the threshold $1/3=t_L/(t_L+t_H)$ each time.
@@ -277,8 +293,14 @@ Exact rational arithmetic with five offsets ($m=-0.3,-0.1,0,0.2,0.3$) returns th
 \subsection{What the derivation shows and does not show}
 \label{app:moments-limits}
 
-The derivation concerns population optima and fixed forecasts.
+The derivation concerns population optima and fixed forecasts, that is, the infinite-data limit with a forecast class that contains the true distribution.
 It shows that correlation constrains one conditional moment and that CE constrains all of them, with explicit bounds, gradients and a finite-sample example.
+In a restricted forecast class CE matches only the moments that the class can express (Appendix~\ref{app:proofs} gives a $0.117$-nat gap for the log-affine family).
+Correlation does not always lose: for $K=2$ the mean is the distribution, and then a correlation objective leaves no shape direction free ($K-2=0$).
+The bounds assume the global CE minimum and say nothing about the ordering of fitted judges at a finite number of ratings.
+No theorem here says that CE wins at a given $N$; the example of Section~\ref{app:moments-threshold} reverses the ordering at one rating, and in experiment 28 the Pearson fit has the lower held-out RPS in 25 of 325 cells (19 clear the simultaneous one-sided 97.5\% bound), all at the smallest budgets.
+For mixtures over five frontier judges no difference is established (Appendix~\ref{app:controlled}).
+All conclusions about fitted judges rest on Sections~\ref{sec:controlled}--\ref{sec:scaling}.
 It does not show how a trained network behaves.
 Parameters shared between the mean and the shape let a correlation gradient move the shape indirectly, and the bounds are loose in the random instances checked (largest observed ratios $0.271$ and $0.018$).
 The random instances are Dirichlet draws, so the checks test identities and inequalities and do not describe real ratings.

@@ -3,10 +3,10 @@
 
 % Provenance: experiments 21, 23, 26, 28 (frozen judges, calibration head); 02, 09, 10, 12, 14, 16, 18, 19, 20 (75 retrospective VeriBench artifacts).
 Here the foundation model stays frozen and we calibrate only its reported category probabilities, so the comparison isolates the training objective from judge quality.
-Each judge forecast $p$ passes through the 27-setting head of Equation~\eqref{eq:head}.
+Each raw judge forecast $\tilde q$ passes through the 27-setting head of Equation~\eqref{eq:head}.
 A CE fit and a Pearson fit choose among the same settings from the same training ratings (\appref{app:protocols}).
 Experiment 28 has the widest coverage: five frontier judges (GPT-6 Astra, Claude Opus 5.5, Kimi K3, GLM 5.3, DeepSeek V4.1 Flash) on 2{,}350 label-free requests from five public rating sets.
-Three come from ChaosNLI~\citep{nie2020chaosnli}, with 100 human labels per item: random subsets of the SNLI (600 items), MNLI-matched (600) and alphaNLI (400) parts.
+Three come from ChaosNLI~\citep{nie2020chaosnli}, a natural language inference (NLI) set with 100 human labels per item: random subsets of the Stanford NLI (SNLI, 600 items), Multi-Genre NLI matched (MNLI-matched, 600) and abductive NLI (alphaNLI, 400) parts.
 Two are the chatbot-safety sets of DICES~\citep{aroyo2023dices}: DICES-350 (all 350 conversations, 123 ratings each) and DICES-990 (400 conversations, 69--76 ratings each).
 We fixed the protocol and the request hashes before any judge call or label join.
 Pearson and RPS inherit an ordinal coding that is an assumption: we read entailment as agreement and DICES as a harm scale (No $<$ Unsure $<$ Yes).
@@ -18,7 +18,7 @@ Budgets run from 4 to 256 ratings with one rating per item and from 10 to 320 ra
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_exp28.pdf}
-\caption{\textbf{CE-fit passes the uniform forecast and Pearson-fit after a handful of ratings, but the unfitted judge is hard to beat on ChaosNLI, and a calibrated Pearson fit ends slightly lower on MNLI-matched and DICES.}
+\caption{\textbf{CE-fit passes the uniform forecast and Pearson-fit after a handful of ratings, but the raw forecast is hard to beat on ChaosNLI, and a calibrated Pearson fit ends slightly lower on MNLI-matched and DICES.}
 Learning curves of frozen judges with a calibration head on five public rating sets.
 Vertical axis: held-out test ranked probability score (RPS), mean over the five frontier judges (0--1; lower is better); horizontal axis: number of human ratings spent on fitting, one rating per item.
 Test data: held-out folds of ChaosNLI (SNLI, MNLI-matched, alphaNLI) and DICES (DICES-350 with 350 conversations, DICES-990 with a 400-conversation sample), each item scored against its full empirical human distribution; 200 training draws per fold.
@@ -48,8 +48,8 @@ Test: held-out folds of each rating set, 200 training draws per fold; 4{,}000 bo
 \end{table*}
 
 \paragraph{CE is one way to fit the shape, not the only way.}
-Against the unfitted judge the fitted head often loses: the raw forecast has significantly lower RPS than CE-fit in 156 of 325 cells (134 on ChaosNLI, where strong frontier judges already forecast the distribution well) and in 17 of 25 at eight ratings with one per item.
-CE-fit has a sustained win over it (lower bound above zero at every larger budget) in 28 of 50 judge-by-set-by-condition cells: 2 of 10 on SNLI and on alphaNLI, 6 of 10 on MNLI-matched, 10 of 10 on DICES-350 and 8 of 10 on DICES-990.
+Against the raw forecast the fitted head often loses: the raw forecast has significantly lower RPS than CE-fit in 156 of 325 cells (134 on ChaosNLI, where strong frontier judges already forecast the distribution well) and in 17 of 25 at eight ratings with one per item.
+CE-fit has a sustained win over it (lower bound above zero at every larger budget) in 28 of 50 judge-by-dataset-by-condition cells: 2 of 10 on SNLI and on alphaNLI, 6 of 10 on MNLI-matched, 10 of 10 on DICES-350 and 8 of 10 on DICES-990.
 A Pearson fit followed by calibration into grade frequencies, itself a proper-loss step, has lower mean RPS than CE-fit with one rating per item from 64 ratings on DICES-350 and from 128 on DICES-990 and MNLI-matched, by a few thousandths at 256 ratings (\Cref{tab:exp28}).
 We read this as support for the argument, not a counterexample: what fails is selection or training by correlation \emph{alone}, and any step that fits the shape with a proper loss repairs it.
 
@@ -57,7 +57,7 @@ We read this as support for the argument, not a counterexample: what fails is se
 \appref{app:extra} gives details and tables.
 (1) On 160 student homework answers graded twice, CE-fit has lower held-out RPS than Pearson-fit for each of five frontier judges at every one of seven budgets (35 of 35 cells).
 The preregistered descending test passes down to 8 ratings for two judges and fails at 256 for three (experiments 21 and 26).
-For Qwen3.5-9B at 256 ratings the Pearson fit has the higher held-out correlation ($0.620$ against $0.556$) yet predicts a mean grade of $2.79$ for a human mean of $4.31$.
+For Qwen3.5-9B (an additional judge from experiment 21) at 256 ratings the Pearson fit has the higher held-out correlation ($0.620$ against $0.556$) yet predicts a mean grade of $2.79$ for a human mean of $4.31$.
 (2) On public benchmarks with a weaker judge (KonIQ-10k, SummEval, dialogue, MovieLens; experiment 23), direct CE selection beat direct Pearson selection at the largest budget on three of the four; on SummEval the Pearson fit won (RPS $0.144$ against $0.284$ at 768 ratings, the CE fit having selected the uniform forecast).
 The margin over strong controls is small or absent in all four, and a calibrated Pearson score did at least as well as CE at the largest budget in all four.
 (3) On the 75 retrospective theorem artifacts (195 expert ratings; Section~\ref{sec:limits} lists the experiments that reuse them), CE-trained mixtures and heads have lower test RPS than Pearson-trained ones in most pools and sizes, by $0.003$ to $0.090$ (experiments 10, 18 and 20).

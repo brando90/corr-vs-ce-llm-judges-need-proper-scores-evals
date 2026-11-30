@@ -12,14 +12,14 @@ Test scores average over held-out items, and each held-out item is scored agains
 Pearson fitting maximizes the correlation between forecast means and the mean training rating of each item.
 Cross-entropy (CE) fitting minimizes $-\log q_i(r_{ij})$ averaged over individual training ratings.
 RPS fitting and mean squared error (MSE) fitting minimize the squared cumulative-probability gap and the squared error $(m_i-r_{ij})^2$ on the same ratings (\appref{app:protocols}).
-For a frozen judge, a fit chooses among 27 calibration settings of the judge's own probabilities $p$,
+For a frozen judge, a fit chooses among 27 calibration settings of the judge's own probabilities $\tilde q$,
 \begin{equation}
-q\;\propto\;p^{\,t}\exp\!\bigl(b\,u_k+c\,u_k^{2}\bigr),
+q\;\propto\;\tilde q^{\,t}\exp\!\bigl(b\,u_k+c\,u_k^{2}\bigr),
 \label{eq:head}
 \end{equation}
 with $t\in\{\tfrac12,1,2\}$, $b,c\in\{-1,0,1\}$ and $u_k$ the centered, scaled category index.
 The search is exhaustive and breaks ties toward the setting nearest the identity; every objective sees the same settings and the same training ratings.
-For a trained judge, each objective updates the LoRA weights~\citep{hu2022lora} and a probability read-out under one optimizer, one schedule and one validation rule.
+For a trained judge, each objective updates the low-rank adaptation (LoRA) weights~\citep{hu2022lora} and a probability read-out under one optimizer, one schedule and one validation rule.
 
 \paragraph{Metrics.}
 The primary metric is the normalized individual-rating ranked probability score (RPS),

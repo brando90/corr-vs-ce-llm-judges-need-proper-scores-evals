@@ -3,7 +3,7 @@
 
 Fix $n\ge2$ items with true rating distributions $P_i$ on $\{0,\dots,K-1\}$, item means $t_i$, forecasts $q_i$ and forecast means $m_i$.
 Pearson correlation across items is $\rho(m,t)=\sum_i(m_i-\bar m)(t_i-\bar t)/(n\,s_m s_t)$ and is undefined when either vector is constant.
-We prove all statements below in \appref{app:proofs}; they restate the identification preprint~\citep{miranda2026correlation} with the cross-entropy (CE), ranked probability score (RPS) and Pearson definitions of Section~\ref{sec:setting}.
+We prove all statements below in \appref{app:proofs}; they restate the identification preprint~\citep{miranda2026correlation} with the CE, RPS and Pearson definitions of Section~\ref{sec:setting}.
 
 \begin{proposition}[Pearson sees means up to a positive affine map]
 \label{prop:affine}
@@ -42,7 +42,7 @@ Total variation distance to the true distribution is zero only at $q=P$ but is n
 \label{prop:moments}
 For $m_j(q,x)=\E_q[(R/(K-1))^j\mid x]$ and every integer $j\ge1$,
 \[
-\E_X\bigl[(m_j(q,X)-m_j(p,X))^2\bigr]\le\tfrac12\bigl(\CE(q)-\CE(p)\bigr).
+\E_X\bigl[(m_j(q,X)-m_j(P,X))^2\bigr]\le\tfrac12\bigl(\CE(q)-\CE(P)\bigr).
 \]
 \end{proposition}
 

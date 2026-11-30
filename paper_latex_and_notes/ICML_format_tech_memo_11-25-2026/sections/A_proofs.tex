@@ -50,7 +50,7 @@ With $a=P(A)$ and $b=q(A)$, so $a-b=d$, the grouped bound is the Bernoulli KL $h
 Taking $f(r)=(r/(K-1))^j$, $|m_j(q,x)-m_j(p,x)|\le\TVD(p(\cdot|x),q(\cdot|x))\le\sqrt{\KL(p(\cdot|x)\|q(\cdot|x))/2}$, and averaging the square over $X$ with $\E_X\KL(p(\cdot|X)\|q(\cdot|X))=\CE(q)-\CE(p)$ gives the claim.
 
 \subsection{Means alone cannot recover shape (Proposition~\ref{prop:lower})}
-A rule that sees only the mean must output the same $q$ under $P_0$ and $P_1$.
+Let $P_0\ne P_1$ have equal means, $d=\TVD(P_0,P_1)$ and $D(P_0,P_1)=\sum_k(F_{P_0}(k)-F_{P_1}(k))^2$. A rule that sees only the mean must output the same $q$ under $P_0$ and $P_1$.
 The triangle inequality gives $d\le\TVD(P_0,q)+\TVD(q,P_1)$, so $\max_j\TVD(P_j,q)\ge d/2$.
 Let $v_j=(F_{P_j}(k))_k$ and $u=(F_q(k))_k$.
 The Euclidean identity $\tfrac12(\|v_0-u\|^2+\|v_1-u\|^2)=\|u-\tfrac12(v_0+v_1)\|^2+\tfrac14\|v_0-v_1\|^2$ and the RPS identity of the previous section give $\tfrac12(\mathcal E_{P_0}(q)+\mathcal E_{P_1}(q))\ge D(P_0,P_1)/(4(K-1))$.

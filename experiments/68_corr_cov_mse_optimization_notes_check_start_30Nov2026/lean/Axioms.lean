@@ -28,6 +28,8 @@ open CorrCovMse
 #print axioms CorrCovMse.joint_mean_fx
 #print axioms CorrCovMse.joint_var_fx
 #print axioms CorrCovMse.joint_corr_le_cmean
+#print axioms CorrCovMse.sq_diff_full
+#print axioms CorrCovMse.cov_zero_laws_differ
 #print axioms CorrCovMse.expBrier_as_indicator_sq
 #print axioms CorrCovMse.indicator_mean
 #print axioms CorrCovMse.expBrier_decomp

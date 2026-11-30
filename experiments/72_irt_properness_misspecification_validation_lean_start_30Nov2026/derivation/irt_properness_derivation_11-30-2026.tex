@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{float}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\title{Is Item Response Theory (IRT) Proper or Misspecified in LLM Evaluation and LLM Judges?\\
+\large Detailed Mathematical Derivations, Limits, and Machine-Checked Proofs (11-30-2026)}
+\author{Brando Miranda --- Experiment 72}
+\date{As of 11-30-2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\section*{What These Results Do and Do Not Show (Scope and Limits)}
+\textbf{As of 11-30-2026.} This derivation sheet formalizes the exact boundary between where Item Response Theory (IRT) is mathematically proper and where its graphical-model assumptions and validation practices break down in large language model (LLM) evaluation and LLM-as-a-judge studies.
+
+\begin{itemize}
+  \item \textbf{What IS true (Grok's point, Lean-checked):} When fitted by maximum likelihood estimation (MLE), IRT optimizes conditional cross-entropy (log loss) over binary or ordinal observables. Because cross-entropy is a strictly proper scoring rule, \emph{if} the true conditional distribution $p^*(Y_{j,i} \mid j, i)$ lies inside the IRT model class, expected negative log-likelihood is uniquely minimized at the true response probabilities $p^*$ (\texttt{IrtAudit.irt\_mle\_\allowbreak well\_specified\_unique\_probs}).
+  \item \textbf{What DOES NOT follow (Brando's skepticism, Lean-checked):} Properness of the \emph{fitting loss} on observables does \textbf{not} make the latent parameters $(\theta_j, a_i, b_i)$ identifiable, does \textbf{not} make a unidimensional graphical model expressive enough for multidimensional or locally dependent LLM/human data, does \textbf{not} make IRT discrimination ($a_j$) a proper judge-quality ruler, and does \textbf{not} rescue correlation-based validation of IRT outputs.
+  \item \textbf{Explicit limits of each metric/method:}
+  \begin{enumerate}
+    \item \emph{1PL / 2PL / GRM MLE:} Identifies observables \emph{only} inside the assumed parametric family; latent traits $\theta_j$ are identified only up to positive affine transformations $(c\theta_j + d)$ in GRM/positive-slope 2PL, and up to nonzero affine + sign-flip $(-c\theta_j + d)$ in unrestricted 2PL (\texttt{two\_pl\_affine\_invariant}, \texttt{two\_pl\_sign\_flip\_\allowbreak reverses\_ranking}, \texttt{grm\_affine\_invariant}).
+    \item \emph{Unidimensional 1D graphical model:} Forces rank-$1$ logit differences $\det_{2\times 2}(\Delta L) = 0$ even when negative discriminations $a_i \in \mathbb{R}$ are permitted (\texttt{two\_pl\_logit\_diff\_\allowbreak det\_zero}), and forces conditional independence across items given $\theta_j$ (\texttt{joint2x2\_product\_kl\_\allowbreak pythagorean}). Any multidimensional crossover or correlated pair incurs a strictly positive Kullback--Leibler (KL) divergence uniform floor (\texttt{two\_pl\_unrestricted\_\allowbreak uniform\_kl\_floor}, \texttt{local\_dep\_strict\_kl\_\allowbreak floor\_witness}).
+    \item \emph{IRT discrimination $a_j$ as a judge ruler:} Invariant to arbitrary threshold/severity shifts $\Delta$ on $b_j \mapsto b_j + \Delta$, so a higher-$a_j$ shifted judge can incur arbitrarily worse cross-entropy and strictly positive Brier degradation relative to a calibrated lower-$a_j$ judge (\texttt{irt\_judge\_disc\_shift\_\allowbreak invariant\_kl\_pos}, \texttt{irt\_disc\_rank\_\allowbreak reversal\_witness}).
+    \item \emph{Correlation validation of IRT:} Pearson $r$ and Spearman $\rho$ are invariant to positive affine shifts $s' = cs + d$ ($c > 0$), masking unbounded mean squared error (MSE) and cross-domain ranking reversals (\texttt{affine\_pearson\_eq\_one\_\allowbreak of\_var\_pos}, \texttt{affine\_corr\_one\_\allowbreak unbounded\_mse}, \texttt{overall\_rank\_\allowbreak preserved\_subgroup\_\allowbreak reversed\_witness}).
+  \end{enumerate}
+  \item \textbf{Empirical scope:} Real-data checks in Experiment 72 cover DICES-350, DICES-990, POPQUORN Offensiveness/Politeness, SummEval, and Experiment 46's 16-judge panel (all prior-exposure datasets; CPU only, L-BFGS-B with 3 starts, maxiter=400).
+\end{itemize}
+
+\section{Notation and Definitions}
+Let $j \in \{1,\dots,J\}$ index raters (or evaluated LLMs) and $i \in \{1,\dots,I\}$ index items (or tasks). Each observation $Y_{j,i} \in \{0, 1, \dots, K-1\}$ is a binary ($K=2$) or $K$-level ordinal rating. Let $\sigma(x) = (1 + e^{-x})^{-1} \in (0,1)$ denote the logistic sigmoid and $\operatorname{logit}(p) = \log\frac{p}{1-p}$ its inverse on $(0,1)$ (\texttt{sigmoid\_logit}, \texttt{logit\_sigmoid}).
+\begin{itemize}
+  \item \textbf{1D 2-Parameter Logistic (2PL) model ($K=2$):} $P_{\theta,a,b}(Y_{j,i}=1) = \sigma\!\big(a_i(\theta_j - b_i)\big)$, where $\theta_j \in \mathbb{R}$ is latent ability/severity, $a_i \in \mathbb{R}$ is item discrimination, and $b_i \in \mathbb{R}$ is item difficulty. The 1PL (Rasch) model fixes $a_i \equiv 1$.
+  \item \textbf{Multidimensional Graded Response Model (MIRT-GRM, dimension $d \ge 1$, levels $K \ge 2$):} For latent vector $\theta_j \in \mathbb{R}^d$, discrimination vector $a_i \in \mathbb{R}^d$, and strictly ordered intercepts $\tau_{i,0} < \tau_{i,1} < \dots < \tau_{i,K-2}$,
+  \[
+    P^*(Y_{j,i} \ge m \mid \theta_j) = \sigma(\langle a_i, \theta_j \rangle - \tau_{i,m-1}), \quad m=1,\dots,K-1,
+  \]
+  with $P^*(Y_{j,i} \ge 0) = 1$, $P^*(Y_{j,i} \ge K) = 0$, and category probability $p_{j,i,k} = P^*(Y_{j,i}\ge k) - P^*(Y_{j,i}\ge k+1)$. In the 1D positive-slope case ($d=1, a_i > 0$), writing location thresholds $b_{i,k} := \tau_{i,k} / a_i$ yields the equivalent slope-location form $\sigma(a_i(\theta_j - b_{i,k}))$ used in Lean (\texttt{grm\_intercept\_affine\_invariant}).
+  \item \textbf{Proper evaluation rules:} Normalized ranked probability score $\mathrm{nRPS}(q,y) = \frac{1}{K-1}\sum_{m=0}^{K-2}(Q_m - \mathbf{1}\{y\le m\})^2$ ($Q_m = \sum_{r=0}^m q_r$, range $[0,1]$, lower better); multiclass Brier score $\mathrm{Brier}(q,y) = \sum_{k=0}^{K-1}(q_k - \mathbf{1}\{y=k\})^2$ (range $[0,2]$, lower better); cross-entropy $\mathrm{CE}(q,y) = -\log q_y$ (range $[0,\infty)$, lower better); total variation distance $\mathrm{TVD}(q, p_{\mathrm{emp}}) = \frac{1}{2}\sum_k |q_k - p_{\mathrm{emp},k}|$ (range $[0,1]$, lower better); and proper-score skill $\mathrm{Skill}_S = 1 - \mathrm{Risk}_S / \mathrm{Risk}_{S,\mathrm{base}}$ ($>0$ beats base rate).
+\end{itemize}
+
+\section{Group 1: When IRT MLE Is Strictly Proper (Well-Specified Observables)}
+For any positive categorical distributions $p, q \in \Delta_{K-1}^\circ$ and weights $w_{j,i} > 0$, recall $\log(u) \le u - 1$ for $u > 0$ with equality iff $u = 1$. Taking $u_k = q_k / p_k$ and multiplying by $p_k > 0$:
+\begin{align*}
+  D_{\mathrm{KL}}(p \,\|\, q) &= \sum_{k=0}^{K-1} p_k \log\frac{p_k}{q_k} = -\sum_{k=0}^{K-1} p_k \log\frac{q_k}{p_k} \ge -\sum_{k=0}^{K-1} p_k \left(\frac{q_k}{p_k} - 1\right) = \sum_{k=0}^{K-1} (p_k - q_k) = 0,
+\end{align*}
+with strict inequality whenever $\exists k_0: q_{k_0} \neq p_{k_0}$ (\texttt{catKL\_nonneg}, \texttt{catKL\_eq\_zero\_iff}). Since $\mathrm{NLL}(p,q) - \mathrm{NLL}(p,p) = D_{\mathrm{KL}}(p \,\|\, q)$ (\texttt{catNLL\_sub\_eq\_catKL}), summing over a table $(j,i)$ with weights $w_{j,i} > 0$ shows that whenever $p^*_{j,i} = \sigma(a_{0,i}(\theta_{0,j} - b_{0,i}))$ lies inside the 2PL family:
+\[
+  \boxed{\mathcal{L}_{\mathrm{NLL}}(\theta,a,b) - \mathcal{L}_{\mathrm{NLL}}(\theta_0,a_0,b_0) = \sum_{j,i} w_{j,i}\, D_{\mathrm{KL}}\!\big(p^*_{j,i} \,\|\, p_{\theta,a,b}(j,i)\big) \ge 0,}
+\]
+with equality if and only if $p_{\theta,a,b}(j,i) = p^*_{j,i}$ for all $(j,i)$ (\texttt{irt\_mle\_well\_\allowbreak specified\_global\_min}, \texttt{irt\_mle\_well\_\allowbreak specified\_unique\_probs}). Thus \emph{the MLE fitting objective is strictly proper on observables when well-specified}.
+
+\section{Group 2: Latent Scale and Sign Non-Identifiability}
+Even when MLE uniquely recovers every observable probability $p^*_{j,i}$, the latent coordinates $(\theta_j, a_i, b_i)$ are \textbf{not} identified:
+\begin{enumerate}
+  \item \textbf{1PL (Rasch) shift invariance:} $\sigma((\theta_j + d) - (b_i + d)) = \sigma(\theta_j - b_i)$ for all $d \in \mathbb{R}$ (\texttt{rasch\_shift\_invariant}).
+  \item \textbf{2PL affine + sign-flip invariance:} For any $c \neq 0$ and $d \in \mathbb{R}$,
+  \[
+    \boxed{\sigma\!\left(\frac{a_i}{c}\big((c\theta_j + d) - (c b_i + d)\big)\right) = \sigma\!\big(a_i(\theta_j - b_i)\big)}
+  \]
+  (\texttt{two\_pl\_affine\_invariant}). Setting $c=-1, d=0$ reverses every latent ability ranking ($\theta_{j_1} < \theta_{j_2} \iff -\theta_{j_2} < -\theta_{j_1}$) while leaving the likelihood identical (\texttt{two\_pl\_sign\_flip\_reverses\_ranking}).
+  \item \textbf{GRM positive-affine invariance (\texttt{grm\_affine\_invariant}, \texttt{grm\_intercept\_affine\_invariant}):} For $c > 0$ and $d \in \mathbb{R}$, rescaling $\theta_j \mapsto c\theta_j + d$ and $a_i \mapsto a_i/c$ preserves every cumulative and category probability and strict threshold order under $b_{i,k} \mapsto c b_{i,k} + d$ (location form, where $b_{i,k} = \tau_{i,k}/a_i$), or equivalently $\tau_{i,k} \mapsto \tau_{i,k} + (a_i / c) d$ (intercept form of Section~1).
+\end{enumerate}
+
+\section{Group 3: Unidimensional Graphical-Model Impossibility}
+A 1D IRT graphical model imposes severe structural bottlenecks on the observable matrix $P \in (0,1)^{J \times I}$:
+\begin{enumerate}
+  \item \textbf{Positive-slope stochastic ordering:} If $a_i > 0$ for all $i$, then $\theta_{j_1} < \theta_{j_2} \implies P_{j_1,i} < P_{j_2,i}$ simultaneously for every item $i$ (\texttt{two\_pl\_pos\_stochastic\_dominance}, \texttt{grm\_pos\_stochastic\_dominance}). Hence any $2\times 2$ crossover ($P_{0,0} > P_{1,0}$ and $P_{0,1} < P_{1,1}$) is impossible under positive-discrimination 1D IRT (\texttt{two\_pl\_pos\_crossover\_impossible}).
+  \item \textbf{General rank-1 logit wall (even with unrestricted $a_i \in \mathbb{R}$!):} Let $L_{j,i} = \operatorname{logit}(P_{j,i}) = a_i(\theta_j - b_i)$. Subtracting a baseline subject $j_0$ eliminates $b_i$: $L_{j,i} - L_{j_0,i} = a_i(\theta_j - \theta_{j_0})$, which is rank-$1$ across $(j,i)$. Consequently, for \emph{any} $j_0,j_1,j_2$ and $i_0,i_1$, regardless of the signs of $a_i$:
+  \[
+    \boxed{(L_{j_1,i_0} - L_{j_0,i_0})(L_{j_2,i_1} - L_{j_0,i_1}) - (L_{j_2,i_0} - L_{j_0,i_0})(L_{j_1,i_1} - L_{j_0,i_1}) = 0}
+  \]
+  (\texttt{two\_pl\_logit\_diff\_\allowbreak det\_zero}). Whenever this $2\times 2$ logit-difference determinant is nonzero, \textbf{no} 1D 2PL model---even with arbitrary negative discriminations---can represent $P$, and every 1D fit incurs a uniform strictly positive KL divergence floor $\exists\,\varepsilon > 0,\;\forall (\theta, a, b)$ (\texttt{two\_pl\_unrestricted\_\allowbreak impossible\_of\_det\_ne\_zero}, \texttt{two\_pl\_unrestricted\_\allowbreak uniform\_kl\_floor}). Witness: $L = \begin{pmatrix}0&0\\1&0\\0&1\end{pmatrix}$ gives $\det = 1 \neq 0$, Lean-verified $\exists \varepsilon > 0$ uniform floor (\texttt{two\_pl\_rank2\_crossover\_\allowbreak uniform\_floor}), and numerical $\min_{1\mathrm{D}} \mathrm{KL} \approx 0.03998 > 0$.
+\end{enumerate}
+
+\section{Group 4: Conditional (Local) Independence Failure}
+Standard IRT assumes responses across items $i_1, i_2$ are conditionally independent given $\theta_j$: $Q(y_1, y_2 \mid \theta_j) = q_1(y_1) q_2(y_2)$. For any strictly positive $2\times 2$ joint distribution $P = (p_{00}, p_{01}, p_{10}, p_{11})$ with marginals $m_1 = p_{00}+p_{01}$ and $m_2 = p_{00}+p_{10}$, expanding $\log \frac{p_{ab}}{q_1(a)q_2(b)} = \log \frac{p_{ab}}{m_1(a)m_2(b)} + \log\frac{m_1(a)}{q_1(a)} + \log\frac{m_2(b)}{q_2(b)}$ yields the exact KL Pythagorean decomposition (\texttt{joint2x2\_product\_\allowbreak kl\_pythagorean}):
+\[
+  \boxed{D_{\mathrm{KL}}(P \,\|\, q_1 \otimes q_2) = \underbrace{D_{\mathrm{KL}}(P \,\|\, m_1 \otimes m_2)}_{\text{conditional mutual info } I(Y_1; Y_2 \mid \theta) \ge 0} + D_{\mathrm{KL}}(m_1 \,\|\, q_1) + D_{\mathrm{KL}}(m_2 \,\|\, q_2).}
+\]
+Thus every locally-independent product model satisfies $D_{\mathrm{KL}}(P \,\|\, q_1 \otimes q_2) \ge I(Y_1; Y_2 \mid \theta)$ (\texttt{joint2x2\_local\_\allowbreak indep\_kl\_ge\_cmi}), which is zero iff $p_{00}p_{11} = p_{01}p_{10}$ (\texttt{joint2x2\_cmi\_eq\_\allowbreak zero\_iff\_indep}). When two items are conditionally coupled (e.g., $p_{00}=p_{11}=2/5, p_{01}=p_{10}=1/10$), even matching both single-item marginals $m_1=m_2=1/2$ exactly leaves an irreducible joint KL floor of $0.19274$ nats (\texttt{local\_dep\_strict\_\allowbreak kl\_floor\_witness}). Single-item validation misses this completely.
+
+\section{Group 5: IRT Discrimination ($a_j$) Is Not a Proper Judge Ruler}
+If an LLM judge $j$'s behavior against latent item quality $\theta_i$ is summarized by an IRT discrimination slope $a_j$, shifting the judge's severity/threshold by any $\Delta \neq 0$ ($b_j \mapsto b_j + \Delta$) leaves $a_j$ \textbf{strictly unchanged} while shifting every response probability away from the true distribution $p(\theta_i)$ and creating strictly positive KL and Brier excess (\texttt{irt\_judge\_disc\_shift\_\allowbreak invariant\_kl\_pos}). In \texttt{irt\_disc\_rank\_\allowbreak reversal\_witness}, Judge A ($a_A = 2$, shifted $b_A = 3$) beats calibrated Judge B ($a_B = 1, b_B = 0$) by $2\times$ on discrimination yet loses strictly on both cross-entropy and Brier risk.
+
+\section{Group 6: Correlation Validation of IRT Hides Bias and Subgroup Reversals}
+Checking IRT ability estimates $\hat{s}$ via Pearson $r$ or Spearman $\rho$ against benchmark means $s$ inherits all correlation blindness: for any positive affine distortion $s'_m = c s_m + d$ ($c > 0$), exact rank order is preserved and whenever $\operatorname{Var}(s) > 0$, Pearson correlation equals $+1$ (\texttt{affine\_score\_preserves\_\allowbreak order\_and\_corr\_one}, \texttt{affine\_pearson\_eq\_one\_\allowbreak of\_var\_pos}), while $\mathrm{MSE}(s',s)$ can exceed any threshold $T \in \mathbb{R}$ (\texttt{affine\_corr\_one\_\allowbreak unbounded\_mse}, concrete instance \texttt{affine\_corr\_one\_\allowbreak large\_mse\_witness}). Moreover, overall correlation $r=+1$ can coexist with strict rank reversal on a target domain (\texttt{overall\_rank\_\allowbreak preserved\_subgroup\_\allowbreak reversed\_witness}).
+
+\section{Comparison Summary Table}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{3.5cm} p{2.8cm} p{4.2cm} p{4.2cm}@{}}
+\toprule
+Method / Ruler & Strictly Proper? & What It Identifies & Blind Spots (Lean-Checked) \\
+\midrule
+MLE-IRT (2PL / GRM) & \textbf{Yes} on observables \emph{if} well-specified & True conditional $p^*(y \mid j, i)$ inside the model family & Latent affine/sign scale; fails under 2D crossover or local dependence \\
+IRT Discrimination $a_j$ & \textbf{No} & Slope sharpness only & Completely blind to threshold/severity shifts $\Delta$ \\
+Correlation Validation ($r, \rho$) & \textbf{No} & Positive affine ordering of overall means & Unbounded MSE/bias; hides domain/subgroup rank reversals \\
+Strictly Proper Scores ($\mathrm{nRPS}, \mathrm{Brier}, \mathrm{CE}$) & \textbf{Yes} (model-free) & Full conditional human distribution $p^*(y \mid x)$ & Requires matched label encoding \& held-out item-clustered evaluation \\
+\bottomrule
+\end{tabular}
+\caption{Summary of formal properness, identification, and failure modes across IRT fitting, IRT rulers, correlation validation, and strictly proper scoring rules.}
+\end{table}
+
+\section{Empirical Summary (Experiment 72 Real-Data \& Synthetic Results)}
+Table~\ref{tab:emp-summary} summarizes the pre-registered held-out results ($B=10{,}000$ cluster bootstrap with Phipson--Smyth $(r+1)/(B+1)$ p-values, Holm--Bonferroni within each contrast family, \$0.00 CPU spend, prior-exposure datasets):
+
+\begin{table}[H]
+\centering
+\noindent\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l l r r r r l@{}}
+\toprule
+Study / Dataset & Comparison & Primary Diff & 95\% CI & Holm $p$ & Corr ($\rho/r$) & Outcome \\
+\midrule
+Study A: DICES-350 & \texttt{1D GRM} $-$ \texttt{3D MIRT} (nRPS) & $+0.0064$ & $[+0.0040, +0.0089]$ & $<0.001$ & $0.908/0.946$ & 3D MIRT wins \\
+Study A: DICES-990 & \texttt{1D GRM} $-$ \texttt{3D MIRT} (nRPS) & $+0.0016$ & $[-0.0002, +0.0035]$ & $0.089$ & $0.915/0.934$ & Tied (ns) \\
+Study A: POPQUORN Off. & \texttt{1D GRM} $-$ \texttt{2D MIRT} (nRPS) & $-0.0115$ & $[-0.0143, -0.0088]$ & $<0.001$ & $0.705/0.706$ & 1D wins (sparse) \\
+Study A: POPQUORN Pol. & \texttt{1D GRM} $-$ \texttt{3D MIRT} (nRPS) & $-0.0177$ & $[-0.0202, -0.0154]$ & $<0.001$ & $0.724/0.730$ & 1D wins (sparse) \\
+Study B1: SummEval & \texttt{1D GRM} $-$ \texttt{3D MIRT} (nRPS) & $+0.0014$ & $[-0.0003, +0.0032]$ & $0.113$ & $0.941/0.980$ & Tied within-CV; xdim $+0.0033$ \\
+Study B1: SummEval Joint & \texttt{1D Prod} $-$ \texttt{Gauss. Cop.} (Brier) & $+0.0198$ & $[+0.0166, +0.0230]$ & $<0.001$ & resid $r=+0.237$ & Local indep. fails \\
+Study B2: Exp 46 16J & \texttt{1D 2PL} $-$ \texttt{3D MIRT} (Brier) & $+0.0594$ & $[+0.0499, +0.0691]$ & $<0.001$ & $0.912/0.986$ & 3D wins; high $\rho$ \\
+Study C: DICES-350 & \texttt{nRPS(Astra)} $-$ \texttt{nRPS(Opus)} ($\hat{a}_{\mathrm{te}}=1.08$ vs $0.54$) & $+0.0405$ & Skill $-0.110$ vs $+0.066$ & --- & $\rho_\theta=0.71$ vs $0.69$ & $\hat{a}_j$ inverts judge \\
+\bottomrule
+\end{tabular}}
+\caption{Summary of Experiment 72 held-out empirical tests.}
+\label{tab:emp-summary}
+\end{table}
+
+\end{document}

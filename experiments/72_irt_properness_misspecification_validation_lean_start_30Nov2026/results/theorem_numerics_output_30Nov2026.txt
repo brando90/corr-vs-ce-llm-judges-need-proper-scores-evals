@@ -1,0 +1,8 @@
+IRT Theorem Numerical Checks (seed=2026113072, tol=1e-11)
+[PASS] G1_mle_strict_properness: 200 categorical laws + 2PL global min checked (min KL >= 0.00e+00, pert gap=0.2401)
+[PASS] G2_affine_sign_nonidentifiability: 200 draws; max 2PL/sign/GRM diffs <= 3.89e-16; sign-flip ranking reversal verified
+[PASS] G3_unidimensional_impossibility: 200 draws; max 1D det=2.84e-14; rank-2 3x2 witness det=1 gives min 1D unrestricted KL=0.03998 > 0
+[PASS] G4_local_independence_floor: 200 draws; max Pythagorean err=8.88e-16; witness joint KL floor=0.19274 > 0 at exact uniform marginals
+[PASS] G5_discrimination_vs_properness: 200 draws + reversal witness: Judge A (a=2>1) has CE=2.699 vs B=0.619, Brier_ex=0.276 vs 0.000
+[PASS] G6_correlation_validation_blindness: 100 exact-Fraction affine laws + 3-model 2-domain subgroup reversal witness verified
+SUMMARY: 6/6 groups passed (ALL_OK=True)

@@ -90,3 +90,4 @@ The 12-cell llama.cpp panel finished on SNAP mercury1 (CPU only, `ALL_FINISHED f
 | date (Pacific) | item | what | USD | cumulative |
 |---|---|---|---|---|
 | 11-30-2026 | Experiment 46 complete local llama.cpp panel (12 cells) + B = 4,000 / 20,000 analysis + mid QA | SNAP mercury1 CPU only; frozen Exp 28/23 labels and G-Eval; no API call | 0.00 | 0.00 |
+| 11-30-2026 | Experiment 72 (IRT properness, misspecification, local independence, discrimination ruler, correlation validation: 44 Lean 4.36.0 declarations + synthetic S1–S4 + real Study A/B/C + 2-stage Carbon/Astra Mid QA) | CPU + Lean 4.36.0/Mathlib `v4.36.0`, frozen prior-exposure datasets (`DICES-350/990`, `POPQUORN`, `SummEval`, Exp 46 16-judge panel); `44/44` Lean declarations (zero `sorry`, standard axioms only), `6/6` numerics twice, `8/8` pytest, `B=10,000` cluster bootstrap + `(r+1)/(B+1)` + Holm; subscription CLIs only for 2-stage QA (`$0.00`) | 0.00 | 0.00 |

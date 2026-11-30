@@ -1,0 +1,29 @@
+# How to Read Experiment 72 Results
+
+**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/72_irt_properness_misspecification_validation_lean_start_30Nov2026/HOW_TO_READ_RESULTS.md>
+
+**As of:** 11-30-2026. Answers the five required result-clarity questions for every number, table, and figure in Experiment 72 (`AGENTS.md` § Reporting results).
+
+1. **Which data (train / validation / held-out test, what was held out, prior exposure):**
+   - **Synthetic studies (S1–S4):** Generated from fixed seed `20261130_72` (`scripts/synthetic_irt_study.py`). S1 uses a 60/40 item $\times$ rater split (`72` train / `48` test raters $\times$ `48` train / `32` test items); S2 holds out `8` of `24` models and tests both mixed (`30` math + `30` code test items) and cross-domain (`60` code test items from `60` math anchor items); S3 holds out `80` of `200` subjects on `20` held-out pairs; S4 evaluates `200` items with `100` simulated human ratings per item.
+   - **Real Study A (DICES-350, DICES-990, POPQUORN Offensiveness, POPQUORN Politeness):** Held-out `(R_test, I_test)` block from a 60/40 item $\times$ rater split (`SeedSequence([20261130, 72, 1, ds_idx])`). Hyperparameters ($\lambda$, $\alpha$) are chosen strictly on an inner 75/25 validation sub-block inside `(R_train, I_train)`. Held-out rater traits are inferred from `(R_test, I_train)` only; held-out item parameters are inferred from `(R_train, I_test)` only. All four datasets carry **prior exposure** (used in Experiments 23–69).
+   - **Real Study B1 (SummEval):** 4-fold leave-4-systems-out cross-validation (`16` systems total, nested per-fold `L2` tuned strictly on training systems' `A_anch`) evaluated on `50` held-out test articles $\times$ `4` dimensions = `200` held-out items (`50` separate anchor articles for inferring held-out system $\hat{\theta}_s$), plus cross-dimension transfer (`coherence` + `fluency` anchor $\to$ `consistency` + `relevance` test, matched against `within_dist_on_con_rel`) and a fixed-marginal local-independence audit comparing 1D GRM independent product (`0.2776`) against a genuine 4D Gaussian copula (`4x4` train-fold residual correlation matrix preserving the exact same 1D GRM marginals) and train-fit Platt recalibration. Prior exposure.
+   - **Real Study B2 (Experiment 46 16-Judge Panel):** `16` valid LLM judges (`5` frontier + `11` valid local judges; `llama3.2-1b_verbalized` excluded due to 100% parse failure per Experiment 46 Mid QA), 4-fold leave-4-judges-out CV across a 50/50 group-clustered split of `750` items (SNLI items grouped by image ID; nested per-fold `L2` tuned strictly on training judges' `I_anch`), plus cross-benchmark transfer (ChaosNLI `450` anchor $\to$ DICES `300` test, with nested per-fold `L2` tuned strictly on training judges' `I_chaos` only — zero `I_dices` overlap). Prior exposure.
+   - **Real Study C (5 Frontier Judges on DICES-350 / DICES-990):** 50/50 item-level train/test split; human IRT item scores $\hat{\theta}_i$ are fit on human ratings separately per split, and both train-split ($\hat{a}_{\mathrm{tr}}$) and descriptive test-split ($\hat{a}_{\mathrm{te}}$) judge discrimination curves plus held-out proper scores (evaluated against individual human ratings) are reported on test items. Prior exposure.
+
+2. **Which metric (name, one-line definition, range, direction, reference):**
+   - **Normalized ranked probability score (`nRPS`, primary for ordinal scales):** $\frac{1}{K-1}\sum_{m=0}^{K-2}(Q_m - \mathbf{1}\{y \le m\})^2$, averaged over an item's ratings and then equally over items; range $[0, 1]$, lower is better; reference = `base_rate` (train marginal histogram).
+   - **Multiclass Brier score (`Brier`, primary for binary Exp 46 & joint events):** $\sum_{k=0}^{K-1}(q_k - \mathbf{1}\{y=k\})^2$; range $[0, 2]$ (binary $[0, 1]$ per outcome, or $[0, 2]$ in vector one-hot norm), lower is better; reference = `base_rate`.
+   - **Cross-entropy (`CE`, log score, secondary & MLE training objective):** $-\log q_y$ (floored at $10^{-6}$ at evaluation); range $[0, \infty)$, lower is better.
+   - **Total variation distance (`TVD`, secondary):** $\frac{1}{2}\sum_k |\hat{q}_k - \hat{p}_{\text{emp},k}|$; range $[0, 1]$, lower is better.
+   - **Proper-score skill (`Skill`):** $1 - \mathrm{Risk}(\text{model})/\mathrm{Risk}(\text{base rate})$; range $(-\infty, 1]$, higher is better ($> 0$ beats the train base rate).
+   - **System-level Pearson $r$ and Spearman $\rho$:** Correlation between predicted system mean score and held-out realized system mean score across systems; range $[-1, 1]$, higher is better.
+
+3. **What is subtracted (always same metric on same held-out data):**
+   - Every difference states its exact subtraction order in words and symbols, e.g., `nRPS(1D GRM) minus nRPS(MIRT)` (positive means MIRT has lower risk and is better) and `nRPS(item_only) minus nRPS(1D GRM)` (positive means 1D GRM is better).
+
+4. **Uncertainty:**
+   - Percentile 95% confidence intervals from `B = 10,000` paired **item-clustered** (Study A, Study C), **article-clustered** (Study B1), or **image/item-group-clustered** (Study B2) bootstrap draws, with Phipson–Smyth `(r + 1) / (B + 1)` two-sided bootstrap $p$-values (minimum resolution `2 / 10,001 ≈ 0.0002`, supporting valid `Holm p < 0.001` at $m = 4$), paired bootstrap Skill CIs (`1 - boot_a / boot_b`), and **Holm–Bonferroni** multiplicity correction across the declared datasets/studies per family.
+
+5. **How models were fitted (optimizer, starts, budget):**
+   - Penalized MLE using exact analytic gradients via `scipy.optimize.minimize(..., method="L-BFGS-B", maxiter=400)` from `3` deterministic starts (`L2` penalty $\lambda$ or Dirichlet $\alpha$ tuned strictly on inner validation). Because multidimensional IRT objectives are non-convex, results reflect this optimizer, these starts, and this budget.

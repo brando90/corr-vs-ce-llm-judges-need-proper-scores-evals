@@ -4,6 +4,7 @@
 \toprule No. & Result date & Exp. & Headline \\ \midrule \endhead
 1 & 11-25-2026 & 34 & A lenient point mass with reliability 1 is 0.0492 RPS worse than a constant forecast; a same-moment shape change leaves a 0.0205 RPS gap. \\
 2 & 11-27-2026 & 42 & On a polarized simulated law, a Pearson binomial forecast has correlation 1 and TVD 0.615; at 256 ratings its RPS is 0.0595 worse than persona cross-entropy. \\
+3 & 11-30-2026 & 72 & IRT MLE is strictly proper when well-specified (44 Lean decls; 1D GRM beats item-only 4/4), yet 1D IRT fails on dense DICES-350 (+0.0064 nRPS), SummEval joint Brier (+0.0198 vs Gaussian copula) and transfer (+0.0045 nRPS), Exp 46 (+0.0594 Brier), and judge discrimination ranks biased Astra \#1 (nRPS skill -0.1100). \\
 \bottomrule
 \end{longtable}
 
@@ -16,3 +17,8 @@
 \section{Simulated multi-modal subpopulations versus correlation and G-theory (11-27-2026)}
 \ResultMeta{2}{42}{11-27-2026 19:40}{42_multimodal_simulated_population_ce_rps_vs_corr_gtheory_start_27Nov2026}
 \input{results/42_simulated_population}
+
+\clearpage
+\section{Item Response Theory (IRT) properness, misspecification, and validation in LLM evaluation and LLM judges (11-30-2026)}
+\ResultMeta{3}{72}{11-30-2026 12:35}{72_irt_properness_misspecification_validation_lean_start_30Nov2026}
+\input{results/72_irt_properness_misspecification}

@@ -18,10 +18,12 @@ Variance components are not useless. Restricted maximum likelihood (REML) decisi
 The two toolkits answer different questions, and our argument is about the distribution of ratings, not against psychometric tools in their own role.
 
 \paragraph{Calibrated heads and squared error (experiments 11, 17 and 18).}
-Directly minimizing squared error fixes Pearson's drift in level and scale, and a calibration head fitted after a Pearson score fixes the rest of what a scalar can fix.
-In experiment 11, cross-fitting and slope regularization cut the naive calibrated head's small-sample spike (at 32 items or fewer) by about three to nine times, and squared-error training beats a constant forecast in all four scenarios at 2{,}048 items (RPS excess $0.0076$ to $0.0118$).
-Yet squared-error training leaves conditional higher moments unconstrained: at 2{,}048 items it trails the validation-selected CE fit by $0.0069$ to $0.0087$ RPS excess (all intervals above zero), and its excess CE (KL to the truth) is $0.118$ to $0.197$ nats against $0.0066$ to $0.0224$ nats.
-End-to-end CE strictly dominates whenever the disagreement varies across items (scenarios A and B).
+% Provenance: experiment 11 results/ (four controlled scenarios); experiment 17 README.md and results/ (flexible calibrators).
+Scalar squared error penalizes errors in the forecast mean, and a probability calibration head can use the fitted mean to estimate category frequencies.
+In experiment 11, cross-fitting and slope regularization cut the naive calibrated head's small-sample spike (at 32 items or fewer) by about three to nine times.
+At 2{,}048 items, the squared-error fit with ridge strength selected by validation RPS beat the constant forecast in all four scenarios (RPS excess $0.0076$ to $0.0118$). The fixed-ridge fit lost to the constant in scenario A.
+The validation-selected squared-error fit trailed the validation-selected CE fit by $0.0069$ to $0.0087$ RPS excess (all intervals above zero), and its excess CE (KL to the truth) was $0.118$ to $0.197$ nats against $0.0066$ to $0.0224$ nats.
+At that budget, the end-to-end CE fit also had lower test RPS than the cross-fitted Pearson score with an affine calibration head in the two scenarios with varying concentration (A and B).
 In experiment 17, a flexible calibrator on the \emph{true} mean matches or beats end-to-end CE in all four scenarios from 512 items. A single number is therefore not a bottleneck when it is the right number. With a score learned by Pearson training, the gap closes in scenarios B, C and D but not in A. In A, the test RPS of the Pearson-trained score with a flexible head minus that of the end-to-end CE-trained judge is $+0.0052$ at 2{,}048 items (positive favors CE). A correlation-trained score carries almost no information about spread when the mean barely moves.
 Experiment 18 draws the line.
 In scenarios C and D the concentration is constant and the spread follows the mean.
@@ -64,15 +66,17 @@ In experiment 20, CE heads beat Pearson heads from 7 training families on the cl
 In experiment 10 a mixture of 15 frontier judges that give native probabilities has Pearson-trained minus CE-trained test RPS $+0.0775$ (95\% task-family percentile bootstrap interval $[+0.0437,+0.1135]$, 10{,}000 draws).
 Asking judges for a six-category probability output instead of three scalar votes lowered held-out CE from $3.480$ to $1.629$ nats for open models and from $5.49$ to $1.416$ nats for frontier models (experiments 09 and 10).
 Selecting a \emph{single} judge from a pool depends on the pool, and the output format does not explain the difference.
-For the 44 historical judges, which give three scalar votes each, selection by Pearson was as good as or better than selection by CE.
-It was never significantly worse, and it was significantly better at 8, 12 and 16 training tasks in experiment 18 and at every size in experiment 20 (by $0.030$ to $0.033$ test RPS).
+% Provenance: experiment 18 QA_CORRECTIONS_11-26-2026.md (g4-H2) and real_n_sweep/results/all_eps5e-2_ntrain4/results.json; experiment 20 RESULTS_11-21-2026.md.
+On the 44 historical three-vote judges, Pearson selection beat CE selection at 8, 12 and 16 training tasks in experiment~18.
+At four tasks and a probability floor of $0.05$, CE selection won instead: the Pearson-selected judge's test RPS minus the CE-selected judge's was $+0.0107$ (95\% task-bootstrap interval $[+0.0016,+0.0193]$).
+In experiment~20, Pearson selection beat CE selection on this pool at every tested size, by $0.030$ to $0.033$ test RPS.
 Selection by CE won in three other pools: the closed native-probability 15, the combined 59, and the open-weight 39, whose judges also give three scalar votes each.
 It won by $0.011$ to $0.063$ test RPS over the three pools and three training sizes of experiment 20, and all nine intervals exclude zero.
 Each gap is the absolute difference in test RPS between the Pearson-selected and the CE-selected judge, in favor of the winner named.
 Selecting by RPS did no better than selecting by CE or correlation (experiment 16).
 Choosing among whole judges that differ mainly in ranking quality calls for a ranking criterion, while fitting or selecting a distribution is where CE helps.
 
-\begin{table}[h]
+\begin{table}[ht]
 \caption{\textbf{The cross-entropy (CE) fit is ahead of the Pearson fit for every judge, and clears the formal test for two.}
 Five frontier judges on 160 homework answers at 256 training ratings (two per answer), experiment 26.
 Held-out test ranked probability score (RPS), 0--1, lower is better; Uncal.: raw judge; Train hist.: smoothed training grade histogram; Diff.: test RPS of the Pearson-fit judge minus test RPS of the CE-fit judge (positive favors CE-fit).
@@ -97,7 +101,7 @@ Calibrated CE LoRA of Qwen3-4B (experiment 25A) at 8{,}192 ratings reaches RPS $
 A $(K+2)$-parameter logit calibration recovers shape that a one-dimensional calibration misses for the Pearson-trained judge in three of seven setups (ChaosNLI-Qwen with one and five ratings per item, $+0.0013$ and $+0.0037$; HelpSteer2, $+0.0007$) and in none of the others.
 In the one-dimensional calibration a sustained conditional advantage appears in alphaNLI from 16 ratings, ChaosNLI-Qwen from 32 ratings with one rating per item and from 320 with five, and HelpSteer2 from 2{,}048; the logit calibration adds ChaosNLI-Llama.
 
-\begin{figure}[h]
+\begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_lora_helpsteer2.pdf}
 \caption{\textbf{CE training is far better raw, and after an identical calibration the two objectives differ by about 0.001 ranked probability score (RPS) or less at the largest budget of each panel.}
@@ -145,11 +149,12 @@ Judges are chosen as in \Cref{fig:scaling}; exhaustive search for the head, Adam
 
 \paragraph{What the scaling fits cannot say (Section~\ref{sec:scaling}).}
 The saved intervals of experiment 26 are too wide to identify any law: every judge is flat within noise.
-Our own intervals are approximate: the standard errors that experiment 28 saved belong to the difference between the uniform forecast and the CE-fit, the fit ignores covariance across nested budgets and methods, and experiment 26's standard errors are its $t$ intervals divided by $3.92$.
+Our intervals are approximate. Experiment 28 saved standard errors for the uniform-minus-CE risk difference, the fits ignore covariance across budgets and methods, and we approximated experiment 26's standard errors by dividing its interval widths by $3.92$.
 We read them as indications and draw no conclusion that needs paired coverage.
-We estimate no human leave-one-vote-out floor, because the per-item vote counts of the frozen-judge panels are not saved in the repository; the reference scores that experiment 29 saved for its four test sets (see \Cref{fig:lora-hs2}) are reference values and not lower bounds, and we fit nothing against them.
-We have no judge-size axis within one model family and observe nothing beyond 320 ratings (experiments 26 and 28) or $2{,}048$ (experiment 29), so the dotted extrapolations in \Cref{fig:scaling} are extrapolations.
-The exponents describe five rating sets, two model families and two training methods and are not universal constants.
+% Provenance: experiment 31 fits saved curves; experiment 39 data/README.md and data/manifest.json reconstruct experiment 28's category counts; experiment 29 saved human reference scores.
+Experiment 39 reconstructs the vote counts for the five public sets. Experiment 31 used neither a leave-one-vote-out estimate nor experiment 29's human reference scores (\Cref{fig:lora-hs2}) as a floor.
+The dotted curves in \Cref{fig:scaling} extend beyond the largest observed budgets of 320 ratings (experiments 26 and 28) and $2{,}048$ (experiment 29).
+The exponents describe five rating sets, two model families and two training methods. Model size does not vary within a family.
 
 \begin{figure}[t]
 \centering
@@ -197,5 +202,38 @@ The judge is a softmax over a linear map of 13 features, trained by L-BFGS-B (40
 Lines are means over 100 seeds with 95\% percentile bootstrap bands (10{,}000 draws); the dotted line marks the smallest budget from which the paired difference (Pearson-trained minus CE-trained) has a lower bound above zero at every larger budget.}
 \label{fig:ratings-needed}
 \end{figure}
+
+\clearpage
+% Provenance: experiment 75 PROTOCOL.md at 139b90b; results/real_judges_main.json and results/tab_exp75_real_judges.tex.
+\begin{table*}[t]
+\caption{\textbf{On held-out individual ratings, the scalar mean squared error (MSE) fit beat the covariance fit on all five sets and the Pearson fit on three (experiment~75)}.
+Primary risk is the mean individual-rating Brier score on ChaosNLI (range $[0,2]$) or normalized ranked probability score (nRPS) on DICES (range $[0,1]$).
+Skill is one minus the ratio of primary risk to that of the pooled training distribution.
+Scalar MSE compares each judge mean with a human rating, and independent-draw MSE compares independently sampled judge and human ratings for the same item.
+Both use squared category units, and root mean squared error (RMSE) uses category units.
+Lower risk and error, higher skill and higher item-mean predictive $R^2$ are better.
+For nonconstant forecasts, the last column gives Pearson $r^2$ minus predictive $R^2$ on item means.
+We fit each objective on half the groups with eight fixed Nelder--Mead starts over the same mixture of five judges and temperature, keeping the best training value without a global-optimum guarantee.
+Test results weight each held-out item equally.}
+\label{tab:exp75}
+\centering\scriptsize
+\input{tables/tab_exp75_real_judges}
+\end{table*}
+
+% Provenance: experiment 75 results/real_judges_main.json (primary risk, H3, H4, r_sq, r2_mean); scripts/make_figure.py.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exp75_real_judges.pdf}
+\caption{\textbf{The independent-draw mean squared error (MSE) fit had higher test proper risk on all five sets, and the Pearson fit had negative predictive $R^2$ on MNLI-matched and DICES-990 (experiment~75)}.
+Panel A subtracts the proper fit's risk from each fit's risk on the same held-out items, so positive differences favor the proper fit.
+The scores are Brier on ChaosNLI and normalized ranked probability score (nRPS) on DICES.
+Bars on the scalar- and independent-draw MSE fits show unadjusted paired 95\% percentile intervals from 2{,}000 resamples of held-out groups (images on SNLI, items elsewhere).
+Section~\ref{sec:frozen} gives the numerical limits of the narrow scalar-MSE intervals on the three-class sets.
+The other two contrasts are descriptive.
+Panel B compares predictive $R^2$ on item means with squared Pearson correlation for the Pearson fit alone (open circle).
+The connecting line measures the sum of that fit's offset and scale penalties.
+Each fit uses the best training value from eight fixed Nelder--Mead starts over the same five-judge mixture and temperature, without a global-optimum guarantee.}
+\label{fig:exp75}
+\end{figure*}
 
 \clearpage

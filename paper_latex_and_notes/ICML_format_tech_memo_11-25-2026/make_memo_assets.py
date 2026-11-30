@@ -456,7 +456,7 @@ def fig_scaling():
     axes[0].set_ylabel("Held-out test ranked\nprobability score (RPS)")
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, ncol=5, loc="upper center", bbox_to_anchor=(0.5, 1.09), frameon=False, fontsize=6.3)
-    fig.tight_layout(w_pad=0.5)
+    fig.tight_layout(w_pad=1.6)
     save(fig, "fig_scaling")
 
 
@@ -1109,6 +1109,10 @@ def main():
     log_design_and_facts()
     shutil.copy(PAPER / "figures/fig_ratings_needed.pdf", FIG / "fig_ratings_needed.pdf")
     log_line("copied figures/fig_ratings_needed.pdf from the AAAI paper folder (printed there by experiment 08's make_paper_figure.py)")
+    e75 = exp("75")
+    shutil.copyfile(e75 / "figures/fig1_real_judges_mse_cov_indep_proper.pdf", FIG / "fig_exp75_real_judges.pdf")
+    shutil.copyfile(e75 / "results/tab_exp75_real_judges.tex", TAB / "tab_exp75_real_judges.tex")
+    log_line("copied the Experiment 75 figure and table generated from its registered analysis")
     (HERE / "assets_log.txt").write_text("\n".join(LOG) + "\n")
 
 

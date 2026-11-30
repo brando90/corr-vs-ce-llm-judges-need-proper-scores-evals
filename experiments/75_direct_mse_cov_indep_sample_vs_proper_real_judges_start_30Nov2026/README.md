@@ -1,0 +1,31 @@
+# Experiment 75 · Direct scalar mean squared error (MSE), raw covariance and independent judge-sample MSE versus proper losses on real human ratings
+
+**As of 11-30-2026.** Pre-registered evaluation (`PROTOCOL.md`, commit `139b90b`, pushed before running `run_real_judges_audit.py`) on five previously studied public rating sets. Six objectives used the same five-judge mixture and temperature, fit on training groups from eight fixed Nelder–Mead starts (3,000 iterations per start). The best training objective among those starts has no global-optimum certificate. Evaluation used held-out groups, with no new ratings or model calls.
+
+## Headline findings (half of each dataset’s groups held out, 2,000 paired group-bootstrap draws, Holm–Bonferroni across 20 tests)
+
+1. **Fitting scalar MSE beat fitting covariance on held-out scalar MSE in all five sets (H2, Holm $p=0.02$ each).** All ten additional splits per set gave the same direction. Optimizing raw covariance collapses mixture temperature to its lower bound $\tau = e^{-4}$ (0.02 rounded) on every dataset (maximum mean forecast variance 0.0154, rounded), driving held-out item-mean $R^2_{\text{mean}}$ negative on DICES-350 (`-2.4154`) and DICES-990 (`-1.9210`) and raising held-out scalar MSE by `+0.0310` to `+0.4835` over `scalar_mse_fit`.
+2. **Direct unnormalized scalar MSE beats Pearson correlation on scalar MSE when Pearson distorts scale/offset (`H1`: 3/5 significant, 10/10 sensitivity splits on 4/5 sets).** On MNLI-m, `pearson_fit` reaches the highest Pearson $r$ (`0.9001` vs `0.8807` for `scalar_mse_fit`) while saturating temperature $\tau = 54.60$ (`exp(4)`), incurring offset penalty `0.2160` and scale penalty `0.7577` so $R^2_{\text{mean}} = -0.1636$ vs `+0.6993`. Held-out MSE drops by `+0.0182` (SNLI), `+0.2019` (MNLI-m), and `+0.1323` (DICES-990), all Holm $p = 0.02$; DICES-350 is positive on `10/10` splits (`+0.0081 [-0.0077, +0.0227]`, Holm $p = 1$), and binary `alphaNLI` is unresolved (`-0.0001 [-0.0008, +0.0005]`, Holm $p=1$, `9/10` positive on the additional splits). H1 subtracts the scalar-MSE fit’s test MSE from the Pearson fit’s test MSE. H2 makes the same subtraction for the covariance fit.
+3. **Fitting independent judge-sample paired MSE produces sharper forecasts and higher held-out proper risk (`H4`: 5/5 datasets, Holm $p = 0.02$ each; 10/10 splits each).** Minimizing $\mathbb{E}[(\widehat{Y}-Y)^2] = \mathbb{E}[(\mu_q-m)^2 + S_q + V_Y]$ rewards collapsing judge conditional variance $\mathbb{E}[S_q]$ (maximum 0.0819, rounded, vs `0.1039–0.7091` for `proper_fit`, $\tau = 0.02$ on `4/5` sets and `0.58` on DICES-990). That lowers independent-sample MSE (`0.3496` vs `0.5340` on SNLI; `0.5527` vs `0.7983` on MNLI-m) while increasing held-out primary risk (independent-sample fit minus proper fit) by `+0.0514` (`alphaNLI`) to `+0.3271` (`MNLI-m`) and driving proper skill negative (`-0.3403` MNLI-m, `-0.4613` DICES-350, `-0.2741` DICES-990).
+4. **Fitting the primary proper loss beats scalar-MSE fitting on two of the four three-category sets (H3).** On MNLI-m the excess Brier score over the proper fit was `+0.1313` for the Pearson fit and `+0.0030` for the scalar-MSE fit. The `proper_fit` method lowers held-out primary proper score on all 4 three-level datasets across `10/10` sensitivity splits each, clearing Holm $p < 0.05$ on MNLI-m (`+0.0030 [+0.0008, +0.0052]`, $p_H = 0.036$) and DICES-990 (`+0.0018 [+0.0011, +0.0025]`, $p_H = 0.02$), with an unadjusted 95% confidence interval excluding zero on SNLI (`+0.0025 [+0.0004, +0.0044]`, $p_H = 0.09$), null on DICES-350 (`+0.0005 [-0.0007, +0.0017]`, $p_H = 1$), and a binary control on `alphaNLI` (Holm $p=1$). For each binary forecast, scalar MSE equals half its Brier score. The separately optimized fits differ by about $2.4\times10^{-10}$ in held-out Brier. H3 subtracts the proper fit’s risk from the scalar-MSE fit’s risk. The primary risk is the Brier score on ChaosNLI and normalized ranked probability score on DICES. This comparison allows fitted means and other aspects of the distributions to differ.
+
+## Files and reproduction
+
+- [Protocol (pre-registered at `139b90b`)](PROTOCOL.md) · [How to read results](HOW_TO_READ_RESULTS.md)
+- [Analysis script](scripts/run_real_judges_audit.py) · [Figure script](scripts/make_figure.py) · [Pytest suite](tests/test_exp75.py)
+- [Full Markdown results report](results/real_judges_report.md) · [JSON results](results/real_judges_main.json) · [10-split sensitivity](results/real_judges_sensitivity.json) · [LaTeX table](results/tab_exp75_real_judges.tex) · [Pytest output](results/pytest_output_30Nov2026.txt)
+- [Figure 1 (PNG)](figures/fig1_real_judges_mse_cov_indep_proper.png) · [Figure 1 (PDF)](figures/fig1_real_judges_mse_cov_indep_proper.pdf)
+
+**Figure 1.** Panel A subtracts the proper fit’s held-out risk from each fit’s risk. A positive difference favors the proper fit. ChaosNLI uses Brier score (range 0–2), and DICES uses normalized ranked probability score (nRPS, range 0–1). Bars show unadjusted 95% paired group-bootstrap intervals for the scalar and independent-draw mean squared error (MSE) fits. The [results table](results/real_judges_report.md) gives the endpoints of the scalar-MSE intervals, which lie inside the blue diamonds at this scale. Panel B shows predictive $R^2$ against held-out item means (unitless, higher is better). The open circle is squared Pearson correlation for the Pearson fit, and the segment is its combined offset and scale penalty. All six objectives used the same mixture and temperature, with the best training value across eight fixed Nelder–Mead starts and no global-optimum certificate.
+
+```bash
+exp=experiments/75_direct_mse_cov_indep_sample_vs_proper_real_judges_start_30Nov2026
+# A fresh checkout needs the public ratings and frozen forecasts assembled once.
+source_exp=experiments/39_proper_score_vs_d_study_budget_allocation_start_26Nov2026
+if [ ! -f "$source_exp/data/processed/study_a_bundle.npz" ]; then
+  python3 "$source_exp/src/fetch_raw_data.py" && python3 "$source_exp/src/prepare_data.py" || exit 1
+fi
+python3 "$exp/scripts/run_real_judges_audit.py"
+python3 "$exp/scripts/make_figure.py"
+python3 -m pytest -q "$exp/tests"
+```

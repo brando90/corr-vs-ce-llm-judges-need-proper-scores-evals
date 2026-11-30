@@ -12,22 +12,24 @@ Test scores average over held-out items, and each held-out item is scored agains
 Pearson fitting maximizes the correlation between forecast means and the mean training rating of each item.
 Cross-entropy (CE) fitting minimizes $-\log q_i(r_{ij})$ averaged over individual training ratings.
 RPS fitting and mean squared error (MSE) fitting minimize the squared cumulative-probability gap and the squared error $(m_i-r_{ij})^2$ on the same ratings (\appref{app:protocols}).
-For a frozen judge, a fit chooses among 27 calibration settings of the judge's own probabilities $\tilde q$,
+For the frozen-judge learning curves in experiment~28, a fit chooses among 27 calibration settings of the judge's own probabilities $\tilde q$,
 \begin{equation}
 q\;\propto\;\tilde q^{\,t}\exp\!\bigl(b\,u_k+c\,u_k^{2}\bigr),
 \label{eq:head}
 \end{equation}
 with $t\in\{\tfrac12,1,2\}$, $b,c\in\{-1,0,1\}$ and $u_k$ the centered, scaled category index.
-The search is exhaustive and breaks ties toward the setting nearest the identity; every objective sees the same settings and the same training ratings.
+This search is exhaustive and breaks ties toward the setting nearest the identity.
+Experiment~75 fits mixture weights and a temperature to five frozen judges using the training groups (Section~\ref{sec:frozen}).
 For a trained judge, each objective updates the low-rank adaptation (LoRA) weights~\citep{hu2022lora} and a probability read-out under one optimizer, one schedule and one validation rule.
 
 \paragraph{Metrics.}
-The primary metric is the normalized individual-rating ranked probability score (RPS),
+Most experiments use the normalized individual-rating ranked probability score (RPS),
 \begin{equation}
 \RPS(q,r)=\frac{1}{K-1}\sum_{k=0}^{K-2}\bigl(F_q(k)-\Ind\{r\le k\}\bigr)^2 ,
 \label{eq:rps}
 \end{equation}
 where $F_q$ is the cumulative distribution of $q$.
+Experiment~75 uses RPS on the ordered DICES categories and Brier score on ChaosNLI.
 It lies in $[0,1]$, lower is better, and it is strictly proper~\citep{epstein1969scoring,gneiting2007strictly} (\appref{app:rps}).
 We pair it with CE in nats (lower is better) and with total variation distance $\TVD=\tfrac12\sum_r|h(r)-q(r)|$ to each item's empirical human distribution $h$, averaged equally over items.
 TVD is a diagnostic of the whole distribution, not a proper score for individual ratings.

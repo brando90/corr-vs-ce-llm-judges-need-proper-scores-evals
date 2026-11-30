@@ -6,7 +6,7 @@ Six results argue against a blanket preference for CE.
 (1) With very few ratings the Pearson-fit judge sometimes wins.
 In experiment 28 it has the lower mean ranked probability score (RPS) in 25 of 325 cells, significantly so in 19, all at the smallest budgets (Section~\ref{sec:frozen}), and in the synthetic studies a CE-trained judge overfits at 4 items (Section~\ref{sec:controlled}).
 (2) When the mean says little and the spread carries the signal, the order reverses in the synthetic studies (scenario A), up to 96 ratings.
-(3) Selecting a single judge by Pearson matched or beat selecting it by CE among the 44 historical scalar-vote theorem judges, though not in the other three pools (Section~\ref{sec:frozen}; experiment 20).
+(3) In experiment~20, single-judge selection by Pearson beat selection by CE in the historical 44-judge pool at all three training sizes and in the closed five-judge pool at 15 training families. The other two sizes in the five-judge pool were unresolved, and CE won in the other three pools (Section~\ref{sec:frozen}).
 (4) A Pearson score followed by a proper-loss calibration into grade probabilities equals or beats the CE fit on DICES, KonIQ, SummEval, dialogue and MovieLens, and after one shared one-dimensional calibration the LoRA gap shrinks to $0.0002$ to $0.0043$ RPS.
 (5) Three of the five frontier judges of experiment 26 on the homework answers do not clear the preregistered descending test at 256 ratings, and Claude Sonnet 5, an additional judge from experiment 21, never passes it.
 (6) A strong frozen judge's own forecast is hard to beat with a fitted head: in experiment 28 it has significantly lower RPS than the CE-fit head in 156 of 325 cells and in 17 of 25 at eight ratings with one per item (Section~\ref{sec:frozen}).
@@ -14,18 +14,30 @@ Where a distribution is needed, correlation alone was the weaker training signal
 
 \paragraph{What the evidence does not show.}
 The evidence is partly retrospective and partly shared.
-Experiments 02, 09, 10, 12, 14, 16, 18, 19 and 20 reuse the same 75 theorem artifacts and 195 expert ratings, so together they form one body of evidence.
+Experiments 02, 09, 10, archived 11, 12 and 14, and experiments 15, 16, 18, 19 and 20 reuse the same 75 theorem artifacts and 195 expert ratings, so together they form one body of evidence.
 Experiment 29's HelpSteer2 CE and Pearson curves reuse experiment 24's predictions, and its test items overlap experiment 28's frontier-scored items (265 of 713 ChaosNLI, 110 of 412 alphaNLI and 172 of 300 DICES items), although the LoRA judges never trained on them.
 We do not know whether a pretrained model saw a public benchmark.
 The bands condition on the training draws and, for experiment 28, on the item subsample; ten homework assignments in one course with two graders are ten dependent folds.
-The ordinal coding of the NLI and DICES categories is an assumption (Section~\ref{sec:frozen}).
+Scalar comparisons on three-class NLI depend on coding contradiction, neutral and entailment as successive integers. DICES uses the order No $<$ Unsure $<$ Yes (Section~\ref{sec:frozen}).
 We collected no new human ratings for this memo, and the intended application, a theorem-judge rating collection owned by the sister repository, has no fresh ratings yet.
-For trained judges (the toy models and LoRA), Pearson objectives are not convex and we have no global-optimum certificate: the restarts of experiment 07 change no crossover but cannot prove that none exists, whereas the exhaustive head search of experiments 21, 26 and 28 and the mixture fits of experiment 02 are exact within their families.
+For the toy models and LoRA judges, the Pearson objectives are nonconvex and we have no global-optimum certificate. The additional starts in experiment~07 left the observed crossovers unchanged.
+Experiments 21, 26 and 28 searched their finite head families exhaustively. In experiment~02, all primary mixture fits passed the numerical optimality checks, as did 998 of the 1{,}000 bootstrap draws.
 The identification propositions concern population optimum sets, not the learning dynamics of any one optimizer.
 
 \paragraph{Recommendations.}
 \begin{enumerate}
-\item \textbf{Fit judges on individual ratings with a proper loss} (CE, or RPS for ordinal scales) and report held-out RPS, CE and TVD, with correlations as secondary ranking diagnostics.
+% Provenance: experiment 75 results/real_judges_main.json (proper risk, conditional variance, baseline skill); experiment 73 lean/R2MseCorrAudit.lean; experiment 74 lean/MseMomentsAndJudgeAudit.lean.
+\item \textbf{Fit judges on individual ratings with a proper loss}.
+Use cross-entropy (CE) or Brier score for categorical ratings, or ranked probability score (RPS) for ordered ratings.
+Report held-out scores alongside total variation distance (TVD).
+The covariance and independent-draw mean squared error (MSE) fits had lower mean within-item forecast variance and higher held-out proper risk than the proper fit on all five sets in experiment~75.
+\item \textbf{Report scores in interpretable units}.
+Root mean squared error ($\RMSE=\sqrt{\MSE}$) is in rating units.
+For a fixed baseline $b$ with positive test risk, skill $1-\mathrm{Risk}(q)/\mathrm{Risk}(b)$ measures the fractional reduction in risk.
+For scalar MSE, using the evaluation-set mean as the baseline gives predictive $R^2$.
+For Brier score and normalized RPS, experiment~75 uses the pooled training distribution as the baseline.
+With positive conditional disagreement, even the true conditional distribution has positive expected individual-rating Brier score and RPS, so its population skill is below one.
+Report Pearson~$r$ alongside the offset and scale penalties in \Cref{prop:mse-variants}.
 \item \textbf{Keep the baselines in every table:} the uniform forecast, the training histogram and the raw forecast of the judge.
 \item \textbf{Calibrate the distribution even when you select by ranking.} A ranking-selected score with a calibrated head is a strong, cheap comparator.
 \item \textbf{Report learning curves with simultaneous intervals} and name the data, the metric and the direction of every difference; do not report one correlation.

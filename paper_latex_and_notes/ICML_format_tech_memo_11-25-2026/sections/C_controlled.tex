@@ -21,7 +21,7 @@ We assume no such family for human ratings.
 Rater disagreement is extra information that only the full rating counts carry.
 Proper losses use it, whereas every mean-based objective compresses those counts to one number per item, since $\E[R]=\sum_{j=0}^{K-2}\Pr[R>j]$.
 
-\begin{table}[h]
+\begin{table}[ht]
 \caption{\textbf{Mean-based objectives identify one number per item, and proper losses identify the whole distribution when the model family contains it.}
 Pearson correlation identifies the conditional mean $\mu(x)$ only up to a positive affine map (Proposition~\ref{prop:affine}), and squared error identifies $\mu(x)$ exactly (Proposition~\ref{prop:losses}); the proper losses cross-entropy (CE) and ranked probability score (RPS) identify $q(\cdot\mid x)$.
 Experiment 01 uses exact scoring on synthetic items and archived experiment 13 a fitted judge; experiment 02 and archived experiments 11, 12 and 14 use judges of theorem ratings without a known truth.}

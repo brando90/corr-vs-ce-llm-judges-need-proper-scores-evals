@@ -1,9 +1,9 @@
 \section{What correlation can and cannot identify}
 \label{sec:identification}
 
-Fix $n\ge2$ items with true rating distributions $P_i$ on $\{0,\dots,K-1\}$, item means $t_i$, forecasts $q_i$ and forecast means $m_i$.
+Fix $K\ge2$ rating categories and $n\ge2$ items with true rating distributions $P_i$ on $\{0,\dots,K-1\}$, item means $t_i$, forecasts $q_i$ and forecast means $m_i$.
 Pearson correlation across items is $\rho(m,t)=\sum_i(m_i-\bar m)(t_i-\bar t)/(n\,s_m s_t)$ and is undefined when either vector is constant.
-We prove all statements below in \appref{app:proofs}; they restate the identification preprint~\citep{miranda2026correlation} with the CE, RPS and Pearson definitions of Section~\ref{sec:setting}.
+\appref{app:proofs} gives the proofs from the identification preprint~\citep{miranda2026correlation}, and \appref{app:moments-squared} gives the evidence for \Cref{prop:mse-variants}.
 
 \begin{proposition}[Pearson sees means up to a positive affine map]
 \label{prop:affine}
@@ -15,6 +15,7 @@ A neural judge may map inputs to means by any nonlinear function and still reach
 
 \begin{proposition}[Unidentified directions]
 \label{prop:dimension}
+Assume the vector of human means is nonconstant.
 For $K=2$ a forecast is fixed by its mean, so correlation one leaves only the level $a$ and scale $b$.
 For $K\ge3$ the distributions with a fixed interior mean form a set of dimension $K-2$, and the all-positive set of forecasts with correlation one has dimension $n(K-2)+2$.
 \end{proposition}
@@ -25,7 +26,7 @@ Three or more categories add $K-2$ free shape directions per item.
 
 \begin{proposition}[What each objective identifies]
 \label{prop:losses}
-(i) Mean squared error satisfies $\E[(a-R)^2\mid x]=(a-t(x))^2+\Var(R\mid x)$, so it identifies the conditional mean and nothing else.
+(i) Mean squared error (MSE) satisfies $\E[(a-R)^2\mid x]=(a-t(x))^2+\Var(R\mid x)$, so the conditional mean is its unique optimal scalar forecast.
 (ii) $\CE(P,q)=H(P)+\KL(P\|q)$, where $\KL$ is the Kullback--Leibler (KL) divergence, so CE is uniquely minimized by $q=P$.
 (iii) With $d_k=F_P(k)-F_q(k)$, $\bar d$ their average and $m_q,m_P$ the two means, the excess expected RPS is
 \begin{equation}
@@ -46,15 +47,50 @@ For $m_j(q,x)=\E_q[(R/(K-1))^j\mid x]$ and every integer $j\ge1$,
 \]
 \end{proposition}
 
-A model that lowers population CE toward its minimum therefore recovers every normalized raw moment at the same time, and with it the variance, whereas Pearson correlation constrains only the first moment.
-Standardized skewness divides by a power of the variance, which this bound does not control.
-The next result states the converse.
+As population CE approaches the true distribution's risk $\CE(P)$, each normalized raw moment converges in mean square, as does the conditional variance (\appref{app:moments-ce}).
+Standardized skewness also requires control of the reciprocal standard deviation when the variance approaches zero.
+Matching the mean alone gives no such guarantee.
 
 \begin{proposition}[Means alone cannot recover shape]
 \label{prop:lower}
 Let $P_0\ne P_1$ have equal means and $d=\TVD(P_0,P_1)$, and let a rule see only the mean and output $q$.
 Then $\max_j\TVD(P_j,q)\ge d/2$, $\max_j\KL(P_j\|q)\ge d^2/2$ and $\tfrac12(\mathcal E_{P_0}(q)+\mathcal E_{P_1}(q))\ge D(P_0,P_1)/(4(K-1))$ with $D=\sum_k(F_{P_0}(k)-F_{P_1}(k))^2$.
 \end{proposition}
+
+% Provenance: Experiments 68, 69, 70, 73 and 74 (paths and theorem names in Appendix B).
+\begin{proposition}[Predictive $R^2$, covariance and squared error]
+\label{prop:mse-variants}
+Let $Y$ be a rating of item $X$ with conditional mean $m(X)$ and conditional variance $V(X)$.
+(i) For a scalar forecast $f(X)$ with $\Var(f),\Var(Y)>0$, write $r=\operatorname{Corr}(f,Y)$ and define predictive $R^2=1-\MSE(f,Y)/\Var(Y)$.
+Then
+\[
+R^2
+=r^2-\frac{(\E f-\E Y)^2}{\Var(Y)}-\left(\frac{\operatorname{sd}(f)}{\operatorname{sd}(Y)}-r\right)^2
+\le r^2.
+\]
+Equality requires and suffices that $\E f=\E Y$ and $\Cov(f,Y)=\Var(f)$.
+For fixed targets, minimizing MSE maximizes predictive $R^2$.
+(ii) Over all forecasts in $[0,B]$, covariance $\E[f(m-\E m)]$ is maximized by predicting $B$ where $m>\E m$ and zero where $m<\E m$, with any allowed value on ties.
+(iii) On a finite joint probability table, $\E[(U-Y)^2]=0$ exactly when $U=Y$ on every positive-weight row.
+Allow rational-valued scores $U$ and $Y\in\{-1,1\}$.
+For every rational $\delta>0$, two such laws share the human marginal and all joint moments through order two and hence have the same positive $\MSE=2\delta^2$, but their values of $\E[U^3]$ are $0$ and $2\delta^3$.
+(iv) Draw $\widehat Y$ from a forecast with conditional mean $\mu_q$ and variance $S_q$, independently of $Y$ given $X$.
+Then $\E[(\widehat Y-Y)^2]=\E[(\mu_q-m)^2+S_q+V]$.
+Truthful sampling costs $2\E V$, while returning the conditional mean costs $\E V$ when it is an allowed output.
+On a fair binary item every binary forecast costs $1/2$.
+In the three-label example in \appref{app:moments-squared}, always returning label~$1$ costs $1/2$ and truthful sampling costs~$1$.
+\end{proposition}
+
+Root mean squared error (RMSE) expresses scalar error in rating units.
+The skill score $1-\mathrm{Risk}(q)/\mathrm{Risk}(b)$ measures the fractional risk reduction relative to a fixed baseline $b$ of positive risk.
+For scalar MSE with the evaluation mean as baseline, this skill equals predictive $R^2$.
+
+% Provenance: experiment 35 extended_checks_11-26-2026/claims_audit_11-26-2026/AuditClaims.lean; experiment 68 lean/CorrCovMse/{Basic,CorrCov}.lean; experiments 27 and 33 numerical checks.
+\paragraph{Proof scope.}
+The affine identities in \Cref{prop:affine} are Lean-checked for nonconstant finite vectors.
+The moment-map rank and several loss decompositions have Lean-checked special cases, with their hypotheses and theorem names in \appref{app:moments}.
+For \Cref{prop:mse-variants}, \appref{app:moments-squared} specifies the Lean-checked finite-law identities and witnesses.
+The full dimension formula, the general centered decomposition in \eqref{eq:rps-decomp}, the moment bound and the two-law lower bounds are numerically checked, Lean pending.
 
 \paragraph{Gradients.}
 For $q_i=\mathrm{softmax}(u_i)$, $\partial\rho/\partial u_i(r)=g_iq_i(r)(r-m_i)$ with $g_i=(\zeta_i-\rho z_i)/(ns_m)$, while $\partial\sum_j\CE(P_j,q_j)/\partial u_i(r)=q_i(r)-P_i(r)$.
@@ -64,11 +100,12 @@ A shape output that is parameterized apart from the mean receives no direct corr
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_counterexample.pdf}
-\caption{\textbf{A forecast with Pearson correlation exactly 1 can still have the wrong distribution, and cross-entropy (CE) and ranked probability score (RPS) separate the two forecasts.}
+\caption{\textbf{A forecast with Pearson correlation exactly 1 can still have the wrong distribution, and cross-entropy (CE) and ranked probability score (RPS) separate the two forecasts}.
 Exact counterexample ($K=3$ ratings 0, 1, 2; $n=3$ items).
 Purple bars: the human rating distribution $P_i$; red bars: the judge's forecast $q_i$.
 Both have the same item means ($\tfrac12$, $1$, $\tfrac32$), so the Pearson correlation between forecast means and human means is exactly 1.
-The forecast is nevertheless wrong in shape. Its mean total variation distance to the human distributions is $0.20$ (lower is better, range 0--1), its excess RPS is $3/200=0.015$ (range 0--1, lower is better), and its cross-entropy is $1.065$ nats against $0.915$ nats for the true distributions (the CE of $P$ against itself is its entropy).
+The forecast is nevertheless wrong in shape.
+Its mean total variation distance to the human distributions is $0.20$ (lower is better, range 0--1), its excess RPS is $3/200=0.015$ (range 0--1, lower is better), and its cross-entropy is $1.065$ nats against $0.915$ nats for the true distributions (the CE of $P$ against itself is its entropy).
 Every number is an exact calculation (cross-entropies rounded to three decimals); no ratings are sampled.}
 \label{fig:counterexample}
 \end{figure*}

@@ -205,7 +205,7 @@ exp13 B: the calibrated head beats the raw Pearson-trained judge (paired 95% low
 exp06/13 scenario A, 2048 tasks (6144 ratings): held-out test Pearson correlation with the true mean: CE-trained 0.89; correlation-trained judges 0.75 to 0.85
 exp06/13 scenario B, 16 tasks (48 ratings): held-out test Pearson correlation with the true mean: CE-trained 0.69; correlation-trained judges 0.09 to 0.57
 exp06/13 scenario B, 2048 tasks (6144 ratings): test Spearman of the Spearman-trained judge 0.982 against 0.948 for the CE-trained judge
-exp01 mixtures q_lambda with lambda in 0, 0.25, 0.5, 0.75, 0.95 and t from 0.1 to 0.9: mean equals 5t (max absolute error 8.9e-16); variance equals 5t(1-t)(1+4 lambda) (max absolute error 4.4e-15)
+exp01 mixtures q_lambda with lambda in 0, 0.25, 0.5, 0.75, 0.95 and t from 0.1 to 0.9: mean equals 5t (max absolute error 8.9e-16); variance equals 5t(1-t)(1+4 lambda) (max absolute error 8.2e-15)
 exp13 A mean test RPS excess by training size: 4 tasks: head 0.1248, CE-trained 0.0106, Pearson-trained 0.0096; 16 tasks: head 0.1628, CE-trained 0.0123, Pearson-trained 0.0096; 64 tasks: head 0.0375, CE-trained 0.0085, Pearson-trained 0.0102; 512 tasks: head 0.0104, CE-trained 0.0018, Pearson-trained 0.0155; 2048 tasks: head 0.0080, CE-trained 0.0007, Pearson-trained 0.0251
 exp13 B mean test RPS excess by training size: 4 tasks: head 0.2034, CE-trained 0.0740, Pearson-trained 0.0901; 16 tasks: head 0.1975, CE-trained 0.0454, Pearson-trained 0.0898; 64 tasks: head 0.0319, CE-trained 0.0156, Pearson-trained 0.0902; 512 tasks: head 0.0096, CE-trained 0.0052, Pearson-trained 0.0918; 2048 tasks: head 0.0073, CE-trained 0.0037, Pearson-trained 0.0951
 exp06/13 A: Pearson-trained judge has significantly higher held-out test Pearson correlation than the CE-trained judge (paired 95% lower bound above 0 at every larger size) from never
@@ -244,7 +244,7 @@ rps_appendix_examples.py: forecast = uniform on 0..5:      expected RPS = 0.206
 rps_appendix_examples.py: both first two forecasts have mean rating 4.0 and 4.0
 rps_appendix_examples.py: survival S_j, j=0..4: human distribution [1.0, 1.0, 1.0, 0.5, 0.5]  all mass on 4 [1.0, 1.0, 1.0, 1.0, 0.0]
 rps_appendix_examples.py: sums (= mean ratings): 4.0 and 4.0; gaps [0.0, 0.0, 0.0, 0.5, -0.5] sum to 0.0; squared gaps / 5 = 0.10 = excess expected RPS
-rps_appendix_examples.py: E[R] = sum_j S_j on 1,000 random forecasts: max absolute error 2.2e-15
+rps_appendix_examples.py: E[R] = sum_j S_j on 1,000 random forecasts: max absolute error 1.8e-15
 rps_appendix_examples.py: Range: RPS(all mass on 0, r=5) = 1.0
 rps_appendix_examples.py: Identity checks on 2,000 random forecasts: max absolute error 1.8e-15
 rps_appendix_examples.py: Excess RPS = mean squared CDF gap = energy distance / 10: max absolute error 2.2e-15
@@ -261,3 +261,4 @@ rps_appendix_examples.py: squared-absolute RPS: truth 0.680, concentrated foreca
 rps_appendix_examples.py: RPS:                  truth 0.178, concentrated forecast 0.246
 rps_appendix_examples.py: Point mass d ratings away from r = 4, RPS: [0.0, 0.2, 0.4, 0.6, 0.8]
 copied figures/fig_ratings_needed.pdf from the AAAI paper folder (printed there by experiment 08's make_paper_figure.py)
+copied the Experiment 75 figure and table generated from its registered analysis

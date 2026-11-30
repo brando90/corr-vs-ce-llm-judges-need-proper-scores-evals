@@ -1,7 +1,7 @@
-\section{Index of all experiments}
+\section{Index of experiments cited in the memo}
 \label{app:index}
 
-\Cref{tab:index} lists every experiment folder of the repository: 30 active folders and the four archived experiments 11--14, as of 11-25-2026.
+\Cref{tab:index} lists the experiments in the original memo as of 11-25-2026 and selected experiments cited in the 11-30-2026 revision.
 Dates are the day each folder was started (2026, month-day, America/Los\_Angeles).
 The headline column states the data and metric of the result; ``retro.'' marks studies on the 75 retrospective theorem artifacts and 195 expert ratings.
 Unless a row says otherwise, a signed difference is the held-out test RPS of the Pearson-trained judge minus that of the CE-trained judge, so positive values favor CE.
@@ -30,11 +30,11 @@ Exp. & Start & Question & Headline result \\
 08 & 11-14 & Does correlation win with little data when the mean is informative? & CE-trained better from 12 ratings in scenarios B, C, D; Pearson-trained better up to 96 ratings only in scenario A (nearly constant mean). \\
 09 & 11-16 & Open-weight judges: native probabilities, prompt, harness and LoRA optimization & Native six-category CE $1.629$ nats against $3.480$ for scalar votes, constant $1.887$; proper-loss optimization beat correlation optimization in all three layers; retro. \\
 10 & 11-16 & Frontier judges: native probabilities and prompt search & Native CE $1.416$ against $5.49$ nats, constant $1.928$; 15-judge mixture, test RPS of the Pearson-trained minus CE-trained $+0.0775$ ($[+0.0437,+0.1135]$); single prompt or harness selection uncertain; retro. \\
-11 & 11-17 & Tuned heads and squared-error training against CE (toy) & Cross-fitted heads cut the small-sample spike 3--9$\times$; end-to-end CE dominates when disagreement varies (scenarios A, B); excess CE $0.118$--$0.197$ nats for squared error against $0.0066$--$0.0224$. \\
-15 & 11-20 & Rater severity versus item signal & Offsets $\approx0.1$ points, $\approx2\%$ of within-artifact variance; rankings unchanged (Kendall $\tau\ge0.995$); retro. \\
+11 & 11-17 & Tuned heads and squared-error training against CE (toy) & Cross-fitted heads cut the small-sample spike 3--9$\times$. At 2{,}048 items end-to-end CE had lower test RPS than the calibrated Pearson head in A and B. Across all four scenarios the validation-selected squared-error and CE fits incurred $0.118$--$0.197$ and $0.0066$--$0.0224$ nats of excess CE, respectively. \\
+15 & 11-20 & Rater severity versus item signal & Constant rater offsets accounted for about 2\% of within-artifact variance. The RPS ranking was unchanged, while the Pearson and Spearman rankings changed slightly (Kendall $\tau\ge0.995$). \\
 16 & 11-20 & RPS-selected judge and probability-floor sweep & Picking one judge by RPS is no better than by CE or correlation; RPS-selected mixtures are the best fitted arm; floor lowers selected-CE from $8.9$ to $2.2$ but not below the constant; retro. \\
 17 & 11-20 & Is a scalar score a bottleneck? & Flexible head on the true mean matches or beats CE from 512 items; with a Pearson-learned score a gap remains in scenario A: test RPS of the Pearson-trained score with a flexible head minus that of the end-to-end CE-trained judge is $+0.0052$ at 2{,}048 items; synthetic. \\
-18 & 11-21 & When does CE beat correlation? & CE-trained wins on both RPS and CE excess from 16, 32 and 64 items with 10, 3 and 1 ratings per item (median over 12 scenario-by-judge-size combinations); Pearson-then-calibrate wins in scenarios C and D (14 of 18 cells at 512 items) and loses in A and B; on a 44-judge pool the Pearson-trained minus the CE-trained mixture is $+0.048$ to $+0.090$ test RPS; single-judge Pearson as good or better. \\
+18 & 11-21 & When does CE beat correlation? & CE-trained wins on both RPS and CE excess from 16, 32 and 64 items with 10, 3 and 1 ratings per item (median over 12 scenario-by-judge-size combinations); Pearson-then-calibrate wins in scenarios C and D (14 of 18 cells at 512 items) and loses in A and B; on a 44-judge pool the Pearson-trained minus the CE-trained mixture is $+0.048$ to $+0.090$ test RPS; for single judges, CE selection won at four tasks with probability floor $0.05$. \\
 19 & 11-21 & Moment recovery with few ratings & Qwen pair had lower RPS after CE than Pearson fitting at about 12 ratings; uniform beat both Qwen fits; closed pair unresolved; retro. \\
 20 & 11-21 & CE- versus Pearson-trained judge with little data & RPS excess of the Pearson-trained minus the CE-trained judge $+0.034$ at 16 items (48 ratings; $[0.031,0.036]$) and $-0.027$ at 4 items; on the retro.\ ratings a CE-trained head beats a Pearson-trained head by $+0.035$ to $+0.058$ test RPS from 7 training families in the closed-weight and all-59 judge pools; synthetic and retro. \\
 21 & 11-21 & Fresh task families, two frozen judges (homework) & Qwen3.5-9B: CE-fit RPS $0.1548$ against $0.2263$ at 4 ratings, passes at all seven budgets; Claude Sonnet 5 never passes; two graders, ten folds. \\
@@ -54,6 +54,14 @@ Exp. & Start & Question & Headline result \\
 12\textsuperscript{a} & 11-10 & Correlation versus CE on 1{,}000 task-grouped 20/5 splits & RPS tie (interval includes 0); CE-trained wins CE, correlation-trained wins the correlations; retro. \\
 13\textsuperscript{a} & 11-10 & Toy with nonlinear ratings & Flexible judges on 4 to 2{,}048 tasks, 100 seeds; illustration, not human-data evidence. \\
 14\textsuperscript{a} & 11-10 & Open-weight judge pool, correlation versus CE & Mixed: CE ahead as mixtures on the open and combined pools, tie on the old five, correlation ahead for the best single judge; median Pearson of open judges $0.06$; retro. \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{11-30-2026 revision additions (Lean~4.36.0 proofs and pre-registered real-judge audit):}} \\*
+% Provenance: experiments 68 and 70, lean sources and compiler receipts; experiment 69, lean/CorrArgmax/Basic.lean; experiments 73 and 74, lean sources and results/; experiment 75, results/real_judges_report.md.
+68, 70 & 11-30 & Which forecasts do correlation, covariance and coupled squared error identify? & The two audits check 45 and 30 theorems in Lean. Equal means can conceal different category probabilities, while zero paired MSE implies equality on every positive-weight pair in a finite law. \\
+69 & 11-30 & Bounded covariance maximization & For finite laws with forecasts bounded between zero and a fixed upper bound, predicting the upper bound where the item's mean exceeds the overall mean and zero where it falls below maximizes covariance with the rating (\Cref{prop:mse-variants}). \\
+73 & 11-30 & Predictive $R^2$ and squared Pearson correlation & Eleven Lean theorems and six numerical check groups cover the offset and scale penalties. Two finite examples retain $r^2=1$ but have predictive $R^2=-3$ and $-36$, respectively. \\
+74 & 11-30 & Coupled and conditionally independent rating draws & Seventeen Lean theorems and six exact-fraction checks. For every rational $\delta>0$, two couplings have the same positive MSE but different third raw moments. Under independent draws, sampling from the true law costs twice the mean conditional human variance. \\
+75 & 11-30 & Five judge-fitting objectives plus cross-entropy & On held-out scalar MSE, the scalar-MSE fit beat the covariance fit on all five sets and the Pearson fit on three. On held-out proper risk, the proper fit beat the independent-draw fit on all five and the scalar-MSE fit on MNLI-matched and DICES-990 (\Cref{tab:exp75}). \\
 \end{longtable}
 }
 \noindent\textsuperscript{a}Archived experiments keep their original numbers.

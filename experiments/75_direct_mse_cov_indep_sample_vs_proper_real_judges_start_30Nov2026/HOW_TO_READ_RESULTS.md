@@ -1,0 +1,32 @@
+# How to read Experiment 75 results · 11-30-2026
+
+**As of 11-30-2026.** Reference guide per repository reporting clarity standards.
+
+1. **Which data:** Five public multi-annotator datasets loaded via `experiments/57_*/scripts/frozen.py` (`study_a_bundle.npz`, SHA-256 `a6271b7a...`): ChaosNLI SNLI (`600` items, `K=3` unordered), MNLI-m (`600`, `K=3` unordered), alphaNLI (`400`, `K=2` binary control), DICES-350 (`350`, `K=3` ordered `No < Unsure < Yes`), and DICES-990 (`400` subset, `K=3` ordered). All sets were used in prior repo experiments (prior exposure disclosed). Each set uses a 50/50 group-level split (`image` groups on SNLI, item groups elsewhere; `SeedSequence([20261130, 75, dataset_idx])`), which keeps every rating of an item together. Individual annotators can rate different items in both halves. In DICES-350, 123 anonymized rater IDs appear on both sides, and in DICES-990, 167 do. ChaosNLI supplies item-level category counts without rater IDs. The main splits contain 297/303, 300/300, 200/200, 175/175 and 200/200 train/test items, respectively. SNLI has 277 held-out image groups. Every complete item prompt is distinct. In the test set, 20 of 300 MNLI-m items share an exact premise with training and 37 of 175 DICES-350 items share an exact dialogue context with training. Their hypotheses or final responses differ. Test risks weight items equally after averaging over each item's human ratings. The loader keeps invalid judge forecasts as uniform and smooths the probabilities. The five sets had 86, 156, 95, 30 and 35 invalid judge-item forecasts, respectively, across all five judges.
+2. **Which metrics and directions:**
+   - **Primary proper risk (lower is better):** Brier score (`sum_k (q_k - 1{Y=k})^2`, range `[0, 2]`) on ChaosNLI sets; normalized ranked probability score (`nRPS`, mean squared error of cumulative event probabilities across the $K-1$ category thresholds, range `[0, 1]`) on DICES sets. Target-normalized skill `= 1 - risk / risk(base_rate)` (higher is better; `0` matches constant pooled training frequency; `< 0` loses to constant baseline).
+   - For the three nominal ChaosNLI classes, the scalar metrics use the registered coding contradiction = 0, neutral = 1, entailment = 2. Their values depend on that coding.
+   - **Unnormalized individual scalar mean squared error (MSE) and root mean squared error (RMSE), both lower is better.** `scalar_mse = (mu_q - ybar)^2 + V_Y` averaged across test items (squared category units); `RMSE = sqrt(scalar_mse)` (category rating units).
+   - **Item-mean predictive $R^2_{\text{mean}}$ (higher is better, maximum `1`)** equals `1 - mean((mu_q - ybar)^2) / Var(ybar)` on these splits. For nonconstant forecasts it also equals `r^2 - offset_pen - scale_pen`, where `offset_pen = (mean(mu_q) - mean(ybar))^2 / Var(ybar)` and `scale_pen = (sd(mu_q)/sd(ybar) - r)^2`. The constant training baseline has a predictive $R^2$ but undefined Pearson correlation.
+   - **Independent judge-sample paired MSE (`indep_sample_mse`, lower is better):** `(mu_q - ybar)^2 + S_q + V_Y = scalar_mse + S_q`, where `S_q` is the judge forecast's conditional variance. Experiment 74 provides the mathematical counterexample to propriety. Here the independent-sample fits had smaller forecast variance and higher held-out proper risk on all five sets.
+   - **Secondary diagnostics:** cross-entropy (`ce`, nats, lower is better), total variation distance (`tvd`, range `[0, 1]`, lower is better), Pearson $r$ and Spearman rank correlation (both range from $-1$ to $1$ when defined), and fitted temperature $\tau = \exp(\operatorname{clip}(\theta_5, -4, 4))$.
+3. **Subtraction order:**
+   - `H1`: held-out scalar MSE of `pearson_fit` minus held-out scalar MSE of `scalar_mse_fit` (`> 0` means `scalar_mse_fit` is better).
+   - `H2`: held-out scalar MSE of `cov_fit` minus held-out scalar MSE of `scalar_mse_fit` (`> 0` means `scalar_mse_fit` is better).
+   - `H3`: held-out primary proper risk of `scalar_mse_fit` minus held-out primary proper risk of `proper_fit` (`> 0` means `proper_fit` is better).
+   - `H4`: held-out primary proper risk of `indep_sample_mse_fit` minus held-out primary proper risk of `proper_fit` (`> 0` means `proper_fit` is better).
+   - The JSON fields `oracle_r2_ind_ceiling` and `emp_brier_floor` describe optima against the observed test histograms. Estimating a population disagreement floor would require a separate calculation.
+
+4. **Uncertainty:** 95% two-sided percentile intervals from `2,000` group-clustered bootstrap draws (`image` on SNLI, item elsewhere), with two-sided bootstrap $p$-values Holm–Bonferroni adjusted simultaneously across the `20` pre-registered primary tests (`H1`–`H4` $\times$ `5` datasets). A win requires a lower held-out risk, a two-sided adjusted $p<0.05$, and an unadjusted interval excluding zero. Intervals condition on the training fit. The ten additional splits report signs only.
+5. **Optimizer and guarantees:** Six-parameter convex combination of 5 frozen frontier judges + tempered scaling, fitted on train via 8 Nelder–Mead restarts (`maxiter=3000`). Objectives are non-convex; results reflect this optimizer, starts, and budget without a global-optimum certificate.
+
+## Which contrasts passed on the main split
+
+| Held-out contrast, first fit minus second fit | Significant positive contrasts | Unresolved |
+|---|---|---|
+| H1, scalar MSE of Pearson fit minus scalar-MSE fit | SNLI, MNLI-m and DICES-990 (adjusted $p=0.02$ each) | DICES-350 (+0.0081) and binary alphaNLI (−0.0001), both adjusted $p=1$ |
+| H2, scalar MSE of covariance fit minus scalar-MSE fit | All five sets (adjusted $p=0.02$ each) | None |
+| H3, primary risk of scalar-MSE fit minus proper fit | MNLI-m (+0.0030 Brier, adjusted $p=0.036$) and DICES-990 (+0.0018 nRPS, adjusted $p=0.02$) | SNLI (+0.0025 Brier, adjusted $p=0.09$), DICES-350 (+0.0005 nRPS, adjusted $p=1$) and binary alphaNLI (rounds to 0.0000 Brier, adjusted $p=1$) |
+| H4, primary risk of independent-sample MSE fit minus proper fit | All five sets (adjusted $p=0.02$ each) | None |
+
+The [generated report](results/real_judges_report.md) gives each unadjusted 95% interval. The four three-category H3 contrasts were positive on all ten sensitivity splits per dataset. The binary identity relates the losses of the **same forecast**. Separately fitted models can differ at optimizer precision. Covariance-fit minus proper-fit on primary risk is descriptive and carries no registered Holm test.

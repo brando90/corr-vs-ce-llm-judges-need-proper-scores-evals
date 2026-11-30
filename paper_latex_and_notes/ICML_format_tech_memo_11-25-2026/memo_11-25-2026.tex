@@ -28,12 +28,15 @@
 \newtheorem{remark}[proposition]{Remark}
 
 % The memo is dated by hand: the preprint footer prints \today.
-\renewcommand{\today}{November 25, 2026}
+% Provenance: 11-30-2026 revision, experiments 68--70 and 73--75.
+\renewcommand{\today}{November 25, 2026 (revised November 30, 2026)}
 
 \newcommand{\RPS}{\mathrm{RPS}}
 \newcommand{\CE}{\mathrm{CE}}
 \newcommand{\TVD}{\mathrm{TVD}}
 \newcommand{\KL}{\mathrm{KL}}
+\newcommand{\MSE}{\mathrm{MSE}}
+\newcommand{\RMSE}{\mathrm{RMSE}}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\Cov}{\operatorname{Cov}}
@@ -46,7 +49,7 @@
 \begin{document}
 
 \twocolumn[
-  \icmltitle{Learn Judges Like Any Other Model: Cross-Entropy, Not Correlation,\\
+  \icmltitle{Learn Judges Like Any Other Model: Cross-Entropy, Not Correlation,\texorpdfstring{\\}{}
     for Predicting Human Rating Distributions}
 
   \icmlsetsymbol{equal}{*}
@@ -63,7 +66,13 @@
   \vskip 0.3in
 ]
 
+% The ICML notice is an unnumbered footnote with no preceding footnote mark.
+\makeatletter
+\begingroup
+\def\Hy@footnote@currentHref{icml.affiliations}
 \printAffiliationsAndNotice{}
+\endgroup
+\makeatother
 \setlength{\textfloatsep}{14pt plus 2pt minus 4pt}
 \setlength{\dbltextfloatsep}{14pt plus 2pt minus 4pt}
 \setlength{\floatsep}{10pt plus 2pt minus 2pt}

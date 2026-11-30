@@ -151,6 +151,35 @@ def main():
                             "pass_part2": bool(sp_ok)}
         out["hyp"]["H5"]["pass"] = out["hyp"]["H5"]["pass_part1"] and out["hyp"]["H5"]["pass_part2"]
 
+    # ---- post hoc (not pre-registered)
+    pp = os.path.join(a.res, "projection_posthoc.csv")
+    if os.path.exists(pp):
+        P = pd.read_csv(pp)
+        g = P.groupby(["scenario", "family", "I", "J"], sort=True)[["fitted_excess_logloss", "projection_gap_logloss"]].mean()
+        md += ["## POST HOC: fitted excess vs KL-projection gap (5 replicates; not pre-registered)", "",
+               "| Scenario | Family | I x J | fitted excess log loss | KL-projection gap |", "|---|---|---|---|---|"]
+        proj = {}
+        for (sc, fam, I, J), r in g.iterrows():
+            md.append(f"| {sc} | {fam} | {I} x {J} | {r.fitted_excess_logloss:.4f} | {r.projection_gap_logloss:.2e} |")
+            proj[f"{sc}|{fam}|{I}x{J}"] = [float(r.fitted_excess_logloss), float(r.projection_gap_logloss)]
+        md.append("")
+        out["posthoc_projection"] = proj
+    rp2 = os.path.join(a.res, "real_posthoc", "real_posthoc_prior.csv")
+    if os.path.exists(rp2):
+        Q = pd.read_csv(rp2)
+        md += ["## POST HOC: real data with the prior precision also chosen on validation (not pre-registered)", "",
+               "| Matrix | 2PL lam | MIRT k, lam | 2PL - MIRT log loss [95% CI] | Holm p | 2PL - MIRT Brier [95% CI] |",
+               "|---|---|---|---|---|---|"]
+        for _, r in Q.iterrows():
+            md.append(f"| {r.matrix} | {r.lam_2pl:g} | {r.k_mirt}, {r.lam_mirt:g} | {r.d_ll:+.4f} [{r.d_ll_lo:+.4f}, {r.d_ll_hi:+.4f}] | "
+                      f"{r.holm_p:.3g} | {r.d_brier:+.4f} [{r.d_brier_lo:+.4f}, {r.d_brier_hi:+.4f}] |")
+        md.append("")
+        per = Q[Q.matrix != "pooled"]
+        out["posthoc_real_prior"] = {
+            "n_sig": int(((Q.holm_p < 0.05) & (Q.d_ll > 0)).sum()), "n": int(len(Q)),
+            "pooled_d": float(Q[Q.matrix == "pooled"].d_ll.iloc[0]), "median_per_benchmark_d": float(per.d_ll.median()),
+            "n_brier_ci_above0": int((Q.d_brier_lo > 0).sum())}
+
     md += ["## Hypotheses", "", "```", json.dumps(out["hyp"], indent=1, sort_keys=True, default=float), "```", ""]
     with open(os.path.join(a.res, "summary.json"), "w") as f:
         json.dump(out, f, indent=1, sort_keys=True, default=float)

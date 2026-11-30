@@ -15,4 +15,4 @@ def test_all_checks_pass_and_deterministic():
     assert a.returncode == 0, a.stdout
     assert a.stdout == b.stdout
     assert not any(line.startswith("FAIL ") for line in a.stdout.splitlines())
-    assert "checks=30 failures=0" in a.stdout
+    assert "checks=35 failures=0" in a.stdout

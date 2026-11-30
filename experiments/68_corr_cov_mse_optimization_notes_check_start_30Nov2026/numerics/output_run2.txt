@@ -28,4 +28,9 @@ PASS C5a claimed-false 'E(X-Y)^2 >= 2 Var(Y) for every judge' FAILS (a judge bel
 PASS C5a point mass at E Y attains Var(Y) < 2 Var(Y): raw sample MSE prefers a degenerate judge
 PASS C5b forecast-MSE argmin is E[Y|x] = 1 for two different laws with mean 1
 PASS C5c Brier = sum_k squared error of q_k on 1[Y=k]; indicator means p_k; K-1 of them determine p
-SUMMARY seed=20261130 checks=30 failures=0
+PASS Page 2: E(X-Y)^2 = (EX-EY)^2 + VarX + VarY - 2Cov [exact, 500 random joint laws]
+PASS Page 2 claimed-false: 'E(X-Y)^2 = VarX + VarY - 2Cov' without the mean term FAILS when EX != EY
+PASS Page 2 claimed-false: 'Cov = 0 => p_X = p_Y' FAILS (X=0, Y coin: Cov=0, laws differ)
+PASS Page 3: binary Y, corr argmax a m + b recalibrated by least squares recovers m and hence p*(.|x) [exact, 200 laws]
+PASS Page 3: K = 3, laws (1/2,0,1/2) and (0,1,0) share m = 1, so no function of m separates them
+SUMMARY seed=20261130 checks=35 failures=0

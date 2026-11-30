@@ -269,6 +269,49 @@ for _ in range(300):
     ok_c &= 1 - sum(p[:-1]) == p[-1]
 check("C5c Brier = sum_k squared error of q_k on 1[Y=k]; indicator means p_k; K-1 of them determine p", ok_c)
 
+# ---------- Brando's pages (transcription.md) ----------
+ok_full = True; omitted_term_wrong = False
+for _ in range(500):
+    k = rng.randint(2, 5)
+    xv = [F(rng.randint(0, 5)) for _ in range(k)]; yv = [F(rng.randint(0, 5)) for _ in range(k)]
+    J = [F(rng.randint(0, 5)) for _ in range(k)]
+    if sum(J) == 0:
+        continue
+    W = [j / sum(J) for j in J]
+    mx, my = mean(W, xv), mean(W, yv)
+    vx = mean(W, [(a - mx) ** 2 for a in xv]); vy = mean(W, [(b - my) ** 2 for b in yv])
+    c = sum(w * (a - mx) * (b - my) for w, a, b in zip(W, xv, yv))
+    e = mean(W, [(a - b) ** 2 for a, b in zip(xv, yv)])
+    ok_full &= e == (mx - my) ** 2 + vx + vy - 2 * c
+    if mx != my and e != vx + vy - 2 * c:
+        omitted_term_wrong = True
+check("Page 2: E(X-Y)^2 = (EX-EY)^2 + VarX + VarY - 2Cov [exact, 500 random joint laws]", ok_full)
+check("Page 2 claimed-false: 'E(X-Y)^2 = VarX + VarY - 2Cov' without the mean term FAILS when EX != EY", omitted_term_wrong)
+# Cov = 0 does not give p_X = p_Y: X = 0, Y fair coin, independent
+W = [F(1, 2), F(1, 2)]; xv = [F(0), F(0)]; yv = [F(0), F(1)]
+c = sum(w * (a - mean(W, xv)) * (b - mean(W, yv)) for w, a, b in zip(W, xv, yv))
+check("Page 2 claimed-false: 'Cov = 0 => p_X = p_Y' FAILS (X=0, Y coin: Cov=0, laws differ)", c == 0 and mean(W, xv) != mean(W, yv))
+# Page 3: N -> inf, perfect optimizer. Corr argmax {a m + b} plus least-squares recalibration recovers m;
+# for binary Y this is all of p*; for K >= 3 two laws with equal m are not separated.
+ok_recal = True
+for _ in range(200):
+    nx = rng.randint(2, 5); px = rand_pmf(nx); yvals = [F(0), F(1)]
+    pyx = [rand_pmf(2) for _ in range(nx)]; m = [pyx[x][1] for x in range(nx)]
+    if len(set(m)) == 1:
+        continue
+    a, b = F(rng.randint(1, 9), 3), F(rng.randint(-9, 9), 4)
+    g = [a * t + b for t in m]
+    # least squares of Y on (1, g) over the joint law: slope = Cov(g,Y)/Var(g), intercept = EY - slope Eg
+    Eg = mean(px, g); EY = mean(px, m)
+    covgY = sum(px[x] * (g[x] - Eg) * (m[x] - EY) for x in range(nx))
+    varg = sum(px[x] * (g[x] - Eg) ** 2 for x in range(nx))
+    sl = covgY / varg; ic = EY - sl * Eg
+    rec = [ic + sl * t for t in g]
+    ok_recal &= rec == m and all([1 - r, r] == pyx[x] for x, r in enumerate(rec))
+check("Page 3: binary Y, corr argmax a m + b recalibrated by least squares recovers m and hence p*(.|x) [exact, 200 laws]", ok_recal)
+pA = [F(1, 2), F(0), F(1, 2)]; pB = [F(0), F(1), F(0)]
+check("Page 3: K = 3, laws (1/2,0,1/2) and (0,1,0) share m = 1, so no function of m separates them", mean(pA, [F(0), F(1), F(2)]) == mean(pB, [F(0), F(1), F(2)]) and pA != pB)
+
 n_fail = sum(not ok for _, ok in results)
 print(f"SUMMARY seed={SEED} checks={len(results)} failures={n_fail}")
 sys.exit(1 if n_fail else 0)

@@ -5,10 +5,11 @@
 > **Note 11-28-2026 (QA; results unchanged).** The word "artifact" in the section below ("That is the artifact claim") is withdrawn. What survives, from Experiments 57 to 61: high top-1 agreement or correlation can coexist with negative skill and a level far from the human rate (DICES-350: mean forecast probability of unsafe 8.6 to 24.0 percent against a human rate of 32.7 percent). What does not: the preregistered Pearson test has 0 of 50 significant reversals, the two Holm-significant Spearman reversals vanish after calibration, and selecting by correlation and then recalibrating did at least as well as selecting by a cross-validated proper score (Experiment 59), which was worse than a random pick in 11 of 20 cells (post hoc, Experiment 61). For scale, the human majority label is unsafe on 22.9 percent of DICES-350 items (Experiment 61), so a judge that never answers unsafe agrees with the majority on at most about 77 percent; the 80 to 82 percent agreement quoted below is a modest margin over that.
 
 
-**Status: interim, 11-27-2026 (Friday, Pacific time).**
-- The frontier panel is complete (frozen Experiment 28 forecasts on all items).
-- The local CPU panel is partial: 3 of 12 model-by-style judges are done, and the rest are running on the box.
-- The API panel of [AMENDMENT_A2_API_PANEL.md](AMENDMENT_A2_API_PANEL.md) has not run, because the box holds no gateway key.
+**Status: local panel complete, 30 Nov 2026 (Pacific time).**
+- The frontier panel is complete (frozen Experiment 28 forecasts on all items). The preregistered Pearson test remains null (0 of 50 significant reversals at B = 4,000 and at B = 20,000). See [ERRATUM_11-27-2026.md](ERRATUM_11-27-2026.md).
+- The local llama.cpp panel is complete: all 12 model-by-style cells, generated on SNAP mercury1 (CPU only; existing vLLM GPU workers not touched). Complete analysis, mid QA, and per-judge nRPS/CE/TVD tables are in [results.md](results.md), [HOW_TO_READ_RESULTS.md](HOW_TO_READ_RESULTS.md), `results_complete/`, and [qa/MID_QA.md](qa/MID_QA.md). Interim 3-local files in `results/` are unchanged.
+- On SummEval consistency (n = 240), two significant Pearson reversals appear in the raw G-Eval + local-native panel and vanish after calibration. The 17-judge ChaosNLI/DICES panel cannot reach Holm significance (floor ≈ 0.34 at B = 4,000; ≈ 0.068 at B = 20,000).
+- The API panel of [AMENDMENT_A2_API_PANEL.md](AMENDMENT_A2_API_PANEL.md) has not run (\$0; no gateway key used).
 - **API spend so far: \$0.00.**
 
 **Erratum (11-27-2026):** item 1 below says "H1 is supported". Under the frozen wording of H1 (Pearson) it is not; the two significant reversals are Spearman. See [ERRATUM_11-27-2026.md](ERRATUM_11-27-2026.md).
@@ -102,7 +103,7 @@ It supports the thesis on real judges, with one honest qualification.
 |---|---|
 | API calls (Amendment A2 runner) | \$0.00: no gateway key on the box |
 | Frontier forecasts | \$0 now (frozen Experiment 28 receipts) |
-| Local judges | CPU on the box, \$0 |
+| Local judges | CPU on the box (interim 3 cells) and SNAP mercury1 (complete 12-cell panel), \$0 |
 | **Cumulative Exp 46 spend** | **\$0.00** |
 
 **To run the API panel** (on a host holding the Stanford gateway key):
@@ -118,8 +119,9 @@ python scripts/analyze_rank_reversal.py LABELS.json E23_INPUTS localjudges:api/f
 ## Reproduce
 
 ```
-python scripts/analyze_rank_reversal.py e28prep/labels.json e23inputs localjudges results            # B = 4,000 (E46_BOOT overrides), about 6 minutes
-E46_BOOT=20000 python scripts/analyze_rank_reversal.py e28prep/labels.json e23inputs localjudges results_B20000
+python scripts/analyze_rank_reversal.py e28prep/labels.json e23inputs localjudges results_complete            # B = 4,000 (E46_BOOT overrides); complete 12-cell panel
+E46_BOOT=20000 python scripts/analyze_rank_reversal.py e28prep/labels.json e23inputs localjudges results_B20000_complete
+# Interim 3-local outputs remain in results/ and results_B20000/; do not overwrite them.
 python scripts/judge_skill_ci.py e28prep/labels.json e23inputs /nonexistent results/judge_skill_ci.json
 bash run_all_local.sh   # local judges (see scripts/run_local_judges.py; Q4_K_M GGUFs from Hugging Face)
 ```

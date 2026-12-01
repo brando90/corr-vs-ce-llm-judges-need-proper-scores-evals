@@ -1,0 +1,9 @@
+synthetic law: 30 items, p_i ~ Beta(0.7, 0.7) (seed 20261201), R = 20000 label replicates
+d | E[EC] truthful | E[EC] bias-matched H(q_i)=E[H(p_hat_i)] | diff (matched - truthful) +- 2 MC s.e. | E[EC] swapped (=truthful)
+  2 | 0.4057 | 0.4076 | +0.0019 +- 0.0002 | 0.4057  (valid replicates 20000)
+  3 | 0.5580 | 0.5605 | +0.0025 +- 0.0002 | 0.5580  (valid replicates 20000)
+  5 | 0.7122 | 0.7140 | +0.0017 +- 0.0001 | 0.7122  (valid replicates 20000)
+ 10 | 0.8486 | 0.8493 | +0.0006 +- 0.0001 | 0.8486  (valid replicates 20000)
+ 50 | 0.9682 | 0.9683 | +0.0000 +- 0.0000 | 0.9682  (valid replicates 20000)
+Reading: a positive, significant diff means a non-truthful forecast has higher expected EC at that d,
+i.e. EC against plug-in entropies is not even weakly proper there. The swapped column equals the truthful one by A2.

@@ -1360,6 +1360,90 @@ def tab_exp82():
 
 
 
+def tab_exp84():
+    """Table and exact log lines for Experiment 84 (Entropy Pearson correlation impropriety)."""
+    import json
+
+    e84 = exp("84")
+    d84 = json.loads((e84 / "results" / "exp84_results.json").read_text())
+    ds = d84["dataset"]
+    ms = d84["methods"]
+    hyps = {h["name"]: h for h in d84["primary_hypotheses"]}
+    secs = {s["name"]: s for s in d84["secondary_contrasts"]}
+
+    lines = [
+        r"% Provenance: experiments/84_entropy_correlation_improper_plank_uma_lean_start_01Dec2026/results/exp84_results.json; do not edit by hand.",
+        r"\begin{tabular}{@{}lrrrrr@{}}",
+        r"\toprule",
+        r"Forecaster & Entropy $r$ vs.\ $H(\hat{p}_B)$ [95\% CI] & Entropy $r$ vs.\ $H(\hat{p}_A)$ & Single Brier [95\% CI] & Single CE (nats) & Single Acc \\",
+        r"\midrule",
+    ]
+    order = [
+        ("Oracle-Emp", r"Oracle-Emp ($\hat{p}_A$)"),
+        ("Cyclic-Shift", r"Cyclic-Shift (permuted)"),
+        ("Temp-Sharp", r"Temp-Sharp ($T=0.25$)"),
+        ("Temp-Flat", r"Temp-Flat ($T=2.5$)"),
+        ("Constant-Base", r"Constant-Base (LOO)"),
+    ]
+    for key, label in order:
+        s = ms[key]
+        re_b = s["r_ent"]
+        re_a = s["r_ent_vs_oracle_emp"]
+        bs = s["brier_single"]
+        cs = s["ce_single"]
+        ac = s["acc_single"]
+        lines.append(
+            f"{label} & ${re_b['mean']:.4f}$ $[{re_b['ci_low']:.4f}, {re_b['ci_high']:.4f}]$ & "
+            f"${re_a:.4f}$ & "
+            f"${bs['mean']:.4f}$ $[{bs['ci_low']:.4f}, {bs['ci_high']:.4f}]$ & "
+            f"${cs['mean']:.4f}$ & ${ac['mean']:.4f}$ \\\\"
+        )
+    lines += [
+        r"\bottomrule",
+        r"\end{tabular}",
+    ]
+    (TAB / "tab_exp84_entropy_corr.tex").write_text("\n".join(lines) + "\n")
+
+    log_line(
+        f"experiment 84 ChaosNLI-SNLI: {ds['n_items']} items, {ds['n_image_groups']} image-group clusters, "
+        f"{ds['ratings_per_item']} ratings split 1 single, {ds['split']['estimation_A']} estimation A, {ds['split']['reference_B']} reference B, "
+        f"seed {d84['seed']}, {d84['n_bootstrap']} bootstrap draws, min Holm p={d84['min_attainable_p_holm_4']:.4f}, eps={d84['eps']:.0e}, "
+        f"T=0.25 (Temp-Sharp), T=2.5 (Temp-Flat), Lean witnesses: binary flip Brier 33/100 to 101/100 (excess 17/25), 3-class cyclic shift mean excess 43/75."
+    )
+    for key, _ in order:
+        s = ms[key]
+        log_line(
+            f"experiment 84 {key}: "
+            f"r_ent_B={s['r_ent']['mean']:.4f} [{s['r_ent']['ci_low']:.4f}, {s['r_ent']['ci_high']:.4f}], "
+            f"r_ent_A={s['r_ent_vs_oracle_emp']:.4f}, "
+            f"single_Brier={s['brier_single']['mean']:.4f} [{s['brier_single']['ci_low']:.4f}, {s['brier_single']['ci_high']:.4f}], "
+            f"single_CE={s['ce_single']['mean']:.4f} [{s['ce_single']['ci_low']:.4f}, {s['ce_single']['ci_high']:.4f}], "
+            f"single_Acc={s['acc_single']['mean']:.4f} [{s['acc_single']['ci_low']:.4f}, {s['acc_single']['ci_high']:.4f}], "
+            f"panel_Brier={s['brier_panel']['mean']:.4f}, panel_CE={s['ce_panel']['mean']:.4f}."
+        )
+    for h_name in ("H1", "H2", "H3", "H4"):
+        h = hyps[h_name]
+        log_line(
+            f"experiment 84 {h_name} ({h['description']}): "
+            f"{h['estimate']:+.4f} [{h['ci_low']:+.4f}, {h['ci_high']:+.4f}], "
+            f"raw_p={h['p_raw']:.4f} holm_p={h['p_holm']:.4f}."
+        )
+    s_cb = secs["Sec_Cyclic_minus_Const_Brier"]
+    s_tf_b = secs["Sec_TempFlat_Brier_minus_Oracle"]
+    s_tf_c = secs["Sec_TempFlat_CE_minus_Oracle"]
+    s_ts_c = secs["Sec_TempSharp_CE_minus_Oracle"]
+    s_re_ts = secs["Sec_rEnt_Oracle_minus_TempSharp"]
+    s_re_tf = secs["Sec_rEnt_Oracle_minus_TempFlat"]
+    log_line(
+        f"experiment 84 secondary: Cyclic minus Constant-Base Brier {s_cb['estimate']:+.4f} [{s_cb['ci_low']:+.4f}, {s_cb['ci_high']:+.4f}], "
+        f"Temp-Flat minus Oracle Brier {s_tf_b['estimate']:+.4f} [{s_tf_b['ci_low']:+.4f}, {s_tf_b['ci_high']:+.4f}], "
+        f"Temp-Flat minus Oracle CE {s_tf_c['estimate']:+.4f} [{s_tf_c['ci_low']:+.4f}, {s_tf_c['ci_high']:+.4f}], "
+        f"Temp-Sharp minus Oracle CE {s_ts_c['estimate']:+.4f} [{s_ts_c['ci_low']:+.4f}, {s_ts_c['ci_high']:+.4f}], "
+        f"r_ent Oracle minus Temp-Sharp {s_re_ts['estimate']:+.4f} [{s_re_ts['ci_low']:+.4f}, {s_re_ts['ci_high']:+.4f}], "
+        f"r_ent Oracle minus Temp-Flat {s_re_tf['estimate']:+.4f} [{s_re_tf['ci_low']:+.4f}, {s_re_tf['ci_high']:+.4f}]."
+    )
+
+
 def main():
     fig_counterexample()
     fig_exp28(1, "fig_exp28", "one per item")
@@ -1393,6 +1477,10 @@ def main():
     e78 = exp("82")
     shutil.copyfile(e78 / "results/fig_exp82_crps_pavlick.pdf", FIG / "fig_exp82_crps_pavlick.pdf")
     log_line("copied figures/fig_exp82_crps_pavlick.pdf from Experiment 82")
+    tab_exp84()
+    e84 = exp("84")
+    shutil.copyfile(e84 / "results/fig_exp84_entropy_corr_improper.pdf", FIG / "fig_exp84_entropy_corr_improper.pdf")
+    log_line("copied figures/fig_exp84_entropy_corr_improper.pdf from Experiment 84")
     (HERE / "assets_log.txt").write_text("\n".join(LOG) + "\n")
 
 

@@ -1,7 +1,7 @@
-\section{Correlation fitting, item response theory, single-label L1 and continuous CRPS}
+\section{Correlation fitting, item response theory, single-label L1, continuous CRPS and entropy correlation}
 \label{app:later}
 
-This appendix records four experiments added in the 12-01-2026 revision.
+This appendix records five experiments added in the 12-01-2026 revision.
 Every number is taken from a committed results file; the tables are written by \texttt{make\_memo\_assets.py}.
 
 \subsection{Pearson-fit ensembles and least-squares recalibration (experiment 69)}
@@ -157,4 +157,39 @@ Bars show held-out single-rating CRPS with 95\% premise-clustered bootstrap inte
 In Design A, \texttt{Oracle-Emp}, \texttt{Oracle-Gauss} and \texttt{Point-Mean} share identical Pearson $r$, Spearman $\rho$, Kendall $\tau_b$ and MSE.
 In Design B (5-fold \texttt{GroupKFold} on 309 TF-IDF/lexical features), \texttt{Pearson-linear} minimizes $-\mathrm{Corr}+0.01\|w\|_2^2$ via L-BFGS-B (\texttt{maxiter=200}, fixed unit-norm start; non-convex, no global guarantee), \texttt{MSE-linear} uses inner-4-fold \texttt{RidgeCV}, and \texttt{Dist-CE-bins} / 1D calibrators fit \texttt{LogisticRegression} (\texttt{max\_iter=500}) over 11 bins.}
 \label{fig:exp82}
+\end{figure}
+
+\subsection{Impropriety of entropy Pearson correlation (experiment 84)}
+\label{app:later-84}
+% Provenance: experiments/84_entropy_correlation_improper_plank_uma_lean_start_01Dec2026/results/exp84_results.json and results/summary.md; lean/EntropyCorrImproper.lean.
+
+\citet{plank2022problem} surveys soft-label evaluation metrics and cites entropy correlation from~\citet{uma2020soft}, the Pearson correlation $r(H(q), H(\hat{p}_B))$ between predicted and human item-level Shannon entropies.
+Because Shannon entropy depends only on the multiset of class probabilities, any fixed permutation of label indices leaves $H(q_i)$ invariant item by item, and any positive affine distortion $aH(q_i)+b$ ($a>0$) preserves Pearson $r=+1$ identically.
+In pure Lean~4.36.0 (\texttt{EntropyCorrImproper.lean}, seven main theorems over \texttt{Rat}, zero \texttt{sorry}, standard axioms only), \texttt{binary\_flip\_preserves\_symm\_uncertainty} proves exact invariance for arbitrary binary symmetric uncertainty functionals $u(1-x)=u(x)$, \texttt{cleared\_corr\_one\_of\_eq} and \texttt{cleared\_corr\_one\_of\_pos\_affine} prove exact cleared Pearson $r=+1$ for identical and positive-affine rational tables, \texttt{binary\_flip\_exact\_brier\_excess} proves the algebraic expected multiclass Brier excess identity $2(2p_i-1)^2$ (strictly positive whenever $p_i \neq 1/2$), and \texttt{cyclic\_shift3\_preserves\_gini\_and\_brier\_excess} proves three-class cyclic Gini invariance alongside the algebraic Brier excess identity $(b-a)^2+(c-b)^2+(a-c)^2$ (strictly positive for non-uniform distributions), while general-$K$ natural-log Shannon entropy invariance is verified numerically (\texttt{tests/test\_exp84.py}).
+Concrete witnesses show a two-item binary probability flip with Gini correlation $+1$, majority accuracy falling from $1$ to $0$, and mean multiclass Brier rising from $33/100$ to $101/100$ (excess $17/25$; \texttt{witness\_binary\_flip\_zero\_acc}), and a three-class cyclic permutation with Gini correlation $+1$ and exact mean multiclass Brier excess $43/75$ (\texttt{witness\_three\_class\_cyclic\_shift}).
+
+On 600 ChaosNLI-SNLI items across 554 image-group clusters (100 human ratings per item partitioned into 1 single held-out label, 49 estimation ratings $A_i$ and 50 reference ratings $B_i$, seed 20261201; prior-exposure real data), \texttt{Oracle-Emp} ($\hat{p}_A$) and label-permuted \texttt{Cyclic-Shift} (\texttt{(c,n,e)} $\mapsto$ \texttt{(n,e,c)}) tie to machine precision on Shannon entropy Pearson correlation ($r=0.8716$ $[0.8497,0.8913]$ against $H(\hat{p}_B)$, $1.0000$ against $H(\hat{p}_A)$; \Cref{tab:exp84}, \Cref{fig:exp84}).
+Across 2{,}000 image-group-clustered bootstrap draws with four-test step-down Holm--Bonferroni adjustment, all four pre-registered primary hypotheses pass at Holm $p=0.0040$: single-rating multiclass Brier rises from $0.3500$ for \texttt{Oracle-Emp} to $1.3294$ for \texttt{Cyclic-Shift} (H1: $+0.9794$ $[+0.9166,+1.0449]$, worse than leave-one-out \texttt{Constant-Base} at $0.6289$), cross-entropy rises from $0.5812$ to $5.4138$ nats (H2: $+4.8326$ $[+4.4000,+5.2801]$), and single-rating hard accuracy collapses from $0.7300$ to $0.1167$ (H3: $+0.6133$ $[+0.5574,+0.6667]$).
+Proper single-rating Brier also penalizes severe overconfidence at $T=0.25$ (\texttt{Temp-Sharp}, $0.4323$; H4: $+0.0823$ $[+0.0549,+0.1088]$, Holm $p=0.0040$, CE $1.1029$ nats) and underconfidence at $T=2.5$ (\texttt{Temp-Flat}, $0.4000$, difference $+0.0501$ $[+0.0320,+0.0678]$; CE $0.6561$, difference $+0.0749$ $[+0.0326,+0.1112]$), while nonlinear temperature scaling shifts $r_{\mathrm{ent}}$ to $0.6288$ and $0.6149$ against $0.0042$ for \texttt{Constant-Base}.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Entropy Pearson correlation ties identically between the empirical oracle and a label-permuted distribution while single-rating multiclass Brier, cross-entropy and hard accuracy cleanly expose the corruption (experiment 84).}
+ChaosNLI-SNLI, 600 items across 554 SNLI image-group clusters (100 ratings split 1 single, 49 estimation $A_i$, 50 reference $B_i$; prior-exposure real data).
+Intervals are 95\% image-group-clustered bootstrap percentiles over 2{,}000 draws; CE probability floor is $\epsilon=10^{-6}$.
+Multiclass Brier ([0, 2]) and CE (nats) are lower-is-better; entropy $r$ (higher appears better) and single-rating accuracy ([0, 1], higher is better) are shown alongside.}
+\label{tab:exp84}
+{\small
+\resizebox{\textwidth}{!}{%
+\input{tables/tab_exp84_entropy_corr}%
+}
+}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig_exp84_entropy_corr_improper.pdf}
+\caption{\textbf{Uma et al.\ Shannon entropy Pearson correlation assigns an exact tie to \texttt{Oracle-Emp} and \texttt{Cyclic-Shift} while strictly proper single-rating multiclass Brier penalizes both label permutation and temperature distortion (experiment 84).}
+Evaluated on 600 ChaosNLI-SNLI items across 554 image-group clusters (Panel~A against 50-rating held-out $H(\hat{p}_B)$, Panel~B against 1 held-out single rating per item; 95\% cluster-bootstrap intervals, 2{,}000 draws; deterministic closed-form transforms of $\hat{p}_{A,i}$); dashed line in Panel~B marks \texttt{Constant-Base} (leave-one-out).}
+\label{fig:exp84}
 \end{figure}

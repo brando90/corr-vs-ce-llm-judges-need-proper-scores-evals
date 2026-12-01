@@ -301,3 +301,15 @@ experiment 82 H5: +1.95 [-0.93, +4.80] raw_p=0.1979 holm_p=0.1979
 experiment 82 disagreement split (median sd_A 23.34): Low +4.67 [+4.21, +5.12], High +9.44 [+8.46, +10.39], interaction +4.76 [+3.67, +5.85] (raw p=0.0010).
 experiment 82 Design B single CRPS (309 TF-IDF/lexical features, 396 to 397 train items of 496, 11 bins -50 to +50, C=0.5 / C=1.0, maxiter 200 / 500, L2 0.01): Dist-CE-bins 34.78 (CRPSS -0.5320), MSE-cal 22.78 (CRPSS -0.0036), Pearson-cal 22.70 (CRPSS +0.0003), MSE-linear 36.46 (r=0.121), Pearson-linear-aff 60.56 (r=0.077), Pearson-linear 36.73 (r=0.081), Constant-Point-Mean 36.79, Constant-Base 22.70.
 copied figures/fig_exp82_crps_pavlick.pdf from Experiment 82
+experiment 84 ChaosNLI-SNLI: 600 items, 554 image-group clusters, 100 ratings split 1 single, 49 estimation A, 50 reference B, seed 20261201, 2000 bootstrap draws, min Holm p=0.0040, eps=1e-06, T=0.25 (Temp-Sharp), T=2.5 (Temp-Flat), Lean witnesses: binary flip Brier 33/100 to 101/100 (excess 17/25), 3-class cyclic shift mean excess 43/75.
+experiment 84 Oracle-Emp: r_ent_B=0.8716 [0.8497, 0.8913], r_ent_A=1.0000, single_Brier=0.3500 [0.3155, 0.3854], single_CE=0.5812 [0.5198, 0.6563], single_Acc=0.7300 [0.6938, 0.7647], panel_Brier=0.3595, panel_CE=0.6381.
+experiment 84 Cyclic-Shift: r_ent_B=0.8716 [0.8497, 0.8913], r_ent_A=1.0000, single_Brier=1.3294 [1.2893, 1.3708], single_CE=5.4138 [4.9880, 5.8530], single_Acc=0.1167 [0.0914, 0.1426], panel_Brier=1.3060, panel_CE=5.1112.
+experiment 84 Temp-Sharp: r_ent_B=0.6288 [0.5889, 0.6685], r_ent_A=0.6859, single_Brier=0.4323 [0.3756, 0.4904], single_CE=1.1029 [0.9117, 1.2986], single_Acc=0.7300 [0.6938, 0.7647], panel_Brier=0.4397, panel_CE=1.1806.
+experiment 84 Temp-Flat: r_ent_B=0.6149 [0.5582, 0.6620], r_ent_A=0.7643, single_Brier=0.4000 [0.3813, 0.4194], single_CE=0.6561 [0.6270, 0.6891], single_Acc=0.7300 [0.6938, 0.7647], panel_Brier=0.4070, panel_CE=0.6788.
+experiment 84 Constant-Base: r_ent_B=0.0042 [-0.0877, 0.0890], r_ent_A=-0.0150, single_Brier=0.6289 [0.6115, 0.6467], single_CE=1.0425 [1.0174, 1.0686], single_Acc=0.4833 [0.4446, 0.5208], panel_Brier=0.6288, panel_CE=1.0437.
+experiment 84 H1 (Single-rating multiclass Brier: Cyclic-Shift minus Oracle-Emp): +0.9794 [+0.9166, +1.0449], raw_p=0.0010 holm_p=0.0040.
+experiment 84 H2 (Single-rating CE: Cyclic-Shift minus Oracle-Emp): +4.8326 [+4.4000, +5.2801], raw_p=0.0010 holm_p=0.0040.
+experiment 84 H3 (Single-rating hard accuracy: Oracle-Emp minus Cyclic-Shift): +0.6133 [+0.5574, +0.6667], raw_p=0.0010 holm_p=0.0040.
+experiment 84 H4 (Single-rating multiclass Brier: Temp-Sharp minus Oracle-Emp): +0.0823 [+0.0549, +0.1088], raw_p=0.0010 holm_p=0.0040.
+experiment 84 secondary: Cyclic minus Constant-Base Brier +0.7005 [+0.6565, +0.7446], Temp-Flat minus Oracle Brier +0.0501 [+0.0320, +0.0678], Temp-Flat minus Oracle CE +0.0749 [+0.0326, +0.1112], Temp-Sharp minus Oracle CE +0.5217 [+0.3826, +0.6628], r_ent Oracle minus Temp-Sharp +0.2428 [+0.2041, +0.2815], r_ent Oracle minus Temp-Flat +0.2567 [+0.2197, +0.2994].
+copied figures/fig_exp84_entropy_corr_improper.pdf from Experiment 84

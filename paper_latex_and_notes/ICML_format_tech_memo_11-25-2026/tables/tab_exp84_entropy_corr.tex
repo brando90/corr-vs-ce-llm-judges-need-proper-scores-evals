@@ -1,0 +1,12 @@
+% Provenance: experiments/84_entropy_correlation_improper_plank_uma_lean_start_01Dec2026/results/exp84_results.json; do not edit by hand.
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Forecaster & Entropy $r$ vs.\ $H(\hat{p}_B)$ [95\% CI] & Entropy $r$ vs.\ $H(\hat{p}_A)$ & Single Brier [95\% CI] & Single CE (nats) & Single Acc \\
+\midrule
+Oracle-Emp ($\hat{p}_A$) & $0.8716$ $[0.8497, 0.8913]$ & $1.0000$ & $0.3500$ $[0.3155, 0.3854]$ & $0.5812$ & $0.7300$ \\
+Cyclic-Shift (permuted) & $0.8716$ $[0.8497, 0.8913]$ & $1.0000$ & $1.3294$ $[1.2893, 1.3708]$ & $5.4138$ & $0.1167$ \\
+Temp-Sharp ($T=0.25$) & $0.6288$ $[0.5889, 0.6685]$ & $0.6859$ & $0.4323$ $[0.3756, 0.4904]$ & $1.1029$ & $0.7300$ \\
+Temp-Flat ($T=2.5$) & $0.6149$ $[0.5582, 0.6620]$ & $0.7643$ & $0.4000$ $[0.3813, 0.4194]$ & $0.6561$ & $0.7300$ \\
+Constant-Base (LOO) & $0.0042$ $[-0.0877, 0.0890]$ & $-0.0150$ & $0.6289$ $[0.6115, 0.6467]$ & $1.0425$ & $0.4833$ \\
+\bottomrule
+\end{tabular}

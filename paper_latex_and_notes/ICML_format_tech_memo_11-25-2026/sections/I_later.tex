@@ -1,0 +1,117 @@
+\section{Correlation fitting, item response theory and single-label L1}
+\label{app:later}
+
+This appendix records three experiments added in the 12-01-2026 revision.
+Every number is taken from a committed results file; the tables are written by \texttt{make\_memo\_assets.py}.
+
+\subsection{Pearson-fit ensembles and least-squares recalibration (experiment 69)}
+\label{app:later-69}
+% Provenance: experiments/69_corr_vs_proper_fit_real_judges_adversarial_laws_lean_start_30Nov2026/results/real_data_main.json and adversarial_laws.json; lean/CorrArgmax/Basic.lean.
+
+On a finite law with a nonconstant conditional mean $m(x)=\E[Y\mid x]$, the forecasts that attain $\operatorname{Corr}(m(X),Y)$ are exactly the maps $f=am+b$ with $a>0$ (Lean theorems \texttt{corr\_argmax\_is\_pos\_affine} and \texttt{pos\_affine\_attains\_corr\_max}).
+Unrestricted least-squares recalibration of such an $f$ recovers $m$ and nothing else of the law.
+For binary ratings the mean is the distribution, so this pipeline can recover $p^\ast$; for $K\ge3$ it cannot, unless every item's law lies in the decoder's family.
+On a bounded scale $[0,B]$, covariance is maximized by a threshold step, not by $m$ (\texttt{step\_maximizes\_cov}).
+These statements were checked on 10{,}763 finite laws: least squares recovered $m$ in every law, and a fixed mean-to-law decoder matched the Brier and ranked probability score (RPS) optimum in every binary law and, with three or more levels, only when every item was an endpoint point mass or a member of the decoder's own family.
+
+\Cref{tab:exp69} reports the pre-registered real-judge comparison.
+The fitted family is a mixture of five frozen frontier forecasts plus a temperature (six parameters), chosen on a 50/50 item-grouped train/test split by Nelder--Mead from eight fixed starts (no global-optimum certificate).
+The primary proper score is Brier on ChaosNLI and normalized RPS on DICES.
+Intervals are group-clustered percentile bootstrap, 2{,}000 draws; Holm--Bonferroni is taken across the ten primary tests, so the smallest attainable adjusted $p$ at this draw count is $0.01$.
+The ratings were used by earlier experiments.
+The code clips the log temperature to $[-4,4]$; the Pearson fit hits the upper cap on MNLI-matched and DICES-350.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Pearson-fit ensembles have higher held-out proper risk than proper-score-fit ensembles on all five sets (experiment 69).}
+Differences are test primary risk of the named Pearson procedure minus that of the proper-score fit; positive values favor the proper fit.
+C2 applies least-squares affine recalibration to the Pearson readout and then a mean-matched tilt.
+The binary set is the identification control: after least squares the interval includes zero.}
+\label{tab:exp69}
+{\small
+\resizebox{\textwidth}{!}{%
+\input{tables/tab_exp69_fit}%
+}
+}
+\end{table}
+
+\subsection{Item response theory for language-model evaluation (experiment 71)}
+\label{app:later-71}
+% Provenance: experiments/71_irt_propriety_llm_evals_start_30Nov2026/results/summary.json, results/real/real_boot.csv and results/projection_posthoc.csv; lean/IrtPropriety/Basic.lean.
+
+Maximum-likelihood item response theory (IRT) minimizes log loss, which is strictly proper on strictly positive finite laws (Lean theorem \texttt{logLoss\_strictly\_proper}).
+A misspecified family is therefore a Kullback--Leibler (KL) projection: the excess log loss need not vanish as the matrix grows (\texttt{misspecified\_projection\_gap}).
+The two-parameter logistic (2PL) logit is invariant under the affine reparameterization $\theta'_j=u\theta_j+v$, $a'_i=a_i/u$, $b'_i=u b_i-v$ for $u\neq0$ (\texttt{logit2PL\_affine\_invariant}, \texttt{twoPL\_not\_identified}), so ratios and signs of reported abilities are not identified.
+
+In well-specified simulations the mean excess log loss of the matching family fell from $0.0279$ to $0.0022$ (Rasch/1PL) and from $0.0577$ to $0.0040$ (2PL) as the matrix grew from $25\times100$ to $400\times1{,}600$ items (20 replicates).
+A post-hoc fit of the same families to the true probabilities left a projection gap of order $10^{-13}$ in those well-specified cells.
+\Cref{tab:exp71sim} reports the misspecified $100\times1{,}000$ cells.
+Under three latent skills (S3) and the LLM-like mixture (S6), the 2PL retains a mean excess of $0.0732$ $[0.0626,0.0830]$ and $0.1002$ $[0.0860,0.1176]$ respectively; the corresponding projection gaps, computed from the true probabilities, stay between $0.06$ and $0.10$ nats per cell at the largest size.
+The 1PL score's Spearman correlation with full-benchmark accuracy was at least $0.995$ in every replicate of S3, S4 and S6 and at least $0.994$ in S5 (means $0.996$ to $0.998$), so a rank-correlation check does not detect the gap.
+The 2PL score on S6 had a Spearman minimum of $0.714$ across replicates, consistent with the affine non-identifiability.
+Scenario S5 (guessing and slipping) met the pre-registered misspecification test only by a narrow margin: the 2PL excess $0.0158$ $[0.0150,0.0168]$ lies just above the well-specified 2PL excess $0.0156$ at the same size, and the projection gap is $7\times10^{-4}$.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Misspecified IRT retains an excess log-loss gap while rank correlation with accuracy stays high (experiment 71).}
+Means over 20 replicates at $100$ models by $1{,}000$ items.
+Excess is relative to the true cell probabilities; intervals are $2.5$--$97.5$ percentiles of the $20$ replicate means.
+Spearman is between the fitted family's score and full-benchmark accuracy.}
+\label{tab:exp71sim}
+{\small
+\input{tables/tab_exp71_sim}
+}
+\end{table}
+
+On a public matrix of $65$ language models by $26$ benchmarks (WILD; 30/30/40 cell splits, $k\in\{1,2,3\}$ chosen on the validation cells), the 1PL had a higher held-out log loss than the 2PL in $24$ of $27$ matrices (percentile intervals above zero), including the pooled matrix.
+The pre-registered claim H5, that a validation-selected multidimensional IRT (MIRT) model would beat the 2PL on held-out log loss after Holm correction in at least $14$ of $27$ matrices (including the pool), was not supported: it did so in $8$ of $27$ (Holm $p=0.027$ on those eight; \Cref{tab:exp71real} shows the five largest gaps and the pool).
+The pooled matrix selected $k=1$, so MIRT coincided with the 2PL and the difference was exactly zero.
+The 1PL score's Spearman correlation with full-benchmark accuracy was at least $0.95$ in $26$ of $27$ matrices (minimum $0.943$, on MuSR).
+A post-hoc analysis that also chose the Gaussian prior precision on the validation cells found a significant MIRT improvement in $18$ of $27$ matrices, with pooled difference $+0.0091$; that run is not a pre-registered test.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Multidimensional IRT beat the 2PL on held-out log loss in eight of 27 matrices, not in the pre-registered majority (experiment 71).}
+The five largest significant gaps and the pooled matrix are shown.
+Differences are 2PL minus MIRT held-out log loss (nats/cell); positive values favor MIRT.
+$k$ is the latent dimension chosen on the validation cells.
+The smallest attainable Holm $p$ at $400$ bootstrap draws is $0.027$.}
+\label{tab:exp71real}
+{\small
+\input{tables/tab_exp71_real}
+}
+\end{table}
+
+\subsection{Single-label L1 on ChaosNLI-SNLI (experiment 76)}
+\label{app:later-76}
+% Provenance: experiments/76_single_label_l1_improper_vs_proper_scores_snli_start_01Dec2026/results/exp76_results.json; lean/SingleLabelL1/Basic.lean.
+
+For a forecast $q$ and a law $p$ on a finite label set, the expected L1 distance to a single one-hot draw $Y\sim p$ is $1+\sum_k q_k(1-2p_k)$ (Lean theorem \texttt{eL1\_identity}).
+Any mass on a non-modal category can be moved to a mode strictly to decrease the expectation, so every minimizer is supported on the modes of $p$, and when the mode is unique the unique minimizer is the corresponding vertex (\texttt{eL1\_improper}).
+Brier score has a unique minimizer at $p$ (\texttt{eBrier\_identity}, \texttt{eBrier\_strictly\_proper}).
+Total variation distance (TVD) to a one-hot label is half of this L1 and is therefore also improper as a score of a single rating, which is the argument already given in \appref{app:proofs}; TVD to a second, held-out estimate of $p$ is a proper diagnostic.
+
+The pre-registered comparison uses the frozen 600-item ChaosNLI-SNLI bundle (100 human ratings per item; five original Stanford NLI labels sampled with replacement when fewer than five remain).
+Design A, the primary design, splits the 100 ChaosNLI ratings into one held-out label $Y$, 49 labels for an oracle $p_A$, and 50 labels for a TVD reference $p_B$.
+The six forecasters are $p_A$ and the five frozen frontier judges, each also evaluated at its argmax one-hot.
+Intervals are clustered by the 554 original SNLI image groups, 2{,}000 draws; Holm--Bonferroni is taken across the 12 honest-versus-argmax contrasts, so the smallest attainable adjusted $p$ is $0.006$.
+All five pre-registered hypotheses held.
+
+On the 49-rating oracle, panel mean L1 is $0.7028$ for the honest forecast and $0.5158$ for its argmax; panel mean Brier is $0.3573$ against $0.5108$, log loss (with a $10^{-6}$ floor) is $0.6386$ against $3.5034$, and TVD to $p_B$ is $0.0717$ against $0.2536$.
+The honest-minus-argmax contrast on the single held-out label is $+0.1777$ $[+0.1339,+0.2201]$ for L1 and $-0.1628$ $[-0.2087,-0.1190]$ for Brier.
+\Cref{tab:exp76} reports every honest-versus-argmax pair: L1 prefers the argmax and Brier prefers the honest forecast, all twelve Holm $p=0.006$.
+In an exploratory screen of all 45 unordered pairs of the ten judge forecasts (raw and argmax), L1 and Brier disagreed in sign in 31 pairs and produced a Holm-significant ranking reversal in 21.
+A temperature family $q^{1/T}$ is monotone in the predicted direction: lowering $T$ improves L1 and raises Brier and log loss.
+The five pre-registered hypotheses also held, with the documented caveats, on the two secondary designs that use an original SNLI label as $Y$.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Single-label L1 and Brier reverse every honest-versus-argmax ranking on ChaosNLI-SNLI (experiment 76).}
+Differences are the named score of the honest forecast minus that of its argmax one-hot, on one held-out human label per item (design A).
+Positive L1 differences mean the argmax has lower (better) L1; negative Brier differences mean the honest forecast has lower (better) Brier.
+Holm adjustment is over the 12 contrasts.}
+\label{tab:exp76}
+{\small
+\input{tables/tab_exp76_reversals}
+}
+\end{table}

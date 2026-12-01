@@ -1,0 +1,11 @@
+PASS N1 pair identity (K = 2..9, all 284 ordered pairs): 0 mismatches
+PASS N2 pair expectation equals the nRPS Bayes floor (600 random rational laws, K = 2..9): 0 of 600 mismatch
+PASS N3 pair-average U-statistics equal m/(m-1) x plug-in (600 random panels, m = 2..40): 0 of 600 mismatch
+PASS N4 E[U-statistic] = population floor, nRPS and Brier (150 laws, K = 2..4, m = 2..5, exact enumeration): 0 of 150 mismatch
+PASS N5 E[LOVO] > population floor, nRPS and Brier (same 150 laws): 0 of 150 not strictly above; smallest gaps nRPS 0.01, Brier 0.02
+PASS F1 CLAIMED-FALSE 'LOVO is unbiased' is refuted: law ['1/10', '3/10', '1/4', '7/20'], m = 4: E[LOVO nRPS] = 263/1250 != floor 223/1200
+PASS F2 CLAIMED-FALSE 'plug-in Brier floor is unbiased' is refuted: law ['1/10', '3/10', '1/4', '7/20'], m = 4: E[plug-in] = 429/800 = (1 - 1/m) x floor 143/200
+PASS N5b E[LOVO CE] > Shannon entropy (100 full-support laws, tolerance 1e-12): 0 of 100 not above
+PASS F3 CLAIMED-FALSE (1-rating case) 'a function of one rating is unbiased for the floor' is refuted: K = 2..8, Brier and nRPS: forced f(0) = f(1) = 0, yet floor(1/2) > 0 in 14 of 14 cases
+PASS F4 CLAIMED-FALSE 'an m-vote function is unbiased for Shannon entropy' is refuted (m = 1..4, K = 2, tolerance 1e-6): interpolating estimator misses the entropy at t = 1/(m+3) for every m
+SUMMARY seed=20261201: 10 of 10 checks PASS

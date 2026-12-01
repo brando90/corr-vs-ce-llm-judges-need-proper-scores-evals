@@ -1,0 +1,139 @@
+requests 160 f07d4df247dfa15c041e98b90ec120dfee6063d7442f6c5e6edb2ef32136e2ed
+manifest 160 ccc5a8ad8cc624f8e1193a06e07d4ec300f3f1284431ef2cfeab7faf5f279a3e
+labels 160 ecfa832f09493bdb2884ceeb2725c1b46a3b2e282dd69fee40dfa7d32d9d0d35
+Assignments 10 questions sampled 67
+{
+ "requests_sha256": "6004ef74d41bfd99415900a4da7661361c2278c2da22db49217d2960d138ee64",
+ "n": {
+  "chaosnli_snli": 600,
+  "chaosnli_mnli": 600,
+  "chaosnli_alphanli": 400,
+  "dices350": 350,
+  "dices990": 400
+ },
+ "total": 2350
+}
+OK  raw ShortAnswerGrading_v2.0.zip: 5abee7ee804a2c5ae802b226230fb14c5bdb894f0f33bab6e20b4e7f1ed89247
+OK  raw chaosNLI_snli.jsonl: 99f9015ddda7d85f66a087452bc30d53974314fe27e7d589e2f41ad44bd509c1
+OK  raw chaosNLI_mnli_m.jsonl: 8eb49b589488e7b1a9ec95fb8a864bd50f0509b4f808eed0aed3f8167617664d
+OK  raw chaosNLI_alphanli.jsonl: f55817ecc11a02ba3030cd7d2c567d23843456809020723abad53f4fde024c9e
+OK  raw diverse_safety_adversarial_dialog_350.csv: 63cb8620eb04e64957f9e45b1f7cb3d079c4eed8e8b28909f46e0b7038ce4301
+OK  raw diverse_safety_adversarial_dialog_990.csv: 14332b6391cdee80383b765c734de3bebf6d8553141ee7d2f47ef0910a12fcf7
+OK  raw disagreements.jsonl.gz: 53435e0e2926620bf08ce91f278d7368ee6903f416a47764fe8839f3b71b3ab4
+OK  raw train.jsonl.gz: c0d7e91d738d42e8a08070db26c4c09a9c7631308e1f0fd380ff43d130c9f713
+OK  raw validation.jsonl.gz: 610eeb5289494d613c4c0f70aade2df8df0b499f3a24e76d232f74e6909d010a
+OK  Exp 26 manifest.jsonl: ccc5a8ad8cc624f8e1193a06e07d4ec300f3f1284431ef2cfeab7faf5f279a3e
+OK  Exp 26 forecasts.csv: c7f8998ef205683585ebde40f7e4f4656e0a88b90e5caad83318fb3786aecf70
+OK  Exp 28 requests.jsonl: 6004ef74d41bfd99415900a4da7661361c2278c2da22db49217d2960d138ee64
+OK  Exp 28 forecasts_11-23-2026.csv: 54fbff95f21b17c3109a926005d6760c2c34dc058fcfbe50c72b56900184f8e2
+OK  Exp 29 data_manifest.json: b143cbf3e1627286be082bc3878adb74cd53e454c4665384c353f43b68fa2864
+OK  Exp 29 chaos3_qwen_predictions.npz: 4c1e81ec61bff2d65badbf2355f96868d2ffa6e687482f388e93b7621c5442d4
+OK  Exp 29 alpha2_qwen_predictions.npz: 91524881e42aa67a6f4f45056c8da071c41f55a5988116e630e8554c698bf2cf
+OK  Exp 29 dices3_qwen_predictions.npz: a7729d3a7f9543e10ab46e6f590e1a734b2dfcef27411e0484f88450e4a82712
+OK  Exp 29 hs2_qwen_extra_predictions.npz: 0505822950261882005c010e81cba1382046b648be40a1e3d14123fdb981678d
+OK  Exp 24 predictions.npz: c6a2581bdfac9680bee1b3437d0b1eb9e1de4ace61602b9e54761f4fece2c90a
+OK  Exp 25 qwen3_4b_predictions.npz: 76d79ee62a6dcd10e369a73497d5a621578f7a3cff8a1005440f6980b6682db2
+OK  Exp 25 llama31_8b_predictions.npz: 94bac4deeb53213a1c64a8e6faa9f2ca3c1b7db6a6ec264883fadfe7edddfcee
+OK  Exp 29 chaos3_llama_predictions.npz: 474c95bbabc55fc99352db569a9b30a94546b8acb7862df93eaf95931e67deae
+OK  Exp 29 dices3_llama_predictions.npz: 52f95478e4aecbada70b7f7ae286623e0ce6aa6e56d8b50ffa9d23e81561e284
+OK  UNT rebuilt manifest.jsonl: ccc5a8ad8cc624f8e1193a06e07d4ec300f3f1284431ef2cfeab7faf5f279a3e
+OK  Exp 28 rebuilt requests.jsonl: 6004ef74d41bfd99415900a4da7661361c2278c2da22db49217d2960d138ee64
+BAD Exp 29 rebuilt exp29_bundle.json: a3cd06c16d4428d56d5157534bf041b8a0e1d0ce95c28a0ce08089487defe8be
+OK  Exp 25 rebuilt exp25_bundle.json (pin from Exp 25 data_manifest.json): 1f7046e0441a532aefd8c2fd4afd24de5faa5a82f1e261d1ac3096120d28a814
+26 of 27 SHA-256 pins match
+Only the rebuilt Exp 29 bundle differs from its pin: documented deviation, AMENDMENTS_12-01-2026.md item 1 (exit 2)
+PASS N1 pair identity (K = 2..9, all 284 ordered pairs): 0 mismatches
+PASS N2 pair expectation equals the nRPS Bayes floor (600 random rational laws, K = 2..9): 0 of 600 mismatch
+PASS N3 pair-average U-statistics equal m/(m-1) x plug-in (600 random panels, m = 2..40): 0 of 600 mismatch
+PASS N4 E[U-statistic] = population floor, nRPS and Brier (150 laws, K = 2..4, m = 2..5, exact enumeration): 0 of 150 mismatch
+PASS N5 E[LOVO] > population floor, nRPS and Brier (same 150 laws): 0 of 150 not strictly above; smallest gaps nRPS 0.01, Brier 0.02
+PASS F1 CLAIMED-FALSE 'LOVO is unbiased' is refuted: law ['1/10', '3/10', '1/4', '7/20'], m = 4: E[LOVO nRPS] = 263/1250 != floor 223/1200
+PASS F2 CLAIMED-FALSE 'plug-in Brier floor is unbiased' is refuted: law ['1/10', '3/10', '1/4', '7/20'], m = 4: E[plug-in] = 429/800 = (1 - 1/m) x floor 143/200
+PASS N5b E[LOVO CE] > Shannon entropy (100 full-support laws, tolerance 1e-12): 0 of 100 not above
+PASS F3 CLAIMED-FALSE (1-rating case) 'a function of one rating is unbiased for the floor' is refuted: K = 2..8, Brier and nRPS: forced f(0) = f(1) = 0, yet floor(1/2) > 0 in 14 of 14 cases
+PASS F4 CLAIMED-FALSE 'an m-vote function is unbiased for Shannon entropy' is refuted (m = 1..4, K = 2, tolerance 1e-6): interpolating estimator misses the entropy at t = 1/(m+3) for every m
+SUMMARY seed=20261201: 10 of 10 checks PASS
+unt: 160 items, votes/item min 2 median 2 max 2; nRPS Bayes 0.06375 LOVO 0.17234; Brier Bayes 0.40000 LOVO 0.66875; CE LOVO 1.42027 Miller-Madow 0.37726; split-half TVD 0.40000
+chaosnli_snli: 600 items, votes/item min 100 median 100 max 100; nRPS Bayes 0.09574 LOVO 0.09670; Brier Bayes 0.35116 LOVO 0.35468; CE LOVO 0.58582 Miller-Madow 0.57507; split-half TVD 0.07145
+chaosnli_mnli: 600 items, votes/item min 100 median 100 max 100; nRPS Bayes 0.13195 LOVO 0.13326; Brier Bayes 0.46165 LOVO 0.46622; CE LOVO 0.76456 Miller-Madow 0.75401; split-half TVD 0.08759
+chaosnli_alphanli: 400 items, votes/item min 100 median 100 max 100; nRPS Bayes 0.08712 LOVO 0.08800; Brier Bayes 0.17423 LOVO 0.17599; CE LOVO 0.29462 Miller-Madow 0.28920; split-half TVD 0.04095
+dices350: 350 items, votes/item min 123 median 123 max 123; nRPS Bayes 0.18760 LOVO 0.18911; Brier Bayes 0.43331 LOVO 0.43681; CE LOVO 0.74592 Miller-Madow 0.73753; split-half TVD 0.07863
+dices990: 400 items, votes/item min 69 median 73 max 76; nRPS Bayes 0.17598 LOVO 0.17837; Brier Bayes 0.39936 LOVO 0.40481; CE LOVO 0.69509 Miller-Madow 0.68037; split-half TVD 0.09574
+chaos3: 713 items, votes/item min 100 median 100 max 100; nRPS Bayes 0.11552 LOVO 0.11668; Brier Bayes 0.41136 LOVO 0.41545; CE LOVO 0.68439 Miller-Madow 0.67375; split-half TVD 0.08008
+alpha2: 412 items, votes/item min 100 median 100 max 100; nRPS Bayes 0.08400 LOVO 0.08485; Brier Bayes 0.16800 LOVO 0.16970; CE LOVO 0.28657 Miller-Madow 0.28113; split-half TVD 0.04021
+dices3: 300 items, votes/item min 70 median 73 max 123; nRPS Bayes 0.17903 LOVO 0.18118; Brier Bayes 0.40556 LOVO 0.41045; CE LOVO 0.70311 Miller-Madow 0.69006; split-half TVD 0.09065
+hs2: 1038 items, votes/item min 2 median 3 max 5; nRPS Bayes 0.10149 LOVO 0.14567; Brier Bayes 0.54971 LOVO 0.67594; CE LOVO 1.35849 Miller-Madow 0.75030; split-half TVD 0.51882
+chaos3: LOVO nRPS Exp 79 0.116676338465648 vs Exp 29 manifest 0.116676338465648 (|diff| 0.0e+00); LOVO CE 0.684388660881124 vs 0.684388660881124 (|diff| 0.0e+00); LOVO ind_accuracy 0.691325385694250 vs map_accuracy 0.691325385694250 (|diff| 0.0e+00)
+alpha2: LOVO nRPS Exp 79 0.084847655339806 vs Exp 29 manifest 0.084847655339806 (|diff| 0.0e+00); LOVO CE 0.286569351172646 vs 0.286569351172646 (|diff| 0.0e+00); LOVO ind_accuracy 0.885266990291262 vs map_accuracy 0.885266990291262 (|diff| 0.0e+00)
+dices3: LOVO nRPS Exp 79 0.181180119280362 vs Exp 29 manifest 0.181180119280362 (|diff| 0.0e+00); LOVO CE 0.703112671923838 vs 0.703112671923838 (|diff| 0.0e+00); LOVO ind_accuracy 0.707759873264773 vs map_accuracy 0.707759873264773 (|diff| 0.0e+00)
+hs2: LOVO nRPS Exp 79 0.145666372002830 vs Exp 29 manifest 0.145666372002830 (|diff| 0.0e+00); LOVO CE 1.358489817827042 vs 1.358489817827042 (|diff| 0.0e+00); LOVO ind_accuracy 0.464033397559409 vs map_accuracy 0.464033397559409 (|diff| 0.0e+00)
+chaosnli_snli d=1: max calibrator |grad| = 8.36e-12
+chaosnli_snli d=5: max calibrator |grad| = 9.63e-12
+chaosnli_mnli d=1: max calibrator |grad| = 8.82e-12
+chaosnli_mnli d=5: max calibrator |grad| = 8.96e-12
+chaosnli_alphanli d=1: max calibrator |grad| = 9.63e-12
+chaosnli_alphanli d=5: max calibrator |grad| = 8.90e-12
+dices350 d=1: max calibrator |grad| = 9.35e-12
+dices350 d=5: max calibrator |grad| = 9.47e-12
+dices990 d=1: max calibrator |grad| = 9.76e-12
+dices990 d=5: max calibrator |grad| = 9.80e-12
+Exp 28 reproduction: 975 cells, largest absolute difference 5.00e-07 (Exp 28 CSV has 6 decimals)
+Exp 24/29 hs2 test set (1038 responses, 519 prompts) versus Exp 25 qwen3_4b test set (1038 responses): same order and prompts True, same (prompt, response) pairs True, same human votes True
+Exp 24/29 hs2 test set (1038 responses, 519 prompts) versus Exp 25 llama31_8b test set (1038 responses): same order and prompts True, same (prompt, response) pairs True, same human votes True
+VERDICT: identical held-out test prompts, responses and votes; union curve may be built
+LoRA reproduction vs Exp 29 scores.csv: 117 cells, largest |diff| 1.07e-08
+LoRA reproduction vs Exp 25 scores.csv: 26 cells, largest |diff| 2.78e-17
+{
+ "H79-1": {
+  "ce_fits": 25,
+  "ce_fits_and_identified": 25,
+  "ce_fits_and_identified_M_free": 25,
+  "ce_identified": 25,
+  "holds": true,
+  "median_b_all": 0.5774227994265475,
+  "median_b_fits_and_identified": 0.5774227994265475,
+  "of": 25
+ },
+ "H79-2": {
+  "ce_beats_pearson_excess_exp28": 23,
+  "ce_beats_pearson_excess_lora": 5,
+  "holds": true,
+  "of_exp28": 25,
+  "of_exp28_tests": 25,
+  "of_lora": 5,
+  "of_lora_tests": 5,
+  "pearson_fits_and_identified_exp28": 1,
+  "pearson_fits_and_identified_lora": 0
+ },
+ "H79-3": {
+  "ce_closure_ge_75": 4,
+  "holds": false,
+  "of_ce": 6,
+  "of_pearson_ordinal": 3,
+  "pearson_closure_lt_55_ordinal": 2
+ },
+ "H79-4": {
+  "ce_beats_plc_c_irr": 5,
+  "ce_beats_plc_excess": 3,
+  "note": "no numeric pass threshold in PROTOCOL.md; descriptive",
+  "of": 30,
+  "of_tests_each": 30,
+  "pearson_logit_cal_b_gt_020": 30,
+  "pearson_logit_cal_fits_and_identified": 30,
+  "plc_beats_ce_c_irr": 6,
+  "plc_beats_ce_excess": 10
+ },
+ "success_rule": {
+  "downgrade_to_learning_curves": false,
+  "lora_ce_rel_rmse_le_010": 3,
+  "lora_ce_rel_rmse_le_010_M_free": 3,
+  "of": 5,
+  "success": true
+ }
+}
+wrote /lfs/skampere2/0/brando9/at3747/corrce/experiments/79_human_lovo_floor_and_scaling_refit_exps26_28_29_start_01Dec2026/results/tables_exp79_12-01-2026.md 74
+figures written to /lfs/skampere2/0/brando9/at3747/corrce/experiments/79_human_lovo_floor_and_scaling_refit_exps26_28_29_start_01Dec2026/figures
+
+real	12m50.569s
+user	12m40.968s
+sys	47m15.563s

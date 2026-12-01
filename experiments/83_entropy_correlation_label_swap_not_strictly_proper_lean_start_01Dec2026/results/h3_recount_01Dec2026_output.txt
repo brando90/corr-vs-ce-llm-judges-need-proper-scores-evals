@@ -1,0 +1,21 @@
+stored H3 line: {'discordant_pairs': 68, 'ec_exact_ties': 18, 'kendall_tau_EC_vs_negBrier': 0.02733066872302626, 'untied_pairs': 140}
+all 18 forecasters : {'pairs': 153, 'exact_ec_ties': 13, 'float_noise_ec_ties': 5, 'ec_ties': 18, 'brier_ties': 0, 'joint_ties': 0, 'untied': 135, 'concordant': 68, 'discordant': 67, 'tau_b': 0.007}
+6 bases (identity) : {'pairs': 15, 'exact_ec_ties': 0, 'float_noise_ec_ties': 0, 'ec_ties': 0, 'brier_ties': 0, 'joint_ties': 0, 'untied': 15, 'concordant': 13, 'discordant': 2, 'tau_b': 0.7333}
+5 honest judges    : {'pairs': 10, 'exact_ec_ties': 0, 'float_noise_ec_ties': 0, 'ec_ties': 0, 'brier_ties': 0, 'joint_ties': 0, 'untied': 10, 'concordant': 8, 'discordant': 2, 'tau_b': 0.6}
+claude-opus-5-5 / cyclic                      EC equal to base: True  panel Brier 0.4004 -> 1.2171  worse: True
+claude-opus-5-5 / reverse                     EC equal to base: True  panel Brier 0.4004 -> 1.3390  worse: True
+deepseek-v4.1-flash / cyclic                  EC equal to base: True  panel Brier 0.4412 -> 1.2789  worse: True
+deepseek-v4.1-flash / reverse                 EC equal to base: True  panel Brier 0.4412 -> 1.4515  worse: True
+glm-5.3 / cyclic                              EC equal to base: True  panel Brier 0.4129 -> 1.1752  worse: True
+glm-5.3 / reverse                             EC equal to base: True  panel Brier 0.4129 -> 1.3258  worse: True
+gpt-6-astra / cyclic                          EC equal to base: True  panel Brier 0.4392 -> 1.3982  worse: True
+gpt-6-astra / reverse                         EC equal to base: True  panel Brier 0.4392 -> 1.5910  worse: True
+kimi-k3 / cyclic                              EC equal to base: True  panel Brier 0.4415 -> 1.2905  worse: True
+kimi-k3 / reverse                             EC equal to base: True  panel Brier 0.4415 -> 1.4247  worse: True
+p_hat_A (49-rating oracle) / cyclic           EC equal to base: True  panel Brier 0.3577 -> 1.3035  worse: True
+p_hat_A (49-rating oracle) / reverse          EC equal to base: True  panel Brier 0.3577 -> 1.4402  worse: True
+PASS  18 forecasters give C(18, 2) = 153 pairs
+PASS  untied + EC-tied + Brier-tied - jointly tied = pairs
+PASS  concordant + discordant = untied
+PASS  the stored line (ec_exact_ties + untied_pairs) exceeds the number of pairs
+PASS  all relabeled copies share EC with their base and are worse on panel Brier

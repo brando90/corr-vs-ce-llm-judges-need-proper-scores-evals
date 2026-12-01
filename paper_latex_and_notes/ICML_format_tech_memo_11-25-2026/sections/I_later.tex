@@ -127,7 +127,7 @@ Concrete rational witnesses on $[-50, +50]$ confirm that bimodal versus point-ma
 The pre-registered real-data comparison uses 496 Natural Language Inference (NLI) premise--hypothesis pairs across 490 unique normalized premises from~\citet{pavlick2019inherent}, each with 15 to 45 filtered, preprocessed slider human plausibility ratings on $[-50, +50]$ (median 40.0); \texttt{microsoft/FairPrism} was excluded because access is gated behind an email application.
 Intervals are premise-clustered percentile bootstrap over 2{,}000 draws; step-down Holm--Bonferroni is taken across the six primary hypotheses on held-out single ratings (minimum Holm $p=0.0060$).
 In Design A (disjoint per-item rating splits), all five Design A primary hypotheses pass at Holm $p=0.0060$ (\Cref{tab:exp82}, \Cref{fig:exp82}): the empirical distribution forecast \texttt{Oracle-Emp} achieves single-rating CRPS $11.69$ against $13.19$ for the mean-and-variance-matched Gaussian \texttt{Oracle-Gauss} (H2: $+1.50$ $[+1.21,+1.80]$), $18.74$ for \texttt{Point-Mean} (H1: $+7.05$ $[+6.46,+7.64]$), $23.39$ for a single draw \texttt{Sampled-1}, and $22.72$ for the leave-one-item-out baseline \texttt{Constant-Base} (H4: $+11.03$ $[+9.58,+12.47]$).
-\texttt{Oracle-Emp}, \texttt{Oracle-Gauss} and \texttt{Point-Mean} tie identically on single-rating MSE ($671.2$), Pearson correlation ($0.774$), Spearman correlation ($0.735$) and Kendall correlation ($0.531$).
+\texttt{Oracle-Emp}, \texttt{Oracle-Gauss} and \texttt{Point-Mean} tie identically on single-rating MSE ($671.2$), Pearson correlation ($0.774$), Spearman correlation ($0.735$) and Kendall correlation ($0.531$). The scalar ties hold by construction, since the three forecasts share a mean, and H1, H3a, H3b and H4 illustrate the theorems on real ratings and were expected to pass when the held-out half-sample is close to each item's rating law; the empirical result in Design A is the size of H2.
 Pearson correlation prefers \texttt{Point-Mean} over truthful \texttt{Sampled-1} ($0.774$ vs.\ $0.602$, H3a: $+0.172$ $[+0.123,+0.222]$), and MSE favors \texttt{Point-Mean} over \texttt{Sampled-1} ($671.2$ vs.\ $1301.9$, H3b: $+630.68$ $[+466.96,+798.38]$), while CRPS prefers \texttt{Oracle-Emp}.
 Stratifying by estimation-split disagreement (\texttt{sd\_A} median $23.34$), the \texttt{Point-Mean} minus \texttt{Oracle-Emp} CRPS gap increases from $+4.67$ $[+4.21,+5.12]$ in the low-disagreement half to $+9.44$ $[+8.46,+10.39]$ in the high-disagreement half (interaction $+4.76$ $[+3.67,+5.85]$, raw $p=0.0010$).
 
@@ -159,7 +159,7 @@ In Design B (5-fold \texttt{GroupKFold} on 309 TF-IDF/lexical features), \texttt
 \label{fig:exp82}
 \end{figure}
 
-\subsection{Impropriety of entropy Pearson correlation (experiment 84)}
+\subsection{Entropy Pearson correlation is not strictly proper (experiment 84)}
 \label{app:later-84}
 % Provenance: experiments/84_entropy_correlation_improper_plank_uma_lean_start_01Dec2026/results/exp84_results.json and results/summary.md; lean/EntropyCorrImproper.lean.
 

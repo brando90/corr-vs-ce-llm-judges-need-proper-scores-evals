@@ -1,0 +1,7 @@
+PASS  EC = 1 for both constructions on all 20 seeds
+PASS  same-side q is on the same side of 1/2 as p for every item (no label swapped)
+PASS  same-side gap max|q-p| > 0.1 on every seed (non-identification without any permutation)  [min 0.311, max 0.333]
+PASS  original construction's gap is larger because it also swaps labels  [original 0.825 to 0.898; share of items with p > 1/2: 0.44 to 0.58]
+PASS  non-truthful q and its swap 1-q score the SAME entropy correlation, and that score is not 1  [EC(p,q) = EC(p,1-q) = -0.2574]
+PASS  truthful p and its swap 1-p both score 1 (the Lean-checked statement)
+ALL PASS

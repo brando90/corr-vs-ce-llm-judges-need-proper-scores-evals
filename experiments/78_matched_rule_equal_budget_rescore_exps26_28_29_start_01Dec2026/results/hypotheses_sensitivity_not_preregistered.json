@@ -1,0 +1,201 @@
+{
+ "note": "NOT pre-registered. sens40k: identical tests, percentile interval and p rule, 40,000 cluster-bootstrap draws (seed SeedSequence([20261201, 78, 40, suite_id, panel_id])), minimum p 2/40001. sensnorm: normal-approximation two-sided p from the pre-registered 4,000-draw bootstrap standard error, with the pre-registered 4,000-draw percentile interval. Holm within the same five families.",
+ "sens40k": {
+  "H78-1": {
+   "by_suite": {
+    "S2": {
+     "ce_beats": 124,
+     "pearson_beats": 0,
+     "point_lower_ce": 125,
+     "settings": 125
+    },
+    "S3": {
+     "ce_beats": 36,
+     "pearson_beats": 0,
+     "point_lower_ce": 36,
+     "settings": 36
+    }
+   },
+   "ce_beats": 160,
+   "frac_beats": 0.9937888198757764,
+   "frac_point": 1.0,
+   "outcome": "pass",
+   "pearson_beats": 0,
+   "point_lower_ce": 161,
+   "settings": 161,
+   "settings_expected": 161
+  },
+  "H78-2": {
+   "clauses": {
+    "sameB": {
+     "ce_beats": 62,
+     "frac_ce_beats": 0.8266666666666667,
+     "neither": 8,
+     "outcome": "pass",
+     "pearson_then_cal_beats": 5,
+     "point_lower_ce": 70,
+     "settings": 75,
+     "settings_expected": 75,
+     "threshold": 0.3
+    },
+    "splitB": {
+     "ce_beats": 74,
+     "frac_ce_beats": 0.9866666666666667,
+     "neither": 1,
+     "outcome": "pass",
+     "pearson_then_cal_beats": 0,
+     "point_lower_ce": 75,
+     "settings": 75,
+     "settings_expected": 75,
+     "threshold": 0.5
+    }
+   },
+   "outcome": "pass"
+  },
+  "H78-3": {
+   "alphanli_control": {
+    "ce_beats": 1,
+    "near_zero_condition_met": true,
+    "pearson_then_cal_beats": 0,
+    "settings": 18
+   },
+   "by_suite": {
+    "S1": {
+     "ce_beats": 0,
+     "pearson_then_cal_beats": 2,
+     "settings": 15
+    },
+    "S2": {
+     "ce_beats": 15,
+     "pearson_then_cal_beats": 24,
+     "settings": 60
+    },
+    "S3": {
+     "ce_beats": 2,
+     "pearson_then_cal_beats": 0,
+     "settings": 33
+    }
+   },
+   "ce_beats": 17,
+   "frac_ce_beats": 0.1574074074074074,
+   "neither": 65,
+   "outcome": "fail, reversed",
+   "outcome_main_clause": "fail, reversed",
+   "pearson_then_cal_beats": 26,
+   "point_lower_ce": 50,
+   "settings": 108
+  },
+  "H78-4": {
+   "candidate_settings": 111,
+   "median_abs_delta_spearman": 0.0760521986066924,
+   "median_abs_delta_top1": 0.10148055555555552,
+   "nan_spearman_diffs": 0,
+   "outcome": "fail",
+   "settings_where_ce_beats": 110
+  },
+  "overall": {
+   "any_clause_inconclusive": false,
+   "any_clause_reversed": true,
+   "decision": "supports only the small-budget / single-stage claim"
+  }
+ },
+ "sensnorm": {
+  "H78-1": {
+   "by_suite": {
+    "S2": {
+     "ce_beats": 124,
+     "pearson_beats": 0,
+     "point_lower_ce": 125,
+     "settings": 125
+    },
+    "S3": {
+     "ce_beats": 36,
+     "pearson_beats": 0,
+     "point_lower_ce": 36,
+     "settings": 36
+    }
+   },
+   "ce_beats": 160,
+   "frac_beats": 0.9937888198757764,
+   "frac_point": 1.0,
+   "outcome": "pass",
+   "pearson_beats": 0,
+   "point_lower_ce": 161,
+   "settings": 161,
+   "settings_expected": 161
+  },
+  "H78-2": {
+   "clauses": {
+    "sameB": {
+     "ce_beats": 61,
+     "frac_ce_beats": 0.8133333333333334,
+     "neither": 9,
+     "outcome": "pass",
+     "pearson_then_cal_beats": 5,
+     "point_lower_ce": 70,
+     "settings": 75,
+     "settings_expected": 75,
+     "threshold": 0.3
+    },
+    "splitB": {
+     "ce_beats": 74,
+     "frac_ce_beats": 0.9866666666666667,
+     "neither": 1,
+     "outcome": "pass",
+     "pearson_then_cal_beats": 0,
+     "point_lower_ce": 75,
+     "settings": 75,
+     "settings_expected": 75,
+     "threshold": 0.5
+    }
+   },
+   "outcome": "pass"
+  },
+  "H78-3": {
+   "alphanli_control": {
+    "ce_beats": 1,
+    "near_zero_condition_met": true,
+    "pearson_then_cal_beats": 0,
+    "settings": 18
+   },
+   "by_suite": {
+    "S1": {
+     "ce_beats": 0,
+     "pearson_then_cal_beats": 2,
+     "settings": 15
+    },
+    "S2": {
+     "ce_beats": 15,
+     "pearson_then_cal_beats": 24,
+     "settings": 60
+    },
+    "S3": {
+     "ce_beats": 2,
+     "pearson_then_cal_beats": 0,
+     "settings": 33
+    }
+   },
+   "ce_beats": 17,
+   "frac_ce_beats": 0.1574074074074074,
+   "neither": 65,
+   "outcome": "fail, reversed",
+   "outcome_main_clause": "fail, reversed",
+   "pearson_then_cal_beats": 26,
+   "point_lower_ce": 50,
+   "settings": 108
+  },
+  "H78-4": {
+   "candidate_settings": 111,
+   "median_abs_delta_spearman": 0.0760521986066924,
+   "median_abs_delta_top1": 0.10148055555555552,
+   "nan_spearman_diffs": 0,
+   "outcome": "fail",
+   "settings_where_ce_beats": 110
+  },
+  "overall": {
+   "any_clause_inconclusive": false,
+   "any_clause_reversed": true,
+   "decision": "supports only the small-budget / single-stage claim"
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "gate": "rebuilt Exp 29 bundle reproduces experiments/29_*/results/scores.csv with Exp 29's own scoring code",
+ "rows_committed": 702,
+ "rows_rebuilt": 702,
+ "rows_missing": 0,
+ "classes": {
+  "raw_methods_all_columns": {
+   "tolerance_abs": 1e-09,
+   "values_compared": 6552,
+   "values_outside_tolerance": 0,
+   "max_abs_difference": 4.440892098500626e-16,
+   "examples": []
+  },
+  "calibrated_methods_proper_score_columns": {
+   "tolerance_abs": 1e-06,
+   "values_compared": 3900,
+   "values_outside_tolerance": 0,
+   "max_abs_difference": 1.5016747911822392e-07,
+   "examples": []
+  },
+  "calibrated_methods_diagnostic_columns": {
+   "tolerance_abs": null,
+   "values_compared": 4290,
+   "values_outside_tolerance": 0,
+   "max_abs_difference": 0.057122772861811416,
+   "examples": []
+  },
+  "disagreement_strata_columns": {
+   "tolerance_abs": null,
+   "values_compared": 1404,
+   "values_outside_tolerance": 0,
+   "max_abs_difference": 0.02611135344723145,
+   "examples": []
+  }
+ },
+ "note": "calibrated_methods_diagnostic_columns (correlations, mode-based agreement, means) are reported, not gated: on near-constant calibrated forecasts they are discontinuous in last-digit optimizer differences. disagreement_strata_columns (rps_low_dis, rps_high_dis) depend on the float field is_high_dis, which is the field whose last bits differ; they are reported, not gated, and Experiment 78 does not use them",
+ "pass": true
+}

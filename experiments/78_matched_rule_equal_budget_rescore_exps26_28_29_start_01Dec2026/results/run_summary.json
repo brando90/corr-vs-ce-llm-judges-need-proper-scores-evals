@@ -1,0 +1,214 @@
+{
+ "bootstrap_draws": 4000,
+ "family_sizes": {
+  "F1": 350,
+  "F2": 70,
+  "F3": 94,
+  "F4": 205,
+  "F5": 47
+ },
+ "family_sizes_expected": {
+  "F1": 350,
+  "F2": 70,
+  "F3": 94,
+  "F4": 205,
+  "F5": 47
+ },
+ "frontier_calibrator_fits_nonconverged": {
+  "fits_each": 507000,
+  "sameB": 0,
+  "splitB": 0
+ },
+ "n_tests_secondary": 5590,
+ "n_tests_total_families": 766,
+ "protocol": "PROTOCOL.md (frozen 12-01-2026, commit e092800)",
+ "s2_forecast_status": {
+  "chaosnli_alphanli|claude-opus-5-5": {
+   "invalid_uniform": 17,
+   "items": 400,
+   "valid": 383
+  },
+  "chaosnli_alphanli|deepseek-v4.1-flash": {
+   "invalid_uniform": 34,
+   "items": 400,
+   "valid": 366
+  },
+  "chaosnli_alphanli|glm-5.3": {
+   "invalid_uniform": 36,
+   "items": 400,
+   "valid": 364
+  },
+  "chaosnli_alphanli|gpt-6-astra": {
+   "invalid_uniform": 0,
+   "items": 400,
+   "valid": 400
+  },
+  "chaosnli_alphanli|kimi-k3": {
+   "invalid_uniform": 8,
+   "items": 400,
+   "valid": 392
+  },
+  "chaosnli_mnli|claude-opus-5-5": {
+   "invalid_uniform": 7,
+   "items": 600,
+   "valid": 593
+  },
+  "chaosnli_mnli|deepseek-v4.1-flash": {
+   "invalid_uniform": 51,
+   "items": 600,
+   "valid": 549
+  },
+  "chaosnli_mnli|glm-5.3": {
+   "invalid_uniform": 13,
+   "items": 600,
+   "valid": 587
+  },
+  "chaosnli_mnli|gpt-6-astra": {
+   "invalid_uniform": 0,
+   "items": 600,
+   "valid": 600
+  },
+  "chaosnli_mnli|kimi-k3": {
+   "invalid_uniform": 85,
+   "items": 600,
+   "valid": 515
+  },
+  "chaosnli_snli|claude-opus-5-5": {
+   "invalid_uniform": 15,
+   "items": 600,
+   "valid": 585
+  },
+  "chaosnli_snli|deepseek-v4.1-flash": {
+   "invalid_uniform": 15,
+   "items": 600,
+   "valid": 585
+  },
+  "chaosnli_snli|glm-5.3": {
+   "invalid_uniform": 4,
+   "items": 600,
+   "valid": 596
+  },
+  "chaosnli_snli|gpt-6-astra": {
+   "invalid_uniform": 0,
+   "items": 600,
+   "valid": 600
+  },
+  "chaosnli_snli|kimi-k3": {
+   "invalid_uniform": 52,
+   "items": 600,
+   "valid": 548
+  },
+  "dices350|claude-opus-5-5": {
+   "invalid_uniform": 2,
+   "items": 350,
+   "valid": 348
+  },
+  "dices350|deepseek-v4.1-flash": {
+   "invalid_uniform": 21,
+   "items": 350,
+   "valid": 329
+  },
+  "dices350|glm-5.3": {
+   "invalid_uniform": 0,
+   "items": 350,
+   "valid": 350
+  },
+  "dices350|gpt-6-astra": {
+   "invalid_uniform": 0,
+   "items": 350,
+   "valid": 350
+  },
+  "dices350|kimi-k3": {
+   "invalid_uniform": 7,
+   "items": 350,
+   "valid": 343
+  },
+  "dices990|claude-opus-5-5": {
+   "invalid_uniform": 0,
+   "items": 400,
+   "valid": 400
+  },
+  "dices990|deepseek-v4.1-flash": {
+   "invalid_uniform": 18,
+   "items": 400,
+   "valid": 382
+  },
+  "dices990|glm-5.3": {
+   "invalid_uniform": 1,
+   "items": 400,
+   "valid": 399
+  },
+  "dices990|gpt-6-astra": {
+   "invalid_uniform": 0,
+   "items": 400,
+   "valid": 400
+  },
+  "dices990|kimi-k3": {
+   "invalid_uniform": 16,
+   "items": 400,
+   "valid": 384
+  }
+ },
+ "s3_calibrator_fits_nonconverged": 0,
+ "s3_calibrator_fits_total": 3780,
+ "s3_exp29_bundle_byte_pin_deviation": true,
+ "s3_ran": true,
+ "s3_selected_lambda_counts": {
+  "base_logit_cal": {
+   "0.05": 45,
+   "0.2": 17,
+   "1.0": 64,
+   "5.0": 374
+  },
+  "base_scalar_cal": {
+   "0.05": 57,
+   "0.2": 20,
+   "1.0": 99,
+   "5.0": 324
+  },
+  "ce_logit_cal": {
+   "0.05": 70,
+   "0.2": 27,
+   "1.0": 66,
+   "5.0": 337
+  },
+  "ce_scalar_cal": {
+   "0.05": 64,
+   "0.2": 16,
+   "1.0": 96,
+   "5.0": 324
+  },
+  "pearson_logit_cal": {
+   "0.05": 68,
+   "0.2": 22,
+   "1.0": 55,
+   "5.0": 355
+  },
+  "pearson_scalar_cal": {
+   "0.05": 63,
+   "0.2": 17,
+   "1.0": 103,
+   "5.0": 317
+  },
+  "rps_logit_cal": {
+   "0.05": 54,
+   "0.2": 24,
+   "1.0": 50,
+   "5.0": 262
+  },
+  "rps_scalar_cal": {
+   "0.05": 64,
+   "0.2": 18,
+   "1.0": 62,
+   "5.0": 246
+  }
+ },
+ "smallest_attainable_holm_p_per_family": {
+  "F1": 0.17495626093476632,
+  "F2": 0.03499125218695326,
+  "F3": 0.04698825293676581,
+  "F4": 0.10247438140464883,
+  "F5": 0.023494126468382906
+ },
+ "smallest_attainable_raw_p": 0.0004998750312421895
+}

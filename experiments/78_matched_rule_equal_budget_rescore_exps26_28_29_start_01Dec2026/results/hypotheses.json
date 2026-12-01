@@ -1,0 +1,99 @@
+{
+ "H78-1": {
+  "by_suite": {
+   "S2": {
+    "ce_beats": 0,
+    "pearson_beats": 0,
+    "point_lower_ce": 125,
+    "settings": 125
+   },
+   "S3": {
+    "ce_beats": 36,
+    "pearson_beats": 0,
+    "point_lower_ce": 36,
+    "settings": 36
+   }
+  },
+  "ce_beats": 36,
+  "frac_beats": 0.2236024844720497,
+  "frac_point": 1.0,
+  "outcome": "fail",
+  "pearson_beats": 0,
+  "point_lower_ce": 161,
+  "settings": 161,
+  "settings_expected": 161
+ },
+ "H78-2": {
+  "clauses": {
+   "sameB": {
+    "ce_beats": 0,
+    "frac_ce_beats": 0.0,
+    "neither": 75,
+    "outcome": "fail, inconclusive",
+    "pearson_then_cal_beats": 0,
+    "point_lower_ce": 70,
+    "settings": 75,
+    "settings_expected": 75,
+    "threshold": 0.3
+   },
+   "splitB": {
+    "ce_beats": 0,
+    "frac_ce_beats": 0.0,
+    "neither": 75,
+    "outcome": "fail, inconclusive",
+    "pearson_then_cal_beats": 0,
+    "point_lower_ce": 75,
+    "settings": 75,
+    "settings_expected": 75,
+    "threshold": 0.5
+   }
+  },
+  "outcome": "splitB: fail, inconclusive; sameB: fail, inconclusive"
+ },
+ "H78-3": {
+  "alphanli_control": {
+   "ce_beats": 0,
+   "near_zero_condition_met": true,
+   "pearson_then_cal_beats": 0,
+   "settings": 18
+  },
+  "by_suite": {
+   "S1": {
+    "ce_beats": 0,
+    "pearson_then_cal_beats": 0,
+    "settings": 15
+   },
+   "S2": {
+    "ce_beats": 0,
+    "pearson_then_cal_beats": 0,
+    "settings": 60
+   },
+   "S3": {
+    "ce_beats": 2,
+    "pearson_then_cal_beats": 0,
+    "settings": 33
+   }
+  },
+  "ce_beats": 2,
+  "frac_ce_beats": 0.018518518518518517,
+  "neither": 106,
+  "outcome": "fail, inconclusive",
+  "outcome_main_clause": "fail, inconclusive",
+  "pearson_then_cal_beats": 0,
+  "point_lower_ce": 50,
+  "settings": 108
+ },
+ "H78-4": {
+  "candidate_settings": 111,
+  "median_abs_delta_spearman": 0.012998044274582454,
+  "median_abs_delta_top1": 0.060729312762973386,
+  "nan_spearman_diffs": 0,
+  "outcome": "fail",
+  "settings_where_ce_beats": 36
+ },
+ "overall": {
+  "any_clause_inconclusive": true,
+  "any_clause_reversed": false,
+  "decision": "does not support the equal-budget advantage over Pearson-then-calibrate"
+ }
+}

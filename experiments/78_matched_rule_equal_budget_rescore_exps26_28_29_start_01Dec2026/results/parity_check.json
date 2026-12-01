@@ -1,0 +1,55 @@
+{
+ "comparisons": {
+  "Exp26|ce_fit": {
+   "values_compared": 273,
+   "max_abs_difference": 4.947984244552117e-10,
+   "above_5e-7": 0
+  },
+  "Exp26|pearson_fit": {
+   "values_compared": 273,
+   "max_abs_difference": 4.87659690406872e-10,
+   "above_5e-7": 0
+  },
+  "Exp26|raw_judge": {
+   "values_compared": 273,
+   "max_abs_difference": 3.691860150922821e-10,
+   "above_5e-7": 0
+  },
+  "Exp26|train_hist": {
+   "values_compared": 273,
+   "max_abs_difference": 4.840923217841464e-10,
+   "above_5e-7": 0
+  },
+  "Exp26|uniform": {
+   "values_compared": 273,
+   "max_abs_difference": 2.2805490829114206e-10,
+   "above_5e-7": 0
+  },
+  "Exp28|ce_fit": {
+   "values_compared": 975,
+   "max_abs_difference": 4.994000000202448e-07,
+   "above_5e-7": 0
+  },
+  "Exp28|pearson_4bin_cal": {
+   "values_compared": 975,
+   "max_abs_difference": 5.2818599999948646e-05,
+   "above_5e-7": 91
+  },
+  "Exp28|pearson_fit": {
+   "values_compared": 975,
+   "max_abs_difference": 4.997999999423186e-07,
+   "above_5e-7": 0
+  },
+  "Exp28|train_hist": {
+   "values_compared": 975,
+   "max_abs_difference": 4.970000000437125e-07,
+   "above_5e-7": 0
+  },
+  "Exp28|uniform": {
+   "values_compared": 975,
+   "max_abs_difference": 4.761999999880473e-07,
+   "above_5e-7": 0
+  }
+ },
+ "note": "Exp 28's file has 6 decimals, so differences up to 5e-7 are rounding. pearson_4bin_cal (Exp 28 'pcal') differs by up to about 5e-5 at small budgets; Exp 28's own lib28.run_set run on this host (numpy 2.5.5) reproduces the same value as this experiment (dices350, glm-5.3, d=5, B=10: 0.2630393 vs committed 0.263041), so the gap is a host/library difference in Exp 28's code path, not a difference between the two implementations."
+}

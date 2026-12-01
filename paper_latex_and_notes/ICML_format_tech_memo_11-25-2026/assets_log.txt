@@ -262,3 +262,12 @@ rps_appendix_examples.py: RPS:                  truth 0.178, concentrated foreca
 rps_appendix_examples.py: Point mass d ratings away from r = 4, RPS: [0.0, 0.2, 0.4, 0.6, 0.8]
 copied figures/fig_ratings_needed.pdf from the AAAI paper folder (printed there by experiment 08's make_paper_figure.py)
 copied the Experiment 75 figure and table generated from its registered analysis
+
+# 12-01-2026 revision tables from tab_exps_69_71_76()
+experiment 69 primary contrasts written to tables/tab_exp69_fit.tex from results/real_data_main.json
+experiment 71 misspecified simulations written to tables/tab_exp71_sim.tex from results/summary.json
+experiment 71 real selected matrices written to tables/tab_exp71_real.tex from results/summary.json
+experiment 71 real WILD: 1PL worse than 2PL (CI above 0) in 24 of 27; MIRT beats 2PL Holm p<0.05 in 8 of 27; min 1PL Spearman 0.943; post-hoc prior-tuned MIRT better in 18 of 27; pooled post-hoc +0.0091
+experiment 76 honest-versus-argmax written to tables/tab_exp76_reversals.tex from results/exp76_results.json
+experiment 76 exploratory reversals 21 of 45 (sign disagreements 31)
+experiment 76 panel Oracle T=1 L1=0.7028 Brier=0.3573 logloss=0.6386 tvd=0.0717; T=0 L1=0.5158 Brier=0.5108 logloss=3.5034 tvd=0.2536

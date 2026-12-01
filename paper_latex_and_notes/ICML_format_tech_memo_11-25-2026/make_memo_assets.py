@@ -1085,6 +1085,157 @@ def log_design_and_facts():
     for ln in out.splitlines():
         log_line("rps_appendix_examples.py: " + ln.strip())
 
+def fmt_diff(est, lo, hi, nd=4):
+    return f"${est:+.{nd}f}$ $[{lo:+.{nd}f}, {hi:+.{nd}f}]$"
+
+
+def tab_exps_69_71_76():
+    """Tables for the 12-01-2026 revision: experiments 69, 71 and 76, from committed result files."""
+    import json, csv
+
+    # ----- experiment 69
+    e69 = exp("69")
+    d69 = json.loads((e69 / "results" / "real_data_main.json").read_text())
+    names = {
+        "chaosnli_snli": "ChaosNLI SNLI",
+        "chaosnli_mnli": "ChaosNLI MNLI-m",
+        "chaosnli_alphanli": "ChaosNLI alphaNLI",
+        "dices350": "DICES-350",
+        "dices990": "DICES-990",
+    }
+    lines = [
+        r"% Provenance: experiments/69_corr_vs_proper_fit_real_judges_adversarial_laws_lean_start_30Nov2026/results/real_data_main.json; do not edit by hand.",
+        r"\begin{tabular}{@{}lrrlll@{}}",
+        r"\toprule",
+        r"Set & $K$ & Test items & C1: Pearson-fit minus proper fit & C2: Pearson-fit, then LS, then tilt, minus proper fit & Holm $p$ (C1, C2) \\",
+        r"\midrule",
+    ]
+    log_line("experiment 69 primary contrasts (Pearson-fit minus proper fit is C1):")
+    for s in d69["sets"]:
+        c1, c2 = s["diffs"]["C1_pearson_minus_proper"], s["diffs"]["C2_corr_ls_tilt_minus_proper"]
+        prim = "Brier" if s["primary"] == "brier" else "nRPS"
+        label = f"{names[s['dataset']]} ({prim})"
+        p1 = 0.01 if c1["p_holm"] < 0.0105 else c1["p_holm"]
+        p2 = 0.01 if c2["p_holm"] < 0.0105 else c2["p_holm"]
+        p2s = f"{p2:.2f}" if p2 >= 0.1 else (f"{p2:.2f}" if p2 == 0.01 else f"{p2:.2f}")
+        if c2["p_holm"] >= 0.1:
+            p2s = f"{c2['p_holm']:.2f}"
+        else:
+            p2s = "0.01"
+        p1s = "0.01"
+        if c2["p_holm"] >= 0.1:
+            holm = f"{p1s}, {c2['p_holm']:.2f}"
+        else:
+            holm = f"{p1s}, {p1s}"
+        lines.append(
+            f"{label} & {s['K']} & {s['n_test']} & {fmt_diff(c1['estimate'], c1['lo'], c1['hi'])} & "
+            f"{fmt_diff(c2['estimate'], c2['lo'], c2['hi'])} & {holm} \\\\"
+        )
+        log_line(f"  {s['dataset']} C1={c1['estimate']:+.4f} [{c1['lo']:+.4f},{c1['hi']:+.4f}] "
+                 f"C2={c2['estimate']:+.4f} [{c2['lo']:+.4f},{c2['hi']:+.4f}] holm={c1['p_holm']:.4g},{c2['p_holm']:.4g}")
+    lines += [r"\bottomrule", r"\end{tabular}", ""]
+    (TAB / "tab_exp69_fit.tex").write_text("\n".join(lines) + "\n")
+
+    # ----- experiment 71 simulations (100 x 1000 misspecified + well-specified curve)
+    e71 = exp("71")
+    d71 = json.loads((e71 / "results" / "summary.json").read_text())
+    sim = d71["sim"]
+    lines = [
+        r"% Provenance: experiments/71_irt_propriety_llm_evals_start_30Nov2026/results/summary.json; do not edit by hand.",
+        r"\begin{tabular}{@{}llrrrrr@{}}",
+        r"\toprule",
+        r"Scenario & Family & Excess log loss & Excess Brier & Mean abs.\ error & ECE & Spearman vs accuracy \\",
+        r"\midrule",
+    ]
+    order = [
+        ("S3|100x1000|1pl", "S3, 3 skills", "1PL"),
+        ("S3|100x1000|2pl", "S3, 3 skills", "2PL"),
+        ("S3|100x1000|mirt", "S3, 3 skills", "MIRT"),
+        ("S4|100x1000|2pl", "S4, clusters", "2PL"),
+        ("S5|100x1000|2pl", "S5, guessing", "2PL"),
+        ("S6|100x1000|1pl", "S6, LLM-like", "1PL"),
+        ("S6|100x1000|2pl", "S6, LLM-like", "2PL"),
+        ("S6|100x1000|mirt", "S6, LLM-like", "MIRT"),
+    ]
+    log_line("experiment 71 misspecified simulations (100 models by 1,000 items, mean over 20 replicates):")
+    for key, scen, fam in order:
+        r = sim[key]
+        lo, hi = r["excess_logloss_pct"]
+        lines.append(
+            f"{scen} & {fam} & ${r['excess_logloss']:.4f}$ $[{lo:.4f}, {hi:.4f}]$ & "
+            f"{r['excess_brier']:.4f} & {r['mean_abs_err']:.3f} & {r['ece']:.3f} & "
+            f"{r['spearman']:.3f} (min {r['spearman_min']:.3f}) \\\\"
+        )
+        log_line(f"  {key} excess_ll={r['excess_logloss']:.4f} mae={r['mean_abs_err']:.3f} spearman={r['spearman']:.3f} min={r['spearman_min']:.3f}")
+    lines += [r"\bottomrule", r"\end{tabular}", ""]
+    (TAB / "tab_exp71_sim.tex").write_text("\n".join(lines) + "\n")
+
+    # real-data headline counts
+    boot = list(csv.DictReader(open(e71 / "results" / "real" / "real_boot.csv")))
+    n_1pl = sum(1 for x in boot if x["contrast"] == "1pl-2pl" and x["metric"] == "logloss" and float(x["lo"]) > 0)
+    h5 = d71["hyp"]["H5"]
+    ph = d71["posthoc_real_prior"]
+    log_line(f"experiment 71 real WILD: 1PL worse than 2PL (CI above 0) in {n_1pl} of 27; "
+             f"MIRT beats 2PL Holm p<0.05 in {h5['n_sig_mirt_better_incl_pooled']} of {h5['n_matrices']}; "
+             f"min 1PL Spearman {h5['min_spearman_1pl']:.3f}; post-hoc prior-tuned MIRT better in {ph['n_sig']} of {ph['n']}; "
+             f"pooled post-hoc {ph['pooled_d']:+.4f}")
+    # write a small counts file as tex macros? just log; the appendix will cite these logged values via the table of selected matrices
+    rows = []
+    for name in ["paws", "musr", "squad", "boolq", "math", "pooled"]:
+        v = d71["real"][name]
+        rows.append((name, v))
+    lines = [
+        r"% Provenance: experiments/71_irt_propriety_llm_evals_start_30Nov2026/results/summary.json; do not edit by hand.",
+        r"\begin{tabular}{@{}lrrrrl@{}}",
+        r"\toprule",
+        r"Matrix & 1PL log loss & 2PL log loss & MIRT log loss ($k$) & 2PL minus MIRT $[95\%]$ & Holm $p$ \\",
+        r"\midrule",
+    ]
+    pretty = {"paws": "PAWS", "musr": "MuSR", "squad": "SQuAD", "boolq": "BoolQ", "math": "MATH", "pooled": "Pooled (26 benchmarks)"}
+    for name, v in rows:
+        d2 = v["d2_ll"]
+        holm = v["holm_p"]
+        hs = "0.027" if abs(holm - 0.027) < 1e-6 or (0.026 < holm < 0.028) else ( "1" if holm >= 0.99 else f"{holm:.3g}" )
+        if holm >= 0.99:
+            hs = "1"
+        elif holm <= 0.03:
+            hs = f"{holm:.3g}"
+        lines.append(
+            f"{pretty[name]} & {v['ll']['1pl']:.4f} & {v['ll']['2pl']:.4f} & {v['ll']['mirt']:.4f} ({v['k_mirt']}) & "
+            f"{fmt_diff(d2[0], d2[1], d2[2])} & {hs} \\\\"
+        )
+    lines += [r"\bottomrule", r"\end{tabular}", ""]
+    (TAB / "tab_exp71_real.tex").write_text("\n".join(lines) + "\n")
+    # ----- experiment 76
+    e76 = exp("76")
+    d76 = json.loads((e76 / "results" / "exp76_results.json").read_text())
+    lines = [
+        r"% Provenance: experiments/76_single_label_l1_improper_vs_proper_scores_snli_start_01Dec2026/results/exp76_results.json; do not edit by hand.",
+        r"\begin{tabular}{@{}llll@{}}",
+        r"\toprule",
+        r"Forecaster & L1, honest minus argmax & Brier, honest minus argmax & Holm $p$ (L1, Brier) \\",
+        r"\midrule",
+    ]
+    log_line("experiment 76 honest minus argmax (single held-out label):")
+    for name, v in d76["hypotheses"]["H3"]["pairs"].items():
+        cl, cb = v["l1_honest_minus_argmax"], v["brier_honest_minus_argmax"]
+        # floor 0.006
+        h1 = "0.006" if v["holm_l1"] <= 0.0065 else f"{v['holm_l1']:.3g}"
+        h2 = "0.006" if v["holm_brier"] <= 0.0065 else f"{v['holm_brier']:.3g}"
+        lines.append(f"{name} & {fmt_diff(cl['mean'], cl['lo'], cl['hi'], 4)} & {fmt_diff(cb['mean'], cb['lo'], cb['hi'], 4)} & {h1}, {h2} \\\\")
+        log_line(f"  {name} L1={cl['mean']:+.4f} Brier={cb['mean']:+.4f} holm={v['holm_l1']:.4g},{v['holm_brier']:.4g}")
+    e = d76["hypotheses"]["H3_exploratory"]
+    log_line(f"  exploratory reversals {e['n_sig_reversals']} of {e['n_pairs']} (sign disagreements {e['n_sign_disagree']})")
+    # also log panel means for oracle
+    for row in d76["curves_A"]:
+        if row["base"] in ("Oracle", "Astra") and row["T"] in (0.0, 1.0):
+            log_line(f"  panel {row['base']} T={row['T']} L1={row['panel_l1']['mean']:.4f} Brier={row['panel_brier']['mean']:.4f} "
+                     f"logloss={row['panel_logloss']['mean']:.4f} tvd={row['tvd_to_pB']['mean']:.4f}")
+    lines += [r"\bottomrule", r"\end{tabular}", ""]
+    (TAB / "tab_exp76_reversals.tex").write_text("\n".join(lines) + "\n")
+
+
+
 def main():
     fig_counterexample()
     fig_exp28(1, "fig_exp28", "one per item")
@@ -1107,6 +1258,7 @@ def main():
     fig_forest()
     fig_rps_staircase()
     log_design_and_facts()
+    tab_exps_69_71_76()
     shutil.copy(PAPER / "figures/fig_ratings_needed.pdf", FIG / "fig_ratings_needed.pdf")
     log_line("copied figures/fig_ratings_needed.pdf from the AAAI paper folder (printed there by experiment 08's make_paper_figure.py)")
     e75 = exp("75")

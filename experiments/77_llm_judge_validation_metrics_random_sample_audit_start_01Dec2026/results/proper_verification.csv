@@ -1,0 +1,9 @@
+frame_rank,key,flag_source,rule_flags,manual_PROPER_ITEM,reason
+11,2611.05135,rule,CALIB,0,false match: author name "Ece" in a citation
+30,2602.01716,rule,DIV,0,KL divergence of activation steering; not a judge-vs-human score
+46,2506.13702,rule,PROPER,0,negative log-likelihood is the reward-model training loss
+59,2602.00521,rule,DIV,0,Wasserstein distance between LLM and human IRT ability distributions (pooled divergence; not an item-level strictly proper score)
+69,2501.17178,rule,PROPER,0,Brier score mentioned as a possible metric; judges evaluated by human agreement / ranking consistency
+209,2611.39969,rule,CALIB,0,false match: author name "Ece" in a citation
+3,2606.01034,full_text_scan (post hoc),none (ERR),1,"calibrated judge-panel probability scored by MSE against human labels on a held-out block; on pairwise tasks the paper states this is the Brier score, a strictly proper score"
+107,2604.27132,full_text_scan (post hoc),none,ambiguous,"abstract reports 'human studies validate the design (F1 = 0.89, Brier = 0.074)' without saying what forecast is scored against what; not counted in the primary or sensitivity point estimate, counted in the upper sensitivity bound"

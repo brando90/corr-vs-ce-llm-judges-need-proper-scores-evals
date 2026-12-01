@@ -1,0 +1,25 @@
+frame_rank,eligible,CORR,AGREE,F1,KAPPA,ALPHA_ICC,ERR,PROPER,CALIB,DIV,output_type,level,PROPER_ITEM,note
+11,1,0,0,0,1,1,0,0,0,0,scalar,item,0,Cohen kappa judge vs annotator labels; Krippendorff alpha among annotators
+17,1,0,1,1,0,0,0,0,0,0,scalar,item,0,40-item human-labelled sample: accuracy/precision/recall
+39,1,1,1,0,0,1,0,0,0,0,scalar,item,0,Krippendorff alpha with experts; Spearman with mean expert; share within 0.33
+56,1,1,1,0,1,0,0,0,0,0,scalar,item,0,accuracy + Cohen kappa vs human graders; Spearman also reported
+80,1,1,1,0,0,0,0,0,0,0,scalar,system,0,Pearson/Spearman between human and autoeval mean-score vectors across metrics (aggregate only)
+81,1,0,1,0,0,0,0,0,0,0,scalar,item,0,agreement with human majority vote 0.80->0.86
+82,1,1,0,1,0,0,0,0,0,0,scalar,item,0,Spearman/Kendall of VLM rankings vs humans (system) + macro-F1 on human-labelled M-HalDetect (item)
+85,1,0,0,0,1,0,0,0,0,0,pairwise,item,0,Cohen kappa human vs LLM ~0.11 and human-human 0.29
+90,1,0,0,1,0,0,0,0,0,0,scalar,item,0,judge TPR/FPR on human-labelled calibration set (coded under precision/recall)
+121,0,,,,,,,,,,,,,human and LLM ratings reported side by side; no judge-vs-human metric found
+132,0,,,,,,,,,,,,,judge prunes extraction candidates; only task F1 vs gold triplets
+149,1,1,0,0,0,0,0,0,0,0,scalar,item,0,correlation of LLM-as-a-judge with human ratings
+161,0,,,,,,,,,,,,,RewardBench 2 accuracy only (constructed/verified labels; borderline)
+164,0,,,,,,,,,,,,,appraisal checklist for medical LLM studies; no judge validation
+177,1,1,0,0,0,0,0,0,0,0,scalar,item,0,Spearman with human majority vote; alpha is among LLM judges only
+180,1,0,1,0,0,0,0,0,0,0,scalar,item,0,judge verdict accuracy vs human labels; human disagreement defines ambiguity
+181,1,1,0,0,0,0,1,0,0,0,scalar,system,0,recommender ranking correlation and MAE vs unbiased user-rating test
+184,1,0,1,0,0,0,0,0,0,0,pairwise,item,0,accuracy on RewardBench/PPE preference pairs
+187,0,,,,,,,,,,,,,LLM judges used inside dataset construction; no quantitative comparison
+202,1,0,0,0,1,0,0,0,0,0,scalar,item,0,Cohen kappa 0.90 with human judgment
+204,1,0,1,0,0,0,0,0,0,0,scalar,item,0,LLM-judge vs 4 annotators conflict rate (16%)
+225,0,,,,,,,,,,,,,metric argument with simulations; no judge-vs-human data found
+229,1,1,0,0,0,1,0,0,0,0,scalar,item,0,Spearman judge vs human satisfaction; Krippendorff alpha among annotators
+233,0,,,,,,,,,,,,,LLM judge scores vs reference metrics only; human agreement cited from prior work

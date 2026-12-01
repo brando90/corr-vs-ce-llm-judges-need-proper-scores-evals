@@ -24,6 +24,19 @@ For the toy models and LoRA judges, the Pearson objectives are nonconvex and we 
 Experiments 21, 26 and 28 searched their finite head families exhaustively. In experiment~02, all primary mixture fits passed the numerical optimality checks, as did 998 of the 1{,}000 bootstrap draws.
 The identification propositions concern population optimum sets, not the learning dynamics of any one optimizer.
 
+% Provenance: experiment 71 results/summary.json (hyp.H1, hyp.H5, posthoc_real_prior, sim S3/S6) and results/real/real_boot.csv (1pl-2pl logloss).
+\paragraph{Item response theory.}
+Maximum-likelihood IRT minimizes log loss, which is strictly proper (experiment 71, Lean \texttt{logLoss\_strictly\_proper}).
+When the family is well specified, the excess log loss shrinks with the matrix (from $0.0279$ to $0.0022$ for a Rasch model in that experiment's well-specified simulations).
+When it is not, the fit converges to the KL projection onto the family, with a persistent gap of $0.06$ to $0.10$ nats per cell in the misspecified three-skill and LLM-like simulations, while the 1PL score's Spearman correlation with full-benchmark accuracy stays at least $0.994$.
+The latent 2PL scale is identified only up to an affine map (\texttt{logit2PL\_affine\_invariant}).
+On a public 65-model response matrix, a validation-selected multidimensional IRT model beat the 2PL on held-out log loss after Holm correction in $8$ of $27$ matrices, so the pre-registered claim that it would do so in at least half was not supported; a post-hoc run that also tuned the prior found $18$ of $27$ (\appref{app:later}).
+
+% Provenance: experiment 76 results/exp76_results.json (hypotheses.H3.pairs.Oracle and H3_exploratory).
+\paragraph{Single-label L1.}
+Expected L1 distance to a one-hot human label equals $1+\sum_k q_k(1-2p_k)$ and is minimized at an argmax vertex, not at $p$ (experiment 76, Lean \texttt{eL1\_identity}, \texttt{eL1\_improper}).
+On 600 ChaosNLI-SNLI items the argmax of a 49-rating estimate of $p$ beats that estimate by $0.1777$ $[0.1339,0.2201]$ on single-label L1, while Brier prefers the estimate by $0.1628$ $[0.1190,0.2087]$; every judge's honest-versus-argmax pair is a Holm-significant ranking reversal (\Cref{tab:exp76}).
+
 \paragraph{Recommendations.}
 \begin{enumerate}
 % Provenance: experiment 75 results/real_judges_main.json (proper risk, conditional variance, baseline skill); experiment 73 lean/R2MseCorrAudit.lean; experiment 74 lean/MseMomentsAndJudgeAudit.lean.

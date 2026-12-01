@@ -41,6 +41,7 @@ Finally, by mass conservation $m_q-m_P=\sum_r(r-\tfrac{K-1}2)(q(r)-P(r))$ and so
 \emph{TVD is not a proper score for individual ratings.}
 For a point mass $\delta_y$, $\TVD(q,\delta_y)=1-q(y)$, so $\E_{Y\sim P}\TVD(q,\delta_Y)=1-\sum_rP(r)q(r)$, which is minimized by forecasts supported on the modal categories of $P$ and generally does not recover $P$.
 TVD to a sparse empirical histogram is a noisy diagnostic whose expectation need not equal TVD to $P$.
+Experiment 76 checks the equivalent single-label L1 identity in Lean and records ranking reversals against Brier on ChaosNLI-SNLI (\appref{app:later}).
 
 \subsection{CE controls bounded moments (Proposition~\ref{prop:moments})}
 Let $f:\{0,\dots,K-1\}\to[0,1]$, $\delta=P-q$ and $A=\{r:\delta(r)\ge0\}$.

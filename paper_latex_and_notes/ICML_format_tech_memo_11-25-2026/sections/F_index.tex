@@ -1,7 +1,7 @@
 \section{Index of experiments cited in the memo}
 \label{app:index}
 
-\Cref{tab:index} lists the experiments in the original memo as of 11-25-2026 and selected experiments cited in the 11-30-2026 revision.
+\Cref{tab:index} lists the experiments in the original memo as of 11-25-2026 and selected experiments cited in the 11-30-2026 and 12-01-2026 revisions.
 Dates are the day each folder was started (2026, month-day, America/Los\_Angeles).
 The headline column states the data and metric of the result; ``retro.'' marks studies on the 75 retrospective theorem artifacts and 195 expert ratings.
 Unless a row says otherwise, a signed difference is the held-out test RPS of the Pearson-trained judge minus that of the CE-trained judge, so positive values favor CE.
@@ -55,13 +55,15 @@ Exp. & Start & Question & Headline result \\
 13\textsuperscript{a} & 11-10 & Toy with nonlinear ratings & Flexible judges on 4 to 2{,}048 tasks, 100 seeds; illustration, not human-data evidence. \\
 14\textsuperscript{a} & 11-10 & Open-weight judge pool, correlation versus CE & Mixed: CE ahead as mixtures on the open and combined pools, tie on the old five, correlation ahead for the best single judge; median Pearson of open judges $0.06$; retro. \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{11-30-2026 revision additions (Lean~4.36.0 proofs and pre-registered real-judge audit):}} \\*
-% Provenance: experiments 68 and 70, lean sources and compiler receipts; experiment 69, lean/CorrArgmax/Basic.lean; experiments 73 and 74, lean sources and results/; experiment 75, results/real_judges_report.md.
+\multicolumn{4}{@{}l}{\textbf{11-30-2026 and 12-01-2026 revision additions (Lean~4.36.0 proofs and pre-registered audits):}} \\*
+% Provenance: experiments 68 and 70, lean sources and compiler receipts; experiment 69, results/real_data_main.json and lean/CorrArgmax/Basic.lean; experiment 71, results/summary.json; experiments 73 and 74, lean sources and results/; experiment 75, results/real_judges_report.md; experiment 76, results/exp76_results.json.
 68, 70 & 11-30 & Which forecasts do correlation, covariance and coupled squared error identify? & The two audits check 45 and 30 theorems in Lean. Equal means can conceal different category probabilities, while zero paired MSE implies equality on every positive-weight pair in a finite law. \\
-69 & 11-30 & Bounded covariance maximization & For finite laws with forecasts bounded between zero and a fixed upper bound, predicting the upper bound where the item's mean exceeds the overall mean and zero where it falls below maximizes covariance with the rating (\Cref{prop:mse-variants}). \\
+69 & 11-30 & Correlation and covariance maximizers, and Pearson-fit versus proper-fit ensembles & The correlation argmax set is the positive affine copies of the conditional mean; the bounded covariance maximizer is a threshold step. On five frozen-judge sets, a Pearson-fit mixture has higher held-out primary proper risk than a proper-score-fit mixture in 5 of 5 sets, by $+0.0109$ to $+0.1335$ (\Cref{tab:exp69}). Least-squares recalibration recovers the mean and closes the gap only on the binary set. \\
 73 & 11-30 & Predictive $R^2$ and squared Pearson correlation & Eleven Lean theorems and six numerical check groups cover the offset and scale penalties. Two finite examples retain $r^2=1$ but have predictive $R^2=-3$ and $-36$, respectively. \\
 74 & 11-30 & Coupled and conditionally independent rating draws & Seventeen Lean theorems and six exact-fraction checks. For every rational $\delta>0$, two couplings have the same positive MSE but different third raw moments. Under independent draws, sampling from the true law costs twice the mean conditional human variance. \\
 75 & 11-30 & Five judge-fitting objectives plus cross-entropy & On held-out scalar MSE, the scalar-MSE fit beat the covariance fit on all five sets and the Pearson fit on three. On held-out proper risk, the proper fit beat the independent-draw fit on all five and the scalar-MSE fit on MNLI-matched and DICES-990 (\Cref{tab:exp75}). \\
+71 & 11-30 & Is maximum-likelihood IRT a proper objective for language-model evaluation? & The objective is strictly proper, but a misspecified family leaves a KL-projection gap (mean excess log loss $0.073$ to $0.100$ in the 2PL three-skill and LLM-like simulations) that rank correlation with accuracy does not detect. The pre-registered claim that multidimensional IRT would beat the 2PL in at least half of 27 real matrices was not supported (8 of 27). \\
+76 & 12-01 & Is single-label L1 (or TVD to a one-hot label) a proper score? & No: expected L1 equals $1+\sum_k q_k(1-2p_k)$ and is minimized at an argmax vertex. On 600 ChaosNLI-SNLI items, L1 and Brier reverse every honest-versus-argmax ranking, including the 49-rating oracle ($+0.1777$ versus $-0.1628$; \Cref{tab:exp76}). \\
 \end{longtable}
 }
 \noindent\textsuperscript{a}Archived experiments keep their original numbers.

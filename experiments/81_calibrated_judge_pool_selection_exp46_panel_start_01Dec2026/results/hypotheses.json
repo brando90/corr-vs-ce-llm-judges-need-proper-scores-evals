@@ -1,0 +1,45 @@
+{
+ "H81-1": {
+  "point_C_lower_than_B": 24,
+  "F4_C_beats_B": 21,
+  "F4_B_beats_C": 2,
+  "F6_random_beats_C": 1,
+  "F6_C_beats_random": 17,
+  "rule": "point >= 18 of 28 AND F4 C beats B >= 10 AND F6 random_pick beats C = 0",
+  "holds": false
+ },
+ "H81-2": {
+  "F1_C_beats_A": 10,
+  "F1_A_beats_C": 3,
+  "point_C_lower_than_A": 21,
+  "rule": "F1 settings where path_C beats path_A (formal 'beats') >= 14 of 28",
+  "holds": false,
+  "holds_if_point_reading": true
+ },
+ "H81-3": {
+  "point_C_lower_than_A": 18,
+  "F3_C_beats_A": 3,
+  "F3_A_beats_C": 0,
+  "rule": "point >= 12 of 21 AND F3 C beats A >= 6 (Regime R3, no post-selection recalibration)",
+  "holds": false
+ },
+ "H81-4": {
+  "point_C_lower_than_D": 15,
+  "F5_C_beats_D": 6,
+  "F5_D_beats_C": 0,
+  "rule": "point >= 12 of 16",
+  "holds": true
+ },
+ "F1_has_significant_wins_both_directions": true,
+ "verdict": "failure: Pearson-then-calibrate at least as good as proper-score selection for discrete judge selection",
+ "verdict_if_H81-2_read_by_point_count": "mixed / inconclusive",
+ "verdict_precedence": "failure if H81-2 and H81-3 both fail; else success if H81-1 and (H81-2 or H81-3) and F1 has no Holm-significant wins in both directions; else mixed (ANALYSIS_DECISIONS D4)",
+ "n_tests_per_family": {
+  "F1": 28,
+  "F2": 28,
+  "F3": 21,
+  "F4": 28,
+  "F5": 16,
+  "F6": 21
+ }
+}

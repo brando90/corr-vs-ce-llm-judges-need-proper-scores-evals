@@ -2,10 +2,42 @@
 
 **Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/81_calibrated_judge_pool_selection_exp46_panel_start_01Dec2026/README.md>
 
-**As of:** 12-01-2026. **Status:** Stage 1 pre-registration complete ([`PROTOCOL.md`](PROTOCOL.md) written before any analysis script runs; awaiting protocol commit before Stage 2 execution).
+**As of:** 12-01-2026. **Status:** Stage 2 run complete on `skampere2` (CPU only, $0.00 API spend). Results: [`results.md`](results.md).
+Stage 2 run by Claude Opus 5.5 (`claude-opus-5-5`), effort high, in the Claude Code CLI (personal lane). Stage 1 pre-registration:
+[`PROTOCOL.md`](PROTOCOL.md) (commit `e092800`, before any analysis code); open details fixed before the first real-data run:
+[`ANALYSIS_DECISIONS.md`](ANALYSIS_DECISIONS.md). Reading guide: [`HOW_TO_READ_RESULTS.md`](HOW_TO_READ_RESULTS.md).
 
 - **Question:** On the complete 17-judge (`ChaosNLI`/`DICES`) and 7-judge (`SummEval`) Experiment 46 panels at feasible small label budgets $n \in \{10, 20, 40, 60\}$, does `raw proper-score selection then calibrate winner (path C)` or selection on a `domain-pre-calibrated pool (Regime R3)` beat `Pearson-then-calibrate (path A)`, or does `Pearson-then-calibrate` remain superior for discrete judge selection?
-- **Pre-registered protocol:** [`PROTOCOL.md`](PROTOCOL.md)
-- **Planned outputs (Stage 2):** `results.md` (bottom line first; tables with ranked probability score (`RPS`), cross-entropy (`CE`) and total variation distance (`TVD`) first, plus `Brier`, `regret_skill_pts`, `Spearman`, `Pearson`, `accuracy`; caveats at end), `HOW_TO_READ_RESULTS.md`, `scripts/`, `tests/test_exp81.py`, `results/*.csv`, `figures/*.png` (`ax.grid(True)`).
-- **Hardware & spend:** `skampere1.stanford.edu` CPU only (host state not verified at Stage 1; the `15–25` minute wall time in `PROTOCOL.md` is an unverified estimate); planned `$0.00` API spend.
-- **Not verified at Stage 1:** what Experiments 18 and 20 report is read from their stored result files in the repository, not re-run; the pool-dependence reading (`CE` selection ahead in the `15`-judge native pool, `Pearson` selection ahead in the `44`-judge historical pool, `Pearson` ahead in Experiment 59's own pool) is retrospective and is what this experiment tests, not a confirmed finding.
+- **Answer (pre-registered verdict: failure).** H81-2 and H81-3 both fail, so by `PROTOCOL.md` Section 6: even with 7 to 17 judges and
+  even without inner-CV noise, Pearson is at least as good as proper scores for discrete judge selection at n <= 60, and the claim rests on
+  evaluation reporting, calibration and end-to-end weight training, not discrete judge selection. Underneath the verdict the result is
+  dataset-dependent: in Regime R2, raw proper-score selection (`path_C`) formally beats Pearson-then-calibrate in 10 of 28 settings (all 8
+  `DICES`, `MNLI-m` at n = 40 and 60), loses in 3 (`SummEval` consistency, n = 20 to 60) and ties in 15 (14 wins were required); in the
+  pre-calibrated Regime R3 it formally wins 3 of 21 (6 required) and loses none. Most formal wins are not robust under the secondary
+  outer group bootstrap. The cross-validated calibrated path (`path_B`) loses to Pearson-then-calibrate in 23 of 28 settings, replicating
+  Experiment 59's direction; `path_C` beats `path_B` in 21 of 28. The "failure" label depends on counting H81-2 by formal Holm wins and on
+  the precedence rule in `ANALYSIS_DECISIONS.md` D4; by point counts (21 of 28) the verdict would be "mixed / inconclusive", and the
+  protocol's gloss "Pearson beats proper-score selection in R3" is not met (0 of 21 Pearson formal wins; `path_C` has the lower mean in
+  18 of 21), see `results.md` Deviation 5. H81-1 fails on a single loss of `path_C` to `random_pick`
+  (`SummEval` consistency, n = 40); H81-4 (proper score beats accuracy selection on ordinal sets) holds, 15 of 16.
+- **Data and judges:** frozen Experiment 28 frontier forecasts (Stanford AI API Gateway, verbalized), the archived G-Eval GPT-4
+  20-sample histograms (Experiment 23) and the Experiment 46 llama-cpp-python `Q4_K_M` local judges (native and verbalized); 150 items per
+  `ChaosNLI`/`DICES` set, 240 per `SummEval` dimension; all 29 SHA-256 pins pass ([`results/pins.json`](results/pins.json)).
+
+## Files
+
+| path | what |
+|---|---|
+| `scripts/verify_pins.py` | fetches and rebuilds the inputs into the gitignored `_build/`, checks the 29 SHA-256 pins |
+| `scripts/lib81.py`, `scripts/run_exp81.py` | the analysis (`--workers N`; independence of the outputs from N is **not verified** for the full run at the time of writing: the `--workers 1` versus `--workers 8` identity runs were still running, see `results.md` Deviation 2) |
+| `scripts/make_results_tables.py` | prints the tables quoted in `results.md` |
+| `tests/test_exp81.py` | 16 deterministic tests (`logs/pytest.log`) |
+| `results/` | `families.csv` (142 confirmatory tests), `hypotheses.json`, `cells.csv`, `pairs.csv`, `draws_primary.csv.gz`, `summary_tables.md`, `results_md_tables.md`, `run_manifest.json`, `pins.json` (`draws_primary.csv.gz` is 6.96 MB and is regenerated by `scripts/run_exp81.py`; it should not be committed) |
+| `figures/` | `regret_by_budget_R{1,2,3}.png`, `paired_differences_F1_F3_F4.png`, `figure_values.csv` |
+| `logs/` | run logs (production run with 100 workers; identity runs with 8 and 1 workers), pytest output |
+
+Reproduce: `python experiments/81_*/scripts/verify_pins.py && python experiments/81_*/scripts/run_exp81.py --workers 8` (about 33
+CPU-hours; the outer group bootstrap dominates), then `python -m pytest -q experiments/81_*/tests/test_exp81.py`. The per-draw outer
+bootstrap file (`_build/outer_draws.csv.gz`, its SHA-256 in `results/run_manifest.json`) is regenerated by the run and not tracked. Likewise `results/draws_primary.csv.gz` (6.96 MB; cited by `results.md` for the pick counts) is
+regenerated by `scripts/run_exp81.py` and is not meant to be committed. Byte-identity of the full outputs across worker counts is not verified
+at the time of writing (the `--workers 1` and `--workers 8` identity runs had not finished at 14:40 on 12-01-2026).

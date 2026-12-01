@@ -1,0 +1,328 @@
+{
+  "dataset": {
+    "bundle_sha256": "a6271b7a601cebae16a5e7ca4e084312dafa861b98bb8645390cfd9f15326441",
+    "n_image_groups": 554,
+    "n_items": 600,
+    "prior_exposure": true,
+    "ratings_per_item": 100,
+    "source": "frozen Experiment 57/39 ChaosNLI-SNLI bundle",
+    "split": {
+      "estimation_A": 49,
+      "reference_B": 50,
+      "single": 1
+    }
+  },
+  "eps": 1e-06,
+  "experiment": "84_entropy_correlation_improper_plank_uma_lean_start_01Dec2026",
+  "invariance_checks": {
+    "abs_r_ent_diff_cyclic_vs_oracle": 0.0,
+    "max_abs_shannon_entropy_diff_cyclic_vs_oracle": 2.220446049250313e-16
+  },
+  "methods": {
+    "Constant-Base": {
+      "acc_single": {
+        "ci_high": 0.520800405001125,
+        "ci_low": 0.44462621178225203,
+        "mean": 0.48333333333333334
+      },
+      "brier_panel": {
+        "ci_high": 0.6398897219122692,
+        "ci_low": 0.6178192353076537,
+        "mean": 0.6288403404171323
+      },
+      "brier_single": {
+        "ci_high": 0.6467087717940315,
+        "ci_low": 0.611484105879055,
+        "mean": 0.6288645372077016
+      },
+      "ce_panel": {
+        "ci_high": 1.0596798762990265,
+        "ci_low": 1.0277080170895334,
+        "mean": 1.0437351316565195
+      },
+      "ce_single": {
+        "ci_high": 1.068594924334701,
+        "ci_low": 1.017389827374792,
+        "mean": 1.042512332738698
+      },
+      "r_ent": {
+        "ci_high": 0.08898735086950316,
+        "ci_low": -0.08769843746545998,
+        "mean": 0.0041884161552683576
+      },
+      "r_ent_vs_oracle_emp": -0.015004939860438667
+    },
+    "Cyclic-Shift": {
+      "acc_single": {
+        "ci_high": 0.14261467223481958,
+        "ci_low": 0.09135833842966783,
+        "mean": 0.11666666666666667
+      },
+      "brier_panel": {
+        "ci_high": 1.3329110919638714,
+        "ci_low": 1.2795249783381373,
+        "mean": 1.305985644870193
+      },
+      "brier_single": {
+        "ci_high": 1.370760600392779,
+        "ci_low": 1.2893476167849107,
+        "mean": 1.3293502707205331
+      },
+      "ce_panel": {
+        "ci_high": 5.4279139888814285,
+        "ci_low": 4.820404022289157,
+        "mean": 5.111235680212326
+      },
+      "ce_single": {
+        "ci_high": 5.853006139752283,
+        "ci_low": 4.9880419591019525,
+        "mean": 5.413818473704656
+      },
+      "r_ent": {
+        "ci_high": 0.8912976904695037,
+        "ci_low": 0.8497168642478462,
+        "mean": 0.871640406347853
+      },
+      "r_ent_vs_oracle_emp": 0.9999999999999998
+    },
+    "Oracle-Emp": {
+      "acc_single": {
+        "ci_high": 0.7647058823529411,
+        "ci_low": 0.6938435940099834,
+        "mean": 0.73
+      },
+      "brier_panel": {
+        "ci_high": 0.3726455907271786,
+        "ci_low": 0.3455046084653782,
+        "mean": 0.3594659169790365
+      },
+      "brier_single": {
+        "ci_high": 0.385364652001612,
+        "ci_low": 0.3154530155013622,
+        "mean": 0.3499625156184923
+      },
+      "ce_panel": {
+        "ci_high": 0.6614336775017261,
+        "ci_low": 0.6150949944549511,
+        "mean": 0.6380865494059427
+      },
+      "ce_single": {
+        "ci_high": 0.6562839245561205,
+        "ci_low": 0.5198387929544377,
+        "mean": 0.5812402884951187
+      },
+      "r_ent": {
+        "ci_high": 0.8912976904695038,
+        "ci_low": 0.8497168642478462,
+        "mean": 0.871640406347853
+      },
+      "r_ent_vs_oracle_emp": 0.9999999999999998
+    },
+    "Temp-Flat": {
+      "acc_single": {
+        "ci_high": 0.7647058823529411,
+        "ci_low": 0.6938435940099834,
+        "mean": 0.73
+      },
+      "brier_panel": {
+        "ci_high": 0.41826749481230524,
+        "ci_low": 0.395363920560221,
+        "mean": 0.4070009617079147
+      },
+      "brier_single": {
+        "ci_high": 0.41940015714155116,
+        "ci_low": 0.38129727605774116,
+        "mean": 0.400017095214605
+      },
+      "ce_panel": {
+        "ci_high": 0.6955702842719915,
+        "ci_low": 0.661141683921044,
+        "mean": 0.6788389040040314
+      },
+      "ce_single": {
+        "ci_high": 0.6890578284767186,
+        "ci_low": 0.6270488140577202,
+        "mean": 0.656100417464386
+      },
+      "r_ent": {
+        "ci_high": 0.6619880128989755,
+        "ci_low": 0.5581968853752598,
+        "mean": 0.6148912403824415
+      },
+      "r_ent_vs_oracle_emp": 0.76429088782684
+    },
+    "Temp-Sharp": {
+      "acc_single": {
+        "ci_high": 0.7647058823529411,
+        "ci_low": 0.6938435940099834,
+        "mean": 0.73
+      },
+      "brier_panel": {
+        "ci_high": 0.45864627447666123,
+        "ci_low": 0.42069298438857405,
+        "mean": 0.43967245677441336
+      },
+      "brier_single": {
+        "ci_high": 0.49040229647763584,
+        "ci_low": 0.37563696444734396,
+        "mean": 0.4322968642597034
+      },
+      "ce_panel": {
+        "ci_high": 1.224573792082408,
+        "ci_low": 1.137983603327843,
+        "mean": 1.1806324095551832
+      },
+      "ce_single": {
+        "ci_high": 1.2985518120028279,
+        "ci_low": 0.9117272387063192,
+        "mean": 1.1029118849448947
+      },
+      "r_ent": {
+        "ci_high": 0.668522398272742,
+        "ci_low": 0.5889304164513236,
+        "mean": 0.6288117534424154
+      },
+      "r_ent_vs_oracle_emp": 0.6858527334267526
+    }
+  },
+  "min_attainable_p_holm_4": 0.00399800099950025,
+  "min_attainable_p_raw": 0.0009995002498750624,
+  "n_bootstrap": 2000,
+  "primary_hypotheses": [
+    {
+      "ci_excludes_zero": true,
+      "ci_high": 1.0449145317433741,
+      "ci_low": 0.9166134188403195,
+      "description": "Single-rating multiclass Brier: Cyclic-Shift minus Oracle-Emp",
+      "direction_note": "Positive shows Brier strongly penalizes the label-permuted forecast whose entropy r ties Oracle-Emp identically.",
+      "estimate": 0.9793877551020409,
+      "n_valid_draws": 2000,
+      "name": "H1",
+      "p_holm": 0.00399800099950025,
+      "p_raw": 0.0009995002498750624,
+      "significant_holm_0_05": true
+    },
+    {
+      "ci_excludes_zero": true,
+      "ci_high": 5.280090714582653,
+      "ci_low": 4.399988362965544,
+      "description": "Single-rating CE: Cyclic-Shift minus Oracle-Emp",
+      "direction_note": "Positive shows cross-entropy strongly penalizes the label-permuted forecast.",
+      "estimate": 4.832578185209537,
+      "n_valid_draws": 2000,
+      "name": "H2",
+      "p_holm": 0.00399800099950025,
+      "p_raw": 0.0009995002498750624,
+      "significant_holm_0_05": true
+    },
+    {
+      "ci_excludes_zero": true,
+      "ci_high": 0.6666666666666666,
+      "ci_low": 0.5573811781029403,
+      "description": "Single-rating hard accuracy: Oracle-Emp minus Cyclic-Shift",
+      "direction_note": "Positive shows accuracy collapses under label permutation while entropy correlation ties identically.",
+      "estimate": 0.6133333333333333,
+      "n_valid_draws": 2000,
+      "name": "H3",
+      "p_holm": 0.00399800099950025,
+      "p_raw": 0.0009995002498750624,
+      "significant_holm_0_05": true
+    },
+    {
+      "ci_excludes_zero": true,
+      "ci_high": 0.10875367847212132,
+      "ci_low": 0.054929511200426225,
+      "description": "Single-rating multiclass Brier: Temp-Sharp minus Oracle-Emp",
+      "direction_note": "Positive shows Brier penalizes severe T=0.25 overconfidence.",
+      "estimate": 0.08233434864121109,
+      "n_valid_draws": 2000,
+      "name": "H4",
+      "p_holm": 0.00399800099950025,
+      "p_raw": 0.0009995002498750624,
+      "significant_holm_0_05": true
+    }
+  ],
+  "secondary_contrasts": [
+    {
+      "ci_high": 0.6628318018050786,
+      "ci_low": 0.3826416244345406,
+      "description": "Single-rating CE: Temp-Sharp minus Oracle-Emp",
+      "direction_note": "Positive favors Oracle-Emp.",
+      "estimate": 0.5216715964497762,
+      "n_valid_draws": 2000,
+      "name": "Sec_TempSharp_CE_minus_Oracle",
+      "p_raw": 0.0009995002498750624
+    },
+    {
+      "ci_high": 0.06779295248888537,
+      "ci_low": 0.032048372165956074,
+      "description": "Single-rating multiclass Brier: Temp-Flat minus Oracle-Emp",
+      "direction_note": "Positive favors Oracle-Emp over underconfident T=2.5.",
+      "estimate": 0.05005457959611269,
+      "n_valid_draws": 2000,
+      "name": "Sec_TempFlat_Brier_minus_Oracle",
+      "p_raw": 0.0009995002498750624
+    },
+    {
+      "ci_high": 0.11120862371261506,
+      "ci_low": 0.03263179690941419,
+      "description": "Single-rating CE: Temp-Flat minus Oracle-Emp",
+      "direction_note": "Positive favors Oracle-Emp.",
+      "estimate": 0.07486012896926741,
+      "n_valid_draws": 2000,
+      "name": "Sec_TempFlat_CE_minus_Oracle",
+      "p_raw": 0.001999000499750125
+    },
+    {
+      "ci_high": 0.3147530296557943,
+      "ci_low": 0.23967537552165027,
+      "description": "Single-rating multiclass Brier: Constant-Base minus Oracle-Emp",
+      "direction_note": "Positive favors Oracle-Emp.",
+      "estimate": 0.27890202158920935,
+      "n_valid_draws": 2000,
+      "name": "Sec_Const_Brier_minus_Oracle",
+      "p_raw": 0.0009995002498750624
+    },
+    {
+      "ci_high": 0.7445941022577607,
+      "ci_low": 0.6565360588802144,
+      "description": "Single-rating multiclass Brier: Cyclic-Shift minus Constant-Base",
+      "direction_note": "Positive means Cyclic-Shift is even worse than Constant-Base despite maximal entropy r.",
+      "estimate": 0.7004857335128315,
+      "n_valid_draws": 2000,
+      "name": "Sec_Cyclic_minus_Const_Brier",
+      "p_raw": 0.0009995002498750624
+    },
+    {
+      "ci_high": 0.2814833135942941,
+      "ci_low": 0.2041040979658062,
+      "description": "Entropy Pearson r vs H(p_B): Oracle-Emp minus Temp-Sharp",
+      "direction_note": "Reports exact entropy-correlation shift under nonlinear T=0.25 temperature scaling.",
+      "estimate": 0.24282865290543765,
+      "n_valid_draws": 2000,
+      "name": "Sec_rEnt_Oracle_minus_TempSharp",
+      "p_raw": 0.0009995002498750624
+    },
+    {
+      "ci_high": 0.2994129067966011,
+      "ci_low": 0.21968522159112458,
+      "description": "Entropy Pearson r vs H(p_B): Oracle-Emp minus Temp-Flat",
+      "direction_note": "Reports exact entropy-correlation shift under nonlinear T=2.5 temperature scaling.",
+      "estimate": 0.25674916596541153,
+      "n_valid_draws": 2000,
+      "name": "Sec_rEnt_Oracle_minus_TempFlat",
+      "p_raw": 0.0009995002498750624
+    },
+    {
+      "ci_high": 0.9865867099379206,
+      "ci_low": 0.9070894187523875,
+      "description": "Panel (B_i) multiclass Brier: Cyclic-Shift minus Oracle-Emp",
+      "direction_note": "Positive favors Oracle-Emp on 50-rating panel B_i.",
+      "estimate": 0.9465197278911565,
+      "n_valid_draws": 2000,
+      "name": "Sec_Panel_Cyclic_Brier_minus_Oracle",
+      "p_raw": 0.0009995002498750624
+    }
+  ],
+  "seed": 20261201
+}

@@ -1,0 +1,9 @@
+import EntropyCorrImproper
+
+#print axioms EntropyCorrImproper.binary_flip_preserves_symm_uncertainty
+#print axioms EntropyCorrImproper.cleared_corr_one_of_eq
+#print axioms EntropyCorrImproper.cleared_corr_one_of_pos_affine
+#print axioms EntropyCorrImproper.binary_flip_exact_brier_excess
+#print axioms EntropyCorrImproper.cyclic_shift3_preserves_gini_and_brier_excess
+#print axioms EntropyCorrImproper.witness_binary_flip_zero_acc
+#print axioms EntropyCorrImproper.witness_three_class_cyclic_shift

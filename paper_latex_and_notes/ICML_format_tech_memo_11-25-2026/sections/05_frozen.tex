@@ -35,6 +35,12 @@ At the largest budget CE-fit has the lower mean RPS in all 50 judge-by-dataset-b
 Across all 325 comparison cells, Pearson-fit has the lower mean RPS in 25 (three at four ratings with one per item and 22 at ten ratings with five per item, where four or two training items give a correlation very little to work with), significantly so in 19.
 On DICES, where the Pearson-fit curve is flat, the gap is large: at 256 ratings the mean RPS is 0.226 for CE-fit against 0.276 for Pearson-fit on DICES-350 and 0.198 against 0.261 on DICES-990.
 
+% Provenance: experiment 69 results/real_data_main.json (C1_pearson_minus_proper, C2_corr_ls_tilt_minus_proper).
+\paragraph{A Pearson-fit mixture (experiment 69).}
+On the same five judges and sets we fit a six-parameter mixture plus temperature by maximizing Pearson or by minimizing the set's primary proper score, with a 50/50 item-grouped split.
+The Pearson-fit mixture is worse on the held-out primary score in all five sets, by $+0.0109$ to $+0.1335$ (Holm $p=0.01$ throughout; \Cref{tab:exp69}).
+Least-squares recalibration of the Pearson readout, then a mean-matched tilt, leaves a significant gap on the four three-level sets ($+0.0061$ to $+0.0309$) and is within noise on binary alphaNLI ($+0.0011$ $[-0.0017,+0.0038]$), as the identification statements predict.
+
 \begin{table*}[t]
 \caption{\textbf{A handful of ratings suffices to beat both baselines, but at 256 ratings the calibrated Pearson fit equals or beats the cross-entropy (CE) fit on MNLI-matched and on both DICES sets.}
 Held-out ranked probability score (RPS) at 256 human ratings (one per item) and break-even budgets, experiment 28.

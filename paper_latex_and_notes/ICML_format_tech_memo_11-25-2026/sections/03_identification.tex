@@ -92,6 +92,12 @@ The moment-map rank and several loss decompositions have Lean-checked special ca
 For \Cref{prop:mse-variants}, \appref{app:moments-squared} specifies the Lean-checked finite-law identities and witnesses.
 The full dimension formula, the general centered decomposition in \eqref{eq:rps-decomp}, the moment bound and the two-law lower bounds are numerically checked, Lean pending.
 
+% Provenance: experiment 69 lean/CorrArgmax/Basic.lean (corr_argmax_is_pos_affine, pos_affine_attains_corr_max, step_maximizes_cov) and results/adversarial_laws.json.
+\paragraph{Correlation maximizers and least-squares recalibration.}
+On a finite law with a nonconstant conditional mean $m(x)=\E[Y\mid x]$, the forecasts that maximize $\operatorname{Corr}(f(X),Y)$ are exactly the maps $f=am+b$ with $a>0$ (experiment 69, Lean theorems \texttt{corr\_argmax\_is\_pos\_affine} and \texttt{pos\_affine\_attains\_corr\_max}).
+Least-squares recalibration of such an $f$ recovers $m$ and nothing else: for $K=2$ the mean is the distribution, and for $K\ge3$ it is not, unless every item's law lies in the decoder's family (Section~\ref{sec:frozen}, \appref{app:later}).
+On a bounded scale $[0,B]$, covariance is maximized by a threshold step, not by $m$ (\texttt{step\_maximizes\_cov}).
+
 \paragraph{Gradients.}
 For $q_i=\mathrm{softmax}(u_i)$, $\partial\rho/\partial u_i(r)=g_iq_i(r)(r-m_i)$ with $g_i=(\zeta_i-\rho z_i)/(ns_m)$, while $\partial\sum_j\CE(P_j,q_j)/\partial u_i(r)=q_i(r)-P_i(r)$.
 A shape output that is parameterized apart from the mean receives no direct correlation gradient, but with shared parameters correlation can still change the shape indirectly, so the identification statements do not predict how a trained judge behaves, and we test it below.

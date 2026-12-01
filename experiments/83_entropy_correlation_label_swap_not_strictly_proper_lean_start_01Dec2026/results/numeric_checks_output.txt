@@ -1,0 +1,17 @@
+PASS  A1 binary H(1-q)=H(q)
+PASS  A1 K-class H(q o sigma)=H(q), K in {3,4,6}
+PASS  A2 EC invariant to per-item label permutations (500 random instances)
+PASS  A3 EC(p,p)=EC(p,1-p)=1 when H(p_i) non-constant  [max |EC-1| = 4.44e-16]
+PASS  A3 necessity: constant H(p_i) gives undefined EC (nan)
+PASS  A4 Brier(1-p)-Brier(p) = 2(1-2p)^2 (two-coordinate) exactly; >0 iff p != 1/2
+PASS  A4 one-coordinate Brier gap = (1-2p)^2 exactly
+PASS  A5 log-loss gap formula
+PASS  A5 log-loss gap > 0 for p != 1/2
+PASS  A5 log-loss gap = 0 at p = 1/2
+PASS  A6 top-1 agreement of swapped forecast with human majority = 0
+PASS  A7 EC = 1 for an affine-entropy forecast with q != p  [EC = 1.000000000000, max|q-p| = 0.882]
+PASS  FALSE 'EC=1 implies q=p' refuted (q = 1-p)
+PASS  FALSE 'EC=1 implies minimal Brier' refuted  [Brier sum truthful 1.4200 vs swapped 3.7400]
+PASS  FALSE 'swap result holds with constant entropies' refuted (EC undefined)
+PASS  Instance p=(1/2, 9/10): EC(p,1-p)=1, Brier and log loss strictly worse  [one-coord Brier gap 0.6400; log gap 1.757780 nats]
+16/16 checks passed

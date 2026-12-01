@@ -7,9 +7,9 @@
 **Bottom line (12-01-2026, from [`results.md`](results.md)):**
 - **Scaling, success rule met.** The pre-registered success rule is met, so "scaling law" survives: 25 of 25 Exp 28 cross-entropy (CE)-selected curves fit and identify `c_irr` and `b` (median `b = 0.58`), and 3 of 5 LoRA CE curves pass the 0.10 residual cutoff (the minimum; HelpSteer2/Qwen3-4B fails).
 - **Not CE-specific.** The same holds without the human-floor anchor and for Pearson-then-calibrate (25/25).
-- **CE does not reach the human floor.** The irreducible gap `c_irr` is above 0 in 30 of 30 CE curves, and H79-3 fails.
+- **CE does not reach the human floor.** The irreducible gap `c_irr` is above 0 in 30 of 30 CE curves (post-hoc, not pre-registered), and H79-3 fails.
 - **CE beats raw Pearson.** It wins on held-out excess risk at the largest budget in 23 of 25 Exp 28 cells and 5 of 5 LoRA panels (Holm-Bonferroni).
-- **CE does not beat Pearson-then-calibrate.** That baseline is better in 10 of 25 cells, CE in 3 of 25, and the LoRA panels are 0 and 0 of 5.
+- **CE does not beat Pearson-then-calibrate.** That baseline is better in 10 of 25 cells, CE in 3 of 25 (Exp 28 at the largest budget, Holm-Bonferroni), and the LoRA panels are 0 and 0 of 5.
 - **Human floors.** The unbiased U-statistic floor and leave-one-vote-out (LOVO) agree on ChaosNLI/DICES but not on HelpSteer2 (0.1015 vs 0.1457 normalized ranked probability score (RPS)) or UNT (0.0638 vs 0.1723).
 - **Lean.** Unbiasedness of the U-statistic floors for every `m >= 2` votes is Lean-checked in integer-weight form (every finite rational law; the final division by `W^m` and the `m/(m-1)` rescaling are not formalized).
 
@@ -26,7 +26,6 @@
 | [`results.md`](results.md) | results, bottom line first; tables; caveats at the end |
 | [`HOW_TO_READ_RESULTS.md`](HOW_TO_READ_RESULTS.md) | data, metrics, subtractions, uncertainty, how judges were chosen |
 | [`AMENDMENTS_12-01-2026.md`](AMENDMENTS_12-01-2026.md) | dated deviations (Exp 29 bundle hash, UNT mirror) and readings of ambiguous protocol text |
-| [`DONE.md`](DONE.md) | what is complete, what failed, model and harness |
 | `results/tables_exp79_12-01-2026.md` | every table (T1-T11) printed by `scripts/build_tables.py` |
 | `results/*.csv`, `results/hypotheses.json` | human floors, curve points, fits, Holm tests, closures, consistency, pins, reproduction checks |
 | `figures/fig1`-`fig5` | human floors, LoRA curves, Exp 28 excess curves (1 and 5 ratings per item), exponents |

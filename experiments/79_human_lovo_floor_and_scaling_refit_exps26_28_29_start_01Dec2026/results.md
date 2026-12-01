@@ -111,7 +111,7 @@ Uniform forecast (reference): Brier 0.6667 (three classes) and 0.5000 (alphaNLI)
 | | M_free: fits and identified | 3 | 1 of 4 | 2 | 5 |
 | LoRA, 4 budgets (n = 3) | indicative only | 0 by rule (2 identified) | 0 (2) | 0 (0) | 0 (2) |
 
-LoRA CE fits (M_human, Bayes floor; T4): ChaosNLI Qwen3-4B `c_irr` 0.0987 [0.0874, 0.1130], `b` 0.756 [0.683, 0.865], relative RMSE 0.0669; ChaosNLI Llama-3.1-8B 0.1211 [0.1005, 0.1341], 0.661 [0.488, 0.808], 0.0762; HelpSteer2 Qwen3-4B (to 2,048) 0.0490 [0.0416, 0.0564], 0.756 [0.577, 0.925], 0.1205 (poor fit); HelpSteer2 Qwen3-4B union (to 8,192) 0.0491 [0.0422, 0.0559], 0.756 [0.618, 0.894], 0.1061 (poor fit); HelpSteer2 Llama-3.1-8B 0.0557 [0.0457, 0.0648], 0.639 [0.413, 0.925], 0.0315.
+LoRA CE fits (M_human, Bayes floor; T4): ChaosNLI Qwen3-4B `c_irr` 0.0987 [0.0874, 0.1130], `b` 0.756 [0.683, 0.864], relative RMSE 0.0669; ChaosNLI Llama-3.1-8B 0.1211 [0.1005, 0.1341], 0.661 [0.488, 0.808], 0.0762; HelpSteer2 Qwen3-4B (to 2,048) 0.0490 [0.0416, 0.0564], 0.756 [0.577, 0.925], 0.1205 (poor fit); HelpSteer2 Qwen3-4B union (to 8,192) 0.0491 [0.0422, 0.0559], 0.756 [0.618, 0.894], 0.1061 (poor fit); HelpSteer2 Llama-3.1-8B 0.0557 [0.0457, 0.0648], 0.639 [0.413, 0.925], 0.0315.
 
 Secondary metrics (T5; post-hoc, not pre-registered): with nRPS as the score everywhere, CE curves fit and identify in 25 of 25 (Exp 28) and 2 of 5 (LoRA); with CE (log loss) and the LOVO floor, 25/25 and 3/5; with TVD (free floor), 19/25 and 3/5. Raw Pearson: 0/25 (nRPS), 11/25 (CE), 2/25 (TVD).
 

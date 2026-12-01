@@ -1235,6 +1235,130 @@ def tab_exps_69_71_76():
     (TAB / "tab_exp76_reversals.tex").write_text("\n".join(lines) + "\n")
 
 
+def tab_exp82():
+    """Table and exact log lines for Experiment 82 (Pavlick & Kwiatkowski 2019 continuous CRPS)."""
+    import json
+
+    e78 = exp("82")
+    d78 = json.loads((e78 / "results" / "exp82_results.json").read_text())
+    ds = d78["dataset"]
+    da = d78["design_a"]
+    db = d78["design_b"]
+    hyps = {h["name"]: h for h in d78["primary_hypotheses"]}
+    secs = {s["name"]: s for s in d78["secondary_contrasts"]}
+
+    lines = [
+        r"% Provenance: experiments/82_pavlick2019_continuous_crps_vs_corr_mse_lean_start_01Dec2026/results/exp82_results.json; do not edit by hand.",
+        r"\begin{tabular}{@{}llrrrrr@{}}",
+        r"\toprule",
+        r"Design & Forecaster & Single CRPS [95\% CI] & Panel CRPS & Single MSE & Pearson $r$ & Spearman $\rho$ \\",
+        r"\midrule",
+    ]
+    a_order = [
+        ("Oracle-Emp", "Oracle-Emp"),
+        ("Oracle-Gauss", "Oracle-Gauss"),
+        ("Point-Mean", "Point-Mean"),
+        ("Sampled-1", "Sampled-1"),
+        ("Constant-Base", "Constant-Base (LOO)"),
+    ]
+    for key, label in a_order:
+        s = da["methods"][key]
+        cs, cp, ms, pr, sr = (
+            s["crps_single"],
+            s["crps_panel"],
+            s["mse_single"],
+            s["pearson_single"],
+            s["spearman_single"],
+        )
+        lines.append(
+            f"A (split) & {label} & ${cs['mean']:.2f}$ $[{cs['ci_low']:.2f}, {cs['ci_high']:.2f}]$ & "
+            f"${cp['mean']:.2f}$ & ${ms['mean']:.1f}$ & ${pr['mean']:.3f}$ & ${sr['mean']:.3f}$ \\\\"
+        )
+    lines.append(r"\midrule")
+    b_order = [
+        ("Dist-CE-bins", "Dist-CE-bins"),
+        ("MSE-cal", "MSE-cal"),
+        ("Pearson-cal", "Pearson-cal"),
+        ("MSE-linear", "MSE-linear"),
+        ("Pearson-linear-aff", "Pearson-linear-aff (sec.)"),
+        ("Pearson-linear", "Pearson-linear"),
+        ("Constant-Base", "Constant-Base (fold)"),
+    ]
+    for key, label in b_order:
+        s = db["methods"][key]
+        cs, cp, ms, pr, sr = (
+            s["crps_single"],
+            s["crps_panel"],
+            s["mse_single"],
+            s["pearson_single"],
+            s["spearman_single"],
+        )
+        lines.append(
+            f"B (5-fold) & {label} & ${cs['mean']:.2f}$ $[{cs['ci_low']:.2f}, {cs['ci_high']:.2f}]$ & "
+            f"${cp['mean']:.2f}$ & ${ms['mean']:.1f}$ & ${pr['mean']:.3f}$ & ${sr['mean']:.3f}$ \\\\"
+        )
+    lines += [r"\bottomrule", r"\end{tabular}", ""]
+    (TAB / "tab_exp82_crps.tex").write_text("\n".join(lines) + "\n")
+
+    # Log every figure quoted in I_later.tex and F_index.tex so check_numbers.py verifies them together
+    log_line(
+        f"experiment 82 data: {ds['n_items']} NLI items across {ds['n_unique_normalized_premises']} normalized premises "
+        f"({ds['ratings_per_item_min']} to {ds['ratings_per_item_max']} ratings per item on [-50, +50], median {ds['ratings_per_item_median']:.1f}); "
+        f"2,000 bootstrap draws, 6 Holm tests (floor {d78['min_attainable_p_holm_6']:.4f}); "
+        f"rational witness on (-50, -25, 0, 25, 50) matches mean 0 and variance 625 with excess CRPS 125/16 = 7.8125 (and bimodal (-50, 0, 50) CRPS 25 vs 50)."
+    )
+    da_emp = da["methods"]["Oracle-Emp"]
+    da_g = da["methods"]["Oracle-Gauss"]
+    da_pm = da["methods"]["Point-Mean"]
+    da_s1 = da["methods"]["Sampled-1"]
+    da_cb = da["methods"]["Constant-Base"]
+    log_line(
+        f"experiment 82 Design A single CRPS: Oracle-Emp {da_emp['crps_single']['mean']:.2f} "
+        f"(nCRPS {da_emp['ncrps_single_mean']:.4f}, CRPSS {da_emp['crpss_single']:+.4f}), "
+        f"Oracle-Gauss {da_g['crps_single']['mean']:.2f}, Point-Mean {da_pm['crps_single']['mean']:.2f}, "
+        f"Sampled-1 {da_s1['crps_single']['mean']:.2f}, Constant-Base {da_cb['crps_single']['mean']:.2f}; "
+        f"tied MSE {da_emp['mse_single']['mean']:.1f}, Pearson {da_emp['pearson_single']['mean']:.3f}, "
+        f"Spearman {da_emp['spearman_single']['mean']:.3f}, Kendall {da_emp['kendall_single']['mean']:.3f}; "
+        f"Sampled-1 Pearson {da_s1['pearson_single']['mean']:.3f}, MSE {da_s1['mse_single']['mean']:.1f}; "
+        f"Constant-Base (LOO) mean SD {da['constant_base_loo_mean_sd']:.4f}, MSE {da_cb['mse_single']['mean']:.1f}, CRPS {da_cb['crps_single']['mean']:.2f}."
+    )
+    for hkey in ("H1", "H2", "H3a", "H3b", "H4", "H5"):
+        h = hyps[hkey]
+        nd = 3 if hkey == "H3a" else 2
+        log_line(
+            f"experiment 82 {hkey}: {h['estimate']:+.{nd}f} [{h['ci_low']:+.{nd}f}, {h['ci_high']:+.{nd}f}] "
+            f"raw_p={h['p_raw']:.4f} holm_p={h['p_holm']:.4f}"
+        )
+    s_low = secs["Sec_DA_LowDisagreement_H1"]
+    s_high = secs["Sec_DA_HighDisagreement_H1"]
+    s_int = secs["Sec_DA_Interaction_HighMinusLow"]
+    log_line(
+        f"experiment 82 disagreement split (median sd_A {da['disagreement_median_sd_A']:.2f}): "
+        f"Low {s_low['estimate']:+.2f} [{s_low['ci_low']:+.2f}, {s_low['ci_high']:+.2f}], "
+        f"High {s_high['estimate']:+.2f} [{s_high['ci_low']:+.2f}, {s_high['ci_high']:+.2f}], "
+        f"interaction {s_int['estimate']:+.2f} [{s_int['ci_low']:+.2f}, {s_int['ci_high']:+.2f}] (raw p={s_int['p_raw']:.4f})."
+    )
+    db_ce = db["methods"]["Dist-CE-bins"]
+    db_mc = db["methods"]["MSE-cal"]
+    db_pc = db["methods"]["Pearson-cal"]
+    db_ml = db["methods"]["MSE-linear"]
+    db_pa = db["methods"]["Pearson-linear-aff"]
+    db_pl = db["methods"]["Pearson-linear"]
+    db_cb = db["methods"]["Constant-Base"]
+    ptm = db["constant_point_mean_diag"]
+    log_line(
+        f"experiment 82 Design B single CRPS ({db['n_features']} TF-IDF/lexical features, 396 to 397 train items of 496, 11 bins -50 to +50, C=0.5 / C=1.0, maxiter 200 / 500, L2 0.01): "
+        f"Dist-CE-bins {db_ce['crps_single']['mean']:.2f} (CRPSS {db_ce['crpss_single']:+.4f}), "
+        f"MSE-cal {db_mc['crps_single']['mean']:.2f} (CRPSS {db_mc['crpss_single']:+.4f}), "
+        f"Pearson-cal {db_pc['crps_single']['mean']:.2f} (CRPSS {db_pc['crpss_single']:+.4f}), "
+        f"MSE-linear {db_ml['crps_single']['mean']:.2f} (r={db_ml['pearson_single']['mean']:.3f}), "
+        f"Pearson-linear-aff {db_pa['crps_single']['mean']:.2f} (r={db_pa['pearson_single']['mean']:.3f}), "
+        f"Pearson-linear {db_pl['crps_single']['mean']:.2f} (r={db_pl['pearson_single']['mean']:.3f}), "
+        f"Constant-Point-Mean {ptm['crps_single_mean']:.2f}, "
+        f"Constant-Base {db_cb['crps_single']['mean']:.2f}."
+    )
+
+
 
 def main():
     fig_counterexample()
@@ -1265,6 +1389,10 @@ def main():
     shutil.copyfile(e75 / "figures/fig1_real_judges_mse_cov_indep_proper.pdf", FIG / "fig_exp75_real_judges.pdf")
     shutil.copyfile(e75 / "results/tab_exp75_real_judges.tex", TAB / "tab_exp75_real_judges.tex")
     log_line("copied the Experiment 75 figure and table generated from its registered analysis")
+    tab_exp82()
+    e78 = exp("82")
+    shutil.copyfile(e78 / "results/fig_exp82_crps_pavlick.pdf", FIG / "fig_exp82_crps_pavlick.pdf")
+    log_line("copied figures/fig_exp82_crps_pavlick.pdf from Experiment 82")
     (HERE / "assets_log.txt").write_text("\n".join(LOG) + "\n")
 
 

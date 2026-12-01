@@ -1,7 +1,7 @@
-\section{Correlation fitting, item response theory and single-label L1}
+\section{Correlation fitting, item response theory, single-label L1 and continuous CRPS}
 \label{app:later}
 
-This appendix records three experiments added in the 12-01-2026 revision.
+This appendix records four experiments added in the 12-01-2026 revision.
 Every number is taken from a committed results file; the tables are written by \texttt{make\_memo\_assets.py}.
 
 \subsection{Pearson-fit ensembles and least-squares recalibration (experiment 69)}
@@ -115,3 +115,46 @@ Holm adjustment is over the 12 contrasts.}
 \input{tables/tab_exp76_reversals}
 }
 \end{table}
+
+\subsection{Continuous ranked probability score on Pavlick \& Kwiatkowski (experiment 82)}
+\label{app:later-82}
+% Provenance: experiments/82_pavlick2019_continuous_crps_vs_corr_mse_lean_start_01Dec2026/results/exp82_results.json and results/summary.md; lean/CrpsProper.lean.
+
+On any finite monotone grid over the rationals, the squared-cumulative-distribution-function integral form of the continuous ranked probability score (CRPS) equals the kernel energy form (Lean theorem \texttt{grid\_crps\_eq\_kernel}), has exact Bregman excess $\sum_{k=0}^{n-1}(z_{k+1}-z_k)(F_q(k)-F_p(k))^2$ (\texttt{grid\_crps\_expected\_excess}), and is strictly proper when grid steps are positive (\texttt{grid\_crps\_strictly\_proper}).
+Same-mean forecasts tie on mean-only summaries while CRPS strictly prefers the true distribution over any distinct alternative forecast (\texttt{same\_mean\_crps\_strictly\_separates}), and averaging single-rating CRPS across $M$ items is unbiased in expectation over any finite joint scenario law with item marginals $p_m$ (\texttt{crps\_single\_rating\_unbiased}).
+Concrete rational witnesses on $[-50, +50]$ confirm that bimodal versus point-mass distributions share mean 0 yet score expected CRPS 25 against 50 (\texttt{witness\_bimodal\_vs\_point\_mass}), and that five-point laws on $(-50, -25, 0, 25, 50)$ can share both mean 0 and variance 625 while incurring excess CRPS $125/16 = 7.8125$ (\texttt{witness\_same\_mean\_and\_var\_shape}).
+
+The pre-registered real-data comparison uses 496 Natural Language Inference (NLI) premise--hypothesis pairs across 490 unique normalized premises from~\citet{pavlick2019inherent}, each with 15 to 45 filtered, preprocessed slider human plausibility ratings on $[-50, +50]$ (median 40.0); \texttt{microsoft/FairPrism} was excluded because access is gated behind an email application.
+Intervals are premise-clustered percentile bootstrap over 2{,}000 draws; step-down Holm--Bonferroni is taken across the six primary hypotheses on held-out single ratings (minimum Holm $p=0.0060$).
+In Design A (disjoint per-item rating splits), all five Design A primary hypotheses pass at Holm $p=0.0060$ (\Cref{tab:exp82}, \Cref{fig:exp82}): the empirical distribution forecast \texttt{Oracle-Emp} achieves single-rating CRPS $11.69$ against $13.19$ for the mean-and-variance-matched Gaussian \texttt{Oracle-Gauss} (H2: $+1.50$ $[+1.21,+1.80]$), $18.74$ for \texttt{Point-Mean} (H1: $+7.05$ $[+6.46,+7.64]$), $23.39$ for a single draw \texttt{Sampled-1}, and $22.72$ for the leave-one-item-out baseline \texttt{Constant-Base} (H4: $+11.03$ $[+9.58,+12.47]$).
+\texttt{Oracle-Emp}, \texttt{Oracle-Gauss} and \texttt{Point-Mean} tie identically on single-rating MSE ($671.2$), Pearson correlation ($0.774$), Spearman correlation ($0.735$) and Kendall correlation ($0.531$).
+Pearson correlation prefers \texttt{Point-Mean} over truthful \texttt{Sampled-1} ($0.774$ vs.\ $0.602$, H3a: $+0.172$ $[+0.123,+0.222]$), and MSE favors \texttt{Point-Mean} over \texttt{Sampled-1} ($671.2$ vs.\ $1301.9$, H3b: $+630.68$ $[+466.96,+798.38]$), while CRPS prefers \texttt{Oracle-Emp}.
+Stratifying by estimation-split disagreement (\texttt{sd\_A} median $23.34$), the \texttt{Point-Mean} minus \texttt{Oracle-Emp} CRPS gap increases from $+4.67$ $[+4.21,+5.12]$ in the low-disagreement half to $+9.44$ $[+8.46,+10.39]$ in the high-disagreement half (interaction $+4.76$ $[+3.67,+5.85]$, raw $p=0.0010$).
+
+In Design B (5-fold premise-disjoint cross-validation on 309 term frequency--inverse document frequency [TF-IDF] and lexical features with 396 to 397 single-rating training items per fold and 496 evaluated items), hypothesis H5 (\texttt{Pearson-linear} minus \texttt{Dist-CE-bins} single CRPS) is null at $+1.95$ $[-0.93,+4.80]$ (Holm $p=0.1979$).
+No feature-fitted head improves on the distributional fold \texttt{Constant-Base} ($22.70$), for two separate reasons: every point-mass forecast pays a CRPS dispersion penalty (the feature-free fold point-mean \texttt{Constant-Point-Mean} itself scores $36.79$, nearly matching \texttt{MSE-linear} at $36.46$ with $r=0.121$ and \texttt{Pearson-linear} at $36.73$ after hitting the 200-iteration cap with L2 shrinkage, while ordinary least squares [OLS]-rescaled \texttt{Pearson-linear-aff} degrades to $60.56$), whereas \texttt{Dist-CE-bins} ($34.78$) overfits sparse bag-of-words features and the 1D regularized calibrators \texttt{MSE-cal} ($22.78$) and \texttt{Pearson-cal} ($22.70$) shrink back to the marginal baseline.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Continuous ranked probability score (CRPS) separates empirical human NLI distributions from Gaussian, point-mean and constant forecasts while scalar metrics tie, whereas 309-feature lexical heads fail to beat the distributional marginal (experiment 82).}
+Pavlick \& Kwiatkowski (2019), 496 NLI items across 490 unique normalized premises.
+CRPS (0--100 typical scale for forecasts supported in $[-50, +50]$) and MSE are lower-is-better; correlations are higher-is-better.
+In Design A, exact scalar metric ties hold strictly among \texttt{Oracle-Emp}, \texttt{Oracle-Gauss} and \texttt{Point-Mean}; \texttt{Constant-Base (LOO)}'s negative correlations reflect its leave-one-item-out mean varying oppositely to $\hat{\mu}_{A,i}$ (SD $0.0652$ points) while MSE ($1676.9$) and CRPS ($22.72$) evaluate it accurately.
+In Design B, all heads train on one rating per item (396 to 397 training items per fold) with zero premise overlap across outer or inner folds.}
+\label{tab:exp82}
+{\small
+\resizebox{\textwidth}{!}{%
+\input{tables/tab_exp82_crps}%
+}
+}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig_exp82_crps_pavlick.pdf}
+\caption{\textbf{CRPS identifies distributional and non-Gaussian shape gains on real NLI ratings where correlation and MSE are blind (Design A), while shallow 309-feature heads fail to beat the distributional baseline at 396 to 397 training items per fold (Design B, experiment 82).}
+Bars show held-out single-rating CRPS with 95\% premise-clustered bootstrap intervals over 2{,}000 draws; dashed line marks \texttt{Constant-Base}.
+In Design A, \texttt{Oracle-Emp}, \texttt{Oracle-Gauss} and \texttt{Point-Mean} share identical Pearson $r$, Spearman $\rho$, Kendall $\tau_b$ and MSE.
+In Design B (5-fold \texttt{GroupKFold} on 309 TF-IDF/lexical features), \texttt{Pearson-linear} minimizes $-\mathrm{Corr}+0.01\|w\|_2^2$ via L-BFGS-B (\texttt{maxiter=200}, fixed unit-norm start; non-convex, no global guarantee), \texttt{MSE-linear} uses inner-4-fold \texttt{RidgeCV}, and \texttt{Dist-CE-bins} / 1D calibrators fit \texttt{LogisticRegression} (\texttt{max\_iter=500}) over 11 bins.}
+\label{fig:exp82}
+\end{figure}

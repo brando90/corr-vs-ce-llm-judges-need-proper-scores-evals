@@ -260,14 +260,44 @@ rps_appendix_examples.py: Raters spread (0.2, 0.2, 0.2, 0.2, 0.1, 0.1); forecast
 rps_appendix_examples.py: squared-absolute RPS: truth 0.680, concentrated forecast 0.498
 rps_appendix_examples.py: RPS:                  truth 0.178, concentrated forecast 0.246
 rps_appendix_examples.py: Point mass d ratings away from r = 4, RPS: [0.0, 0.2, 0.4, 0.6, 0.8]
+experiment 69 primary contrasts (Pearson-fit minus proper fit is C1):
+  chaosnli_snli C1=+0.0222 [+0.0172,+0.0270] C2=+0.0213 [+0.0168,+0.0255] holm=0.009995,0.009995
+  chaosnli_mnli C1=+0.1335 [+0.1187,+0.1484] C2=+0.0309 [+0.0168,+0.0453] holm=0.009995,0.009995
+  chaosnli_alphanli C1=+0.0109 [+0.0063,+0.0150] C2=+0.0011 [-0.0017,+0.0038] holm=0.009995,0.4208
+  dices350 C1=+0.0471 [+0.0356,+0.0583] C2=+0.0099 [+0.0081,+0.0118] holm=0.009995,0.009995
+  dices990 C1=+0.0427 [+0.0354,+0.0498] C2=+0.0061 [+0.0048,+0.0074] holm=0.009995,0.009995
+experiment 71 misspecified simulations (100 models by 1,000 items, mean over 20 replicates):
+  S3|100x1000|1pl excess_ll=0.0689 mae=0.127 spearman=0.998 min=0.997
+  S3|100x1000|2pl excess_ll=0.0732 mae=0.129 spearman=0.993 min=0.981
+  S3|100x1000|mirt excess_ll=0.0336 mae=0.078 spearman=0.998 min=0.996
+  S4|100x1000|2pl excess_ll=0.0882 mae=0.148 spearman=0.996 min=0.994
+  S5|100x1000|2pl excess_ll=0.0158 mae=0.060 spearman=0.994 min=0.991
+  S6|100x1000|1pl excess_ll=0.0984 mae=0.154 spearman=0.997 min=0.995
+  S6|100x1000|2pl excess_ll=0.1002 mae=0.154 spearman=0.957 min=0.714
+  S6|100x1000|mirt excess_ll=0.0742 mae=0.121 spearman=0.996 min=0.993
+experiment 71 real WILD: 1PL worse than 2PL (CI above 0) in 24 of 27; MIRT beats 2PL Holm p<0.05 in 8 of 27; min 1PL Spearman 0.943; post-hoc prior-tuned MIRT better in 18 of 27; pooled post-hoc +0.0091
+experiment 76 honest minus argmax (single held-out label):
+  Astra L1=+0.0924 Brier=-0.1317 holm=0.006,0.006
+  DeepSeek L1=+0.1495 Brier=-0.1435 holm=0.006,0.006
+  GLM L1=+0.2255 Brier=-0.1711 holm=0.006,0.006
+  Kimi L1=+0.1201 Brier=-0.1422 holm=0.006,0.006
+  Opus L1=+0.2123 Brier=-0.1568 holm=0.006,0.006
+  Oracle L1=+0.1777 Brier=-0.1628 holm=0.006,0.006
+  exploratory reversals 21 of 45 (sign disagreements 31)
+  panel Astra T=0.0 L1=0.5795 Brier=0.5795 logloss=4.0028 tvd=0.2897
+  panel Astra T=1.0 L1=0.6611 Brier=0.4369 logloss=0.7539 tvd=0.1715
+  panel Oracle T=0.0 L1=0.5158 Brier=0.5108 logloss=3.5034 tvd=0.2536
+  panel Oracle T=1.0 L1=0.7028 Brier=0.3573 logloss=0.6386 tvd=0.0717
 copied figures/fig_ratings_needed.pdf from the AAAI paper folder (printed there by experiment 08's make_paper_figure.py)
 copied the Experiment 75 figure and table generated from its registered analysis
-
-# 12-01-2026 revision tables from tab_exps_69_71_76()
-experiment 69 primary contrasts written to tables/tab_exp69_fit.tex from results/real_data_main.json
-experiment 71 misspecified simulations written to tables/tab_exp71_sim.tex from results/summary.json
-experiment 71 real selected matrices written to tables/tab_exp71_real.tex from results/summary.json
-experiment 71 real WILD: 1PL worse than 2PL (CI above 0) in 24 of 27; MIRT beats 2PL Holm p<0.05 in 8 of 27; min 1PL Spearman 0.943; post-hoc prior-tuned MIRT better in 18 of 27; pooled post-hoc +0.0091
-experiment 76 honest-versus-argmax written to tables/tab_exp76_reversals.tex from results/exp76_results.json
-experiment 76 exploratory reversals 21 of 45 (sign disagreements 31)
-experiment 76 panel Oracle T=1 L1=0.7028 Brier=0.3573 logloss=0.6386 tvd=0.0717; T=0 L1=0.5158 Brier=0.5108 logloss=3.5034 tvd=0.2536
+experiment 82 data: 496 NLI items across 490 normalized premises (15 to 45 ratings per item on [-50, +50], median 40.0); 2,000 bootstrap draws, 6 Holm tests (floor 0.0060); rational witness on (-50, -25, 0, 25, 50) matches mean 0 and variance 625 with excess CRPS 125/16 = 7.8125 (and bimodal (-50, 0, 50) CRPS 25 vs 50).
+experiment 82 Design A single CRPS: Oracle-Emp 11.69 (nCRPS 0.1169, CRPSS +0.4857), Oracle-Gauss 13.19, Point-Mean 18.74, Sampled-1 23.39, Constant-Base 22.72; tied MSE 671.2, Pearson 0.774, Spearman 0.735, Kendall 0.531; Sampled-1 Pearson 0.602, MSE 1301.9; Constant-Base (LOO) mean SD 0.0652, MSE 1676.9, CRPS 22.72.
+experiment 82 H1: +7.05 [+6.46, +7.64] raw_p=0.0010 holm_p=0.0060
+experiment 82 H2: +1.50 [+1.21, +1.80] raw_p=0.0010 holm_p=0.0060
+experiment 82 H3a: +0.172 [+0.123, +0.222] raw_p=0.0010 holm_p=0.0060
+experiment 82 H3b: +630.68 [+466.96, +798.38] raw_p=0.0010 holm_p=0.0060
+experiment 82 H4: +11.03 [+9.58, +12.47] raw_p=0.0010 holm_p=0.0060
+experiment 82 H5: +1.95 [-0.93, +4.80] raw_p=0.1979 holm_p=0.1979
+experiment 82 disagreement split (median sd_A 23.34): Low +4.67 [+4.21, +5.12], High +9.44 [+8.46, +10.39], interaction +4.76 [+3.67, +5.85] (raw p=0.0010).
+experiment 82 Design B single CRPS (309 TF-IDF/lexical features, 396 to 397 train items of 496, 11 bins -50 to +50, C=0.5 / C=1.0, maxiter 200 / 500, L2 0.01): Dist-CE-bins 34.78 (CRPSS -0.5320), MSE-cal 22.78 (CRPSS -0.0036), Pearson-cal 22.70 (CRPSS +0.0003), MSE-linear 36.46 (r=0.121), Pearson-linear-aff 60.56 (r=0.077), Pearson-linear 36.73 (r=0.081), Constant-Point-Mean 36.79, Constant-Base 22.70.
+copied figures/fig_exp82_crps_pavlick.pdf from Experiment 82

@@ -1,0 +1,21 @@
+% Provenance: experiments/82_pavlick2019_continuous_crps_vs_corr_mse_lean_start_01Dec2026/results/exp82_results.json; do not edit by hand.
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Design & Forecaster & Single CRPS [95\% CI] & Panel CRPS & Single MSE & Pearson $r$ & Spearman $\rho$ \\
+\midrule
+A (split) & Oracle-Emp & $11.69$ $[10.42, 12.95]$ & $12.03$ & $671.2$ & $0.774$ & $0.735$ \\
+A (split) & Oracle-Gauss & $13.19$ $[12.04, 14.38]$ & $13.20$ & $671.2$ & $0.774$ & $0.735$ \\
+A (split) & Point-Mean & $18.74$ $[17.15, 20.33]$ & $18.56$ & $671.2$ & $0.774$ & $0.735$ \\
+A (split) & Sampled-1 & $23.39$ $[20.89, 25.74]$ & $22.61$ & $1301.9$ & $0.602$ & $0.552$ \\
+A (split) & Constant-Base (LOO) & $22.72$ $[22.09, 23.36]$ & $22.61$ & $1676.9$ & $-0.774$ & $-0.735$ \\
+\midrule
+B (5-fold) & Dist-CE-bins & $34.78$ $[32.32, 37.33]$ & $35.88$ & $2608.8$ & $0.063$ & $0.056$ \\
+B (5-fold) & MSE-cal & $22.78$ $[22.16, 23.41]$ & $22.70$ & $1682.2$ & $-0.061$ & $-0.043$ \\
+B (5-fold) & Pearson-cal & $22.70$ $[22.10, 23.32]$ & $22.62$ & $1673.3$ & $-0.017$ & $-0.019$ \\
+B (5-fold) & MSE-linear & $36.46$ $[34.79, 38.03]$ & $35.93$ & $1678.4$ & $0.121$ & $0.102$ \\
+B (5-fold) & Pearson-linear-aff (sec.) & $60.56$ $[56.30, 64.81]$ & $60.93$ & $6153.0$ & $0.077$ & $0.054$ \\
+B (5-fold) & Pearson-linear & $36.73$ $[35.01, 38.38]$ & $35.99$ & $1712.4$ & $0.081$ & $0.060$ \\
+B (5-fold) & Constant-Base (fold) & $22.70$ $[22.11, 23.33]$ & $22.62$ & $1674.7$ & $-0.062$ & $-0.056$ \\
+\bottomrule
+\end{tabular}
+

@@ -2,13 +2,13 @@
 
 **Date:** 2026-12-01 (America/Los_Angeles). **Protocol:** [PROTOCOL.md](PROTOCOL.md), committed in `3a8d9c2` before any blind coder or verifier started. **Spend:** $0 paid API. **Nothing was sent to anyone and nothing was published.**
 
-**Who ran what.** Lead (reads, scans, hand coding, analysis): Claude Sonnet 5.5 in the assistant's headless Claude Code session. Part B coders (5, four papers each) and Part C verifiers (3): Claude Sonnet 5.5 subagents in the same harness, each with its own context and the schema in [qa/](qa/) (they self-report `claude-sonnet-5-5` in their JSON). They are the same model family as the lead, so they are independent readers, not independent model families. Stronger-model reviews of this document are listed in the QA section below.
+**Who ran what.** Lead (reads, scans, hand coding, analysis): the assistant (ultimate_brando9). Part B coders (5, four papers each) and Part C verifiers (3): helper readers working for the assistant, each with its own context and the schema in [qa/](qa/). They share the lead's model family, so they are blind readers, not independent model families. Reviews of the Google Doc by Claude Opus 5.5 and by Google's Antigravity CLI are named in that Doc.
 
 ## TL;DR
 
 - **Rao & Callison-Burch's "24 audited systems" are 24 papers from a descriptive, non-systematic scan, and the "zero proper scoring rules" sentence is not in their paper.** I read the full text of all 24 papers: **0 of 24** report an item-level strictly proper score of the judge against human labels (Wilson 95% CI 0%–13.8%); **23 of 24** report correlation, agreement, accuracy, F1 or kappa terms. So the claim holds in substance, by our scan, not by theirs. Four of the 24 use a proper loss only for training or fitting (cross-entropy in rows 6, 8, 15; log-likelihood in row 14).
-- **Exp 77's eligibility rule over-includes.** An independent blind recode of 20 random Exp 77 papers finds **13/20 eligible** (65%, CI 43%–82%); 7/20 have no judge-versus-human comparison. Exp 77's 0/120 therefore sits on a denominator that is only about 65% truly eligible; the proper-score result itself survives: **0 of 13** eligible papers report one (CI 0%–22.8%; too few papers to exclude 10%), and 12 of the 13 report correlation, agreement, accuracy, F1 or kappa.
-- **Claim check:** three independent verifiers and my own reads agree with Exp 77's citation check on most items and add these corrections: Elangovan et al. is "partly right" (the 20 sampled labels is their experimental setting, not a requirement of binned JSD; Exp 77 said "confirmed"); Auto-Arena's 92.14% exists only in arXiv v4 and the published version (v1–v3 say 96.4%), besides the wrong venue; Rao & Callison-Burch's v2 is retitled "Agreement Measurement for Rubric-based LLM Judges: What to Report and Why", and mean pairwise phi equals Fleiss' kappa only with matched marginals.
+- **Exp 77's eligibility rule over-includes.** A blind recode (helper readers) of 20 random Exp 77 papers finds **13/20 eligible** (65%, CI 43%–82%); 7/20 have no judge-versus-human comparison. Exp 77's 0/120 therefore sits on a denominator that is only about 65% truly eligible; the proper-score result itself survives: **0 of 13** eligible papers report one (CI 0%–22.8%; too few papers to exclude 10%), and 12 of the 13 report correlation, agreement, accuracy, F1 or kappa.
+- **Claim check:** three blind helper verifiers and my own reads agree with Exp 77's citation check on most items and add these corrections: Elangovan et al. is "partly right" (the 20 sampled labels is their experimental setting, not a requirement of binned JSD; Exp 77 said "confirmed"); Auto-Arena's 92.14% exists only in arXiv v4 and the published version (v1–v3 say 96.4%), besides the wrong venue; arXiv's title for Rao & Callison-Burch is "Agreement Metrics for LLM-as-Judge Evaluation: What to Report and Why" for v1 and v2, while the v2 document itself is headed "Agreement Measurement for Rubric-based LLM Judges: What to Report and Why"; and mean pairwise phi equals Fleiss' kappa only with matched marginals.
 
 ## Part A (exploratory): the 24 papers of Rao & Callison-Burch's Tables 1–3
 
@@ -37,22 +37,22 @@ Sample: `random.Random(796)` from the 120 INCLUDED rows ([results/blind_sample_2
 
 The 7 ineligible papers: slots 6, 8, 10, 11, 12, 15, 18 (no judge-versus-human comparison; e.g. slot 6 is arXiv:2604.27132, whose "Brier = 0.074" appears only in the abstract and conclusion, with no experiments section). Level of validation (item vs system) agreed on 10 of 13 (counting a "both" code as agreeing). The AGREE code in Exp 77 over-fires (11 vs 8 positives), which is why Exp 77 also reports the correlation/kappa/alpha-only share (60.8%).
 
-**Consequence for Exp 77's headline.** 0/120 stands as stated, but the clean version is: among papers that really compare a judge with humans (about 65% of the sample, so roughly 78 of 120), none reports a strictly proper score; with that denominator the interval is about 0%–4.7% (if the 65% is exact; the eligibility share itself has a CI of 43%–82%, so the upper bound runs from about 3.8% to 6.9%).
+**Consequence for Exp 77's headline.** Exp 77's rule coder said 0/120 and missed one case that its own post-hoc scan found (arXiv:2606.01034), so the better headline is 1/120 (0.8%, CI 0.15%–4.6%), as a lower bound (the rule's proper-score terms are Brier, log loss, NLL, cross-entropy, RPS, CRPS; a plain MSE of a probability is caught only if its metric sentence was read). Among papers that really compare a judge with humans (about 65% of the sample, so roughly 78 of 120; the share's CI of 43%–82% means 52–98 papers), one hit is 1.3% (CI 0.2%–6.9%), and the upper bound runs from 5.6% (98 papers) to 10.1% (52 papers); this is a rough plug-in, not a two-phase interval. The blind coder judged the other ambiguous Brier mention (arXiv:2604.27132, slot 6) not to be a judge-versus-human comparison. Separately, most judges in the sample do not output probabilities (Exp 77: 4/120 distributional outputs, weak coder agreement), so part of the low rate reflects judge design, not a validation choice; hard-verdict and probabilistic judges were not separated.
 
-## Part C (pre-registered): independent claim check
+## Part C (pre-registered): blind claim check
 
 Three verifiers saw only the claim text and fetched the primary papers. Raw outputs: [qa/verify_V1.json](qa/verify_V1.json), [verify_V2.json](qa/verify_V2.json), [verify_V3.json](qa/verify_V3.json). Disagreements with Exp 77's [VERIFICATION.md](../77_llm_judge_validation_metrics_random_sample_audit_start_01Dec2026/VERIFICATION.md) were settled by me reading the primary text.
 
-| Claim | Exp 77 | Independent verifiers | Settled |
+| Claim | Exp 77 | Blind verifiers | Settled |
 |---|---|---|---|
-| Rao & Callison-Burch: 24 systems | partly right | partly right (24 papers; descriptive scan; "no claim of a systematic screening protocol"; v2 retitled) | partly right |
+| Rao & Callison-Burch: 24 systems | partly right | partly right (24 papers; descriptive scan; "no claim of a systematic screening protocol"; the v2 document carries a different heading than arXiv's metadata title) | partly right |
 | ... "zero proper scoring rules" | unverifiable | not in v1 or v2; no hits for Brier, log loss, scoring rule | unverifiable as theirs; our scan agrees in substance (Part A) |
 | ... binary r = rho = tau_b = phi = MCC; alpha vs Fleiss kappa vs mean pairwise phi | confirmed | partly right: binary identity confirmed; alpha = Fleiss kappa + a finite-sample term; mean pairwise phi equals Fleiss kappa only if all judges share the same marginal rate | confirmed for the binary identity; qualified for panels |
 | Zhuge et al. ICML 2025, DevAI 55 tasks, 365 requirements | confirmed | confirmed | confirmed |
 | ... 86.6–92.1% vs ~70% | partly right | partly right (gray-box only; black-box 83.9–90.4% vs 60.4–84.2%) | partly right |
 | Auto-Arena, ACL 2026, 92.14% | partly right (venue) | partly right: ACL 2025; 92.14% only in v4 and the published version, v1–v3 say 96.4% | partly right; the version point is new (I confirmed it in v1, v3, v4 text) |
 | DR-Arena ACL 2026, Spearman 0.94, Pearson 0.74, kappa | confirmed | confirmed; "trustworthy proxy" is the authors' own self-assessment | confirmed |
-| arXiv 2506.22316: GPT-4.1 "golden judge ... solely" for highest correlation | partly right | partly right: "golden judge" and "solely" are not in the paper; GPT-4 has higher Pearson on FLASK | partly right |
+| arXiv 2506.22316: GPT-4.1 "golden judge ... solely" for highest correlation | partly right | partly right: the paper calls GPT-4.1's scores "golden LLM scores" (confirmed in the text); "solely" is not in the paper; GPT-4 has higher Pearson on FLASK | partly right; "solely" overstated |
 | Search-query-parsing paper | partly right | metrics confirmed (Exact Match, kappa); Frontiers in Big Data | partly right |
 | 2608.29517, 2610.02877, 2611.26073, "Prompt Lottery" with 17–18 judges | partly right | partly right (12, 17, 18 judges; Prompt Lottery is 2610.38076) | partly right |
 | EverydayBench, linearly weighted kappa | confirmed | partly right: title differs from the paraphrase; a pairwise-ordering figure is not a judge metric | confirmed for the kappa figures |
@@ -72,6 +72,6 @@ See the Google Doc named in the task for the committed opinion and the usable se
 
 ## Caveats
 
-- Part A is exploratory and keyword-driven; Part B's n is 20 (13 eligible); coders and verifiers share one model family with the lead.
+- Part A is exploratory and keyword-driven; Part B's n is 20 (13 eligible); coders and verifiers share one model family with the lead. Part A's extra scan for MSE, RMSE, squared error and log-probability terms found only LLM-Rubric's RMSE of a point prediction (row 14) and a win-rate mean squared error in row 24 that is not a judge-versus-human validation metric.
 - Part B's coders were not shown prior results, but the single-label vs multi-label mapping between the schema and Exp 77's rule codes is imperfect (the schema pools kappa and alpha), which depresses the KAPPA/ALPHA_ICC agreement figure.
 - V3 searched PDFs by keyword rather than reading every section; G-Eval and MT-Bench dates in one sub-claim came from the verifier's memory and were not re-fetched.

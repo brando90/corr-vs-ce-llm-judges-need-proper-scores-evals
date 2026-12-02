@@ -2,6 +2,8 @@
 
 **Date:** 2026-12-01 (America/Los_Angeles). **Protocol:** [PROTOCOL.md](PROTOCOL.md), committed in `3a8d9c2` before any blind coder or verifier started. **Spend:** $0 paid API. **Nothing was sent to anyone and nothing was published.**
 
+**Google Doc (dated, with the QA):** https://docs.google.com/document/d/1tvnwUZqqzQv6g2q2vZvJxJoHrvWBc1UwsOJiGS68XSk/edit
+
 **Who ran what.** Lead (reads, scans, hand coding, analysis): the assistant (ultimate_brando9). Part B coders (5, four papers each) and Part C verifiers (3): helper readers working for the assistant, each with its own context and the schema in [qa/](qa/). They share the lead's model family, so they are blind readers, not independent model families. Reviews of the Google Doc by Claude Opus 5.5 and by Google's Antigravity CLI are named in that Doc.
 
 ## TL;DR

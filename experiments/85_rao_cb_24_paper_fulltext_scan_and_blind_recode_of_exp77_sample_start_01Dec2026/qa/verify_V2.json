@@ -1,0 +1,104 @@
+{
+  "verifier_model": "claude-sonnet-5-5",
+  "claims": [
+    {
+      "claim": "C3a. Auto-Arena (ACL 2026): Spearman 92.14%",
+      "verdict": "partly right",
+      "source_says": "The 92.14% Spearman figure is real (15 LLMs, correlation with Chatbot Arena human preferences), but it appears only in arXiv v4 (7 Oct 2024) and the published version. arXiv v1-v3 report 96.4% (17 LLMs). The venue is ACL 2025 (long paper 223), not ACL 2026.",
+      "quote": "Auto-Arena results in the state-of-the-art alignment by achieving a 92.14% Spearman correlation with human preferences, surpassing all previous benchmarks.",
+      "where": "arXiv v4 Section 1 (Introduction) and results table (Auto-Arena 92.14%); same figure in the ACL Anthology abstract and body; ACL Anthology page: Proceedings of the 63rd ACL (Volume 1: Long Papers), 2025, 2025.acl-long.223",
+      "url": "https://arxiv.org/pdf/2405.20267v4 ; https://aclanthology.org/2025.acl-long.223/ ; https://aclanthology.org/2025.acl-long.223.pdf ; v1-v3 for 96.4%: https://arxiv.org/pdf/2405.20267v3",
+      "read_depth": "full text of arXiv v1, v3, v4 and the ACL Anthology PDF; ACL Anthology abstract page"
+    },
+    {
+      "claim": "C3b. DR-Arena (ACL 2026), Automated Evaluation Framework for Deep Research Agents: leaderboard Spearman 0.94, Pearson 0.74",
+      "verdict": "confirmed",
+      "source_says": "Venue is ACL 2026 (64th ACL, Long Papers, 2026.acl-long.1249). With six DR agents, Spearman is 0.94 and Pearson 0.74 against the LMSYS Search Arena leaderboard (Table 4). Authors: Gao, Zhao, Deng, Zhang. arXiv:2601.10504 (v1 15 Jan 2026, v3 12 Jul 2026).",
+      "quote": "DR-Arena achieves the SOTA Spearman correlation of 0.94, and a Pearson correlation of 0.74, significantly outperforming static datasets",
+      "where": "Section 4.2 (Main Results: Alignment with Humans), Table 4 and Figure 3; abstract gives the 0.94 with six agents",
+      "url": "https://arxiv.org/pdf/2601.10504 ; https://arxiv.org/abs/2601.10504 ; https://aclanthology.org/2026.acl-long.1249/",
+      "read_depth": "full text of arXiv PDF; ACL Anthology page checked for venue (title and proceedings only)"
+    },
+    {
+      "claim": "C3c. DR-Arena: inter-judge Cohen's kappa",
+      "verdict": "confirmed",
+      "source_says": "Cohen's kappa is reported in two places. Table 7 (cross-Examiner validation, 50 matches): alternative LLM examiners vs original Gemini-3-Pro examiner give kappa 0.901 (GPT-5.2-Chat) and 0.839 (Claude-Opus-4.6). Table 8 (human audit): kappa 0.91 between automated verdicts and human experts, and 0.88 between the two human annotators. Note the number of matches audited is small (50 and 30).",
+      "quote": "Percent Agreement rates of 93.02% and 88.70%, and Cohen's Kappa scores of 0.901 and 0.839, respectively.",
+      "where": "Section 4.4 (Validation via Human Study), Table 7 (Cross-Examiner Validation) and Table 8 (Human Audit Results)",
+      "url": "https://arxiv.org/pdf/2601.10504",
+      "read_depth": "full text"
+    },
+    {
+      "claim": "C3d. DR-Arena 'certifies arenas as trustworthy proxies for human adjudication'",
+      "verdict": "partly right",
+      "source_says": "The authors' own wording is a self-assessment about their framework (singular 'proxy'): DR-Arena 'serves as a trustworthy and scalable proxy for human adjudication', and the human study validates the automated Examiner as a 'trustworthy, scalable proxy'. It is not a general certification of arenas, and no certification procedure is given.",
+      "quote": "These findings validate the automated Examiner as a trustworthy, scalable proxy for human adjudication.",
+      "where": "Section 4.4 (Validation via Human Study), last sentence; also Introduction: 'DR-Arena serves as a trustworthy and scalable proxy for human adjudication'",
+      "url": "https://arxiv.org/pdf/2601.10504",
+      "read_depth": "full text"
+    },
+    {
+      "claim": "C4a. arXiv:2506.22316 'Evaluating Scoring Bias in LLM-as-a-Judge' (Jun 2025): explicitly selects GPT-4.1 as the 'golden judge' solely because it maximizes rho and r with human ratings",
+      "verdict": "partly right",
+      "source_says": "ID, title and date are right (Li, Dou, Shao, Chen, Hu; v1 27 Jun 2025, v4 3 Feb 2026). The paper does not use the term 'golden judge'; it speaks of 'golden LLM scores'. GPT-4.1 scores were chosen because Table 2 shows the highest correlation with human scores (Spearman and Pearson), but only vs GPT-4o and the original GPT-4 scores on two datasets (BiGGen Bench, FLASK), and not strictly on both metrics: GPT-4 original has higher Pearson r on FLASK (0.6862 vs 0.6823). 'Solely' is also too strong: the stated motive for moving off GPT-4 is that it is out of date, and the authors cite prior work for using LLM scores as golden scores. Judge-human agreement is shown in Table 2 with rho/r only. The v1 text says the same (selection by highest correlation).",
+      "quote": "Table 2 shows that the GPT-4.1 scores exhibit the highest correlation with human scores. Throughout the remainder of our experiments, the scores generated by GPT-4.1 are treated as the golden LLM scores.",
+      "where": "Section 3.3 (Datasets) and Table 2 (BiGGen Bench and FLASK, rho and r: GPT-4.1 0.6048/0.6360 and 0.6401/0.6823; GPT-4 original 0.5741/0.6045 and 0.6207/0.6862)",
+      "url": "https://arxiv.org/pdf/2506.22316 ; https://arxiv.org/pdf/2506.22316v1 ; https://arxiv.org/abs/2506.22316",
+      "read_depth": "full text of v1 and v4"
+    },
+    {
+      "claim": "C4b. 'Search Query Parsing' LLM-judge paper (Jul 2025): Exact Match and Cohen's kappa",
+      "verdict": "confirmed",
+      "source_says": "Baysan, Uysal, Islek, Cig Karaman, Gungor, 'LLM-as-a-Judge: automated evaluation of search query parsing using large language models', Frontiers in Big Data 8:1611389, published 21 Jul 2025 (accepted 30 Jun 2025). It is a journal paper, not an arXiv preprint. Human-vs-LLM alignment is measured with exact match accuracy and Cohen's kappa (e.g. 0.879 / 0.807 for the final few-shot prompt, pairwise setting). Spearman correlation is also mentioned in the prompt-design analysis.",
+      "quote": "We used the exact match and Cohen's Kappa to measure the alignment between human evaluations and LLM evaluations.",
+      "where": "Section 4.2 (Evaluation metrics: exact match accuracy, Cohen's Kappa); Section 4.4 results tables",
+      "url": "https://public-pages-files-2025.frontiersin.org/journals/big-data/articles/10.3389/fdata.2025.1611389/pdf ; https://www.frontiersin.org/journals/big-data/articles/10.3389/fdata.2025.1611389/full",
+      "read_depth": "full text of the PDF (read metrics section and result tables)"
+    },
+    {
+      "claim": "C5a. arXiv:2608.29517: 17-18 open/frontier LLM judges; Pearson r, Cohen's kappa, Fleiss' kappa, Krippendorff's alpha, R_m, Rasch/IRT residuals",
+      "verdict": "partly right",
+      "source_says": "Real paper: Sunkavalli, 'LLM Judges as Raters: A Pre-Registered Audit of Severity, Halo, Reliability, and Version Instability in LLM Essay Scoring on Public Corpora' (30 Aug 2026). It uses 12 judges from 4 providers (not 17-18), on text essay scoring only (ENEM/Essay-BR, ASAP), not multimodal. Metrics: Pearson r and quadratically weighted kappa (QWK) against humans, many-facet Rasch severity, residual halo, G-studies, phi. No Cohen's kappa, Fleiss' kappa, Krippendorff's alpha or R_m.",
+      "quote": "2,377 essays, 12 judges, 4 providers, 5 version contrasts, released as a score tensor.",
+      "where": "Abstract; Section 4.1 (judge-human Pearson .47-.56 for all twelve judges, QWK .18-.38)",
+      "url": "https://arxiv.org/pdf/2608.29517 ; https://arxiv.org/abs/2608.29517",
+      "read_depth": "full text"
+    },
+    {
+      "claim": "C5b. arXiv:2610.02877: 17-18 open/frontier LLM judges across text & multimodal tasks; Pearson r, kappas, alpha, Rasch/IRT residuals",
+      "verdict": "partly right",
+      "source_says": "Real paper: Cong et al., 'Evaluating LLM-as-a-Judge Beyond Score Alignment: A Psychometric Analysis of Residual Judging Difficulty' (2 Oct 2026). 17 open-weight judges (no frontier/proprietary models), one text task only (SummEval summarization, 1-5 ratings), not multimodal. Metrics: Many-Facet Rasch Models and 'residual hardness'; human vs LLM MFRM quality correlation reported as Pearson r = 0.372 and Spearman 0.371; a per-unit chance-corrected agreement used as a local diagnostic 'rather than the standard global kappa statistic'. No Cohen's kappa, Fleiss' kappa, Krippendorff's alpha or R_m.",
+      "quote": "Across 17 open-weight LLM judges on SummEval, we find that moderate alignment in latent summary quality does not imply alignment in residual hardness.",
+      "where": "Abstract; Section 3.1 (Dataset and LLMs) and Table 5 (17 judges); Section 4.1 (RQ1) for Pearson/Spearman",
+      "url": "https://arxiv.org/pdf/2610.02877 ; https://arxiv.org/abs/2610.02877",
+      "read_depth": "full text (AACL acceptance note on the abstract page not independently verified)"
+    },
+    {
+      "claim": "C5c. arXiv:2611.26073 (AltRA-Test): 18 judges across text and multimodal tasks; Pearson r, Cohen's kappa, Fleiss' kappa, Krippendorff's alpha, mixed-panel agreement (R_m)",
+      "verdict": "partly right",
+      "source_says": "Real paper: Omar, Dror, Gueta, Gal, Reichart, Calderon, 'AltRA-Test: An Alternative Annotator Test for LLM Judges Without Shared Annotators' (v1 19 Nov 2026, v2 25 Nov 2026). Matches: 18 LLM judges, 5 prompting techniques, 20 datasets across text, image, audio and video; R_m is mixed-panel agreement. Main agreement metric is Krippendorff's alpha; Fleiss' kappa is tested in an ablation (nearly identical to alpha). Pearson r and Cohen's kappa are not used (Cohen appears only in a reference author name); no Rasch/IRT residuals. The paper's focus is a non-inferiority test, not an agreement bundle.",
+      "quote": "In the main experiments, we use Krippendorff's α, the standard chance-corrected IAA coefficient for nominal and ordinal labels",
+      "where": "Abstract (18 LLMs, 20 datasets, text/image/audio/video); Section 3 (Method) definition Rh = R(Yh), Rm = R(Ym); Appendix 'Agreement metric' ablation (Fleiss' kappa, percent agreement, MSE, RMSE)",
+      "url": "https://arxiv.org/pdf/2611.26073 ; https://arxiv.org/abs/2611.26073",
+      "read_depth": "full text"
+    },
+    {
+      "claim": "C5d. 'Prompt Lottery': 17-18 open/frontier LLM judges across text & multimodal tasks; Cohen's kappa, Fleiss' kappa, Krippendorff's alpha, Pearson r",
+      "verdict": "partly right",
+      "source_says": "Identified as arXiv:2610.38076, 'Prompt Lottery in LLM-as-a-Judge: Measuring and Mitigating Sensitivity to Syntactic Rephrasing' (Subasic et al., v1 27 Oct 2026, v2 5 Nov 2026). Design is 6 judge families x 5 backbone LLMs (GPT-4o, GPT-oss-120B, Llama 3.3 70B, Kimi-K2.5, Qwen3-VL-30B) on 12 text datasets, 825 conditions; not 17-18 judges and not multimodal tasks. Metrics match the claim: Overlap, average pairwise Cohen's kappa, Fleiss' kappa, Krippendorff's alpha, plus Pearson r against human scores. No R_m or Rasch/IRT. The claim gave no arXiv ID for this one; the match is by title.",
+      "quote": "Overlap (rate of identical judgments), Average Pairwise Cohen's κ, Fleiss' κ, and Krippendorff's α (agreement across all rephrased prompts).",
+      "where": "Section 1 (825 conditions, 12 datasets, 6 judge families); Section 3 (Experimental Setup: five backbones, four metrics); Table 4 and Table 6 for Pearson r",
+      "url": "https://arxiv.org/pdf/2610.38076 ; https://arxiv.org/abs/2610.38076",
+      "read_depth": "full text (skimmed experiments; read setup, metrics and Pearson tables)"
+    },
+    {
+      "claim": "C5e. Collective statement over the four items: '17-18 open/frontier LLM judges across text & multimodal tasks' with the full metric list (Pearson r, Cohen's kappa, Fleiss' kappa, Krippendorff's alpha, R_m, Rasch/IRT residuals)",
+      "verdict": "wrong",
+      "source_says": "No single paper matches. Judge counts are 12 (2608.29517), 17 (2610.02877), 18 (2611.26073) and 5 backbones in 6 families (2610.38076). Only 2611.26073 is multimodal. Only 2610.02877 contains 17 judges and only 2611.26073 contains 18. Each paper uses a different subset of the listed metrics (see C5a-C5d), so the list is a union, not a shared practice. The 17-18 range is true only for two of the four papers, taken separately.",
+      "quote": "2,377 essays, 12 judges, 4 providers",
+      "where": "2608.29517 abstract (12 judges); 2610.02877 abstract (17 open-weight); 2611.26073 abstract (18 LLMs, 20 datasets across text, image, audio, video); 2610.38076 Section 3 (5 backbones, 6 judge families)",
+      "url": "https://arxiv.org/abs/2608.29517 ; https://arxiv.org/abs/2610.02877 ; https://arxiv.org/abs/2611.26073 ; https://arxiv.org/abs/2610.38076",
+      "read_depth": "full text of each paper"
+    }
+  ]
+}

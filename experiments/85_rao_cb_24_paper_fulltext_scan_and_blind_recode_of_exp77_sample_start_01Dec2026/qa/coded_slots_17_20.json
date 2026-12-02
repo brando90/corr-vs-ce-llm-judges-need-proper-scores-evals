@@ -1,0 +1,103 @@
+{
+ "coder_model": "claude-sonnet-5-5",
+ "papers": [
+  {
+   "slot": 17,
+   "key": "2604.24964",
+   "title": "Odysseys: Benchmarking Web Agents on Realistic Long Horizon Tasks",
+   "eligible": "yes",
+   "eligible_reason": "Rubric-based and trajectory-level LLM judges (Gemini flash-lite; Online-M2W) compared against human pass/fail labels on 120 Opus 4.6 trajectories.",
+   "level": "item",
+   "judge_output_scale": "binary",
+   "human_target": "single_label",
+   "metrics_reported": [
+    "agreement_or_accuracy",
+    "f1_precision_recall",
+    "kappa_alpha_icc"
+   ],
+   "proper_score_other_role": "none",
+   "evidence": {
+    "kappa_alpha_icc": {
+     "quote": "Rubrics (Averaged) 0.788 0.939 0.960 0.949 0.923",
+     "where": "Table 3 (columns Cohen's kappa, Precision, Recall, F1, Accuracy), Sec 4.1"
+    },
+    "f1_precision_recall": {
+     "quote": "rubric-average agreement achieves a Cohen’s κ of 0.788 and F1 of 0.949, compared to 0.508 and 0.762 for the trajectory judge.",
+     "where": "Sec 4.1, Rubrics Scores paragraph"
+    },
+    "agreement_or_accuracy": {
+     "quote": "we compute human agreement of each metric by measuring Cohen’s κ coefficient, the F1 score, and the accuracy against the collected human labels.",
+     "where": "Sec 4.1"
+    }
+   },
+   "notes": "Number of annotators and how disagreements were resolved not stated (appendix A.11 only says ambiguous cases are flagged for discussion), so single_label is the best fit. Full text searched for Brier/log loss/KL etc.: none."
+  },
+  {
+   "slot": 18,
+   "key": "2510.04051",
+   "title": "Toward a unified framework for data-efficient evaluation of large language models",
+   "eligible": "no",
+   "eligible_reason": "IRT-based efficient benchmark evaluation (LEGO-IRT); no LLM judge/autorater; only compares estimated model ability with the human LMArena leaderboard by rank correlation.",
+   "level": "n/a",
+   "judge_output_scale": "n/a",
+   "human_target": "n/a",
+   "metrics_reported": [
+    "none"
+   ],
+   "proper_score_other_role": "none",
+   "evidence": {},
+   "notes": "The only 'judge' mentions are the word 'human-judged' for LMArena and a reference to MT-Bench. Likelihood terms are IRT model-fitting, not judge-vs-human."
+  },
+  {
+   "slot": 19,
+   "key": "2025.findings-emnlp.510",
+   "title": "Assistant-Guided Mitigation of Teacher Preference Bias in LLM-as-a-Judge",
+   "eligible": "yes",
+   "eligible_reason": "Fine-tuned proxy pairwise judge models are evaluated for accuracy against human preference labels (MT-Bench Human Judge, Arena-Human).",
+   "level": "item",
+   "judge_output_scale": "pairwise",
+   "human_target": "single_label",
+   "metrics_reported": [
+    "agreement_or_accuracy"
+   ],
+   "proper_score_other_role": "DPO loss (log-sigmoid of reward margin) used only as a training objective for the proxy judge / auxiliary model, not judge-vs-human.",
+   "evidence": {
+    "agreement_or_accuracy": {
+     "quote": "Except for MT-Bench Human Judge (filtered), where results are reported as win/loss ratios, all other datasets use accuracy as the evaluation metric.",
+     "where": "Sec 5 (Experimental setup), Tables 1-3"
+    },
+    "proper_score_other_role": {
+     "quote": "These samples are used to train an auxiliary DPO model Mi , using the following loss function:",
+     "where": "Sec 4 (method), Eq. 4"
+    }
+   },
+   "notes": "Ties removed, so each item has one human preference label; only Arena-Human/MT-Bench Human Judge are human-labeled (others use GPT-4 or constructed labels). Also compares judge's GPT-4 win proportion with human proportion (Fig 2) as bias measure."
+  },
+  {
+   "slot": 20,
+   "key": "2506.07927",
+   "title": "Solving Inequality Proofs with Large Language Models",
+   "eligible": "yes",
+   "eligible_reason": "LLM-as-judge framework (final-answer judge plus four step-wise judges) validated against human labels on a manually annotated development set.",
+   "level": "item",
+   "judge_output_scale": "binary",
+   "human_target": "single_label",
+   "metrics_reported": [
+    "agreement_or_accuracy",
+    "f1_precision_recall"
+   ],
+   "proper_score_other_role": "none",
+   "evidence": {
+    "f1_precision_recall": {
+     "quote": "these judges achieve strong alignment with human annotations (F1 = 0.93)",
+     "where": "Sec 4 intro; Table 3 (Accuracy/Precision/Recall/F1 per judge), Sec 4.3"
+    },
+    "agreement_or_accuracy": {
+     "quote": "Table 3: Performance metrics of LLM-as-judge framework on development set.",
+     "where": "Table 3 (Accuracy column, e.g. 0.91 average) and Appendix B.6"
+    }
+   },
+   "notes": "Human labelers/number not described in the main text; the dev set is small (80 examples for the holistic baseline confusion matrix). Evidence for accuracy is the Table 3 caption with its Accuracy column."
+  }
+ ]
+}

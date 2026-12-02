@@ -1,0 +1,107 @@
+{
+ "coder_model": "claude-sonnet-5-5 (Sonnet 5.5)",
+ "papers": [
+  {
+   "slot": 13,
+   "key": "2507.08794",
+   "title": "One Token to Fool LLM-as-a-Judge",
+   "eligible": "yes",
+   "eligible_reason": "Reports judge kappa vs human majority labels on a 500-sample subset, plus judge accuracy/macro F1 on human-annotated VerifyBench.",
+   "level": "item",
+   "judge_output_scale": "binary",
+   "human_target": "majority_or_consensus",
+   "metrics_reported": [
+    "kappa_alpha_icc",
+    "agreement_or_accuracy",
+    "f1_precision_recall"
+   ],
+   "proper_score_other_role": "Cross-entropy appears only as the SFT training loss of the reward models (L_SFT), not as a judge-vs-human metric.",
+   "evidence": {
+    "kappa_alpha_icc": {
+     "quote": "Master-RM-7B attains a Cohen’s kappa of 0.91 with GPT-4o and 0.90 with human judgment",
+     "where": "Sec 3.3.2 / Table 2a"
+    },
+    "agreement_or_accuracy": {
+     "quote": "Evaluating the agreements of LLM judges with GPT-4o judgments and human judgments: We use Cohen’s kappa",
+     "where": "Table 2 caption"
+    },
+    "f1_precision_recall": {
+     "quote": "accuracies (%) and macro F1 scores (%) on public verifiable benchmarks (Yan et al., 2025)",
+     "where": "Table 2b caption, Sec 3.3.2"
+    },
+    "proper_score_other_role": {
+     "quote": "The training objective minimizes the standard cross-entropy loss:",
+     "where": "Sec 3.2 (Master-RM training)"
+    }
+   },
+   "notes": "Human gold = majority vote of five authors (>=3 votes), Appendix B. VerifyBench accuracy/F1 is vs benchmark labels described as human-annotated (indirect); kappa is the clean human comparison."
+  },
+  {
+   "slot": 14,
+   "key": "2601.07984",
+   "title": "Cross-Cultural Expert-Level Art Critique Evaluation with Vision-Language Models",
+   "eligible": "yes",
+   "eligible_reason": "Claude Opus 4.5 single-judge Tier II score is compared with expert human scores on 155 held-out critiques (MAE, Spearman, Kendall).",
+   "level": "item",
+   "judge_output_scale": "continuous",
+   "human_target": "unclear",
+   "metrics_reported": [
+    "error_vs_human_scalar",
+    "correlation"
+   ],
+   "proper_score_other_role": "Sigmoid calibration is fitted by minimising MSE against human scores on the training split (a fitting loss; a score-vs-score error, not a probability Brier).",
+   "evidence": {
+    "error_vs_human_scalar": {
+     "quote": "The sigmoid function (Eq. 6) is fitted on the training split and applied only to the aggregate Tier II score on held-out data, yielding a 1.7% MAE reduction.",
+     "where": "Sec 5.3, Table 5 (n=155)"
+    },
+    "correlation": {
+     "quote": "Regime n MAEraw MAEcal ∆MAE Spearman raw/cal Kendall raw/cal",
+     "where": "Appendix Table 9 (n=155)"
+    },
+    "proper_score_other_role": {
+     "quote": "fitted by minimising MSE on the training split of human-scored pairs (n = 295)",
+     "where": "Sec 4, Tier III, Eq. 6"
+    }
+   },
+   "notes": "Judge scores are integer 1-5 per dimension, aggregated and sigmoid-mapped to a continuous score. How dual human ratings form the target is not stated (human-human kappa_w ignored). No Brier/log-loss/KL found."
+  },
+  {
+   "slot": 15,
+   "key": "2610.15958",
+   "title": "SIGHT: A Methodological Appraisal Framework for Evaluating Large Language Models in Ophthalmology",
+   "eligible": "no",
+   "eligible_reason": "Critical review and appraisal checklist of ophthalmic LLM studies; no LLM judge is compared with human judgments.",
+   "level": "n/a",
+   "judge_output_scale": "n/a",
+   "human_target": "n/a",
+   "metrics_reported": [
+    "none"
+   ],
+   "proper_score_other_role": "none",
+   "evidence": {},
+   "notes": "Searched full text for Brier, cross-entropy, log-likelihood, NLL, log loss, RPS, scoring rule, KL, JSD, total variation: nothing relevant; no LLM-as-judge validation."
+  },
+  {
+   "slot": 16,
+   "key": "2601.08118",
+   "title": "MirrorBench: A Benchmark to Evaluate Conversational User-Proxy Agents for Human-Likeness",
+   "eligible": "yes",
+   "eligible_reason": "Validates Claude-4-Sonnet judge scores (GTEval, Pairwise Indistinguishability) against blinded human annotations of the same episodes.",
+   "level": "item",
+   "judge_output_scale": "mixed",
+   "human_target": "unclear",
+   "metrics_reported": [
+    "correlation"
+   ],
+   "proper_score_other_role": "none",
+   "evidence": {
+    "correlation": {
+     "quote": "then compute Spearman’s 𝜌 [17], Pearson’s 𝑟 [19], and Kendall’s 𝜏 [15] using human-judge label pairs.",
+     "where": "Sec 4.3, Fig 4; Appendix A Table 3"
+    }
+   },
+   "notes": "GTEval is a [0,1] similarity score; PI is a pairwise comparison aggregated to win rate. N=50-100 episodes per condition; human annotation format/aggregation not specified. No proper-score terms found."
+  }
+ ]
+}

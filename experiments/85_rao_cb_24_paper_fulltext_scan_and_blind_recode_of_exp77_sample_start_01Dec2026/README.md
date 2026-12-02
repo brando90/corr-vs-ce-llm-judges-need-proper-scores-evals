@@ -1,0 +1,3 @@
+# Experiment 85: Rao & Callison-Burch's 24 papers, blind recode, independent claim check (2026-12-01)
+
+Question: does the pasted "wide open" claim (2025–26 judge papers validate with correlation and agreement, not proper scores; Rao & Callison-Burch found zero proper scoring rules across 24 audited systems) survive an independent check? Protocol: [PROTOCOL.md](PROTOCOL.md). Results: [results.md](results.md). Data: [results/](results/). Raw coder and verifier outputs: [qa/](qa/). Scripts: [scripts/](scripts/) (`rao24_titles.py`, `rao24_arxiv_ids.py`, `scan_rao24_fulltext.py`, `draw_sample.py`, `compute_partB.py`).

@@ -1,0 +1,41 @@
+{
+  "verifier_model": "claude-sonnet-5-5",
+  "claims": [
+    {
+      "claim": "C1",
+      "verdict": "partly right",
+      "source_says": "The paper exists (Rao & Callison-Burch, arXiv:2606.00093; v1 25 May 2026, v2 31 Jul 2026) and codes 24 recent LLM-as-judge papers (Tables 1-3 in v2; Table A1 in v1). It calls this a descriptive scan or illustrative examples, not a 'meta-audit', and v2 is retitled 'Agreement Measurement for Rubric-based LLM Judges'. The quoted sentence 'Zero proper scoring rules across the 24 audited systems...' is not in either version. I found no occurrence of 'proper scoring rule', Brier, log loss or cross-entropy anywhere in the v1 or v2 full text. The paper only says that 11 of 24 are graded/continuous 'most reporting correlations', 7 pairwise, 3 binary, 2 ensembles, 1 mix. It does not say graded judges 'uniformly' report correlation bundles or that binary judges report kappa/accuracy. Its audit also has no second coder and no systematic screening.",
+      "quote": "Our coding of 24 recent LLM-as-judge papers by judged output scale (Tables 1-3) finds 11 graded or continuous evaluations, most reporting correlations against human ratings, 7 pairwise-preference evaluations",
+      "where": "v2 Sec. 1 Introduction (paragraph 2) and footnote on search method ('No claim of a systematic screening protocol is made'; 'illustrative literature examples and boundary cases'); v1 abstract and Appendix A, Table A1. Grep of the full text of both versions for scoring rule/Brier/log loss: no hits.",
+      "url": "https://arxiv.org/pdf/2606.00093 (v2) ; https://arxiv.org/pdf/2606.00093v1 ; https://arxiv.org/abs/2606.00093",
+      "read_depth": "Full text of both v1 and v2 PDFs (pdftotext), including the 24-paper tables and appendix, plus the abs page. The quoted 'zero proper scoring rules' finding was searched for by keyword and by reading the intro and tables, and was not found."
+    },
+    {
+      "claim": "C1b",
+      "verdict": "partly right",
+      "source_says": "The binary-equivalence part is correct: for non-degenerate binary verdicts Pearson r, Spearman rho, Kendall tau_b, phi and MCC are exactly one statistic (a derivation in Sec. 4, Fact 1; it is a known textbook result they assemble, and not derived from the audit of 24 papers). Abstentions break the equivalences (v1 Sec. 5). The multi-judge part is overstated. For complete binary panels Krippendorff's alpha = Fleiss kappa + (1 - kappa)/(NR), a finite-sample gap of about 1.3e-3 at kappa 0.6, N=100, R=3, so 'negligible' is fair for alpha vs Fleiss. Average pairwise phi equals Fleiss kappa only when all judges share the same marginal positive rate (Conger 1980). Without matched marginals they measure different things. The v1 abstract states the equivalence loosely; v2 does not. So the 'differ only by negligible finite-sample terms' for mean pairwise phi holds only under matched marginals. The 'proved in their audit of 24 judge papers' wording conflates the audit with the algebra.",
+      "quote": "on binary panels Fact 1 applies to each judge pair, and the average pairwise ϕ coincides with κF exactly when all judges share the same marginal MET rate (Conger 1980); without matched marginals the statistics measure different association structure",
+      "where": "v2 Sec. 4 (Fact 1, five metrics one statistic; abstract) and Sec. 6/7 ensembles (Fact 2, alpha-kappa_F identity Eq. 20, matched-marginals caveat); v1 abstract and Sec. 7 Observation 2 ('coincide with kappa_F when all judges share the same marginal MET rate')",
+      "url": "https://arxiv.org/pdf/2606.00093 (v2) ; https://arxiv.org/pdf/2606.00093v1",
+      "read_depth": "Full text of v1 and v2, including the derivation passages and the ensemble section."
+    },
+    {
+      "claim": "C2",
+      "verdict": "partly right",
+      "source_says": "Venue, authors, DevAI size and human baseline are right: Zhuge et al., ICML 2025 (PMLR 267), arXiv:2410.10934; DevAI has 55 tasks and 365 requirements; three expert human evaluators whose debated consensus is the reference; Alignment Rate = % of requirement judgments equal to that consensus. The numbers hold only for the gray-box setting (judge given manually collected trajectories). Gray-box Agent-as-a-Judge alignment is 92.07/86.61/90.16 (MetaGPT/GPT-Pilot/OpenHands), i.e. 86.6-92.1, against LLM-as-a-Judge 68.86/71.85/70.76 (~70%). In the black-box setting, Agent-as-a-Judge is 88.52/83.88/90.44 and LLM-as-a-Judge is 84.15/65.30/60.38, so the range and the ~70% gap do not hold; on MetaGPT the LLM judge is only 4 points behind. The paper's own text misstates which numbers belong to which setting. It writes 'Agent-as-a-Judge reaches 92.07% and 90.44%, surpassing LLM-as-a-Judge's 70.76% and 60.38%' for OpenHands. Human majority vote is 94-95%, and individual human evaluators score 76-93%. The abstract says 'dramatically outperforms LLM-as-a-Judge and is as reliable as our human evaluation baseline'.",
+      "quote": "Agent-as-a-Judge aligns more closely with the consensus of our human judges (90%) as compared to LLM-as-a-Judge (70%) in all cases tested.",
+      "where": "arXiv v2 Sec. 1 Introduction; Sec. 3.1 Human Evaluation Setup (three evaluators, consensus); Table 3 (Alignment Rate rows, two blocks per judge type; gray-box identified by Table 4's '+ retrieve (gray-box)' = 90.16% and the Table 3 caption) and Sec. 4.2 'Alignment Rate'",
+      "url": "https://arxiv.org/pdf/2410.10934 (v2, 16 Oct 2024) ; https://proceedings.mlr.press/v267/zhuge25a.html",
+      "read_depth": "Full text of the arXiv PDF (v2) including Table 3 and the ablation table, plus the PMLR proceedings page (abstract and venue only)."
+    },
+    {
+      "claim": "C10",
+      "verdict": "partly right",
+      "source_says": "Paper, venue and year are right (Elangovan et al., ICLR 2025, arXiv:2410.03775v3). Sec. 4.2 does favour Randolph's kappa when preference results are almost unanimous, and Krippendorff's alpha / Fleiss kappa for ordinal perception labels with extreme Likert values. These are statements about which statistic fits, not a recommendation to 'continue reporting IRA metrics'. Sec. 4.3 recommends (1) stratifying results by human-uncertainty level, (2) reporting multiple metrics from different families, (3) visualisation with perception charts. 'PA = 1' appears as a stratum in the tables and Sec. 3.1, as an example of high-agreement items, not as a condition ('provided that') on reporting. Binned JSD does pool labels by human median bin (ordinal) or most-frequent label (nominal), as claimed. The claim 'requires 20 sampled LLM runs per item' is wrong: 20 is only their experimental setting; the metric needs no fixed number of runs, and the paper suggests per-bin distributions precisely because per-item distributions need many labels.",
+      "quote": "We sample 20 machine labels per example.",
+      "where": "Sec. 4.2 'Challenges in metrics and interpretability' (Randolph vs Krippendorff/Fleiss passage); Sec. 4.3 'Recommendations for reporting' (items 1-3); Sec. 3.1 binned JSD definition (Eq. 1-2, bins by median/mostfrequent) and end-of-section remark recommending correlations stratified by uncertainty; Sec. 2 experimental setup (20 machine labels per example)",
+      "url": "https://arxiv.org/pdf/2410.03775 (v3, 27 Jan 2025, ICLR 2025 camera-ready format)",
+      "read_depth": "Full text of the arXiv v3 PDF, ICLR 2025 camera-ready format. I did not open the OpenReview or proceedings page (it served a browser check)."
+    }
+  ]
+}

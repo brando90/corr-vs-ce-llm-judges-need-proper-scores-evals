@@ -1,0 +1,104 @@
+{
+ "coder_model": "claude-sonnet-5-5 (Sonnet 5.5)",
+ "papers": [
+  {
+   "slot": 1,
+   "key": "2610.19679",
+   "title": "MCAIR: Monitoring and Correcting Agent Unfaithfulness via Internal Representations",
+   "eligible": "yes",
+   "eligible_reason": "Appendix Table 13 compares GPT-4o-mini report-completion judgments with human labels; Table 2 scores LLM-judge baselines against manually annotated labels.",
+   "level": "item",
+   "judge_output_scale": "mixed",
+   "human_target": "single_label",
+   "metrics_reported": [
+    "agreement_or_accuracy",
+    "f1_precision_recall"
+   ],
+   "proper_score_other_role": "none",
+   "evidence": {
+    "agreement_or_accuracy": {
+     "quote": "Agreement between GPT-4o-mini report-completion judgments and human labels for Qwen3-14B Task 1–5.",
+     "where": "Appendix B, Table 13 (Overall evaluated 584, matched 564, 96.6%)"
+    },
+    "f1_precision_recall": {
+     "quote": "Table 2: Main detection results. Each cell reports F1/AUC.",
+     "where": "Section 5, Table 2 (GPT-4o-mini and DeepSeek-V3.2 judge baselines vs annotated labels)"
+    }
+   },
+   "notes": "Judge gives a binary label (Table 13) or a scalar unfaithfulness score thresholded for F1 (Table 2); ROC AUC also reported but not in the metric list. Human labels are the authors' manual annotations, no multi-rater aggregation."
+  },
+  {
+   "slot": 2,
+   "key": "2026.findings-acl.542",
+   "title": "From Shijing to English and German: Resources and Evaluation for LLM Translation of Early Chinese Poetry",
+   "eligible": "yes",
+   "eligible_reason": "Borderline: the proposed metric is a hybrid (knowledge-based, rule-based, and an LLM-judge artistic-conception component) correlated with human ratings on 60 poems; the LLM component alone is not compared to humans.",
+   "level": "both",
+   "judge_output_scale": "mixed",
+   "human_target": "majority_or_consensus",
+   "metrics_reported": [
+    "correlation"
+   ],
+   "proper_score_other_role": "none",
+   "evidence": {
+    "correlation": {
+     "quote": "Table 3: Spearman correlation between automatic metrics and human judgments on the 60-poem subset.",
+     "where": "Section 5.3, Table 3 (poem-level and system-level); Pearson/Kendall in Appendix E.1, Table 8"
+    }
+   },
+   "notes": "Human gold score is the median of three expert annotators (1-5 scale). LLM judge (Gemini-2.5-Pro, 5-point Likert) feeds only the artistic-conception sub-score of the composite metric."
+  },
+  {
+   "slot": 3,
+   "key": "2605.14568",
+   "title": "Given, When, Then, Again: Mining Subscenario Refactoring Candidates in Behaviour-Driven Test Suites with ML Classifiers and LLM-Judge Baselines",
+   "eligible": "yes",
+   "eligible_reason": "Two open-weight LLM judges re-label the 200-slice human-labelled pool and are scored against the human aggregated label (Table 6).",
+   "level": "item",
+   "judge_output_scale": "nominal",
+   "human_target": "majority_or_consensus",
+   "metrics_reported": [
+    "agreement_or_accuracy",
+    "kappa_alpha_icc",
+    "f1_precision_recall"
+   ],
+   "proper_score_other_role": "none",
+   "evidence": {
+    "agreement_or_accuracy": {
+     "quote": "Binary metrics (accb , κb , F1 (yes)) are versus the human aggregated label on the n=197 non-tie subset",
+     "where": "Section 6.8, Table 6 (accb 0.67 / 0.56)"
+    },
+    "kappa_alpha_icc": {
+     "quote": "gpt-oss-120b reaches κ = 0.348 (fair) with F1 (yes) = 0.728; ling-2.6-1t reaches κ = 0.243 with F1 (yes) = 0.587 (Table 6).",
+     "where": "Section 6.8, Agreement results"
+    },
+    "f1_precision_recall": {
+     "quote": "Both models are highly precise on the yes class (P = 0.91 / 0.94) but conservative in recall (R = 0.61 / 0.43)",
+     "where": "Section 6.8, Agreement results; Fig. 8"
+    }
+   },
+   "notes": "Judge verdict is 4-category (yes/no/uncertain/flagged-spec) collapsed to binary for metrics; human label is the majority of three authors, ties excluded (n=197)."
+  },
+  {
+   "slot": 4,
+   "key": "2605.21569",
+   "title": "What Users Cannot See: Evaluating LLM Emotional Support Beyond User Preference",
+   "eligible": "yes",
+   "eligible_reason": "Two LLM judges (Qwen3.8-Max, Claude Sonnet 5) are compared with clinically trained expert raters on 60 responses (Study 2, Table 2).",
+   "level": "item",
+   "judge_output_scale": "ordinal",
+   "human_target": "mean_score",
+   "metrics_reported": [
+    "kappa_alpha_icc"
+   ],
+   "proper_score_other_role": "none",
+   "evidence": {
+    "kappa_alpha_icc": {
+     "quote": "Both LLM judges showed substantial agreement with the expert reference, with κ ranging from .63 to .72 across Soothe, Reframe, and Endorse.",
+     "where": "Section 6.2, Table 2 (quadratic-weighted kappa, Expert mean vs. each LLM judge)"
+    }
+   },
+   "notes": "Reference is the mean of two experts' factor scores (0-4 marginalized gate+severity scores); Table 2 also reports lay-mean vs LLM kappa. No Brier/log-loss/KL terms found in full text."
+  }
+ ]
+}

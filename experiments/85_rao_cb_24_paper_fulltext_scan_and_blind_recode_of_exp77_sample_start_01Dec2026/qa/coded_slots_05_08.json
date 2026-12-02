@@ -1,0 +1,76 @@
+{
+  "coder_model": "claude-sonnet-5-5 (Sonnet 5.5)",
+  "papers": [
+    {
+      "slot": 5,
+      "key": "2026.eacl-long.339",
+      "title": "Agent-Testing Agent: A Meta-Agent for Automated Testing and Evaluation of Conversational AI Agents",
+      "eligible": "yes",
+      "eligible_reason": "Borderline: the ATA's LLM-as-a-Judge rubric scores for two agents are compared with ten human annotators' rubric scores for the same two agents (aggregate means only, on different dialogues).",
+      "level": "system",
+      "judge_output_scale": "ordinal",
+      "human_target": "mean_score",
+      "metrics_reported": ["none"],
+      "proper_score_other_role": "none",
+      "evidence": {
+        "none": {
+          "quote": "ing a slightly lower ATA overall utility (3.36 vs. 3.78; ∆ = −0.42)",
+          "where": "Section 4.3 (Aggregate Scores by criterion) and Table 3, p. 7205-7207"
+        }
+      },
+      "notes": "Only differences between mean judge and mean human rubric scores per criterion are given (Table 3); no correlation, agreement, error or proper score. Humans ran their own dialogues, so there is no per-item pairing; the judge's 1-5 criterion scores are aggregated to 1-10."
+    },
+    {
+      "slot": 6,
+      "key": "2604.27132",
+      "title": "TRUST: A Framework for Decentralized AI Service v.0.1",
+      "eligible": "no",
+      "eligible_reason": "No judge-vs-human comparison can be found in the full text; LLM-as-a-Judge is only discussed as a baseline paradigm, and the human-in-the-loop study (F1, Brier) is described only in the abstract and conclusion.",
+      "level": "n/a",
+      "judge_output_scale": "n/a",
+      "human_target": "n/a",
+      "metrics_reported": ["none"],
+      "proper_score_other_role": "Brier = 0.074 and F1 = 0.89 are claimed for an unspecified human-in-the-loop study (abstract and conclusion only); the text gives no task, target or an LLM-judge-vs-human comparison, so it is not coded as a judge-vs-human metric.",
+      "evidence": {
+        "proper_score_other_role": {
+          "quote": "Human-in-the-loop studies validate the design with F1 = 0.89 and a Brier score of 0.074.",
+          "where": "Section 7.1 Summary (Empirical Validation), p. 42; also abstract"
+        }
+      },
+      "notes": "This v0.1 whitepaper has no experiments section describing the 30-participant study. The Brier target (judge, auditor or human) cannot be determined from the paper text."
+    },
+    {
+      "slot": 7,
+      "key": "2508.02296",
+      "title": "Knowing When Not to Answer: Lightweight KB-Aligned OOD Detection for Safe RAG",
+      "eligible": "yes",
+      "eligible_reason": "A GPT-4o LLM-as-a-Judge and human annotators rate relevance and correctness of the same RAG responses (5-point Likert), and the two are compared; there is also a judge-vs-author comparison of N/A labels.",
+      "level": "system",
+      "judge_output_scale": "ordinal",
+      "human_target": "mean_score",
+      "metrics_reported": ["agreement_or_accuracy"],
+      "proper_score_other_role": "none",
+      "evidence": {
+        "agreement_or_accuracy": {
+          "quote": "This resulted in a high agreement between our annotations and the model’s judgments, indicating 12 common cases as \"N/A\".",
+          "where": "Appendix C.2, text before Table 23 (Claude-3.5-Sonnet vs authors' annotation of Correctness)"
+        }
+      },
+      "notes": "Main judge-vs-human comparison is of group means and t-test p-values for ID vs OOD (Table 2, Tables 24-27), stated as 'closely align'; no per-item correlation, kappa or error between judge and human. Cohen's kappa is human-human only. The N/A overlap count is the only agreement-type figure (borderline)."
+    },
+    {
+      "slot": 8,
+      "key": "2602.23649",
+      "title": "AudioCapBench: Quick Evaluation on Audio Captioning across Sound, Music, and Speech",
+      "eligible": "no",
+      "eligible_reason": "GPT-4.1 is used as the benchmark's judge, but no human judgments are collected or compared; human agreement is only cited from prior work.",
+      "level": "n/a",
+      "judge_output_scale": "n/a",
+      "human_target": "n/a",
+      "metrics_reported": ["none"],
+      "proper_score_other_role": "none",
+      "evidence": {},
+      "notes": "Limitations section concedes a single LLM judge and no validation against humans. Only reference-metric (BLEU/METEOR) vs judge ranking comparisons are given."
+    }
+  ]
+}

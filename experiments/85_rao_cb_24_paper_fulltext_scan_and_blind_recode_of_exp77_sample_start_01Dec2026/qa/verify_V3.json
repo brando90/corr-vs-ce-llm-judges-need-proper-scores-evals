@@ -1,0 +1,165 @@
+{
+  "verifier_model": "claude-sonnet-5-5",
+  "claims": [
+    {
+      "id": "C6a",
+      "claim": "arXiv:2611.25146 (Nov 2026), called 'Live Digital Work Agents': agent rubric judges (1-5), linearly weighted Cohen's kappa",
+      "verdict": "partly right",
+      "source_says": "The paper is titled 'EverydayBench: Evaluating Satisfactory Completion of Live User-Facing Digital Work' (v1 18 Nov 2026, v2 21 Nov 2026; 18 authors, first author Fangrui Huang). It is a benchmark of 77 tasks, not a paper about judges. The rubric judge scores components from 1 to 5. Judge validation uses linearly weighted Cohen's kappa against two human annotators: 0.608/0.647 (GPT-5.4) and 0.625/0.696 (GPT-5.6 Sol), against human-human kappa 0.642 and 0.570. The title in the claim is a description, not the paper's title.",
+      "quote": "For GPT-5.4, mean human–evaluator agreement was κ = 0.628, close to human–human agreement of κ = 0.642.",
+      "where": "Sec. 4.2 'Human rubric judge validation'; Appendix E 'Rubric judge validation' (linearly weighted Cohen's kappa); 1-5 component scores in the Appendix C judge prompt ('integer 1-5')",
+      "url": "https://arxiv.org/pdf/2611.25146",
+      "read_depth": "full text via PDF (pdftotext); Sec. 4.2, Appendix C and Appendix E read closely, other sections skimmed by search"
+    },
+    {
+      "id": "C6b",
+      "claim": "arXiv:2611.25146: pairwise ordering % as a judge metric",
+      "verdict": "partly right",
+      "source_says": "The only pairwise-ordering figure is a benchmark-stability statistic. It is not a judge-agreement metric. 299 of 342 task-level pairwise orderings of agent performance (87.4%) were preserved across repeated evaluations, with agent runs re-run 30 days apart.",
+      "quote": "At individual task level, 299 of 342 pairwise orderings (87.4%) were preserved across evaluations.",
+      "where": "Sec. 4.2 'Scoring stability despite time-sensitive judge'",
+      "url": "https://arxiv.org/pdf/2611.25146",
+      "read_depth": "full text via PDF (pdftotext)"
+    },
+    {
+      "id": "C6c",
+      "claim": "arXiv:2610.19992 'Legal Grading SoK (Oct 2026)' documents legal-exam judge papers (e.g. Drozdov et al., 2026) with human-machine kappa 0.71-0.73 vs human-human kappa 0.64",
+      "verdict": "partly right",
+      "source_says": "The paper is Sebastian Nagl, 'SoK: Grading Open-Text Legal Answers, from Law School Exams to Trustworthy Rubric Judges' (14 Oct 2026, v2 20 Oct 2026). Table 3 lists Legal Research Bench (Drozdov et al., 2026, arXiv:2610.00609) with judge item kappa .71 to .73 and human kappa .64 (attorney vs attorney). The numbers are right. The Drozdov paper is a legal-research-agent benchmark (413 questions, binary attorney rubric items), not a legal-exam judge paper. Neither paper says 'super-human'. The SoK states the comparison is 'not like for like', so it criticises it. The quoted phrase 'claiming super-human reliability because ...' does not appear in the SoK and is the claim's own gloss. The SoK's actual wording is that the judges agreed with the attorneys' majority 'somewhat better than the attorneys agreed with each other'.",
+      "quote": "judges from three providers agreed with the attorneys' majority label somewhat better than the attorneys agreed with each other, a comparison that is not like for like [37].",
+      "where": "SoK Table 3 row 'Legal Research Bench [37]' (item κ .71 to .73 vs κ .64 attorney vs attorney) and the paragraph before Section 4; ref [37] = Drozdov, Chen, Nashold, Krishnan 2026, arXiv:2610.00609, AI Measurement Science Workshop at COLM 2026",
+      "url": "https://arxiv.org/pdf/2610.19992",
+      "read_depth": "full text via PDF (pdftotext); relevant section and Table 3 read closely, remaining sections skimmed by keyword search"
+    },
+    {
+      "id": "C6d",
+      "claim": "Drozdov et al. (2026) legal judge numbers underlying C6c, checked at the source",
+      "verdict": "confirmed",
+      "source_says": "Legal Research Bench Table 2 reports judge kappa against the attorney majority of 0.715 (GPT-5.4), 0.726 (Gemini 3.1 Pro Preview) and 0.708 (Claude Sonnet 4.6), against a human inter-rater kappa of 0.644. The text says the judges 'meet or exceed' the human baseline. It does not use the words 'super-human'. It does not claim superhuman reliability.",
+      "quote": "All three candidate judges meet or exceed this baseline, with κ ranging from 0.708 to 0.726.",
+      "where": "Sec. 4.2 'Judge calibration' and Table 2",
+      "url": "https://arxiv.org/pdf/2610.00609",
+      "read_depth": "full text via PDF (pdftotext); Sec. 4.2 and Table 2 read, rest searched by keyword"
+    },
+    {
+      "id": "C7a",
+      "claim": "Prophet Arena (ICLR 2026) uses the Brier score (event forecasting, not judges)",
+      "verdict": "confirmed",
+      "source_says": "'LLM-as-a-Prophet: Understanding Predictive Intelligence with Prophet Arena' (Yang, Mahns, Li, Gu, Wu, Xu) is published at ICLR 2026 (arXiv:2510.17638). It is a live forecasting benchmark on real-world prediction-market events, not a judge-evaluation paper. It adopts the Brier score as its proper scoring rule, alongside ECE calibration error and market return.",
+      "quote": "Prophet Arena adopts one of the most popular proper scoring rules, the Brier score (Brier, 1950)",
+      "where": "Sec. 3.1.1 'Scoring Rules to Measure Forecasting Loss'",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/aec5e2847c5ae90f939ab786774856cc-Paper-Conference.pdf (also https://arxiv.org/pdf/2510.17638 v2)",
+      "read_depth": "full text of arXiv v2 and ICLR proceedings PDF (pdftotext); metric sections read closely, rest skimmed by search"
+    },
+    {
+      "id": "C7b",
+      "claim": "Prophet Arena uses Murphy's calibration-resolution-uncertainty decomposition",
+      "verdict": "partly right",
+      "source_says": "Murphy (1973) is cited only in a footnote in a remark on how the Brier score and ECE differ. The footnote states that the Brier score decomposes into reliability (ECE), uncertainty and resolution terms. The paper does not compute or report that decomposition. Its three evaluation metrics are Brier score, ECE and market return. So it cites and describes the decomposition but does not use it as an evaluation tool.",
+      "quote": "Murphy (1973) shows that the Brier score can be decomposed into three terms: the ECE (also coined it “reliability score” by Murphy (1973)), the uncertainty score ... and the resolution score",
+      "where": "Sec. 3.1 'Remark: Intrinsic Differences among the Three Metrics', footnote a (also in the ICLR version, footnote 4)",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/aec5e2847c5ae90f939ab786774856cc-Paper-Conference.pdf (same text in https://arxiv.org/pdf/2510.17638)",
+      "read_depth": "full text of arXiv v2; Murphy mentions in the ICLR proceedings PDF checked by keyword search"
+    },
+    {
+      "id": "C8",
+      "claim": "'November 2026 AACL findings showing 82% position-swap verdict flips on challenging JudgeBench pairs'",
+      "verdict": "partly right",
+      "source_says": "The source appears to be Kumar, Rathore and Moitra (PayPal), 'All Verdicts are Not Equal: Rethinking LLM Judge Reliability' (arXiv:2610.12083, 8 Oct 2026). It is in the AACL-IJCNLP 2026 proceedings, November 2026, Hengqin, China, as a main-conference long paper (Volume 1: Long Papers, ID 2026.aacl-long.207, pp. 4581-4598), not Findings. 82.0% is one table cell, not a general rate. It is the flip rate phi for a single judge and format: Gemini-2.0-Flash with verdict-first JSON on JudgeBench. The headline in the abstract is 'up to 98%', for Gemini-2.0-Flash with verdict-first XML on JudgeBench. The abstract's general wording is that swaps 'flip the majority of verdicts on challenging tasks'. Across the 6 judges and 5 formats, JudgeBench flip rates are mostly much lower, for example 24% for GPT-4o with the direct format. So '82% of flips on JudgeBench pairs' overgeneralises. The venue should be AACL main, not Findings.",
+      "quote": "Gemini-2.0-Flash with Verdict-first JSON on JudgeBench: φ = 82.0% implies a ceiling of 59.0%, while the observed accuracy is 52.0% and T falls to 10.8%.",
+      "where": "Sec. 5.1 'The Position-Bias Ceiling is Tight'; Table 1 (JudgeBench column, Gemini-2.0-Flash VF-JSON row: C 100.0, phi 82.0, A 52.0, T 10.8); abstract ('up to 98%')",
+      "url": "https://arxiv.org/pdf/2610.12083 ; venue page https://aclanthology.org/2026.aacl-long.207/",
+      "read_depth": "full text of arXiv v1 PDF (pdftotext); abstract, Sec. 5.1 and Table 1 read closely; Anthology page read for venue metadata only (did not open the Anthology PDF)"
+    },
+    {
+      "id": "C9a",
+      "claim": "Plank (EMNLP 2022) predates MT-Bench/G-Eval",
+      "verdict": "confirmed",
+      "source_says": "B. Plank, 'The \"Problem\" of Human Label Variation: On Ground Truth in Data, Modeling and Evaluation', EMNLP 2022 (arXiv:2211.02570, Nov 2022). G-Eval (Mar 2023) and MT-Bench (Jun 2023) are later. The date comes from the proceedings reference and arXiv ID. The paper text itself cites EMNLP 2022 references throughout.",
+      "quote": "The “Problem” of Human Label Variation: On Ground Truth in Data, Modeling and Evaluation",
+      "where": "Title page; arXiv ID 2211.02570",
+      "url": "https://arxiv.org/pdf/2211.02570",
+      "read_depth": "full text via PDF (pdftotext); Sec. 4 read closely. The G-Eval/MT-Bench dates are from my own knowledge and were not re-fetched."
+    },
+    {
+      "id": "C9b",
+      "claim": "Plank criticised hard-label accuracy and highlighted cross-entropy and KL/JSD",
+      "verdict": "confirmed",
+      "source_says": "Sec. 4 calls accuracy against a gold standard 'severely flawed' in many tasks and urges evaluation 'beyond hard labels (accuracy)'. Proposed soft metrics include cross entropy and KL-divergence-based evaluation (KL or Jensen-Shannon, Nie et al., 2020).",
+      "quote": "Proposed soft metrics include: cross entropy, ... Kullback-Leibler divergence-based evaluation (Nie et al., 2020) (either KL or Jensen-Shannon).",
+      "where": "Sec. 4 'Evaluation and Human Label Variation' and 'Open issues and our suggestions'",
+      "url": "https://arxiv.org/pdf/2211.02570",
+      "read_depth": "full text via PDF (pdftotext); Sec. 4 read closely"
+    },
+    {
+      "id": "C9c",
+      "claim": "Plank 'also cataloged Uma et al.'s entropy correlation (Pearson r between human and model entropies)'",
+      "verdict": "confirmed",
+      "source_says": "Plank lists the entropy correlation proposed by Uma et al. (2020) among the soft metrics: the Pearson correlation between instance-level entropy of human soft labels and of model predictions. The wording 'also cataloged' is the claim's, but the content matches. Plank cites the metric to Uma et al. 2020.",
+      "quote": "entropy correlation proposed by Uma et al. (2020), to compute Pearson’s correlation between instance-level entropy scores of human soft labels and model predictions",
+      "where": "Sec. 4 'Evaluation and Human Label Variation', list of soft metrics (p. 5 of the PDF, second column)",
+      "url": "https://arxiv.org/pdf/2211.02570",
+      "read_depth": "full text via PDF (pdftotext)"
+    },
+    {
+      "id": "C11a",
+      "claim": "Li et al. (arXiv 30 Sep 2025; Findings of EMNLP 2026) prove Fisher consistency for piecewise Brier and clipped Log rewards in GRPO training on binary pairwise preferences",
+      "verdict": "confirmed",
+      "source_says": "'Judging with Confidence: Calibrating Autoraters to Preference Distributions' (Zhuohang Li et al.), arXiv:2510.00263 v1, submitted 30 Sep 2025 (the abs page lists v1 only). The Anthology lists it in Findings of EMNLP 2026, Budapest, Oct 2026, pp. 44582-44610. Proposition 1 (Fisher Consistency of Brier and Log Rewards) covers Setting 2, RL from binary labels with piecewise proper rewards. Brier gives p_theta = p*. Log with clipping gives clip(p*, eps, 1-eps). The RL stage uses GRPO (Shao et al., 2024), stated in Sec. 4 and Appendix C.2.",
+      "quote": "Proposition 1 (Fisher Consistency of Brier and Log Rewards). ... (a) Brier: pθ(x) = p∗(x) for almost all x. (b) Log (with clipping): pθ′(x) = clip(p∗(x), ε, 1−ε)",
+      "where": "arXiv v1 Sec. 3 (Proposition 1) and Appendix B.2; Anthology version Appendix B 'Consistency Analysis' (Proposition B.1)",
+      "url": "https://arxiv.org/pdf/2510.00263 ; https://aclanthology.org/2026.findings-emnlp.2093.pdf",
+      "read_depth": "full text of both the arXiv v1 PDF and the Anthology Findings PDF (pdftotext); not every sentence read, sections searched by keyword and read around hits"
+    },
+    {
+      "id": "C11b",
+      "claim": "OOD evaluations on PandaLM (Table 3) and JudgeBench (Table 4) use hard majority-vote Agreement, Precision, Recall, F1 and Accuracy",
+      "verdict": "partly right",
+      "source_says": "Table 3 (PandaLM) reports Agreement, Precision, Recall and F1, with the majority vote of three annotators as ground truth. Table 4 (JudgeBench) reports only accuracy (percent) per category and overall, with binary verifiable labels. Each pair is judged twice with swapped order, following the official protocol. So the two tables together cover the five metrics, but not both tables with all five. 'Majority vote' applies to PandaLM only. The table numbering is identical in both versions.",
+      "quote": "we treat the majority vote as the ground truth and report agreement, precision, recall, and F1 score.",
+      "where": "Sec. 5.3 and Table 3 (PandaLM); Sec. 5.4 and Table 4 'We report evaluation accuracy in percentage' (JudgeBench)",
+      "url": "https://arxiv.org/pdf/2510.00263 ; https://aclanthology.org/2026.findings-emnlp.2093.pdf",
+      "read_depth": "full text of arXiv v1 and Anthology PDF; tables read directly"
+    },
+    {
+      "id": "C11c",
+      "claim": "Appendix C.1: ECE and Brier computed after binarizing the target preference distribution into {0,1} majority labels and discarding all 'Tie' items",
+      "verdict": "confirmed",
+      "source_says": "Appendix C.1 says the preference distribution is binarized to obtain ground-truth labels before ECE and Brier are computed, and Tie items are skipped for calibration. The appendix text does not say 'majority'. The main text (Sec. 5.1) says agreement is with the majority label, 'the mode of the target distribution', so the reading is reasonable. The Anthology Findings version has the same sentence, also in Appendix C.1.",
+      "quote": "we first binarize the preference distribution to obtain ground truth preference labels and then measure the Expected Calibration Error (ECE) and Brier Score. Test samples with ground truth label being “Tie” are skipped",
+      "where": "Appendix C.1 'Evaluation Details' (both versions)",
+      "url": "https://arxiv.org/pdf/2510.00263 ; https://aclanthology.org/2026.findings-emnlp.2093.pdf",
+      "read_depth": "full text of arXiv v1 and Anthology PDF; passage read directly in both"
+    },
+    {
+      "id": "C11d",
+      "claim": "Ordinal/Likert pointwise scales left to future work",
+      "verdict": "confirmed",
+      "source_says": "Appendix E (Discussions) says the framework applies to pointwise evaluation with nominal or ordinal values (e.g. Likert). The suggested extension is multi-class Brier score or cross-entropy as the RL reward, and a thorough empirical study is left as future work. The passage is in Appendix E (arXiv v1) or the corresponding Discussion section in the Anthology, not Appendix C.1.",
+      "quote": "We leave a thorough empirical study in this space as future work.",
+      "where": "arXiv v1 Appendix E 'Discussions', first paragraph; same paragraph in the Anthology version",
+      "url": "https://arxiv.org/pdf/2510.00263 ; https://aclanthology.org/2026.findings-emnlp.2093.pdf",
+      "read_depth": "full text of arXiv v1 and Anthology PDF; passage read directly"
+    },
+    {
+      "id": "C11e",
+      "claim": "The paper 'abandon[s] proper scoring rules entirely in evaluation'",
+      "verdict": "wrong",
+      "source_says": "The paper uses proper scoring rules as training rewards (Brier, clipped Log) and reports Brier score and ECE as calibration metrics in the main results (Tables 1-2 give MSE, Agreement, F1, ECE and Brier). The Brier score is a proper scoring rule. Brier and MSE against the soft target distribution also appear in the Anthology version's additional tables (Tables 5, 8, 9). The accurate narrower point is that, in C.1, calibration is measured after binarizing labels and dropping Ties. The OOD tables use hard-label agreement or accuracy instead of probability scores. Log score is never reported as an evaluation metric. The claim that proper scoring rules are abandoned entirely in evaluation is not supported.",
+      "quote": "We evaluate alignment (MSE), performance (Agreement, F1 Score), and calibration (ECE, Brier).",
+      "where": "Sec. 5.1 'Metrics' and Table 1 (MSE, Agr., F1, ECE, Brier columns); Appendix C.1",
+      "url": "https://arxiv.org/pdf/2510.00263 ; https://aclanthology.org/2026.findings-emnlp.2093.pdf",
+      "read_depth": "full text of arXiv v1 and Anthology PDF; tables and Sec. 5.1 read"
+    },
+    {
+      "id": "C11f",
+      "claim": "Which differs between the arXiv version (2510.00263) and the EMNLP Findings proceedings version (2026.findings-emnlp.2093)?",
+      "verdict": "confirmed",
+      "source_says": "Both were opened and read. The core text is the same in both: Sec. 3 rewards, Proposition 1 (Prop. B.1 in the Anthology), Tables 3 and 4, Appendix C.1 sentence on binarizing and skipping Ties, and the future-work sentence on Likert scales. Findings: Findings of EMNLP 2026, Budapest, Oct 2026, pp. 44582-44610. The Anthology PDF has added material: a main-text Table 5 'Generalization analysis'; Appendix D.3 controlled baselines, D.4 parsability analysis and D.5 human evaluation with Krippendorff's alpha 0.6675 and JSD 0.0816; and Tables 8 and 9. The arXiv v1 appendix has only D.1 and D.2 and no human evaluation. The Anthology metadata lists the author as 'Xin Zhou'. Both PDFs print 'Paul Zhou'. The arXiv abs page lists a single version, v1.",
+      "quote": "Findings of the Association for Computational Linguistics: EMNLP 2026 Month: October Year: 2026 Address: Budapest, Hungary ... Venue: Findings ... Pages: 44582–44610",
+      "where": "Anthology landing page metadata; Anthology PDF Sec. 5 Table 5 and Appendix D.3-D.5; arXiv v1 Appendix D.1-D.2",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2093/ ; https://aclanthology.org/2026.findings-emnlp.2093.pdf ; https://arxiv.org/abs/2510.00263",
+      "read_depth": "full text of both PDFs compared by keyword search and section headings; not a line-by-line diff"
+    }
+  ]
+}

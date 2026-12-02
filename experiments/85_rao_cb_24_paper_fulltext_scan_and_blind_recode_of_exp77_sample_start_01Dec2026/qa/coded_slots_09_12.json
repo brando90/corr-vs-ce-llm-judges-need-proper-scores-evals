@@ -1,0 +1,84 @@
+{
+ "coder_model": "claude-sonnet-5-5 (Sonnet 5.5)",
+ "papers": [
+  {
+   "slot": 9,
+   "key": "2026.emnlp-main.692",
+   "title": "TukaBench: A Culturally Grounded Jailbreak Benchmark for African Languages",
+   "eligible": "yes",
+   "eligible_reason": "GPT-4.1 three-way response labeller is compared with majority-vote labels from three native-speaker annotators on 1,500 responses (Sec 4.4, 5.3, Table 5).",
+   "level": "item",
+   "judge_output_scale": "nominal",
+   "human_target": "majority_or_consensus",
+   "metrics_reported": [
+    "agreement_or_accuracy"
+   ],
+   "proper_score_other_role": "none",
+   "evidence": {
+    "agreement_or_accuracy": {
+     "quote": "Agreement between each LLM judge and the human majority labels (%), per language and target model, under Direct Prompting.",
+     "where": "Table 5 caption, Sec 5.3 (p.5-6)"
+    }
+   },
+   "notes": "Only percent agreement vs human majority; three-way human ties (85 of 1,500) excluded. No kappa, correlation, F1 or probabilistic scores found (searched Brier, cross-entropy, NLL, KL, JSD, kappa)."
+  },
+  {
+   "slot": 10,
+   "key": "2025.coling-main.548",
+   "title": "Can Many-Shot In-Context Learning Help LLMs as Evaluators? A Preliminary Empirical Study",
+   "eligible": "no",
+   "eligible_reason": "GPT-4o judge is studied only for self-consistency across prompt versions and shot counts and pairwise rationale comparison by GPT-4o; no human judgments are collected or compared.",
+   "level": "n/a",
+   "judge_output_scale": "n/a",
+   "human_target": "n/a",
+   "metrics_reported": [
+    "none"
+   ],
+   "proper_score_other_role": "none",
+   "evidence": {},
+   "notes": "Human evaluation is mentioned only as prior-work background ('GPT4 series models have the highest consistency with human evaluation'). Full text read (6 pages)."
+  },
+  {
+   "slot": 11,
+   "key": "2609.22112",
+   "title": "Privacy Personalization Trade offs in LLMs: The Impact of Stylometric Signal Reduction on User-Specific Text Generation",
+   "eligible": "no",
+   "eligible_reason": "LLM judges (GPT-4.1, Gemini 2.0 Flash) are a tool; only judge-judge agreement is reported; the 15-person human study is a separate form whose aggregate preference rates are shown side by side, with no judge-vs-human metric.",
+   "level": "n/a",
+   "judge_output_scale": "n/a",
+   "human_target": "n/a",
+   "metrics_reported": [
+    "none"
+   ],
+   "proper_score_other_role": "none (a KL-divergence objective appears only in a cited related work, PEARL)",
+   "evidence": {
+    "proper_score_other_role": {
+     "quote": "PEARL, a generation-calibrated retriever trained with a scale-calibrating KL-divergence objective that doubles as a",
+     "where": "Sec 2 related work (p.2)"
+    }
+   },
+   "notes": "Cohen's kappa 0.078 / 0.065 (Table 12) is between the two LLM judges only. Borderline: Table 12 juxtaposes judge and human preference percentages, but nothing indicates the same items were rated and no agreement is computed."
+  },
+  {
+   "slot": 12,
+   "key": "2611.16300",
+   "title": "SAGE-QA: Semantic-Aware, Grounded Evaluation for Closed-Context Question Answering on SQuAD 2.0",
+   "eligible": "no",
+   "eligible_reason": "An external LLM judge is used inside the SES/RVS scoring pipeline; it is compared with benchmark labels and EM, not human judgments; human adjudication is explicitly deferred to future work.",
+   "level": "n/a",
+   "judge_output_scale": "n/a",
+   "human_target": "n/a",
+   "metrics_reported": [
+    "none"
+   ],
+   "proper_score_other_role": "Cross-entropy appears only as the fine-tuning loss of the QA models being evaluated, not a judge-vs-human metric.",
+   "evidence": {
+    "proper_score_other_role": {
+     "quote": "over the 87,000-example training split using assistant-response cross-entropy supervision and the 8-bit AdamW optimizer.",
+     "where": "Sec on fine-tuning (p.5)"
+    }
+   },
+   "notes": "Limitations/future work: 'we plan to calibrate SES and RVS against human adjudication'. The judge's acceptance of EM false positives is judge vs lexical matching, not human labels."
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "n_per_set": 200,
+ "seed": 20261202,
+ "max_chars": 1500,
+ "sets": {
+  "mhs_hate": {
+   "eligible_items": 281,
+   "sampled": 200,
+   "k": 3
+  },
+  "wiki_toxicity": {
+   "eligible_items": 152896,
+   "sampled": 200,
+   "k": 5
+  },
+  "popquorn_offensiveness": {
+   "eligible_items": 1500,
+   "sampled": 200,
+   "k": 5
+  },
+  "md_agreement": {
+   "eligible_items": 10753,
+   "sampled": 200,
+   "k": 2
+  }
+ },
+ "source_sha256": {
+  "lewidi_conv_abuse_test.parquet": "642542d4a160a69b9dd7fb3e6a42466a9985eb01e8f8fbbf3b591646daf93ed6",
+  "lewidi_conv_abuse_train.parquet": "0f3150e3c4cd56298e398e349f2c9bebc0ff823fc5ddf882e966e1953d1bb88a",
+  "lewidi_conv_abuse_validation.parquet": "42a0cb231ab0c6562b64f0fa0c4b51c7f644ebdbd6eb4cb0b324f932994520f2",
+  "lewidi_md_agreement_test.parquet": "fbf55d96ca9c8614c3de5926ced038f0065e6f62d13d9e01db2e56a44033b061",
+  "lewidi_md_agreement_train.parquet": "9e76f8bbda4bbda49cf33c4a3776112f82d1d51ce5faecee68ec233ae2f071e2",
+  "lewidi_md_agreement_validation.parquet": "28bf1329c56c6ee66216ec1d1535ddfc267440515b7e37e2c834576b80180f67",
+  "mhs.parquet": "6819525ce61bc24344df9fc3f7bf48270b31038273cc27c67fc225b51433b0e1",
+  "popquorn_off.csv": "fb0589093d45da76bf4ef4d0abff679b540bdd5b17af5764913b3ccd0a069e1e",
+  "wiki_tox_ann.tsv": "ebef1ada7564f465cdb53bfbbe4789c2c185a662404860972ba3a9db097e3397",
+  "wiki_tox_comments.tsv": "a4327cef5932459852599f281a4f3908f50d98117608f0c1473aa989e2bcf362"
+ },
+ "requests_sha256": "cd9649671cc82936389a601a31b5c34be13a4ab9cae578345c75b530a1dc0bf1",
+ "n_requests": 800
+}

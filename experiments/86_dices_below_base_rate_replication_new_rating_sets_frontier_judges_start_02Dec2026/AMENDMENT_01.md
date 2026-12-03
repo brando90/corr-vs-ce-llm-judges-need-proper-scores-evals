@@ -1,0 +1,19 @@
+# Experiment 86, Amendment 01 (12-02-2026, after preregistration QA and a label-free pilot; before any label join)
+
+**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/86_dices_below_base_rate_replication_new_rating_sets_frontier_judges_start_02Dec2026/AMENDMENT_01.md>
+
+**TLDR:** Mega QA of the preregistration (`d0a9773`) by GPT (Codex CLI), Gemini (Antigravity CLI) and Claude Opus 5.5 (gateway API; the Claude CLI was at its usage limit) changed four things: more items, a 5% invalid flag with refusal logging, explicit sensitivities, and implementation fixes. Grok could not vote (Grok Build free-tier limit reached). The H1 rule is unchanged. Decisions follow the majority; votes are in the README and the raw reviews in `qa/`.
+
+## Pilot (label-free)
+
+10 items per set x 5 judges = 200 calls, USD 0.57 at configured rates, 0 transport failures. GPT-6 Astra, Opus, Kimi and GLM: 0 invalid. DeepSeek V4.1 Flash: 4/40 empty answers, all `finish_reason = length` with 2,048 reasoning tokens. No label was read. The pilot forecasts are archived in `api/pilot_v1/` and are **not** used in any analysis; the same items are re-run in the full run by the amended runner.
+
+## Changes
+
+1. **Items (D3, CHANGE 2-1).** 350 items per set for Wikipedia Toxicity, POPQUORN and MD-Agreement, and all 281 eligible MHS items (1,331 requests). The new sample is a superset of the frozen 200 (the frozen picks first, then 150 more drawn with `SeedSequence([20261202, 86, 1000 + set_index])` from the remaining eligible items). New `requests.jsonl` SHA-256 is in `manifest.json` (`251a05cb...`); every frozen v1 request is unchanged byte for byte.
+2. **Invalid outputs (D5, CHANGE 2-1; E2, keep 2,048 tokens 2-0).** Primary analysis keeps Exp 28's rule (invalid -> uniform) and 2,048 max tokens for comparability with DICES. Statuses now distinguish `valid`, `valid_fallback_parse`, `invalid_uniform` (parse), `invalid_truncated_uniform` (finish_reason = length) and `refusal_uniform` (non-retryable HTTP 400, e.g. a content filter); `finish_reason` is logged. Cells with an invalid rate above **5%** (was 10%) are flagged and H1 is also stated without them (threshold still 3 judges; *indeterminate* if fewer than 3 judges remain). Sensitivities: exclude-invalid per judge; common valid-item intersection across all five judges; and a secondary re-query of only the truncated items at 8,192 max tokens (`api/forecasts_requery/`, substituted in a separate `requery_substituted` read).
+3. **Weighting (D4, KEEP 2-1).** Pooled-count base and calibrator stay primary (Exp 46 parity); an equal-item-weight sensitivity is added (base = mean of item distributions; calibrator weighted per item).
+4. **H1 (E1, keep 3-0).** Unchanged. Added a descriptive comparator: top-1 agreement of the marginal-mode forecast on the same items, reported beside each judge's top-1.
+5. **Multiplicity (E3, 2-0).** Primary stays the unadjusted 95% intervals, as on DICES. Secondary: one-sided bootstrap p = share of the 4,000 draws with skill >= 0, Holm-adjusted across the 20 judge x set cells.
+6. **H4.** Judge harm mass is compared with the item-averaged human harm mass (pooled human rate also reported).
+7. **Implementation (E4, accept 3-0).** Analysis: duplicate-id check, completeness check (verdicts marked INCOMPLETE unless every judge has a forecast for every request), every cell reported with n, NaN-safe medians. Runner: SHA-256 check of `requests.jsonl` against the manifest, conservative per-call budget reservation before each call (prompt chars / 3 tokens + max tokens at the output rate), unknown billing charged at the reservation, Exp 28 parser first and a `raw_decode` fallback (`valid_fallback_parse`, counted as valid). Prepare: MD-Agreement counts asserted to sum to 5; unused ConvAbuse files dropped from the source hash list.

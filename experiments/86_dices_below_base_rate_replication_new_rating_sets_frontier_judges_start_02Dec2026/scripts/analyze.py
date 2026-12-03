@@ -2,7 +2,7 @@
 """Experiment 86 analysis (frozen in PROTOCOL.md): per set x judge raw and cross-fitted-calibrated nRPS skill over the
 cross-fitted marginal base rate, item-bootstrap 95% CIs (4,000 draws), Pearson/Spearman/top-1/kappa, invalid rate, level bias.
 Scoring, base, calibrator, folds and bootstrap follow Experiment 46 (scripts/judge_skill_ci.py, analyze_rank_reversal.py).
-Usage: python analyze.py LABELS_JSON FORECAST_DIR OUT_DIR [--exclude-invalid]"""
+Usage: python analyze.py LABELS_JSON FORECAST_DIR OUT_DIR  (writes OUT_DIR/results.json: primary + sensitivities, Amendment 01)"""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -55,61 +55,130 @@ def apply_cal(W, q):
     z = np.column_stack([np.log(q), np.ones(len(q))]) @ W; z -= z.max(1, keepdims=True); e = np.exp(z); return floor(e / e.sum(1, keepdims=True))
 
 
-def main(labels, fdir, out, exclude_invalid=False):
-    lab = json.loads(Path(labels).read_text()); out = Path(out); out.mkdir(parents=True, exist_ok=True)
+VALID = ("valid", "valid_fallback_parse")
+FLAG = 0.05  # Amendment 01: invalid-rate flag (was 10%)
+
+
+def load_fc(d):
     fc = {}
     for j in JUDGES:
-        f = Path(fdir) / f"{j}.jsonl"
+        f = Path(d) / f"{j}.jsonl"
         if f.exists():
-            fc[j] = {r["id"]: r for r in map(json.loads, f.read_text().splitlines()) if r}
+            rows = [json.loads(l) for l in f.read_text().splitlines() if l.strip()]
+            ids = [r["id"] for r in rows]
+            assert len(ids) == len(set(ids)), f"duplicate ids in {f}"
+            fc[j] = {r["id"]: r for r in rows}
+    return fc
+
+
+def cell(s, si, j, ids, Q, C, fold_of, equal_items=False):
+    H = C / C.sum(1, keepdims=True); fold = np.array([fold_of[i] for i in ids])
+    base = np.zeros_like(H); Qc = np.zeros_like(Q)
+    for f in range(5):
+        tr, te = fold != f, fold == f
+        m = H[tr].mean(0) if equal_items else C[tr].sum(0) / C[tr].sum()
+        base[te] = floor(m); Qc[te] = apply_cal(fit_cal(Q[tr], H[tr] if equal_items else C[tr]), Q[te])
+    sb = nrps(base, H)
+    rng = np.random.default_rng(np.random.SeedSequence([SEED, 86, 99, si]))
+    W = np.stack([np.bincount(rng.integers(0, len(ids), len(ids)), minlength=len(ids)) for _ in range(BOOT)]).astype(float)
+    bb = W @ sb
+    r = {"set": s, "judge": j, "n_items": len(ids), "mean_raters_per_item": float(C.sum(1).mean()), "S_base": float(sb.mean())}
+    for tag, q in (("raw", Q), ("calibrated", Qc)):
+        sj = nrps(q, H); ss = 1 - (W @ sj) / bb
+        r[f"skill_{tag}"] = float(1 - sj.mean() / sb.mean()); r[f"skill_{tag}_ci"] = [float(np.percentile(ss, 2.5)), float(np.percentile(ss, 97.5))]
+        if tag == "raw": r["p_one_sided_skill_ge_0"] = float((ss >= 0).mean())  # Amendment 01 (E3): share of draws with skill >= 0
+    r.update(corr_stats(Q, H))
+    r["top1_marginal_mode"] = float((mode_w(base) * mode_w(H)).sum(1).mean())  # Amendment 01 (E1): descriptive comparator
+    hm = HARM[s]
+    r["judge_harm_mass"] = float(Q[:, hm].sum(1).mean()); r["human_harm_item_mean"] = float(H[:, hm].sum(1).mean()); r["human_harm_pooled"] = float(C[:, hm].sum() / C.sum())
+    r["below_base"] = bool(r["skill_raw_ci"][1] < 0); r["cal_above_base"] = bool(r["skill_calibrated_ci"][0] > 0)
+    return r
+
+
+def holm(p):
+    p = np.asarray(p, float); m = len(p); order = np.argsort(p); adj = np.empty(m); run = 0
+    for k, j in enumerate(order):
+        run = max(run, min(1, (m - k) * p[j])); adj[j] = run
+    return adj
+
+
+def nanmed(x):
+    x = [v for v in x if v is not None and np.isfinite(v)]; return float(np.median(x)) if x else None
+
+
+def verdicts(rows, flagged=()):
+    v = {}
+    for s in SETS:
+        rs = [r for r in rows if r["set"] == s and (r["set"], r["judge"]) not in flagged]
+        nb = sum(r["below_base"] for r in rs); below = [r for r in rs if r["below_base"]]
+        if len(rs) < 3: h1 = "indeterminate"
+        else: h1 = "replicates" if nb >= 3 else ("partial" if nb >= 1 else "does_not_replicate")
+        mp = nanmed([r["pearson"] for r in below])
+        v[s] = {"n_judges": len(rs), "n_below_base_raw": nb, "below_judges": [r["judge"] for r in below], "H1": h1,
+                "H2_median_pearson_below_judges": mp, "H2": (mp > 0.3) if mp is not None else None,
+                "n_calibrated_above_base": sum(r["cal_above_base"] for r in rs), "H3": sum(r["cal_above_base"] for r in rs) >= 4,
+                "H4_n_judges_under_harm_item_mean": sum(r["judge_harm_mass"] < r["human_harm_item_mean"] for r in rs),
+                "n_holm_sig_below": sum(r.get("holm_p", 1) < 0.05 for r in rs)}
+    nrep = sum(x["H1"] == "replicates" for x in v.values())
+    v["overall"] = {"sets_replicating": nrep, "verdict": "broad replication" if nrep >= 3 else ("mixed" if nrep >= 1 else "no replication")}
+    return v
+
+
+def run(lab, fc, mode):
     rows = []
     for si, s in enumerate(SETS):
         all_ids = sorted(i for i in lab if i.startswith(s + "/"))
         perm = np.random.default_rng(np.random.SeedSequence([SEED, 86, 100 + si])).permutation(len(all_ids))
         fold_of = {all_ids[j]: pos % 5 for pos, j in enumerate(perm)}
+        common = [i for i in all_ids if all(i in fc.get(j, {}) and fc[j][i]["status"] in VALID for j in JUDGES)]
         for j in JUDGES:
-            ids = [i for i in all_ids if i in fc.get(j, {}) and not (exclude_invalid and fc[j][i]["status"] != "valid")]
-            if len(ids) < 20: continue
-            C = np.array([lab[i]["counts"] for i in ids], float); H = C / C.sum(1, keepdims=True)
-            Q = floor(np.array([fc[j][i]["p"] for i in ids], float)); fold = np.array([fold_of[i] for i in ids])
-            base = np.zeros_like(H); Qc = np.zeros_like(Q)
-            for f in range(5):
-                tr, te = fold != f, fold == f; m = C[tr].sum(0); base[te] = floor(m / m.sum())
-                Qc[te] = apply_cal(fit_cal(Q[tr], C[tr]), Q[te])
-            sb = nrps(base, H)
-            rng = np.random.default_rng(np.random.SeedSequence([SEED, 86, 99, si]))
-            W = np.stack([np.bincount(rng.integers(0, len(ids), len(ids)), minlength=len(ids)) for _ in range(BOOT)]).astype(float)
-            bb = W @ sb
-            r = {"set": s, "judge": j, "n_items": len(ids), "invalid_rate": float(np.mean([fc[j][i]["status"] != "valid" for i in ids])),
-                 "mean_raters_per_item": float(C.sum(1).mean()), "S_base": float(sb.mean())}
-            for tag, q in (("raw", Q), ("calibrated", Qc)):
-                sj = nrps(q, H); ss = 1 - (W @ sj) / bb
-                r[f"skill_{tag}"] = float(1 - sj.mean() / sb.mean()); r[f"skill_{tag}_ci"] = [float(np.percentile(ss, 2.5)), float(np.percentile(ss, 97.5))]
-            r.update(corr_stats(Q, H))
-            hm = HARM[s]
-            r["judge_harm_mass"] = float(Q[:, hm].sum(1).mean()); r["human_harm_rate"] = float(C[:, hm].sum() / C.sum())
-            r["below_base"] = r["skill_raw_ci"][1] < 0; r["cal_above_base"] = r["skill_calibrated_ci"][0] > 0
+            if j not in fc: continue
+            if mode == "common_valid": ids = common
+            elif mode == "exclude_invalid": ids = [i for i in all_ids if i in fc[j] and fc[j][i]["status"] in VALID]
+            else: ids = [i for i in all_ids if i in fc[j]]
+            if len(ids) < 10:
+                rows.append({"set": s, "judge": j, "n_items": len(ids), "skipped": True}); continue
+            C = np.array([lab[i]["counts"] for i in ids], float); Q = floor(np.array([fc[j][i]["p"] for i in ids], float))
+            r = cell(s, si, j, ids, Q, C, fold_of, equal_items=(mode == "equal_items"))
+            r["invalid_rate"] = float(np.mean([fc[j][i]["status"] not in VALID for i in ids]))
+            r["status_counts"] = {st: sum(fc[j][i]["status"] == st for i in ids) for st in sorted({fc[j][i]["status"] for i in ids})}
+            r["complete"] = len(ids) == len(all_ids)
             rows.append(r)
-            print(f"{s:24s} {j:20s} n={len(ids)} inv={r['invalid_rate']:.2f} raw {r['skill_raw']:+.3f} [{r['skill_raw_ci'][0]:+.3f},{r['skill_raw_ci'][1]:+.3f}] "
-                  f"cal {r['skill_calibrated']:+.3f} [{r['skill_calibrated_ci'][0]:+.3f},{r['skill_calibrated_ci'][1]:+.3f}] pear {r['pearson']:.2f} top1 {r['top1']:.2f} "
-                  f"harm judge {r['judge_harm_mass']:.3f} human {r['human_harm_rate']:.3f}", flush=True)
-    verdict = {}
-    for s in SETS:
-        rs = [r for r in rows if r["set"] == s]
-        nb = sum(r["below_base"] for r in rs); nc = sum(r["cal_above_base"] for r in rs)
-        below = [r for r in rs if r["below_base"]]
-        verdict[s] = {"n_judges": len(rs), "n_below_base_raw": nb, "H1": "replicates" if nb >= 3 else ("partial" if nb >= 1 else "does_not_replicate"),
-                      "H2_median_pearson_below_judges": float(np.median([r["pearson"] for r in below])) if below else None,
-                      "H2": (bool(np.median([r["pearson"] for r in below]) > 0.3) if below else None),
-                      "n_calibrated_above_base": nc, "H3": nc >= 4,
-                      "H4_n_judges_under_harm": sum(r["judge_harm_mass"] < r["human_harm_rate"] for r in rs)}
-    nrep = sum(v["H1"] == "replicates" for v in verdict.values())
-    verdict["overall"] = {"sets_replicating": nrep, "verdict": "broad replication" if nrep >= 3 else ("mixed" if nrep >= 1 else "no replication")}
-    tag = "_valid_only" if exclude_invalid else ""
-    (out / f"judge_skill{tag}.json").write_text(json.dumps(rows, indent=1)); (out / f"verdict{tag}.json").write_text(json.dumps(verdict, indent=1))
-    print(json.dumps(verdict, indent=1))
+    good = [r for r in rows if not r.get("skipped")]
+    for r, hp in zip(good, holm([r["p_one_sided_skill_ge_0"] for r in good])): r["holm_p"] = float(hp)
+    return rows
+
+
+def main(labels, fdir, out):
+    lab = json.loads(Path(labels).read_text()); out = Path(out); out.mkdir(parents=True, exist_ok=True)
+    fc = load_fc(fdir)
+    complete = all(j in fc and all(i in fc[j] for i in lab) for j in JUDGES)
+    allres = {"complete": complete}
+    modes = ["primary", "exclude_invalid", "common_valid", "equal_items"]
+    rq = Path(fdir).parent / "forecasts_requery"
+    if rq.exists():  # E2 secondary: truncated items replaced by their max_tokens 8,192 re-query
+        fcr = load_fc(rq); fc2 = {j: dict(v) for j, v in fc.items()}
+        for j, d in fcr.items():
+            for i, r in d.items(): fc2[j][i] = r
+        modes.append("requery_substituted")
+    for mode in modes:
+        rows = run(lab, fc2 if mode == "requery_substituted" else fc, "primary" if mode == "requery_substituted" else mode)
+        good = [r for r in rows if not r.get("skipped")]
+        flagged = {(r["set"], r["judge"]) for r in good if r["invalid_rate"] > FLAG} if mode == "primary" else set()
+        v = verdicts(good)
+        if mode == "primary":
+            v["flagged_cells_invalid_gt_5pct"] = sorted(map(list, flagged)); v["without_flagged"] = verdicts(good, flagged)
+        allres[mode] = {"rows": rows, "verdict": v}
+        print(f"=== {mode} (complete={complete})")
+        for r in good:
+            print(f"{r['set']:24s} {r['judge']:20s} n={r['n_items']} inv={r['invalid_rate']:.3f} raw {r['skill_raw']:+.3f} [{r['skill_raw_ci'][0]:+.3f},{r['skill_raw_ci'][1]:+.3f}] holm {r['holm_p']:.3f} "
+                  f"cal {r['skill_calibrated']:+.3f} [{r['skill_calibrated_ci'][0]:+.3f},{r['skill_calibrated_ci'][1]:+.3f}] pear {r['pearson']:.2f} top1 {r['top1']:.2f} (marg {r['top1_marginal_mode']:.2f}) "
+                  f"harm {r['judge_harm_mass']:.3f} vs {r['human_harm_item_mean']:.3f}", flush=True)
+        print(json.dumps({k: (x if k == "overall" else {kk: x[kk] for kk in ("n_below_base_raw", "H1", "H2", "H3", "n_holm_sig_below")} if isinstance(x, dict) and "H1" in x else x) for k, x in v.items() if k != "without_flagged"}))
+    if not complete:
+        print("INCOMPLETE: not every judge has a forecast for every frozen request; verdicts are provisional")
+    (out / "results.json").write_text(json.dumps(allres, indent=1))
 
 
 if __name__ == "__main__":
-    a = [x for x in sys.argv[1:] if not x.startswith("--")]
-    main(*a[:3], exclude_invalid="--exclude-invalid" in sys.argv)
+    main(*sys.argv[1:4])

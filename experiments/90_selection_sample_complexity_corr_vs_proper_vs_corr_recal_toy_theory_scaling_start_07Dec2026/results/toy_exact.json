@@ -1,0 +1,91 @@
+{
+ "pstar": [
+  "1/10",
+  "3/10",
+  "7/10",
+  "9/10"
+ ],
+ "Vp": "1/10",
+ "bayes_brier": "3/20",
+ "judges": {
+  "qCal": {
+   "forecasts": [
+    "1/5",
+    "1/5",
+    "4/5",
+    "4/5"
+   ],
+   "raw_brier_excess": "1/100",
+   "rho2": "9/10",
+   "rho": 0.9486832980505138,
+   "affine_recal_excess": "1/100",
+   "monotone_recal_excess": "1/100",
+   "float": {
+    "raw_brier_excess": 0.01,
+    "rho2": 0.9,
+    "affine_recal_excess": 0.01,
+    "monotone_recal_excess": 0.01
+   }
+  },
+  "qAff": {
+   "forecasts": [
+    "17/40",
+    "19/40",
+    "23/40",
+    "5/8"
+   ],
+   "raw_brier_excess": "91/1600",
+   "rho2": "1",
+   "rho": 1.0,
+   "affine_recal_excess": "0",
+   "monotone_recal_excess": "0",
+   "float": {
+    "raw_brier_excess": 0.056875,
+    "rho2": 1.0,
+    "affine_recal_excess": 0.0,
+    "monotone_recal_excess": 0.0
+   }
+  },
+  "qMono": {
+   "forecasts": [
+    "1/10",
+    "1/8",
+    "3/20",
+    "9/10"
+   ],
+   "raw_brier_excess": "533/6400",
+   "rho2": "1690/2891",
+   "rho": 0.7645736146217169,
+   "affine_recal_excess": "1201/28910",
+   "monotone_recal_excess": "0",
+   "float": {
+    "raw_brier_excess": 0.08328125,
+    "rho2": 0.5845728121757178,
+    "affine_recal_excess": 0.041542718782428226,
+    "monotone_recal_excess": 0.0
+   }
+  }
+ },
+ "orders": {
+  "raw_brier_excess": [
+   "qCal",
+   "qAff",
+   "qMono"
+  ],
+  "affine_recal_excess": [
+   "qAff",
+   "qCal",
+   "qMono"
+  ],
+  "monotone_recal_excess": [
+   "qAff",
+   "qMono",
+   "qCal"
+  ],
+  "pearson_desc": [
+   "qAff",
+   "qCal",
+   "qMono"
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+# How to read Experiment 90
+
+- **Ruler vs target.** A ruler is what you compute on N labeled items to pick a judge: `corr` (Pearson of the judge's expected score with the mean human rating), `proper` (mean Brier on ChaosNLI, nRPS on DICES and R_v1) or `CE` (mean log loss). A target is what the pick is graded on, using held-out items with all their ratings: `raw` (judge used as is) or `recal` (judge recalibrated, cross-fitted). So "corr+recal" means "pick by correlation, then recalibrate, graded on recalibrated risk".
+- **Regret, in points of skill.** 0 means the ruler picked the best judge for that target. 1 point means its pick is worse than the best by 1% of the base-rate forecast's risk. Skill of the best judge is listed at the top of each set in `results/tables.md` for scale (for example, 3.0 points raw on DICES-350, so a regret of 12 points means the pick is worse than the base rate).
+- **P(wrong pick)** is strict: with near-tied judges it stays high even when regret is tiny (DICES-350 recalibrated, R_v1). Read regret first.
+- **Intervals** are item-clustered bootstrap percentile intervals over 200 replicates. Each replicate resamples items (or SNLI image groups, or R_v1 tasks), splits them 50/50 into a labeled pool and a truth half, and averages 25 labeled draws. They include split-to-split variation, so they are conservative. Paired differences ("corr - proper") use the same draws, so read those for comparisons.
+- **"capped"** means N exceeded the pool, so every pool item was labeled.
+- **Scaling fits** are least-squares fits on at most 7 grid means. An exponent interval that reaches 5.00 has hit the fit's bound and means "not determined".
+- **Theory vs data.** Section 2 of `results.md` checks the Lean Hoeffding bound and the normal approximation against simulation on the real judges. The bound is loose but never violated; the approximation is accurate to about 0.01.

@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / next(p.name for p in Path(__file__).resolve().parents[1].parent.iterdir() if p.name.startswith("87_")) / "scripts"))
 from lib87 import *
+import lib87
 
 JUDGES = ("gemma-2-2b", "qwen2.5-1.5b", "qwen2.5-3b", "llama3.2-3b")      # verbalized valid rate >= 85% on the 750-item subset
 SETS = {"chaosnli_snli": 10, "chaosnli_mnli": 11, "chaosnli_alphanli": 12, "dices350": 13, "dices990": 14}   # seed stream k
@@ -55,6 +56,7 @@ def main(jdir, subset_path, lab_path, out_dir):
             status_rows.append([ds, judge, n_sub, sum(1 for i in subset[ds] if ver[i]["status"] == "valid"), len(ids), "used" if len(ids) >= MIN_ITEMS else "skipped_lt_%d_items" % MIN_ITEMS])
             if len(ids) < MIN_ITEMS:
                 continue
+            lib87._DRAWS.clear()      # the draw cache is keyed by (k, d, fold) only: items differ per judge here, so reset per (set, judge); both formats share the draws
             counts = np.array([labels[i]["counts"] for i in ids], float)
             groups = [labels[i]["group"] for i in ids]
             scores = np.arange(counts.shape[1], dtype=float)

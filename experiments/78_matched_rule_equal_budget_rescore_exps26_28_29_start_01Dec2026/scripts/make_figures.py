@@ -60,14 +60,13 @@ def fig_s2(tests):
             _grid(ax)
             ax.set_title(f"{ds}: CE-fit vs\n{COMP_LABEL[comp]}", fontsize=7.5)
             ax.set_ylabel(f"Held-out test {RULE_NAME[rule]}:\n{comp} minus ce_fit (>0 = CE-fit better)", fontsize=6.5)
-            if r == 2:
-                ax.set_xlabel("Human training ratings B (d = 1 rating per task), log2 scale")
+    fig.supxlabel("Human training ratings B (d = 1 rating per task), log2 scale", fontsize=8)
     axes[0, 0].legend(fontsize=6, loc="best")
     fig.suptitle("Exp 78 Suite S2 (Exp 28 frontier judges): held-out test primary proper score, comparator minus CE-fit judge. "
                  "Bands: 95% prompt-group cluster bootstrap (4,000 draws). ^ = CE-fit beats (Holm p<0.05, CI>0); v = comparator beats.\n"
                  "Judges chosen among 27 fixed transforms of each frozen forecast by CE / Pearson on B ratings (exhaustive search); "
                  "calibrator: ridge multinomial logit (lambda 0.2), L-BFGS-B. 5 group folds x 200 draws.", fontsize=8)
-    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    fig.tight_layout(rect=(0, 0.02, 1, 0.94))
     fig.savefig(FIG / "fig1_s2_frontier_ce_vs_pearson_and_pearson_then_calibrate.png", dpi=140)
     plt.close(fig)
 

@@ -19,3 +19,5 @@ file | production --workers 100 | --workers 8 | --workers 1 | verdict
 `_build/outer_draws.csv.gz` | `eb80f824ffddd1d6` | `eb80f824ffddd1d6` | `eb80f824ffddd1d6` | identical
 
 **PASS:** 13 of 13 files byte-identical across all three runs.
+
+**Addendum 12-07-2026:** `figures/regret_by_budget_R3.png` was redrawn after a legend-label fix (QA_MID item 1). New SHA-256 first 16 hex: `515e11f7f4a41831`. The row above records the three runs before that fix. `figure_values.csv`, `regret_by_budget_R1.png`, `regret_by_budget_R2.png` and `paired_differences_F1_F3_F4.png` are byte-identical after the redraw; no result file changed.

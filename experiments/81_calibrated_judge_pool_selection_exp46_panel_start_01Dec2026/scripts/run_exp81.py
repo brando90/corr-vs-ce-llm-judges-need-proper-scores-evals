@@ -223,7 +223,7 @@ def make_figures(cells, fam, out, sets, draws):
                 lo, hi = np.array([r["regret_lo"] for r in rows]), np.array([r["regret_hi"] for r in rows])
                 b = p.split("|")[0]
                 ax.errorbar(x * (1 + 0.03 * (list(col).index(b) - 3)), y, yerr=[y - lo, hi - y], marker=mk[b], ms=4, lw=1.5, capsize=2,
-                            color=col[b], label=name[b] + (" (pre-calibrated pool)" if regime == "R3" else ""))
+                            color=col[b], label=name[b].replace(", then calibrate", "") if regime == "R3" else name[b])
                 for r in rows:
                     vals.append(dict(figure=f"regret_by_budget_{regime}", regime=regime, set=s, path=p, n=r["n_grid"],
                                      mean_regret_skill_pts=r["regret_skill_pts"], lo=r["regret_lo"], hi=r["regret_hi"]))
@@ -239,7 +239,8 @@ def make_figures(cells, fam, out, sets, draws):
         handles, labels = axes[0].get_legend_handles_labels()
         for ax in axes[len(ss):]:
             ax.remove()  # empty slots hold the legend only (no data axis is left without a grid)
-        fig.legend(handles, labels, loc="lower right", fontsize=8, bbox_to_anchor=(0.98, 0.08), title="selection path")
+        fig.legend(handles, labels, loc="lower right", fontsize=8, bbox_to_anchor=(0.98, 0.08),
+                   title="selection path (pre-calibrated pool, no recalibration)" if regime == "R3" else "selection path")
         fig.suptitle(f"Experiment 81, regime {regime}: mean regret over {draws} random group-disjoint splits per point "
                      "(95% paired-bootstrap interval over splits, B = 4,000)", fontsize=9)
         fig.tight_layout(rect=(0, 0, 1, 0.93))

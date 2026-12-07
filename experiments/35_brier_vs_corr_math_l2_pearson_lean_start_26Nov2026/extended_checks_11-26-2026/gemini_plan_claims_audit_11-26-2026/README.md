@@ -1,6 +1,6 @@
 # Audit of the "finalized" real-judging-data plan, and of the Cursor pushes that followed it | 11-26-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/gemini_plan_claims_audit_11-26-2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/gemini_plan_claims_audit_11-26-2026/README.md>
 
 **TLDR:** On 11-26-2026 (14:53 PST) Brando pasted a plan written by Gemini and a four-stage prompt built from it for Grok and Cursor, and asked me to check their work once it was pushed, to run a maximum-effort second review, and to hold everything to the project's standard: Lean-checked proofs, seeded numerics for every theorem, and real multi-annotator human data. This folder holds the claim-by-claim ledger of the plan (19 claims; the mathematics is sound and the data statements have several errors), the Lean file and seeded scripts behind it, the inventory of real judging data we hold, and the audits of Cursor's Experiments 36, 37 and 38.
 

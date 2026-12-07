@@ -1,6 +1,6 @@
 # Coverage matrix: Sanmi's 11-25 call, Gemini's two audits, and the 11-27 questions
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/41_output_space_k_sweep_g_d_study_sufficiency_and_label_dollars_start_27Nov2026/COVERAGE_MATRIX_11-27-2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/41_output_space_k_sweep_g_d_study_sufficiency_and_label_dollars_start_27Nov2026/COVERAGE_MATRIX_11-27-2026.md>
 
 **TLDR:** The finite output space (binary, categorical, continuous) was not the only open item. Of the 16 points in the call, 9 are done with a machine check or a real-data run, 6 are partial and 1 is stated in prose only. Of Gemini's six gaps, one is done, two are partial, two are stated in prose only (the symmetric-versus-asymmetric framing and the Bayes-consistency framing, neither yet in the paper or the code) and one needs a GPU (a real chain-of-thought judge and a model-size axis). The evidence is mixed in two places that matter: after each head gets its own calibration map the correlation-trained and cross-entropy-trained heads are within 0.0024 normalized RPS on all 16 views (0.0022 when the penalty is chosen on validation), and a squared-error-trained head ties the cross-entropy one within 0.0004.
 

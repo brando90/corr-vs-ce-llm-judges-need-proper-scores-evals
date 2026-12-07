@@ -1,6 +1,6 @@
 # Experiment 87: preregistered rating-budget crossover of CE-fit vs Pearson-fit vs Pearson-then-calibrate on fresh task families | start 12-07-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/87_preregistered_budget_crossover_ce_vs_pearson_fresh_families_start_07Dec2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/87_preregistered_budget_crossover_ce_vs_pearson_fresh_families_start_07Dec2026/README.md>
 
 **Status:** preregistered (`PROTOCOL.md`, committed before any label join). Results: done 12-07-2026, see `results.md` (corrected after QA; `../QA_87_88_89_12-07-2026.md`).
 

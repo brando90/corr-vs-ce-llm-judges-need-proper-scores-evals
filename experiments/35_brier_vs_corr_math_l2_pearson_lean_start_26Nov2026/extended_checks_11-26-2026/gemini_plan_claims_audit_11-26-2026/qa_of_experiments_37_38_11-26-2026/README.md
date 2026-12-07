@@ -1,6 +1,6 @@
 # Independent audit of Cursor's Experiments 37 and 38 | 11-26-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/gemini_plan_claims_audit_11-26-2026/qa_of_experiments_37_38_11-26-2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/gemini_plan_claims_audit_11-26-2026/qa_of_experiments_37_38_11-26-2026/README.md>
 
 **TLDR:** Brando asked (11-26-2026, 14:53 PST) me to check the Cursor and Grok pushes once they landed. Cursor pushed Experiment 37 (`5dd6aee`) and Experiment 38 (`1dae5d3`); I saw no commit I could attribute to Grok in either repository when this was written (16:10 PST). The Lean proofs, seeded numerics and tests of both experiments pass when I rerun them, and Experiment 37 reproduces to the last digit. Six things need fixing, led by the two that matter for a conference claim: the FSC (formal specification coverage) splits ignore the sealed splits, and neither FSC head beats a constant forecast.
 

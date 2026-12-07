@@ -1,6 +1,6 @@
 # How to read the results of the claims audit, 11-26-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/claims_audit_11-26-2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/claims_audit_11-26-2026/HOW_TO_READ_RESULTS.md>
 
 **Data.** No human ratings and no trained judges: every number is exact rational arithmetic or floating-point arithmetic on small synthetic laws written in `check_claims_audit.py`. "Random joint law" means a finite joint pmf of $(X,Y)$ on 3 to 7 distinct pairs drawn from the grid $\lbrace0,\dots,5\rbrace^2$, with integer weights from 1 to 9 normalized to sum to one (every weight an exact fraction); 300 of them are drawn with Python's `random.Random(26112026)`. Other instances are named in each check: random rating pmfs on six ratings (integer weights 0 to 6), random positive pmfs for the log-loss check (2,000 pairs, $K$ from 2 to 6), random decision problems for the Bayes-rule check (200 problems, 50 rival rules each), and two Gaussian densities for the quadrature. There is no train, validation or test split and no prior exposure.
 

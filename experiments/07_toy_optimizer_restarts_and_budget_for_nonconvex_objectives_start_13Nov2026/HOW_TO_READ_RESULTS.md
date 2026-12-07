@@ -2,7 +2,7 @@
 
 **QA correction (11-26-2026):** Current verified corrections, evidence limits and score-first companion panels are in [QA_CORRECTIONS_11-26-2026.md](QA_CORRECTIONS_11-26-2026.md). Original wording and scored tables below are retained as the historical record.
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/07_toy_optimizer_restarts_and_budget_for_nonconvex_objectives_start_13Nov2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/07_toy_optimizer_restarts_and_budget_for_nonconvex_objectives_start_13Nov2026/HOW_TO_READ_RESULTS.md>
 
 **TLDR:** Non-convex objectives are refitted three ways; the cross-entropy (CE) reference uses one start at two budgets, on experiment 13's exact training tasks and scored on the same 500 fresh test tasks per seed against the **true** rating distribution. The three ways differ only in the optimizer's starting point and budget; the choice among starts uses the **training** objective, never test data.
 

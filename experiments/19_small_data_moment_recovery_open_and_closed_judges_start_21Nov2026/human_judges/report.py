@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 HERE=Path(__file__).resolve().parent
-URL="https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/19_small_data_moment_recovery_open_and_closed_judges_start_21Nov2026/human_judges/"
+URL="https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/19_small_data_moment_recovery_open_and_closed_judges_start_21Nov2026/human_judges/"
 def read(name):
     with (HERE/name).open() as stream:return list(csv.DictReader(stream))
 scores={(r['input'],int(r['n']),int(r['k']),r['method'],r['metric']):r for r in read('scores.csv')}

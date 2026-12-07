@@ -1,6 +1,6 @@
 # Experiment 41: output-space size K, G-study and D-study on real ratings, how much data is enough, and label dollars
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/41_output_space_k_sweep_g_d_study_sufficiency_and_label_dollars_start_27Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/41_output_space_k_sweep_g_d_study_sufficiency_and_label_dollars_start_27Nov2026/README.md>
 
 > **Note 11-28-2026 (QA; results unchanged).** A comparison of a cross-entropy-trained head and a Pearson-trained head that scores both with a proper rule is circular as evidence for the evaluation claim (Experiment 53): the first head is trained on the loss that scores it. Read "that supports the evaluation claim" in the TLDR as: the fitted maps remove nearly all of the head-risk difference, which is consistent with the two heads differing mainly in calibration; they do not independently establish the evaluation claim or identify the population calibration error. The largest five-seed mean gap after calibration is 0.0024 normalized RPS (0.0098 in skill over the base rate, Experiment 53); report both units, never one for the other.
 

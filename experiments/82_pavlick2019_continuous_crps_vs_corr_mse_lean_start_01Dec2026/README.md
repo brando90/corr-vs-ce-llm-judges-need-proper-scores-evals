@@ -1,6 +1,6 @@
 # Experiment 82: Continuous Ranked Probability Score (CRPS) vs. Correlation and MSE on Pavlick & Kwiatkowski (2019)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/82_pavlick2019_continuous_crps_vs_corr_mse_lean_start_01Dec2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/82_pavlick2019_continuous_crps_vs_corr_mse_lean_start_01Dec2026/README.md>
 
 **TLDR:** Pre-registered continuous CRPS benchmark on `496` Pavlick & Kwiatkowski (2019) Natural Language Inference (NLI) pairs (`490` unique premises; `microsoft/FairPrism` excluded due to email gate): `7` pure Lean `4.36.0` theorems (`CrpsProper.lean`, zero `sorry`, standard axioms only) and `4/4` deterministic `pytest` checks pass; on Design A real distributions, CRPS strictly separates the empirical distribution (`11.69`) from mean-and-variance-matched Gaussian (`13.19`, `+1.50`, Holm `p = 0.0060`) and point mean (`18.74`, `+7.05`, Holm `p = 0.0060`) while `Oracle-Emp`, `Oracle-Gauss`, and `Point-Mean` tie identically on scalar metrics (`r = 0.774`, `rho = 0.735`, `tau_b = 0.531`, `MSE = 671.2`); on Design B `5`-fold premise-disjoint `309`-feature TF-IDF + lexical heads at `396`–`397` single-rating training items, H5 is null (`+1.95 [-0.93, +4.80]`, Holm `p = 0.1979`), point heads pay a point-dispersion penalty (`36.46`–`36.73` vs. `36.79` for feature-free `Constant-Point-Mean`), and `Dist-CE-bins` (`34.78`) loses to distributional `Constant-Base` (`22.70`).
 

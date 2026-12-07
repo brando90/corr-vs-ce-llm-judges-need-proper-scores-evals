@@ -229,7 +229,7 @@ def _write_budget_tables(budgets: list[int], s_map: dict, c_map: dict, depth_row
     bt_lines = [
         "# HelpSteer2 LoRA Budget Tables and Full Held-Out Metric Panel | 11-21-2026",
         "",
-        "**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/24_trained_open_weight_judge_helpsteer2_ce_vs_pearson_start_21Nov2026/BUDGET_TABLES_11-21-2026.md>",
+        "**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/24_trained_open_weight_judge_helpsteer2_ce_vs_pearson_start_21Nov2026/BUDGET_TABLES_11-21-2026.md>",
         "",
         "As of 11-21-2026. All metrics are evaluated on the `1,038` held-out responses (`519` unique source prompts, `3,610` human helpfulness votes on `0–4`) of `nvidia/HelpSteer2` (`validation.jsonl.gz` joined to `disagreements.jsonl.gz`).",
         "Positive RPS differences subtract calibrated cross-entropy (CE) LoRA test RPS from the named comparator's test RPS, so **positive values favor CE**.",
@@ -299,7 +299,7 @@ def _results_exec_section(budgets: list[int], s_map: dict, c_map: dict, summary:
     return [
         "# When Does Training Open-Weight LLM Judge Weights with Cross-Entropy Beat Pearson Correlation? (11-21-2026)",
         "",
-        "**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/24_trained_open_weight_judge_helpsteer2_ce_vs_pearson_start_21Nov2026/RESULTS_11-21-2026.md>",
+        "**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/24_trained_open_weight_judge_helpsteer2_ce_vs_pearson_start_21Nov2026/RESULTS_11-21-2026.md>",
         "",
         "Date: 11-21-2026",
         "",
@@ -400,7 +400,7 @@ def _write_how_to_read_and_readme(max_b: int, s_map: dict, c_map: dict, summary:
     htr_lines = [
         "# How to Read Experiment 24 Results (11-21-2026)",
         "",
-        "**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/24_trained_open_weight_judge_helpsteer2_ce_vs_pearson_start_21Nov2026/HOW_TO_READ_RESULTS.md>",
+        "**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/24_trained_open_weight_judge_helpsteer2_ce_vs_pearson_start_21Nov2026/HOW_TO_READ_RESULTS.md>",
         "",
         "Date: 11-21-2026",
         "",
@@ -420,7 +420,7 @@ def _write_how_to_read_and_readme(max_b: int, s_map: dict, c_map: dict, summary:
     readme_lines = [
         "# Experiment 24 (`24_trained_open_weight_judge_helpsteer2_ce_vs_pearson_start_21Nov2026`): Trained Open-Weight LoRA Judge (CE vs Pearson) on HelpSteer2 (11-21-2026)",
         "",
-        "**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/24_trained_open_weight_judge_helpsteer2_ce_vs_pearson_start_21Nov2026/README.md>",
+        "**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/24_trained_open_weight_judge_helpsteer2_ce_vs_pearson_start_21Nov2026/README.md>",
         "",
         f"**Bottom line (11-21-2026):** Updating real `Qwen/Qwen3-4B-Instruct-2507` LoRA weights (`1,847,813` trainable parameters) with cross-entropy (CE) beats matched Pearson correlation LoRA weight training on held-out ranked probability score (RPS) under identical post-hoc calibration on `nvidia/HelpSteer2` (`1,038` responses / `519` prompts) at sustained threshold **{_fmt_sust(sust['conditional_sim_95'])}** (two-way crossed threshold: **{_fmt_sust(sust['crossed_sim_95'])}**). At `B_total = 2,048` (`N_train = 1,024`, `N_val = 512`, `N_cal = 512`), calibrated CE LoRA reaches test RPS **{float(ce_cal_max['rps']):.5f}** vs **{float(pe_cal_max['rps']):.5f}** for calibrated Pearson LoRA (paired difference = **{float(max_pc['diff_comparator_minus_target']):+.5f}** `[{float(max_pc['sim_lo_95']):+.5f}, {float(max_pc['sim_hi_95']):+.5f}]`, `p-val={float(max_pc['sim_pval']):.4f}`, **{max_pc['draws_target_better']}/10** draws won) and **{float(max_bm['diff_comparator_minus_target']):+.5f}** better RPS than the calibrated unmodified base judge on `N_cal` labels (`{float(bm_max['rps']):.5f}` -> `{float(ce_cal_max['rps']):.5f}`).",
         "",

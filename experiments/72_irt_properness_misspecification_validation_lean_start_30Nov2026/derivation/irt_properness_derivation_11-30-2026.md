@@ -1,6 +1,6 @@
 # Is Item Response Theory (IRT) Proper or Misspecified in LLM Evaluation and LLM Judges?
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/72_irt_properness_misspecification_validation_lean_start_30Nov2026/derivation/irt_properness_derivation_11-30-2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/72_irt_properness_misspecification_validation_lean_start_30Nov2026/derivation/irt_properness_derivation_11-30-2026.md>
 
 **As of:** 11-30-2026 · **Companion PDF:** [irt_properness_derivation_11-30-2026.pdf](irt_properness_derivation_11-30-2026.pdf) · **LaTeX source:** [irt_properness_derivation_11-30-2026.tex](irt_properness_derivation_11-30-2026.tex)
 

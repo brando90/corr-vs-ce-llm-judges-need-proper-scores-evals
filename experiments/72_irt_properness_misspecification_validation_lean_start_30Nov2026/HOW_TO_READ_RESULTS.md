@@ -1,6 +1,6 @@
 # How to Read Experiment 72 Results
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/72_irt_properness_misspecification_validation_lean_start_30Nov2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/72_irt_properness_misspecification_validation_lean_start_30Nov2026/HOW_TO_READ_RESULTS.md>
 
 **As of:** 11-30-2026. Answers the five required result-clarity questions for every number, table, and figure in Experiment 72 (`AGENTS.md` § Reporting results).
 

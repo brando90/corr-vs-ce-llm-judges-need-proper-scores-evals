@@ -41,6 +41,6 @@ Partly yes. Correlation with human ratings is the usual headline for graded-scor
 
 ## Links
 
-Full report: [Google Doc](https://docs.google.com/document/d/1X8FiUNw8gDDFGC0rn4CZK_o950ojzMm9VJ83khUxukI/edit). Repository copy: [REPORT_11-27-2026.md](https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/45_how_llm_judges_are_validated_in_practice_literature_census_start_27Nov2026/REPORT_11-27-2026.md).
+Full report: [Google Doc](https://docs.google.com/document/d/1X8FiUNw8gDDFGC0rn4CZK_o950ojzMm9VJ83khUxukI/edit). Repository copy: [REPORT_11-27-2026.md](https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/45_how_llm_judges_are_validated_in_practice_literature_census_start_27Nov2026/REPORT_11-27-2026.md).
 
 **TL;DR.** Correlation is the headline for graded-score and ranking validation (16 of 40 overall) but not for pairwise, frontier-lab or retrieval judges, so scope the paper's target to scalar agreement with one aggregated human label. Judges are often chosen by agreement with humans, and almost nothing scores the human rating distribution.

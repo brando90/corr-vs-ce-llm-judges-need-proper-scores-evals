@@ -565,7 +565,7 @@ Proper-score cells are the unbiased prompt-average of per-rating losses. Pearson
 
     readme = f"""# Experiment 36: Sanmi distributional pitch, anti-proper correlation
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/36_sanmi_distributional_pitch_anti_proper_corr_start_26Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/36_sanmi_distributional_pitch_anti_proper_corr_start_26Nov2026/README.md>
 
 **TLDR:** Pearson correlation is affine-invariant and, for a judge sampled independently of the human given the prompt, strictly anti-proper relative to the true conditional distribution. Brier and ranked probability score (RPS) are strictly proper. Real multi-annotator heads are scored across SummEval, ChaosNLI, DICES, POPQUORN (Offensiveness & Politeness), and VeriBench FSC (`R_v1`, live-synced `native_main`, and pooled), alongside real LLM judge panels bridged from CertJudge (Experiments 63, 39, 67). Read `HOW_TO_READ_RESULTS.md` before quoting a number.
 

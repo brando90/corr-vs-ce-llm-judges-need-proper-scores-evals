@@ -1,6 +1,6 @@
 # Correlation vs loss judges: one-pager source
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/paper_latex_and_notes/notes/correlation_vs_loss_judges_one_pager/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/paper_latex_and_notes/notes/correlation_vs_loss_judges_one_pager/README.md>
 
 **TLDR:** Source of the "Correlation vs Loss Judges" meeting page published at <https://claude.ai/artifact/Rg2hYLxYMGJAte7jcV7kKV> (updated to Version 29 on 11-23-2026), kept here so the page can be rebuilt via `build_bundle.py` if the published copy or a session's scratch files are lost.
 

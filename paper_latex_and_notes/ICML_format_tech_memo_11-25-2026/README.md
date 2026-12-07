@@ -2,7 +2,7 @@
 
 **As of 12-01-2026.** The [working PDF](memo_11-25-2026.pdf) extends the 11-25-2026 memo with mathematical results from experiments 68–71, 73 and 74, a pre-registered comparison on human ratings in experiments 69 and 75, a check of item response theory in language-model evaluation (experiment 71), and a single-label L1 evaluation on ChaosNLI-SNLI (experiment 76). The [derivation and review register](QA_AND_DERIVATION_REVIEW_11-30-2026.md) identifies the formal statements checked in Lean and those still pending.
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/paper_latex_and_notes/ICML_format_tech_memo_11-25-2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/paper_latex_and_notes/ICML_format_tech_memo_11-25-2026/README.md>
 
 The original memo covers experiments 00–33 at `2bd73d9`. Its deposited PDF and the [11-26-2026 corrections](QA_CORRECTIONS_11-26-2026.md) remain available alongside this revision. [Stanford Digital Repository record](https://purl.stanford.edu/pr787bn6444)
 

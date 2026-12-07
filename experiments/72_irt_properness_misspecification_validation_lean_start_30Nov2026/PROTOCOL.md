@@ -1,6 +1,6 @@
 # Experiment 72 Protocol (Pre-Registered 11-30-2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/72_irt_properness_misspecification_validation_lean_start_30Nov2026/PROTOCOL.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/72_irt_properness_misspecification_validation_lean_start_30Nov2026/PROTOCOL.md>
 
 **TLDR:** Pre-registered protocol (committed before any real-data script runs) auditing whether Item Response Theory (IRT) is proper in how it is fit, where its graphical-model assumptions (unidimensionality, rank-1 logit structure, stochastic ordering, local independence, affine/sign non-identifiability) break on synthetic and real human/LLM data, and whether correlation-based IRT validation or IRT discrimination ($a_j$) masks proper-score failure. Spend: \$0.00 (CPU only, existing frozen datasets, Lean 4.36.0 + Mathlib `v4.36.0`).
 

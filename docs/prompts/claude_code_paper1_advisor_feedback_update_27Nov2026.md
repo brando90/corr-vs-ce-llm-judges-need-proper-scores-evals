@@ -4,7 +4,7 @@ Paste the fenced block into Claude Code. It layers on top of [claude_code_paper1
 
 ```text
 Read and execute the corrected prompt at
-https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/docs/prompts/claude_code_paper1_prompt_corrected_27Nov2026.md
+https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/docs/prompts/claude_code_paper1_prompt_corrected_27Nov2026.md
 (git pull main first; it supersedes all earlier versions and the addendum). Then apply this ADVISOR FEEDBACK UPDATE (advisor's Nov 26 notes). Where they conflict, this update wins.
 
 GROUND RULES

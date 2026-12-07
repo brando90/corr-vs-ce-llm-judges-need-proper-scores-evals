@@ -1,6 +1,6 @@
 # Pre-Registered Protocol: Open-Weight Real Judges — Prompt Optimization (`ii.a`), Harness Optimization (`ii.b`), and Real LLM Weight Training (`ii.c`)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/09_open_weight_real_judges_native_prob_ce_vs_corr_start_16Nov2026/PROTOCOL.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/09_open_weight_real_judges_native_prob_ce_vs_corr_start_16Nov2026/PROTOCOL.md>
 
 **TLDR:** Pre-registers the hypotheses, expect-then-verify measurement contract, Karpathy judge sanity checks, `mercury2` 10-GPU allocation plan, and grouped 19-task-family evaluation procedures for `ii.a` prompt optimization, `ii.b` harness optimization, and `ii.c` real PyTorch LoRA weight training before measurement.
 

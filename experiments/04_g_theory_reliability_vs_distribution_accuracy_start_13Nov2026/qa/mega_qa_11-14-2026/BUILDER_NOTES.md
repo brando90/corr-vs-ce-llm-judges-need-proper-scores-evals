@@ -1,6 +1,6 @@
 # Mega QA of experiment 04 and the reliability appendix: builder notes
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/04_g_theory_reliability_vs_distribution_accuracy_start_13Nov2026/qa/mega_qa_11-14-2026/BUILDER_NOTES.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/04_g_theory_reliability_vs_distribution_accuracy_start_13Nov2026/qa/mega_qa_11-14-2026/BUILDER_NOTES.md>
 
 **TLDR:** Three sequential reviewers (Carbon, Codex, fresh Carbon) reviewed experiment 04 and the new paper appendix on 11-14-2026; the final verdict is accept with 0 open critical, major or in-scope minor issues. The reviewer reports are kept unedited as records; this note lists the factual slips in them that the builder found while checking their work.
 

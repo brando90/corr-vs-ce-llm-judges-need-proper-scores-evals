@@ -4,7 +4,7 @@
 
 **Status as of 11-21-2026:** done (synthetic sweep, real-data sweep on five judge pools, independent cross-check of experiment 19). [Results with tables](RESULTS_11-21-2026.md).
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/20_trained_judge_ce_vs_pearson_limited_data_synthetic_and_59_judge_pools_start_21Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/20_trained_judge_ce_vs_pearson_limited_data_synthetic_and_59_judge_pools_start_21Nov2026/README.md>
 
 **TLDR:** Brando's claim: a judge trained with the proper loss (CE) learns the moments correlation cannot see (spread, shape) and is better even with limited data. Tested with two judges identical except for the objective, on synthetic items with a known rating distribution (4 to 512 training items, 200 seeds) and on the real 75 artifacts (1, 2 or all ratings per artifact; 59-judge pool and sub-pools). Result: CE wins above about 16 items (3 ratings each) or 7 training families, learns spread and the mean scale that Pearson does not, and loses at 4 to 8 items or 3 families, where it overfits and a near-uniform Pearson-trained judge scores better; selecting a single judge by Pearson still wins in the historical 3-vote pool.
 

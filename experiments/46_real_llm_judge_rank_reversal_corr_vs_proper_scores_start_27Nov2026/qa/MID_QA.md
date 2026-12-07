@@ -1,6 +1,6 @@
 # Experiment 46 mid QA (medium depth), 30 Nov 2026 Pacific
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/46_real_llm_judge_rank_reversal_corr_vs_proper_scores_start_27Nov2026/qa/MID_QA.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/46_real_llm_judge_rank_reversal_corr_vs_proper_scores_start_27Nov2026/qa/MID_QA.md>
 
 Medium-depth QA of the completed local llama.cpp panel, not a full multi-model gauntlet. Scripted checks: `qa/forecast_qa.json` (row counts, distributions, prefix integrity) and an identical B = 4,000 rerun (`REPRODUCE PASS`). No second-model review: Claude/Codex subscription credits are excluded, and a shared Cursor/Grok Ultra pass was not started (Round Robin tracker was not edited).
 

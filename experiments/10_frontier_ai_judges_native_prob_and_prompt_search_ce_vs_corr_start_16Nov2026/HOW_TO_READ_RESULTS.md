@@ -1,6 +1,6 @@
 # How to read the results of experiment 10
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/10_frontier_ai_judges_native_prob_and_prompt_search_ce_vs_corr_start_16Nov2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/10_frontier_ai_judges_native_prob_and_prompt_search_ce_vs_corr_start_16Nov2026/HOW_TO_READ_RESULTS.md>
 
 **TLDR:** Every table, plot, and caption in `10_frontier_ai_judges_native_prob_and_prompt_search_ce_vs_corr_start_16Nov2026` compares real frontier artificial intelligence (AI) judges trained, prompt-searched (`iii.a`), or harness-configured (`iii.b`) under different objectives, then scored with the **same held-out test metrics** on the **same held-out task families**. Judge names always describe **how a judge was built or chosen**, never the metric used to score it.
 

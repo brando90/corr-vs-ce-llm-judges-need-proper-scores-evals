@@ -1,6 +1,6 @@
 # Experiment 44 results: rater pool as construct, consensus items, binned JSD, and power at one rating per item
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/44_pool_as_construct_consensus_sharpness_binned_jsd_power_start_27Nov2026/RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/44_pool_as_construct_consensus_sharpness_binned_jsd_power_start_27Nov2026/RESULTS.md>
 
 **TLDR:** Five frozen frontier judges, five public multi-annotator rating sets, nothing fitted, CPU only, $0. (P) Switching the rater pool that defines p* between demographic groups did not detectably move the item-level rating distributions, the judges' scores or their ranking in the two DICES sets (0 of 30 score cells and 0 of 60 pair-ordering cells Holm-significant; pools as small as 11 raters, so low power). (S) A proper score penalizes sharpening much less on consensus items than on contested items in 25 of 25 judge-by-set cells, but sharpening improved the consensus-stratum score in only 5 of 25. (J) Binned JSD is exactly unchanged when forecasts are shuffled among items of the same human bin, while the proper-score risk gets worse in 25 of 25 cells; its top judge differs from the proper-score top judge in 2 of 5 sets. (M) At one rating per item and 400 items, 0 to 6 of the 10 judge pairs per set have a difference large enough to resolve; at equal total ratings, more items always beat more ratings per item.
 

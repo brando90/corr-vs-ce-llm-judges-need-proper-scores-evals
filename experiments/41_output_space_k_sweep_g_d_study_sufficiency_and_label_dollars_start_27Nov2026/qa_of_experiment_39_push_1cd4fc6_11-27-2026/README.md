@@ -1,6 +1,6 @@
 # QA of Cursor's Experiment 39 push (commit 1cd4fc6)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/41_output_space_k_sweep_g_d_study_sufficiency_and_label_dollars_start_27Nov2026/qa_of_experiment_39_push_1cd4fc6_11-27-2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/41_output_space_k_sweep_g_d_study_sufficiency_and_label_dollars_start_27Nov2026/qa_of_experiment_39_push_1cd4fc6_11-27-2026/README.md>
 
 **TLDR:** An independent reviewer (Claude Opus at maximum effort, no access to my conclusions) re-ran Cursor's Experiment 39 from scratch. Everything reproduces exactly (all six input hashes, 42,451 summary values, a byte-identical Study B table, 25 of 25 checks), so nothing is fabricated. Three of the headline interpretations do not hold as written: the "modal RPS oracle prefers more items" statistic comes from an undeclared tie-break, both D-study "selectors" are constant rules so their wins hold by construction, and the proper-score selector uses 4.5 to 7.7 times more ratings than the pilot it is said to use. What survives is narrower: for this recalibration of frozen judges, designs with more items and fewer ratings per item score slightly lower held-out ranked probability score (RPS) than designs with more raters, by 0.4% to 2.6% of the total RPS.
 

@@ -1,6 +1,6 @@
 # Checkpoint: Experiment 24 — Open-Weight LoRA Judge CE vs Pearson on HelpSteer2
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/24_trained_open_weight_judge_helpsteer2_ce_vs_pearson_start_21Nov2026/CKPT_helpsteer2_lora.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/24_trained_open_weight_judge_helpsteer2_ce_vs_pearson_start_21Nov2026/CKPT_helpsteer2_lora.md>
 
 Created: 11-21-2026 17:02 PST
 Last updated: 11-21-2026 20:33 PST

@@ -1,6 +1,6 @@
 # Response to the advisor's line-by-line notes on the abstract (27 Nov 2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/docs/notes/advisor_abstract_notes_response_27Nov2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/docs/notes/advisor_abstract_notes_response_27Nov2026.md>
 
 > **Note 11-28-2026.** The abstract described in this file (217 words; 44 of 49 papers; the Spearman reversals and the 80–82% agreement as headline evidence) was replaced on 11-28-2026 after independent reviews and again tightened to **216 words** (per `docs/notes/abstract_wordcount_28Nov2026.py`, meeting the ~200-word budget while retaining S1–S9, Warnings 1–2, Fable nit 24 `"usually validated"`, S7 repeated-ratings nuance, and Experiment 59's 20/20 regret-cell finding). The later revision has 219 words after adding accuracy and specifying Pearson correlation. It is documented sentence by sentence in [`abstract_rewrite_28Nov2026.md`](abstract_rewrite_28Nov2026.md); the entries below describe earlier drafts. The published Li et al. paper adds an evaluation against human vote fractions (Appendix D.5, Table 9), now credited in the abstract. The introduction and supplement give the audit breakdown and the calibrated linear-head skill comparison requested in S8 and Warning 2.
 

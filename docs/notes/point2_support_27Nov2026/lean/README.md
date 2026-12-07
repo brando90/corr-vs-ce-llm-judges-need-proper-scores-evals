@@ -1,6 +1,6 @@
 # Lean 4 proofs of the Point 2 note (27 Nov 2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/docs/notes/point2_support_27Nov2026/lean/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/docs/notes/point2_support_27Nov2026/lean/README.md>
 
 **TLDR:** Every proposition and corollary of `docs/notes/point2_encodings_vs_first_moments_27Nov2026.tex` is proved here in Lean 4 with Mathlib, for finite (including empirical) laws. Zero `sorry`, zero `admit`, no new axioms; 43 theorems print only `propext`, `Classical.choice`, `Quot.sound`. The seeded numerical checks were run first (`../point2_claims_numerics_27Nov2026.py`, 15/15 PASS).
 

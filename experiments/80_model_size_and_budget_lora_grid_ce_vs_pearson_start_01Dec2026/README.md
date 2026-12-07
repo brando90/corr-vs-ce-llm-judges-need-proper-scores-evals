@@ -1,6 +1,6 @@
 # Experiment 80: Model-Size and Rating-Budget LoRA Scaling Grid (Cross-Entropy (`CE`) vs `Pearson` and `Pearson-Then-Calibrate`)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/80_model_size_and_budget_lora_grid_ce_vs_pearson_start_01Dec2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/80_model_size_and_budget_lora_grid_ce_vs_pearson_start_01Dec2026/README.md>
 
 **As of:** 12-07-2026. **Status:** done (all 1,260 trainings and the scoring finished; one report-script fix, see `results.md` caveat 8). Pre-registered success rule NOT met: H80-1, H80-2, H80-3 and H80-4 fail; raw CE has the lower primary score than raw Pearson in 102 of 112 settings (51 Holm-significant 'beats', 0 reversed); after logit calibration 1 Holm win in 112.
 

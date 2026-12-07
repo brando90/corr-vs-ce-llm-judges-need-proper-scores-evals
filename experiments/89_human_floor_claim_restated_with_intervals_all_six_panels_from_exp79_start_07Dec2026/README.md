@@ -1,6 +1,6 @@
 # Experiment 89: human-floor claim restated with intervals on all six panels, both floors (from Exp 79 outputs) | start 12-07-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/89_human_floor_claim_restated_with_intervals_all_six_panels_from_exp79_start_07Dec2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/89_human_floor_claim_restated_with_intervals_all_six_panels_from_exp79_start_07Dec2026/README.md>
 
 **Status:** protocol written before the run (`PROTOCOL.md`); results in `results.md`.
 

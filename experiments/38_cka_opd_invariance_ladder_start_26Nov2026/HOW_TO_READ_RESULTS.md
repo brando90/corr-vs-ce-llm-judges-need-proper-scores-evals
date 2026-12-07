@@ -1,6 +1,6 @@
 # How to read the results
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/38_cka_opd_invariance_ladder_start_26Nov2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/38_cka_opd_invariance_ladder_start_26Nov2026/HOW_TO_READ_RESULTS.md>
 
 **TLDR:** Every proper-score number is a held-out test risk. Linear CKA and normalized OPD in the transform table compare the test logit matrix with the test human histogram. The collapse table uses one row per test rating.
 

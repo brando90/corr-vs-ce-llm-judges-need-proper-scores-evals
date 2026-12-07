@@ -1,6 +1,6 @@
 # Experiment 87 protocol (preregistered 12-07-2026, before any label join and before any scoring script is run on real data)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/87_preregistered_budget_crossover_ce_vs_pearson_fresh_families_start_07Dec2026/PROTOCOL.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/87_preregistered_budget_crossover_ce_vs_pearson_fresh_families_start_07Dec2026/PROTOCOL.md>
 
 **TLDR:** On four task families that no earlier experiment of this project trained or scored on (Measuring Hate Speech, Wikipedia Talk Toxicity, POPQUORN offensiveness, LeWiDi MD-Agreement), with five frozen frontier judges and **no new judge call ($0)**, does a cross-entropy-fit (CE-fit) calibration of the judge beat Pearson-fit and Pearson-then-calibrate on held-out ranked probability score (RPS) at rating budgets N = 8 to 512, and where does the advantage end? Run by ub9sc (ultimate brando9 scalable coworker, the assistant `ultimate_brando9`) for Brando Miranda, harness Claude Code headless worker, model claude-sonnet-5-5 for the code; all numbers come from CPU scripts in this folder. Task AT-3854, item 1 of the four next experiments.
 

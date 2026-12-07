@@ -9,7 +9,7 @@ from pathlib import Path
 
 EXPT_DIR = Path(__file__).resolve().parents[1]
 FOLDER = "09_open_weight_real_judges_native_prob_ce_vs_corr_start_16Nov2026"
-BASE_URL = f"https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/{FOLDER}"
+BASE_URL = f"https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/{FOLDER}"
 
 
 TABLE_NOTE = 'Table notation: ranked probability score (RPS; squared cumulative-probability error, 0–1), cross-entropy (CE; negative log-probability, nats), total variation distance (TVD; half the histogram L1 distance, 0–1), and mean squared error (MSE; rating squared) are lower-is-better; Pearson/Spearman are correlations (−1 to 1, higher is better). CI means confidence interval, CV cross-validation, OOF out-of-fold, SD standard deviation, and LoRA low-rank adaptation. Differences are the stated metric of the correlation-trained/selected judge minus that of the CE-trained/selected judge; positive favors CE. In repeated-split pool/prompt/harness tables, RPS/CE/TVD average held-out losses; Brier/MSE/bias/correlations score per-artifact split-averaged forecasts. Baselines and method-specific selection are in the reading guide.'

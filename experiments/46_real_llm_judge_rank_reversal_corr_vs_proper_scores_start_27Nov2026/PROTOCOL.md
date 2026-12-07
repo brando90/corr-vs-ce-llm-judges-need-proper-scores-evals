@@ -1,6 +1,6 @@
 # Experiment 46 protocol: do real LLM judges rank differently under correlation and agreement than under proper scores? (frozen 11-27-2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/46_real_llm_judge_rank_reversal_corr_vs_proper_scores_start_27Nov2026/PROTOCOL.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/46_real_llm_judge_rank_reversal_corr_vs_proper_scores_start_27Nov2026/PROTOCOL.md>
 
 **TLDR:** Rank a panel of real LLM judges on real multi-annotator rating sets twice: by Pearson, Spearman, top-1 agreement and Cohen's kappa, and by the strictly proper score matched to each set's label encoding plus the base-rate skill score. A rank reversal is a judge pair where correlation (or agreement) and the proper score disagree, each with a Holm-corrected paired bootstrap interval that excludes zero. This file is committed before the analysis script is written or run and before any local-judge forecast is joined to a label.
 

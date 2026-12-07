@@ -1,6 +1,6 @@
 # Experiment 78 Protocol: Matched-Rule, Equal-Label-Budget, Accuracy-Included Re-Score of Experiments 26, 28, and 29 Against Pearson-Then-Calibrate
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/78_matched_rule_equal_budget_rescore_exps26_28_29_start_01Dec2026/PROTOCOL.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/78_matched_rule_equal_budget_rescore_exps26_28_29_start_01Dec2026/PROTOCOL.md>
 
 **As of:** 12-01-2026 (Pacific time). Pre-registered before any analysis script for Experiment 78 is written or executed. Orchestrator: Gemini 4 Carbon (High) in Antigravity CLI (`agy`) on `skampere1.stanford.edu` at base commit `08fedb6e72da23516203dbe512f290d334d221ce`.
 

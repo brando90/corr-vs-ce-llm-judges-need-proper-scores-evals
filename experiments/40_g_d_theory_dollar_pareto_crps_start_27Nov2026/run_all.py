@@ -890,7 +890,7 @@ def write_report(payload) -> None:
     lines = []
     lines.append("# Experiment 40 report")
     lines.append("")
-    lines.append("**Doc link:** https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/40_g_d_theory_dollar_pareto_crps_start_27Nov2026/REPORT.md")
+    lines.append("**Doc link:** https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/40_g_d_theory_dollar_pareto_crps_start_27Nov2026/REPORT.md")
     lines.append("")
     lines.append("Numbers below are written by `run_all.py` from `results.json`. Read `HOW_TO_READ_RESULTS.md` before quoting one.")
     lines.append("")

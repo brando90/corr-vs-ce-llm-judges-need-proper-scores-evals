@@ -1,6 +1,6 @@
 # State of evidence: calibration follow-up experiments 46–52 and spend ledger
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/docs/STATE_OF_EVIDENCE.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/docs/STATE_OF_EVIDENCE.md>
 
 **TLDR:** One line per follow-up experiment, with its strongest number, its uncertainty and its cumulative API spend. The API ceiling is \$2,000 total, a ceiling and not a target, shared with Claude Code's overnight runs. Claude/Codex subscription credits are never used. Other workers: append your own section and spend rows; do not rewrite these.
 

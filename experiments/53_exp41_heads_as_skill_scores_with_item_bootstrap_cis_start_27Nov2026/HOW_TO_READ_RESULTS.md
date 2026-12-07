@@ -1,6 +1,6 @@
 # How to read Experiment 53's results
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/53_exp41_heads_as_skill_scores_with_item_bootstrap_cis_start_27Nov2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/53_exp41_heads_as_skill_scores_with_item_bootstrap_cis_start_27Nov2026/HOW_TO_READ_RESULTS.md>
 
 - **Data:** held-out test items of Experiment 41's five group-level split seeds on 16 views of 7 public multi-annotator rating sets. Every test rating of each item is scored. These test items were also test items in Experiment 41, so they are not fresh.
 - **Metric:** normalized ranked probability score (nRPS = RPS/(K-1), 0 to 1, lower is better). Skill = 1 - nRPS(head)/nRPS(base rate). The base rate is the training-split marginal. Higher is better: 1 is perfect, 0 matches the base rate, and below 0 is worse than the base rate.

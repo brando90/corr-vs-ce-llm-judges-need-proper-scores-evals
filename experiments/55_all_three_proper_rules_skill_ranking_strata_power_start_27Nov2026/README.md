@@ -1,6 +1,6 @@
 # Experiment 55: does the judge verdict depend on which strictly proper rule you use? (27 Nov 2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/55_all_three_proper_rules_skill_ranking_strata_power_start_27Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/55_all_three_proper_rules_skill_ranking_strata_power_start_27Nov2026/README.md>
 
 **TLDR:** No, not for the base-rate verdict, and only a little for the ranking. On the five frozen frontier judges and five public rating sets, both pre-registered predictions held. On DICES-350, four of five judges are significantly below the base rate under normalized ranked probability score (RPS), under Brier and under cross-entropy (CE) alike (H1: 4, 4, 4). Skill falls from the most-agreed to the least-agreed fifth of items for the best judge in all 15 set-by-rule cells (H2: 15 of 15). The thesis is a strictly proper score matched to the label encoding, so the table says which rule matches which set; RPS is the matched rule only for the two ordinal DICES sets (and equals Brier divided by two on binary alphaNLI), and on the unordered NLI sets it is shown as a sensitivity diagnostic only. Judge orderings agree across rules on most sets (Kendall tau-b 0.6 to 1.0), the best judge changes with the rule on alphaNLI only, and cross-entropy is the harshest rule on over-confident judges.
 

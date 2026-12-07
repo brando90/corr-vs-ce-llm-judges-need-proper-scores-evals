@@ -92,7 +92,7 @@ Feedback source: `paper_latex_and_notes/notes/2026-11-16_sanmi_feedback_corr_vs_
 | **Small-n overfitting** | **Partly done** | V’s experiments **07, 08, 11**, plus reported 09/10 learning curves, address restarts, ridge tuning and calibration. Persistent Pearson nonconvergence, estimator-capacity effects and prospective human small-n behavior remain unresolved. |
 | **Item signal versus rater severity** | **Partly done** | **15/README.md** establishes that constant offsets are estimable and small in point estimate. No repeated ratings; no separation of interaction from occasion noise; no general rater-population inference. |
 | **References** | **Done in the text** | V explicitly adds Lin, McGraw–Wong, Linacre and complementary G-theory framing. Bibliographic accuracy is not independently checked: no bibliography or cited papers supplied. |
-| **Drop “don’t need psychometrics”** | **Partly done** | V’s substantive argument is narrowed appropriately. The displayed repository branding still says `judges-dont-need-psychometrics-or-corr`. |
+| **Drop “don’t need psychometrics”** | **Partly done** | V’s substantive argument is narrowed appropriately. The displayed repository branding still says `corr-vs-ce-llm-judges-need-proper-scores-evals`. |
 | **Prompts versus weights** | **Partly done** | V reports experiments **09/10** across prompts, harnesses, heads and LoRA. Their primary results are absent; a matched comparison establishing an axis-dependent effect is not supplied. “Measured” is not “prediction confirmed.” |
 
 ## 4. COVERAGE

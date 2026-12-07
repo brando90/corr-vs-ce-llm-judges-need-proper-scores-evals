@@ -10,7 +10,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent
 RES = HERE / 'results'
 EXP = HERE.name
-DOC = f'https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/{EXP}/RESULTS_reliability_vs_accuracy.md'
+DOC = f'https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/{EXP}/RESULTS_reliability_vs_accuracy.md'
 
 
 def J(name):

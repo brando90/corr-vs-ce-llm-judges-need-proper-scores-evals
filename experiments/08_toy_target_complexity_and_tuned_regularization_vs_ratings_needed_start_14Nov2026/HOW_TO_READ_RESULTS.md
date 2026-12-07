@@ -2,7 +2,7 @@
 
 **QA correction (11-26-2026):** Current verified corrections, evidence limits and score-first companion panels are in [QA_CORRECTIONS_11-26-2026.md](QA_CORRECTIONS_11-26-2026.md). Original wording and scored tables below are retained as the historical record.
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/08_toy_target_complexity_and_tuned_regularization_vs_ratings_needed_start_14Nov2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/08_toy_target_complexity_and_tuned_regularization_vs_ratings_needed_start_14Nov2026/HOW_TO_READ_RESULTS.md>
 
 **TLDR:** A synthetic toy with four target rating distributions. Every judge is trained or tuned on n training tasks (3 ratings each) and scored on 500 fresh test tasks against the **true** distribution. Judge names say how each was **trained and tuned**; all are scored with the same test metrics.
 

@@ -83,7 +83,7 @@ A staged file `E19/review/FABLE_5_2_MAX_11-21-2026.md` (written 13:50 PST) is ti
 4. [p 6/10] Reword the synthetic mean claim.
 5. [p 5/10] Add the low-severity disclosures and reconcile the staged review record with this report.
 
-**TLDR-end:** [judges-dont-need-psychometrics-or-corr: exp 19 light review] FIX REQUIRED on wording, not computation. All tables reproduce and the proofs hold, but the README headline must say the CE-fitted open-weight pair is still worse than a uniform forecast, and the derivation's "unreachable shape gap" summary needs its log-affine qualifier.
+**TLDR-end:** [corr-vs-ce-llm-judges-need-proper-scores-evals: exp 19 light review] FIX REQUIRED on wording, not computation. All tables reproduce and the proofs hold, but the README headline must say the CE-fitted open-weight pair is still worse than a uniform forecast, and the derivation's "unreachable shape gap" summary needs its log-affine qualifier.
 
 **Snapshot:**
 ```

@@ -1,6 +1,6 @@
 # Experiment 49 protocol: is Experiment 23's system-level Spearman drop (0.877 raw Pearson fit vs 0.835 calibrated) significant, and why does it happen? (frozen 11-27-2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/49_exp23_system_level_spearman_drop_bootstrap_start_27Nov2026/PROTOCOL.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/49_exp23_system_level_spearman_drop_bootstrap_start_27Nov2026/PROTOCOL.md>
 
 **TLDR:** Reproduce the two numbers from Experiment 23's code and inputs, then put intervals on their difference by resampling test documents and, separately, the 16 systems, and diagnose ties, the number of systems and the four-bin calibrator. Frozen before the script exists.
 

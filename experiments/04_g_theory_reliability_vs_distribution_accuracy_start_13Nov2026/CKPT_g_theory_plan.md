@@ -1,6 +1,6 @@
 # 04: Reliability versus distribution accuracy — checkpoint
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/04_g_theory_reliability_vs_distribution_accuracy_start_13Nov2026/CKPT_g_theory_plan.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/04_g_theory_reliability_vs_distribution_accuracy_start_13Nov2026/CKPT_g_theory_plan.md>
 
 **TLDR:** All three phases ran on 11-13-2026 under a protocol frozen before measurement. Reliability and moment matching are insufficient for human-rating distribution accuracy; design allocation by variance components works when its assumptions hold. Remaining: optional main-body cross-reference to the 11-14-2026 AAAI-27 reliability appendix.
 

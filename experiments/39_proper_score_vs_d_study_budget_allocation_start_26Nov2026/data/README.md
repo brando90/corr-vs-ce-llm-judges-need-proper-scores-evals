@@ -1,6 +1,6 @@
 # Data for experiment 39
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/39_proper_score_vs_d_study_budget_allocation_start_26Nov2026/data/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/39_proper_score_vs_d_study_budget_allocation_start_26Nov2026/data/README.md>
 
 The public rating tables are fetched by `src/fetch_raw_data.py` and are not committed; the Experiment 28 judge-forecast cache is already in this repository and is copied, not downloaded. Frozen item splits and SHA-256 checksums are committed.
 

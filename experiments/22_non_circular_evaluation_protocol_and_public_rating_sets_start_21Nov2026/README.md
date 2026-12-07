@@ -2,7 +2,7 @@
 
 **QA correction (11-26-2026):** Read the [dated correction and evidence limits](QA_CORRECTIONS_11-26-2026.md) before the historical text below; original scored tables remain unchanged.
 
-**Status as of 11-21-2026:** protocol written and frozen before any new data were looked at; nothing run except a 40-line numeric illustration of the algebra. **Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/22_non_circular_evaluation_protocol_and_public_rating_sets_start_21Nov2026/README.md>
+**Status as of 11-21-2026:** protocol written and frozen before any new data were looked at; nothing run except a 40-line numeric illustration of the algebra. **Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/22_non_circular_evaluation_protocol_and_public_rating_sets_start_21Nov2026/README.md>
 
 **TLDR:** Scoring a Pearson-trained judge with Pearson correlation is circular: the metric is the training objective, and it sees only per-item mean ratings up to a shift and a positive rescale (R1, R2). The protocol scores with held-out ranked probability score (RPS) first, then cross-entropy and total variation distance, adds metrics neither objective optimises (top-1 agreement, calibration, pairwise accuracy), maps Sanmi's feedback one by one, fixes baselines, training sizes and intervals, defines the break-even number of human ratings N\* against the cost of collecting them, and gives a data checklist plus a shortlist of public rating sets (ChaosNLI, DICES, HelpSteer2).
 

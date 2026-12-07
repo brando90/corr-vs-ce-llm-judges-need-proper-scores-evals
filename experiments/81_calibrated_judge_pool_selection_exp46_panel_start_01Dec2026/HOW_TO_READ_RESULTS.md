@@ -1,6 +1,6 @@
 # How to read the Experiment 81 results (12-01-2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/81_calibrated_judge_pool_selection_exp46_panel_start_01Dec2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/81_calibrated_judge_pool_selection_exp46_panel_start_01Dec2026/HOW_TO_READ_RESULTS.md>
 
 **As of:** 12-01-2026. Written by Claude Opus 5.5 (`claude-opus-5-5`) in the Claude Code CLI, effort high (personal lane, `skampere2`).
 

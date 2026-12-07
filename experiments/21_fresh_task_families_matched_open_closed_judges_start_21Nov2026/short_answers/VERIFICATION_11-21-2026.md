@@ -1,6 +1,6 @@
 # Independent replay of the short-answer calibration study | 11-21-2026
 
-As of 11-21-2026. The replay used the forecasts frozen in commit `5e4982f` before the supervised analysis. Codex wrote a separate scorer and tested it on generated data before reading any study grades. [Frozen forecasts](https://github.com/brando90/judges-dont-need-psychometrics-or-corr/commit/5e4982f) · [Independent verifier](verify.py)
+As of 11-21-2026. The replay used the forecasts frozen in commit `5e4982f` before the supervised analysis. Codex wrote a separate scorer and tested it on generated data before reading any study grades. [Frozen forecasts](https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/commit/5e4982f) · [Independent verifier](verify.py)
 
 Every one of the 320 observed grades matched its original record in the University of North Texas release, using the question ID and answer position. For each of the ten held-out homework assignments and 200 draws, the independent training schedule matched all 144 answer indices in order. Every nine-answer round contained one answer from each training assignment. Each test fold contained the 16 answers from the remaining assignment. [Source archive](https://web.eecs.umich.edu/~mihalcea/downloads/ShortAnswerGrading_v2.0.zip) · [Protocol](../PROTOCOL_11-21-2026.md)
 

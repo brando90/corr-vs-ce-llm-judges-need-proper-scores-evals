@@ -1,6 +1,6 @@
 # One-slide note for the 10 December 2026 defense: the ongoing evaluation work
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/DEFENSE_ONE_SLIDE_EVAL_NOTE.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/DEFENSE_ONE_SLIDE_EVAL_NOTE.md>
 
 **TLDR:** A standalone note for the single "ongoing work" slide about this project. It holds a slide title, three bullets, one headline table to show, and a 45-second script. The defense deck itself is not touched.
 

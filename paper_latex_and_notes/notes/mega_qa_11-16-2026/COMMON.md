@@ -1,6 +1,6 @@
 # Mega QA of the learning study, experiments 06–08 and the paper: common brief
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/paper_latex_and_notes/notes/mega_qa_11-16-2026/COMMON.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/paper_latex_and_notes/notes/mega_qa_11-16-2026/COMMON.md>
 
 **TLDR:** Brando requested a Mega QA on 11-16-2026 ("mega qa, go"). Three sequential reviewers (Codex, then Gemini Carbon in place of Claude, then a fresh Codex) check the work one Claude Code session did from 11-13-2026 to 11-14-2026: the paper's new learning-study section, RPS appendix and edits; synthetic experiments 06, 07 and 08; a new experiment 13 plot script; the one-page results summary; and the result-clarity rules. Each stage fixes what it can prove wrong, verifies, and writes a report plus a marker.
 

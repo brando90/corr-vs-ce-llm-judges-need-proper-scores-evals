@@ -1,6 +1,6 @@
 # What Zero Coupled Mean Squared Error Identifies and What Independent Judge Samples Minimize
 
-**As of 11-30-2026.** Brando Miranda · Experiment 74 · `judges-dont-need-psychometrics-or-corr`. [Typeset derivation](MSE_Zero_All_Moments_vs_Antiproper_Judge_MSE_11-30-2026.pdf)
+**As of 11-30-2026.** Brando Miranda · Experiment 74 · `corr-vs-ce-llm-judges-need-proper-scores-evals`. [Typeset derivation](MSE_Zero_All_Moments_vs_Antiproper_Judge_MSE_11-30-2026.pdf)
 
 Mean squared error (MSE) depends on how two observations are paired. A coupled pair with zero error agrees on every positive-weight row. For an independently sampled judge, human disagreement puts a positive lower bound on the population risk. Whether a judge can attain that bound depends on its allowed outputs.
 

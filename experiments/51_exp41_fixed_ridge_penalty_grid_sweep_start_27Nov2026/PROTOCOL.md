@@ -1,6 +1,6 @@
 # Experiment 51 protocol: Experiment 41 raw and matched gaps across a fixed ridge-penalty grid (frozen 11-27-2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/51_exp41_fixed_ridge_penalty_grid_sweep_start_27Nov2026/PROTOCOL.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/51_exp41_fixed_ridge_penalty_grid_sweep_start_27Nov2026/PROTOCOL.md>
 
 **TLDR:** Experiment 41's sensitivity run chose the penalty per head on validation from 1e-5..1, and 21-49% of fits chose an end of the grid. Here every head is fitted at every penalty of a wider fixed grid, with no selection, to show how the raw and matched gaps depend on the penalty. Frozen before the script exists.
 

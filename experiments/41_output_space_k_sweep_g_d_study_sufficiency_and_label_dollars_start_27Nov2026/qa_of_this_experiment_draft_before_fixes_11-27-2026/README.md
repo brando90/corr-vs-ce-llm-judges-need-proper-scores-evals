@@ -1,6 +1,6 @@
 # QA of this experiment's first draft (before the fixes), with the status of every finding
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/41_output_space_k_sweep_g_d_study_sufficiency_and_label_dollars_start_27Nov2026/qa_of_this_experiment_draft_before_fixes_11-27-2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/41_output_space_k_sweep_g_d_study_sufficiency_and_label_dollars_start_27Nov2026/qa_of_this_experiment_draft_before_fixes_11-27-2026/README.md>
 
 **TLDR:** An independent reviewer (Claude Opus 5.5 at maximum effort, a separate subagent that had not seen the work being produced) reviewed the first draft of this experiment, which was then numbered 40. The matched-gap headline, the Lean and the numerics held up. The sufficiency and dollar answers did not: they were artifacts of a fixed 0.01 ridge penalty, and several sentences misstated numbers, preregistration status, the calibration control, the "published" crowd rate and the unreported MSE-trained head. All 18 findings are now fixed or labeled; the table below gives the status of each, and the review itself is unedited.
 

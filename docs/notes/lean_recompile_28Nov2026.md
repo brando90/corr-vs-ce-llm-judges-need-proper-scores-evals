@@ -1,6 +1,6 @@
 # Lean recompile of every Lean file the paper and notes cite, 11-28-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/docs/notes/lean_recompile_28Nov2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/docs/notes/lean_recompile_28Nov2026.md>
 
 **TLDR:** On 11-28-2026 I recompiled the 30 Lean files that the paper, the notes and `docs/LEAN_TODO.md` cite, from the committed sources at commit aafdfea, with Lean 4.36.0 and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. 29 compile with exit code 0, no `sorry` or `admit`, and every printed `#print axioms` line (273 in total) lists only axioms among `propext`, `Classical.choice` and `Quot.sound`. One file fails: the frozen Experiment 18 file `math/CEvsCorr.lean`, written for Lean 4.22.0, now stops at line 41 with "No goals to be solved" (a trailing `ring` after a `field_simp` that now closes the goal); it was left as is. This note also **corrects an earlier statement**: the 11-28-2026 report and `docs/STATE_OF_EVIDENCE.md` said that no Lean toolchain was on the machine. The toolchain was installed at `/root/.elan/bin/lean`, which is not on the default `PATH`.
 

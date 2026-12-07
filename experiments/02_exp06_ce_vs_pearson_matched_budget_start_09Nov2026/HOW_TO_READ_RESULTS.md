@@ -2,7 +2,7 @@
 
 **QA correction (11-26-2026):** Current verified corrections, evidence limits and score-first companion panels are in [QA_CORRECTIONS_11-26-2026.md](QA_CORRECTIONS_11-26-2026.md). Original wording and scored tables below are retained as the historical record.
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/02_exp06_ce_vs_pearson_matched_budget_start_09Nov2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/02_exp06_ce_vs_pearson_matched_budget_start_09Nov2026/HOW_TO_READ_RESULTS.md>
 
 **TLDR:** Every main number in [RESULTS_comparison.md](RESULTS_comparison.md) is measured on held-out test artifacts that were not used to fit that judge. "Cross-entropy (CE)" and "Pearson" in a column or row name say how a judge was **trained**; both judges are then scored with the **same** metric on the **same** test artifacts.
 

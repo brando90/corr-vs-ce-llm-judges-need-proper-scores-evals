@@ -1,6 +1,6 @@
 # Abstract rewrite, 11-28-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/docs/notes/abstract_rewrite_28Nov2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/docs/notes/abstract_rewrite_28Nov2026.md>
 
 **TLDR:** The abstract in `paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/1-abstract.tex` was rewritten on 11-28-2026, stood at 248 words at 809bb44, 249 at 8190a6c and 258 at 70b9e16 after the second mega QA of aafdfea (`qa_codex_vals_astra62_ultra_28Nov2026c.md`, `qa_fable52_mega_28Nov2026.md`), and was tightened on 11-28-2026 to **216 words** by `abstract_wordcount_28Nov2026.py` (219 after the Fable 5.2 review of 11-28-2026 restored the word “Pearson” in sentence 12 and added “accuracy” to sentence 1) (whitespace tokens, each math span one token) to meet Sanmi's ~200-word target while retaining S1–S9, Warnings 1–2, Fable nit 24 (`"usually validated"`), the S7 repeated-ratings distinction for estimating distance to $p^*$, and Experiment 59's `20/20` regret-cell result. Each sentence below points to the place in the paper or experiment that supports it. The abstract claims no novelty for the distribution target or for item-level proper scores, and makes no claim that correlation reverses a ranking on real judges.
 

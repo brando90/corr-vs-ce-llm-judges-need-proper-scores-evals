@@ -1,6 +1,6 @@
 # Invariance-group ladder for judge metrics
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/38_cka_opd_invariance_ladder_start_26Nov2026/REPORT.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/38_cka_opd_invariance_ladder_start_26Nov2026/REPORT.md>
 
 **TLDR:** Proper scores see a class relabeling. Pearson correlation survives only a positive rescaling and a shift. Linear CKA and normalized OPD also survive a sign flip, a permutation, and any orthogonal remix, and they reward deleting label-orthogonal noise. CCA survives every invertible remix, including a shear that CKA and OPD notice.
 

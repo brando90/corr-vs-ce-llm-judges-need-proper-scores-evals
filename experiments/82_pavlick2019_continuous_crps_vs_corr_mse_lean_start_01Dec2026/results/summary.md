@@ -1,6 +1,6 @@
 # Experiment 82 Results Summary
 
-**Doc link:** <https://github.com/brandomiranda/judges-dont-need-psychometrics-or-corr/blob/main/experiments/82_pavlick2019_continuous_crps_vs_corr_mse_lean_start_01Dec2026/results/summary.md>
+**Doc link:** <https://github.com/brandomiranda/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/82_pavlick2019_continuous_crps_vs_corr_mse_lean_start_01Dec2026/results/summary.md>
 
 **TLDR:** Design A (`496` Pavlick & Kwiatkowski 2019 NLI items, `490` unique premises) passes `5/5` Design A primary hypotheses at Holm `p = 0.0060` (`Oracle-Emp` CRPS `11.69` beats `Oracle-Gauss` `13.19`, `Point-Mean` `18.74`, and `Constant-Base` `22.72`, while `Oracle-Emp`, `Oracle-Gauss`, and `Point-Mean` tie identically on `MSE = 671.2`, `r = 0.774`, `rho = 0.735`, and `tau_b = 0.531`); Design B `5`-fold premise-disjoint `309`-feature TF-IDF heads at `396`–`397` single-rating training items have H5 null (`+1.95 [-0.93, +4.80]`, Holm `p = 0.1979`).
 

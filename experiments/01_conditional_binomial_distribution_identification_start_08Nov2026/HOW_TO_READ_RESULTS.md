@@ -2,7 +2,7 @@
 
 **QA correction (11-26-2026):** Current verified corrections, evidence limits and score-first companion panels are in [QA_CORRECTIONS_11-26-2026.md](QA_CORRECTIONS_11-26-2026.md). Original wording and scored tables below are retained as the historical record.
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/01_conditional_binomial_distribution_identification_start_08Nov2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/01_conditional_binomial_distribution_identification_start_08Nov2026/HOW_TO_READ_RESULTS.md>
 
 **TLDR:** A synthetic study with a known true rating distribution. Each criterion **chooses** one of nine fixed candidate forecasts using validation ratings; the chosen candidate is then scored exactly against the true distribution on separate test items. Test ratings never enter fitting or selection.
 

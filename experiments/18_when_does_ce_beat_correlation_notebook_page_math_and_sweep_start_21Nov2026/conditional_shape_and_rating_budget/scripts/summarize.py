@@ -13,7 +13,7 @@ import numpy as np
 from run import N_TRAIN, OUTPUT, REPEATS, REPLICATIONS, ROOT
 
 DRAW_COUNT = 2000
-BASE = ("https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/"
+BASE = ("https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/"
         "18_when_does_ce_beat_correlation_notebook_page_math_and_sweep_start_21Nov2026/"
         "conditional_shape_and_rating_budget/")
 METHODS = ("ce", "pearson", "ce_val_rps", "pearson_val_rps", "pearson_oracle_shape", "oracle", "constant")

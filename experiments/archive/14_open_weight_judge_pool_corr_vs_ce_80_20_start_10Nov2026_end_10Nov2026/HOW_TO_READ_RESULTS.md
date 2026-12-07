@@ -1,6 +1,6 @@
 # How to read the results of experiment 14
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/archive/14_open_weight_judge_pool_corr_vs_ce_80_20_start_10Nov2026_end_10Nov2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/archive/14_open_weight_judge_pool_corr_vs_ce_80_20_start_10Nov2026_end_10Nov2026/HOW_TO_READ_RESULTS.md>
 
 **TLDR:** Experiment 14 repeats [experiment 12's](../12_formulation2_vs_4_corr_vs_ce_80_20_splits_start_10Nov2026_end_10Nov2026/HOW_TO_READ_RESULTS.md) held-out protocol on three judge pools. Every comparison table in [results.md](results.md) is a held-out test score; the per-judge table at the end is **in-sample**. (This guide was added on 11-13-2026; `results.md` is a frozen copy and is unchanged.)
 

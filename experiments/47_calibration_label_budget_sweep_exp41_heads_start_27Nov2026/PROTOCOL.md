@@ -1,6 +1,6 @@
 # Experiment 47 protocol: how many held-out labels does post-hoc calibration need to close the CE-vs-Pearson gap? (frozen 11-27-2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/47_calibration_label_budget_sweep_exp41_heads_start_27Nov2026/PROTOCOL.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/47_calibration_label_budget_sweep_exp41_heads_start_27Nov2026/PROTOCOL.md>
 
 **TLDR:** Experiment 41 found that a validation-fitted calibration map closes the Pearson-trained head's raw gap to at most 0.0024 normalized RPS, but its map used every validation item with all of its ratings. Here the map is fitted on n calibration labels, n in {25, 50, 100, 200, 500, 1000, all}, and we measure the residual gap and its spread. Frozen before the script exists.
 

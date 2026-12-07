@@ -1,6 +1,6 @@
 # Experiment 84 Results Summary
 
-**Doc link:** <https://github.com/brandomiranda/judges-dont-need-psychometrics-or-corr/blob/main/experiments/84_entropy_correlation_improper_plank_uma_lean_start_01Dec2026/results/summary.md>
+**Doc link:** <https://github.com/brandomiranda/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/84_entropy_correlation_improper_plank_uma_lean_start_01Dec2026/results/summary.md>
 
 **TLDR:** On `600` ChaosNLI-SNLI items (`554` image groups, prior-exposure real data), Uma et al.'s (2020) Shannon entropy Pearson correlation assigns **identical** scores (`r = 0.8716` vs. `0.8716`, diff `0.0e+00`) to `Oracle-Emp` and label-permuted `Cyclic-Shift`, even while single-rating multiclass Brier explodes from `0.3500` to `1.3294` (worse than `Constant-Base` `0.6289`), cross-entropy (CE) explodes from `0.5812` to `5.4138` nats, and single-rating accuracy collapses from `0.7300` to `0.1167` (all `4/4` pre-registered hypotheses pass at Holm `p = 0.0040`).
 

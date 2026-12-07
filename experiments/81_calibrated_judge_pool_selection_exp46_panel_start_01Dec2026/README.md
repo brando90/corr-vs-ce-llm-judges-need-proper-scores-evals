@@ -1,6 +1,6 @@
 # Experiment 81: Judge-Pool Selection Regret Across Raw, Valid-Native, and Pre-Calibrated Pools Using the Complete Experiment 46 Panel
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/81_calibrated_judge_pool_selection_exp46_panel_start_01Dec2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/81_calibrated_judge_pool_selection_exp46_panel_start_01Dec2026/README.md>
 
 **As of:** 12-01-2026. **Status:** Stage 2 run complete on `skampere2` (CPU only, $0.00 API spend). Results: [`results.md`](results.md).
 Stage 2 run by Claude Opus 5.5 (`claude-opus-5-5`), effort high, in the Claude Code CLI (personal lane). Stage 1 pre-registration:

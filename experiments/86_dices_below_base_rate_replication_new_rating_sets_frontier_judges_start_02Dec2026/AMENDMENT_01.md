@@ -1,6 +1,6 @@
 # Experiment 86, Amendment 01 (12-02-2026, after preregistration QA and a label-free pilot; before any label join)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/86_dices_below_base_rate_replication_new_rating_sets_frontier_judges_start_02Dec2026/AMENDMENT_01.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/86_dices_below_base_rate_replication_new_rating_sets_frontier_judges_start_02Dec2026/AMENDMENT_01.md>
 
 **TLDR:** Mega QA of the preregistration (`d0a9773`) by GPT (Codex CLI), Gemini (Antigravity CLI) and Claude Opus 5.5 (gateway API; the Claude CLI was at its usage limit) changed four things: more items, a 5% invalid flag with refusal logging, explicit sensitivities, and implementation fixes. Grok could not vote (Grok Build free-tier limit reached). The H1 rule is unchanged. Decisions follow the majority; votes are in the README and the raw reviews in `qa/`.
 

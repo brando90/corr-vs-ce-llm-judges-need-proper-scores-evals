@@ -1,6 +1,6 @@
 # How to read experiment 42
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/42_multimodal_simulated_population_ce_rps_vs_corr_gtheory_start_27Nov2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/42_multimodal_simulated_population_ce_rps_vs_corr_gtheory_start_27Nov2026/HOW_TO_READ_RESULTS.md>
 
 **TLDR:** The draws are simulated from known laws. The laws' base measures are real marginal counts. A number is either the exact risk of a forecast under a named law, or a Student-t interval over 400 replications of the training draw. Ranked probability score (RPS), cross-entropy (CE), and total variation distance (TVD) score the conditional distribution. Pearson, Spearman, Eρ², and Φ do not.
 

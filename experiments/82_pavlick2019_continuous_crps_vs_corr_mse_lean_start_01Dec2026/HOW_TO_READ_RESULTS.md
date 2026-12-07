@@ -1,6 +1,6 @@
 # How to Read Results: Experiment 82 (`82_pavlick2019_continuous_crps_vs_corr_mse_lean_start_01Dec2026`)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/82_pavlick2019_continuous_crps_vs_corr_mse_lean_start_01Dec2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/82_pavlick2019_continuous_crps_vs_corr_mse_lean_start_01Dec2026/HOW_TO_READ_RESULTS.md>
 
 **TLDR:** Reading guide covering dataset splits (`496` Pavlick & Kwiatkowski 2019 NLI items, `490` unique normalized premises; `microsoft/FairPrism` excluded due to email gate), continuous ranked probability score (CRPS) units (`0`–`100` typical scale, lower is better), subtraction order, `2,000`-draw premise-clustered bootstrap + `6`-test Holm–Bonferroni inference, Design A leave-one-out scalar correlation artifact, and Design B optimizer details.
 

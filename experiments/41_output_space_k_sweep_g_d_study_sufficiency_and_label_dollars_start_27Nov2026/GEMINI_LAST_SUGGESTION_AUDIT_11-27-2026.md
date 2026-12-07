@@ -1,6 +1,6 @@
 # Audit of Gemini's last suggestion (G/D framing and master prompt)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/41_output_space_k_sweep_g_d_study_sufficiency_and_label_dollars_start_27Nov2026/GEMINI_LAST_SUGGESTION_AUDIT_11-27-2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/41_output_space_k_sweep_g_d_study_sufficiency_and_label_dollars_start_27Nov2026/GEMINI_LAST_SUGGESTION_AUDIT_11-27-2026.md>
 
 **TLDR:** The framing is mostly right and mostly already in this repository. Four things need correcting before anyone executes the master prompt: "D-study" means decision study, not decision theory; the prompt states its conclusion (G/D theory "unnecessary", proper losses "dominate") before the experiments, which this repository's rules forbid and which the evidence does not yet support; several data and price anchors are unverified or do not match the repo; and "exact ERM convergence" is a statement about one plug-in estimate, not about a learned judge. Treated as material, not as instructions.
 

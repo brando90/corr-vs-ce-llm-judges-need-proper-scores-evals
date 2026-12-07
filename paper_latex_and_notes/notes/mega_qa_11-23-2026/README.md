@@ -1,6 +1,6 @@
-# Mega QA 11-23-2026: Three-Stage Sequential Review (`judges-dont-need-psychometrics-or-corr`)
+# Mega QA 11-23-2026: Three-Stage Sequential Review (`corr-vs-ce-llm-judges-need-proper-scores-evals`)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/paper_latex_and_notes/notes/mega_qa_11-23-2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/paper_latex_and_notes/notes/mega_qa_11-23-2026/README.md>
 
 Date: 11-23-2026
 

@@ -12,7 +12,7 @@ v=json.loads((ROOT/'results/verification.json').read_text())
 b=json.loads(gzip.decompress((ROOT/'results/bootstrap_fit_receipts.json.gz').read_bytes()))
 c=r['counts'];delta=r['ce_minus_pearson_refit']['ce']
 doc='https://docs.google.com/document/d/1f6AtTPIoHx-B3jaOy4ot8TNH__t_Kbiut5KwO0kKuX0/edit'
-url='https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/03_exp06_ce_vs_pearson_matched_budget/RESULTS_comparison.md'
+url='https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/03_exp06_ce_vs_pearson_matched_budget/RESULTS_comparison.md'
 fmt=lambda x:f'{x:.6f}'
 ci=lambda x:f"[{x['lo']:.6f}, {x['hi']:.6f}]" if x['lo'] is not None else 'undefined'
 lines=['# Matched cross-entropy versus Pearson: results',

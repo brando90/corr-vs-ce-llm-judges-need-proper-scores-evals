@@ -1,6 +1,6 @@
 # Correlation vs. proper losses for LLM judges: notes and research synthesis (11-07-2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/paper_latex_and_notes/notes/correlation_vs_loss_judges_notes_11-07-2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/paper_latex_and_notes/notes/correlation_vs_loss_judges_notes_11-07-2026.md>
 
 **TLDR:** Matching human judgments is the standard way LLM judges are justified, and correlation is one common metric for it. If the target is the distribution of human judgments, proper scoring rules (log loss, Brier, ranked probability score (RPS)) are the principled objective and primary metric; correlation is a secondary diagnostic.
 
@@ -110,4 +110,4 @@ Note: one human vote per item does not reveal that item's distribution. Repeated
 ## 5. Relation to existing work in this repo pair
 
 - `trustworthy-theorem-judges/experiments/06_information_loss_vs_correlation_judge_selection` already runs the matched selection and fitting comparison on cached data. Its README reports the primary comparison did not resolve a CE-selection advantage, and the Pearson head comparison has a nonconvergence limitation.
-- `judges-dont-need-psychometrics-or-corr` is the general position-paper repo (correlation objective vs standard ML loss). See the 11-07/08-2026 weekly update for the plan.
+- `corr-vs-ce-llm-judges-need-proper-scores-evals` is the general position-paper repo (correlation objective vs standard ML loss). See the 11-07/08-2026 weekly update for the plan.

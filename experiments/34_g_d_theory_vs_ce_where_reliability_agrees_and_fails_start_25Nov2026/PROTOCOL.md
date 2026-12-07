@@ -1,6 +1,6 @@
 # Evaluation setup for experiment 34
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/34_g_d_theory_vs_ce_where_reliability_agrees_and_fails_start_25Nov2026/PROTOCOL.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/34_g_d_theory_vs_ce_where_reliability_agrees_and_fails_start_25Nov2026/PROTOCOL.md>
 
 **TLDR:** The pass/fail cuts were written in `preregistered_criteria.json` before the Monte Carlo output was read and were not changed afterward. They share this commit with the results because the experiment was committed once, after the run.
 

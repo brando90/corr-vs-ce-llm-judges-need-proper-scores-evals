@@ -1,6 +1,6 @@
 # Experiment 52: bias and variance of the skill-score estimator with one rating per item versus several
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/52_skill_score_estimator_one_vs_many_ratings_simulation_start_27Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/52_skill_score_estimator_one_vs_many_ratings_simulation_start_27Nov2026/README.md>
 
 **TLDR:** A synthetic check of an estimator, not an empirical claim. With one rating per item, the plug-in skill score is essentially unbiased when the base rate is known (for judge J1 the bias is within 0.002 of the truth at every n from 25 to 5,000; for all four judges it is within 3 Monte Carlo standard errors), and its bias is of order 1/n when the base rate is estimated from the same ratings (-0.034 at n = 25, -0.010 at 100, -0.0006 at 1,000; normalized RPS, judge J1). The bigger problem is variance: the SD is 0.13 at n = 25 and 0.029 at n = 500, for a true skill of 0.20. At a fixed total number of ratings, one rating on each of many items beats five ratings on a fifth as many items (SD 0.029 vs 0.035 at 500 ratings), as predicted. All four preregistered predictions (S1 to S3, plus the pytest check) hold.
 

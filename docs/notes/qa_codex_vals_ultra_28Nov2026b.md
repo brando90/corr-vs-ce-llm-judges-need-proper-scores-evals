@@ -1,6 +1,6 @@
 # Codex "vals ultra" review of the paper against the advisor's two warnings, 28 Nov 2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/docs/notes/qa_codex_vals_ultra_28Nov2026b.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/docs/notes/qa_codex_vals_ultra_28Nov2026b.md>
 
 **TLDR:** A second Codex review (reasoning effort ultra, read-only) of the repository at 04ab604, run on Brando's Mac under his "vals" Codex subscription profile. All ten findings were triaged on 11-28-2026: nine were adopted (one in different words) in commits 809bb44 and d6d057e, and finding 8 (a replacement abstract) was not adopted as a whole. The earlier Codex review of an earlier state is in `qa_codex_vals_28Nov2026.md` (F01 to F20).
 

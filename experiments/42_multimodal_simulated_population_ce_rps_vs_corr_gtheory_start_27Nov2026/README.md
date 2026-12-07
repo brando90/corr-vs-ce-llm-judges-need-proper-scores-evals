@@ -1,6 +1,6 @@
 # Experiment 42: a simulated multi-modal population, proper scores versus correlation and G-theory
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/42_multimodal_simulated_population_ce_rps_vs_corr_gtheory_start_27Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/42_multimodal_simulated_population_ce_rps_vs_corr_gtheory_start_27Nov2026/README.md>
 
 **TLDR:** This is a simulated-population testbed, not a certification on real human raters. Four subpopulations on {0, 1, 2, 3, 4, 5} are exponential tilts of frozen VeriBench, DICES-990, and ChaosNLI marginals. On the polarized subpopulation the Pearson binomial forecast has correlation 1 with the bin means and total variation distance 0.615 from the truth. At 256 training ratings per item its expected ranked probability score (RPS) is 0.059517 [0.059452, 0.059583] worse than persona-conditional cross-entropy. A lenient point mass has generalizability coefficient 1 and is selected by that coefficient in 400/400 replications.
 

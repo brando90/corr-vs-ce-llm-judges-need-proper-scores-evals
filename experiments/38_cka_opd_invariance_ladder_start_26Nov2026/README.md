@@ -1,6 +1,6 @@
 # 38. Linear CKA, normalized OPD, and the invariance-group ladder
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/38_cka_opd_invariance_ladder_start_26Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/38_cka_opd_invariance_ladder_start_26Nov2026/README.md>
 
 **TLDR:** Linear centered kernel alignment (CKA) on one column is squared Pearson correlation. Linear CKA and normalized orthogonal Procrustes distance (OPD) are unchanged by `X -> a X Q + b` with `a ≠ 0` and `Q` orthogonal, so a sign flip, a rubric permutation, or a rotation leaves them fixed while cross-entropy, Brier, and ranked probability score (RPS) move. A shear, which is invertible but not orthogonal, moves CKA and OPD and leaves canonical correlation analysis (CCA) fixed. Collapsing a within-prompt residual that is orthogonal to the human ratings raises linear CKA and lowers OPD, and the point mass at the conditional mean makes cross-entropy infinite.
 

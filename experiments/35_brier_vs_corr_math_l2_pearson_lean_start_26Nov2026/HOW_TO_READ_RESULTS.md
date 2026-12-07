@@ -1,6 +1,6 @@
 # How to read the results of experiment 35
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/HOW_TO_READ_RESULTS.md>
 
 **TLDR:** `results.txt` is the stdout of one seeded synthetic script. Identity lines should have an absolute difference near zero. There is no train, validation, or held-out human test split, and no confidence interval.
 

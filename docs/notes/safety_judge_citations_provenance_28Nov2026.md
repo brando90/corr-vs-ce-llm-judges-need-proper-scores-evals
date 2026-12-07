@@ -1,6 +1,6 @@
 # Provenance of the three safety-judge citations, 11-28-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/docs/notes/safety_judge_citations_provenance_28Nov2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/docs/notes/safety_judge_citations_provenance_28Nov2026.md>
 
 **TLDR:** The paragraph "Rates computed from judge labels in safety evaluation" in `paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/11-supplementary-related-work.tex` (added in commit 809bb44) cites three papers. All three, and every number in the paragraph, were checked on 11-28-2026 against the publisher or arXiv landing page and abstract. The papers were not read in full; no body-level claim is made.
 

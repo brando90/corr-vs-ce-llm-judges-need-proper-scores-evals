@@ -1,6 +1,6 @@
 # 05_cross_entropy_vs_correlation_information_gap
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/05_cross_entropy_vs_correlation_information_gap_start_13Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/05_cross_entropy_vs_correlation_information_gap_start_13Nov2026/README.md>
 
 **TLDR:** Brando's Impromptu Call action item 1: derive the relationship between cross-entropy (CE) and correlation and quantify the information gap. Done on paper and checked numerically ($0, CPU, no model calls). Action item 2 (real VeriBench comparison) is a separate run because the human ratings are private on Brando's Mac: see [PLAN_veribench_comparison.md](PLAN_veribench_comparison.md).
 

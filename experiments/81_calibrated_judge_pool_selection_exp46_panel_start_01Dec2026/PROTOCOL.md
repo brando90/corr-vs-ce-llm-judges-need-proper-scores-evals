@@ -1,6 +1,6 @@
 # Experiment 81 Protocol: Judge-Pool Selection Regret Across Raw, Valid-Native, and Pre-Calibrated Pools Using the Complete Experiment 46 Panel
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/81_calibrated_judge_pool_selection_exp46_panel_start_01Dec2026/PROTOCOL.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/81_calibrated_judge_pool_selection_exp46_panel_start_01Dec2026/PROTOCOL.md>
 
 **As of:** 12-01-2026 (Pacific time). Pre-registered before any analysis script for Experiment 81 is written or executed. Orchestrator: Gemini 4 Carbon (High) in Antigravity CLI (`agy`) on `skampere1.stanford.edu` at base commit `08fedb6e72da23516203dbe512f290d334d221ce`.
 

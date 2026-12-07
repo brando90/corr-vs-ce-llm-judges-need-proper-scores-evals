@@ -1,6 +1,6 @@
 # How are LLM judges validated against humans in practice? A pre-declared literature census (Experiment 45, 27 Nov 2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/45_how_llm_judges_are_validated_in_practice_literature_census_start_27Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/45_how_llm_judges_are_validated_in_practice_literature_census_start_27Nov2026/README.md>
 
 > **Note 11-28-2026 (QA; results unchanged).** The count "1 of 40 scores the human rating distribution with a proper rule" is over the 40 human-validated sources and excludes the eight L6 critique papers; three of those eight (Elangovan et al. L6-01, Li et al. L6-02, Guerdan et al. L6-04) are coded `dist_any = Y`. Read the census as a description of practice in the 40 sources, not as "no paper compares judges with rating distributions". The 49-paper audit for item-level proper scores and divergences is Experiment 54 (six papers report one).
 

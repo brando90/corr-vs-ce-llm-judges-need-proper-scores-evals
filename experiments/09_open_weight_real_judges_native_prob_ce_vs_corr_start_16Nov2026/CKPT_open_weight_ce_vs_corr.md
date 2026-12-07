@@ -1,6 +1,6 @@
 # Checkpoint: Open-Weight Real Judges Native-Probability CE vs Correlation
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/09_open_weight_real_judges_native_prob_ce_vs_corr_start_16Nov2026/CKPT_open_weight_ce_vs_corr.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/09_open_weight_real_judges_native_prob_ce_vs_corr_start_16Nov2026/CKPT_open_weight_ce_vs_corr.md>
 
 Created: 11-16-2026 10:35 PST
 Last updated: 11-16-2026 14:57 PST

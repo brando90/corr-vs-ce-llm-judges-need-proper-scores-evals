@@ -1,6 +1,6 @@
 # Support files for the evidence-led blog post (11-27-2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/docs/notes/blog_support_27Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/docs/notes/blog_support_27Nov2026/README.md>
 
 **TLDR:** Every number in the preview post is recomputed from committed result files by `blog_numbers_check.py` (64 claims, 0 FAIL, two byte-identical runs), and `scan_post_numbers.py` fails if the post contains a number that no passed claim registers.
 

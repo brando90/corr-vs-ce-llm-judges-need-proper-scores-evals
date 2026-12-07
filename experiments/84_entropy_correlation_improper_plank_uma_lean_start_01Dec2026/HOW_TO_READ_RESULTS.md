@@ -1,6 +1,6 @@
 # How to Read Results: Experiment 84 (`84_entropy_correlation_improper_plank_uma_lean_start_01Dec2026`)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/84_entropy_correlation_improper_plank_uma_lean_start_01Dec2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/84_entropy_correlation_improper_plank_uma_lean_start_01Dec2026/HOW_TO_READ_RESULTS.md>
 
 **TLDR:** Reading guide covering ChaosNLI-SNLI splits (`600` items, `554` image-group clusters, `100` votes/item partitioned `1` single / `49` estimation / `50` reference, prior-exposure real data), metric definitions (Uma et al. Shannon entropy Pearson $r$, unbiased single-rating multiclass Brier $[0, 2]$, cross-entropy in nats, and single-rating accuracy), subtraction orders, `2,000`-draw image-group bootstrap with `4`-test Holm–Bonferroni correction, and the Witness 1 factor-of-2 prose erratum in frozen `PROTOCOL.md`.
 

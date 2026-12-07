@@ -3,7 +3,7 @@
 **Post file:** `~/brandomiranda/_posts/2026-11-30-why-optimizing-correlation-breaks-ai-judges.md`
 **Live Stanford CS URL:** <https://cs.stanford.edu/people/brando9/2026/11/30/why-optimizing-correlation-breaks-ai-judges.html>
 **GitHub Pages URL:** <https://brando90.github.io/brandomiranda/2026/11/30/why-optimizing-correlation-breaks-ai-judges.html>
-**Supporting experiments:** Exps 40, 45, 68, 69, 70, 73, 74 in `brando90/judges-dont-need-psychometrics-or-corr`
+**Supporting experiments:** Exps 40, 45, 68, 69, 70, 73, 74 in `brando90/corr-vs-ce-llm-judges-need-proper-scores-evals`
 
 ## Sequential 3-Stage Mega QA Summary
 

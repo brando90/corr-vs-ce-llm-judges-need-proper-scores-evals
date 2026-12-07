@@ -1,6 +1,6 @@
 # Experiment 49: Experiment 23's system-level Spearman drop (0.877 raw vs 0.835 calibrated) is not significant, and it comes from the four-bin calibrator
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/49_exp23_system_level_spearman_drop_bootstrap_start_27Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/49_exp23_system_level_spearman_drop_bootstrap_start_27Nov2026/README.md>
 
 **TLDR:** The two numbers reproduce exactly from Experiment 23's code and inputs (0.8765 and 0.8349). Their difference, +0.042, is stable across training draws but not across test data: the 95% interval is [-0.049, +0.114] when the 40 test documents are resampled (p = 0.52) and [-0.095, +0.241] when the 16 systems are resampled (p = 0.63). By the preregistered rule the drop is **not significant**. The cause is the calibrator, not calibration: Experiment 23's calibrated forecast is a four-bin step function, so every test item gets one of only 4 expected grades (the raw judge gives 308 distinct values). A continuous calibrator fitted on the same 768 training votes keeps the system ranking (0.8754, difference +0.001) and has a better proper score than either (test normalized RPS 0.0492, against 0.0543 for the four-bin calibrator and 0.1436 for the raw judge). This removes the reviewer reading "calibration hurts system ranking".
 

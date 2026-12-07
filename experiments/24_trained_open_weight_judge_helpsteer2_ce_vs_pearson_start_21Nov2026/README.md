@@ -2,7 +2,7 @@
 
 **As of 11-26-2026:** read the [dated QA corrections and evidence limits](QA_CORRECTIONS_11-26-2026.md). Historical values and scored tables below are preserved.
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/24_trained_open_weight_judge_helpsteer2_ce_vs_pearson_start_21Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/24_trained_open_weight_judge_helpsteer2_ce_vs_pearson_start_21Nov2026/README.md>
 
 **Bottom line (11-21-2026):** Updating real `Qwen/Qwen3-4B-Instruct-2507` LoRA weights (`1,847,813` trainable parameters) with cross-entropy (CE) beats matched Pearson correlation LoRA weight training on held-out ranked probability score (RPS) under identical post-hoc calibration on `nvidia/HelpSteer2` (`1,038` responses / `519` prompts) at sustained threshold **B_total=512 (N_train=256)** (two-way crossed threshold: **None within tested budgets**). At `B_total = 2,048` (`N_train = 1,024`, `N_val = 512`, `N_cal = 512`), calibrated CE LoRA reaches test RPS **0.15200** vs **0.15309** for calibrated Pearson LoRA (paired difference = **+0.00110** `[+0.00017, +0.00203]`, `p-val=0.0177`, **9/10** draws won) and **+0.00374** better RPS than the calibrated unmodified base judge on `N_cal` labels (`0.15573` -> `0.15200`).
 

@@ -1,6 +1,6 @@
 # Mega QA of Experiments 09 and 10: Builder Notes
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/09_open_weight_real_judges_native_prob_ce_vs_corr_start_16Nov2026/qa/mega_qa_11-16-2026/BUILDER_NOTES.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/09_open_weight_real_judges_native_prob_ce_vs_corr_start_16Nov2026/qa/mega_qa_11-16-2026/BUILDER_NOTES.md>
 
 **TLDR:** Three sequential strongest-model reviews (`OpenAI Codex v0.169.0 gpt-6-astra ultra` -> `Antigravity Gemini 4 Carbon High` -> fresh `OpenAI Codex v0.169.0 gpt-6-astra ultra`) audited Experiment 09 (`ii.a–c` open-weight real judges), Experiment 10 (`iii.a–b` frontier artificial intelligence (AI) judges), and `experiments/README.md` from original base `233d5047d20da8591b4609ab52242ceed8717152` on 11-16-2026. Final verdict: **FIXED / ACCEPT** with `0` critical issues, all `13 + 4 + 6 = 23` major issue groups resolved and deterministically verified (`917` checks in Experiment 09; `14` frozen files, `28` status matrices, and `75/75` certificates per objective in Experiment 10).
 

@@ -2,7 +2,7 @@
 
 # Corrected Claude Code prompt for Paper 1 (27 Nov 2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/docs/prompts/claude_code_paper1_prompt_corrected_27Nov2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/docs/prompts/claude_code_paper1_prompt_corrected_27Nov2026.md>
 
 **TLDR:** Archive copy of the Gemini-written Claude Code prompt (main prompt, Stages 0 to 3, plus the "generality beyond RPS" addendum) with eight factual and process corrections applied inline, so it can be pasted into Claude Code as written. As of 27 Nov 2026, Brando is already running a corrected version of this prompt in Claude Code; this file is the record, not a new task.
 
@@ -36,7 +36,7 @@ Other notes:
 
 **Recommended model and effort.** Claude Opus at high effort for the full run, especially Stages 0 to 2 (audit, Exp 39 fix, Exp 43 and Lean updates, `paper_latex/` rewrite). If the main run is already finished and only the addendum is being applied as a follow-up, Claude Sonnet at medium effort is enough.
 
-You are updating the repository `https://github.com/brando90/judges-dont-need-psychometrics-or-corr` and its local LaTeX manuscript (`paper_latex/`) to execute our finalized, advisor-aligned Paper 1 strategy. Working title: "Mirage for Ordinal AI Judges: Breaking the Broken Ruler of Correlation, Majority-Label Agreement, and Symmetric Psychometrics", **to be generalized per the framing update at the end of this prompt** (the thesis is a strictly proper score matched to the label space, not "RPS only").
+You are updating the repository `https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals` and its local LaTeX manuscript (`paper_latex/`) to execute our finalized, advisor-aligned Paper 1 strategy. Working title: "Mirage for Ordinal AI Judges: Breaking the Broken Ruler of Correlation, Majority-Label Agreement, and Symmetric Psychometrics", **to be generalized per the framing update at the end of this prompt** (the thesis is a strictly proper score matched to the label space, not "RPS only").
 
 ## 0. CONTEXT AND REFERENCE LINKS (READ FIRST)
 

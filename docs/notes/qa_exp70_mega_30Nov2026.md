@@ -1,12 +1,12 @@
 # Three-Stage Mega QA Record (Experiment 70 — 3-Page Handwritten Notes Audit), 11-30-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/docs/notes/qa_exp70_mega_30Nov2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/docs/notes/qa_exp70_mega_30Nov2026.md>
 
 **TLDR:** Saved Brando's 3 uploaded handwritten page images (`2026-11-30`) in both GitHub ([`experiments/70_.../sources/`](../experiments/70_corr_cov_mse_zero_distribution_audit_lean_start_30Nov2026/sources/)) and Google Drive `Agent Sync (human-readable)/judges-dont-need-psychometrics-or-corr/`, transcribed them faithfully, verified Brando's arguments in standalone core Lean `4.36.0` (`30` public theorems, zero Mathlib, zero `sorry`, standard axioms only) plus exact-fraction Python & a synthetic finite-$N$ Wasserstein check (`8/8` groups twice, `9/9` pytest), and completed a **3-stage sequential Mega QA** at **\$0.00** API spend. Stage 1 (`agy` `gemini-pro-orchestrator`) returned `VERDICT: FIXED` (`0` critical, `4` major, `6` fixes), Stage 2 (`codex` `gpt-6.2-astra` `ultra` with all 3 `.jpg` pages + Figure 1 attached via `-i`) returned `VERDICT: FIXED` (`0` critical, `7` major, `10` fixes), and Stage 3 (`agy` `gemini-4-neon-xhigh` clean-eyes substitute after **Fable 5.2** / Anthropic was verified unavailable — `~/.claude`, `~/.claude-vals`, `~/.claude-su` all `"loggedIn": false` and `agy claude-opus-5-5-high` returned `429 RESOURCE_EXHAUSTED`) returned `VERDICT: FIXED` (`0` critical, `4` major, `4` fixes). Renumbered local draft `68` → **`70`** per [`AGENTS.md`](../AGENTS.md#research-workflow-no-branches) after fast-forwarding `origin/main` (`f10e22f`–`053d167`, which added upstream Exps 68 & 69).
 
 ## Scope & Invocation Audit
 
-- **Baseline `origin/main` after fast-forward:** [`053d167810dbe85e2ee101f789880c81e47232ae`](https://github.com/brando90/judges-dont-need-psychometrics-or-corr/commit/053d167)
+- **Baseline `origin/main` after fast-forward:** [`053d167810dbe85e2ee101f789880c81e47232ae`](https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/commit/053d167)
 - **Owned paths:** `experiments/70_corr_cov_mse_zero_distribution_audit_lean_start_30Nov2026/`, `experiments/README.md`, `docs/LEAN_TODO.md`, `docs/STATE_OF_EVIDENCE.md`, `docs/notes/qa_exp70_mega_30Nov2026.md`, and Google Drive `Agent Sync (human-readable)/judges-dont-need-psychometrics-or-corr/` (`2026-11-30_*`)
 - **Protected / untouched paths:** `experiments/01`–`69` (including upstream `68_corr_cov_mse_optimization_notes_check_start_30Nov2026` and `69_corr_vs_proper_fit_real_judges_adversarial_laws_lean_start_30Nov2026`), `paper_latex_and_notes/`, `~/agent-sync`
 - **Paid API spend:** \$0.00 (`OPENAI_API_KEY` / `ANTHROPIC_API_KEY` unset; subscription CLIs only)

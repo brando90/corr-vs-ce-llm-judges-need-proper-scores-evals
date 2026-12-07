@@ -1,6 +1,6 @@
 # Mid QA Report — Experiment 72 (11-30-2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/72_irt_properness_misspecification_validation_lean_start_30Nov2026/qa/MID_QA_REPORT_11-30-2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/72_irt_properness_misspecification_validation_lean_start_30Nov2026/qa/MID_QA_REPORT_11-30-2026.md>
 
 **Scope reviewed:** Strictly Experiment 72 (`experiments/72_irt_properness_misspecification_validation_lean_start_30Nov2026/`, `paper_latex_and_notes/mega_tech_report/results/72_irt_properness_misspecification.tex`, `docs/LEAN_TODO.md`, `docs/STATE_OF_EVIDENCE.md`, and Experiment 72's row in `experiments/README.md`). Zero modifications or reads of `experiments/71_*` or lines `73_`/`74_` in `experiments/README.md`.
 

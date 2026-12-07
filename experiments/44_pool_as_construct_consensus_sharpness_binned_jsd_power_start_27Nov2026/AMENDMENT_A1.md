@@ -1,6 +1,6 @@
 # Amendment A1 to the Experiment 44 protocol (11-27-2026, written before any arm was run)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/44_pool_as_construct_consensus_sharpness_binned_jsd_power_start_27Nov2026/AMENDMENT_A1.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/44_pool_as_construct_consensus_sharpness_binned_jsd_power_start_27Nov2026/AMENDMENT_A1.md>
 
 **TLDR:** Three statistical corrections found while writing the analysis code, before any arm ran. `PROTOCOL.md` is unchanged; where the two differ, this file wins. Nothing in the results can have influenced them.
 

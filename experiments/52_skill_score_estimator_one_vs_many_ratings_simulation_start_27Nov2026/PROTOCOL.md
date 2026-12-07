@@ -1,6 +1,6 @@
 # Experiment 52 protocol: bias and variance of the skill-score estimator with one rating per item versus several (frozen 11-27-2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/52_skill_score_estimator_one_vs_many_ratings_simulation_start_27Nov2026/PROTOCOL.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/52_skill_score_estimator_one_vs_many_ratings_simulation_start_27Nov2026/PROTOCOL.md>
 
 **TLDR:** A synthetic check of an estimator, not an empirical claim. With a known population of items, rating distributions and judges, compare the plug-in skill score 1 - S_hat(judge)/S_hat(base) computed from one rating per item with the same estimator from m ratings per item, at equal items and at equal total ratings. Frozen before the script exists.
 

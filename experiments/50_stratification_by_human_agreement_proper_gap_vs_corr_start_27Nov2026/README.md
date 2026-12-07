@@ -1,6 +1,6 @@
 # Experiment 50: proper-score gaps, skill and correlation stratified by human agreement
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/50_stratification_by_human_agreement_proper_gap_vs_corr_start_27Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/50_stratification_by_human_agreement_proper_gap_vs_corr_start_27Nov2026/README.md>
 
 **TLDR:** We split each test set into five equal-size bins by how much its human raters agreed, measuring agreement on half of each item's ratings and scoring on the other half. Three things came out of it.
 

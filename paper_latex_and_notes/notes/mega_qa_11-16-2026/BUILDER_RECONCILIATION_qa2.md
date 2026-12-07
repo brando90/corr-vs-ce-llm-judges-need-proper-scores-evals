@@ -1,6 +1,6 @@
 # Builder reconciliation after stage 2 (qa2_carbon)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/paper_latex_and_notes/notes/mega_qa_11-16-2026/BUILDER_RECONCILIATION_qa2.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/paper_latex_and_notes/notes/mega_qa_11-16-2026/BUILDER_RECONCILIATION_qa2.md>
 
 **TLDR:** All five stage 2 fixes are accepted after checking the code, outputs and renders. Its sharper account of why 338 tuned CE judges moved (the floor clips unobserved categories and renormalizes) is correct and supersedes the observed-rating count quoted after stage 1. Its report's description of the check script's internals and four of its quoted numbers are wrong; the report is kept unchanged and corrected here.
 

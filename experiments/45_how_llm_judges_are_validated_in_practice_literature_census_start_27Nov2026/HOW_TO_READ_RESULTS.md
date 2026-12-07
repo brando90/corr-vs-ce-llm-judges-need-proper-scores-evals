@@ -1,6 +1,6 @@
 # How to read this folder
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/45_how_llm_judges_are_validated_in_practice_literature_census_start_27Nov2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/45_how_llm_judges_are_validated_in_practice_literature_census_start_27Nov2026/HOW_TO_READ_RESULTS.md>
 
 This is a literature census, not a model experiment. It trains and selects no judge and has no train, validation or test split. Its numbers are counts and shares of published sources.
 

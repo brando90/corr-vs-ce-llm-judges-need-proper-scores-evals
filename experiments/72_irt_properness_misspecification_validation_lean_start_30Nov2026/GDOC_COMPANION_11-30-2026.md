@@ -1,6 +1,6 @@
 # IRT Properness, Misspecification, and Validation in LLM Evaluation and LLM Judges: Lean 4 Proofs and Real-Data Audit (11-30-2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/72_irt_properness_misspecification_validation_lean_start_30Nov2026/GDOC_COMPANION_11-30-2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/72_irt_properness_misspecification_validation_lean_start_30Nov2026/GDOC_COMPANION_11-30-2026.md>
 
 **As of:** 11-30-2026 (`Experiment 72`: `experiments/72_irt_properness_misspecification_validation_lean_start_30Nov2026/`)
 **TLDR:** Google Doc companion mirror for Rule 92 (`gdrive` CLI unauthenticated `no credentials found` and `google-drive` MCP `Unauthorized` on this host, so this Markdown companion is saved on `main` alongside `results.md` and `derivation/irt_properness_derivation_11-30-2026.pdf`).

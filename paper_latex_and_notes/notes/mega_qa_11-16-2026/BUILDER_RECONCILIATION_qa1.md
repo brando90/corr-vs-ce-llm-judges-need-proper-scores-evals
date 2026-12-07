@@ -1,6 +1,6 @@
 # Builder reconciliation after stage 1 (qa1_codex)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/paper_latex_and_notes/notes/mega_qa_11-16-2026/BUILDER_RECONCILIATION_qa1.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/paper_latex_and_notes/notes/mega_qa_11-16-2026/BUILDER_RECONCILIATION_qa1.md>
 
 **TLDR:** Stage 1's one open major finding (QA1-F1, the frozen cross-entropy (CE) gradient) is resolved by a full exact-gradient refit: no number reported in the paper, results files or one-page summary changes. Stage 1's other fixes are accepted, with one wording refinement. The builder also fixed four issues of its own. The appendix page-limit question (QA1-F11) stays open for Brando.
 

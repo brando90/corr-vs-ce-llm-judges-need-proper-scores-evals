@@ -1,6 +1,6 @@
 # Experiment 78: Matched-Rule, Equal-Label-Budget, Accuracy-Included Re-Score of Experiments 26, 28, and 29
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/78_matched_rule_equal_budget_rescore_exps26_28_29_start_01Dec2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/78_matched_rule_equal_budget_rescore_exps26_28_29_start_01Dec2026/README.md>
 
 **As of:** 12-01-2026. **Status:** Stage 2 complete. Analysis run on `skampere2` CPU by Claude Opus 5.5 (Claude Code CLI, personal
 lane, effort high), `$0.00` API spend, zero model calls. Results in [`results.md`](results.md); reading guide in

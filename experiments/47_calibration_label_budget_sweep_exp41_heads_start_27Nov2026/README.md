@@ -1,6 +1,6 @@
 # Experiment 47: how many held-out labels does post-hoc calibration need to close the CE-vs-Pearson gap?
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/47_calibration_label_budget_sweep_exp41_heads_start_27Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/47_calibration_label_budget_sweep_exp41_heads_start_27Nov2026/README.md>
 
 > **Note 11-28-2026 (QA; results unchanged).** The two heads compared here are both scored by a proper rule, so the comparison is circular as evidence for the evaluation claim (Experiment 53); it measures how many held-out labels the calibration step needs for these linear heads. For the frontier judges the budget is Experiment 56: n = 100 is the smallest tested budget at which every judge's mean calibrated skill is above the base rate on all five sets, and 8 of 25 judge-set cases are still below their uncalibrated skill at n = 100. Two display-only corrections were added on 11-28-2026 after the second review: the TLDR and the proposed paper text quoted a range of +0.010 to +0.024 test normalized RPS at n = 25, whereas the table gives +0.0097 to +0.0225 over the 16 views for the same quantity (now corrected in both places); and `results/label_budget_tables.md` printed each view name with a literal pipe, which split every row into an extra Markdown column (the label is now `name K=k`; every number is unchanged, and `scripts/summarize_label_budget.py` writes the same labels).
 

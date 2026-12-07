@@ -1,6 +1,6 @@
 # Mega QA Stage 2 Review (`qa2_carbon`): Experiments 09 and 10
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/09_open_weight_real_judges_native_prob_ce_vs_corr_start_16Nov2026/qa/mega_qa_11-16-2026/qa2_carbon.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/09_open_weight_real_judges_native_prob_ce_vs_corr_start_16Nov2026/qa/mega_qa_11-16-2026/qa2_carbon.md>
 
 **TLDR:** Completed Stage 2 full-base correctness, statistical, result-clarity, visual-plot, and structural review from original base `233d5047d20da8591b4609ab52242ceed8717152` through Stage 1 (`c20517cc068fb7617e1b04c10232e2c307772f15`) across `experiments/09_...`, `experiments/10_...`, and `experiments/README.md`. Verified Stage 1's 13 fixes and resolved 4 remaining major issue groups (exact sign-flip identity-row rounding bug producing `p-val=0`, Phase-4 harness model-key misattribution and confounded `H1` vs `H3` comparison, Stage-1 learning-curve held-out split count error in `HOW_TO_READ_RESULTS.md`, and clipped/unlabeled plot elements plus remaining first-use acronym/provenance gaps) with deterministic verification passing on both experiments.
 

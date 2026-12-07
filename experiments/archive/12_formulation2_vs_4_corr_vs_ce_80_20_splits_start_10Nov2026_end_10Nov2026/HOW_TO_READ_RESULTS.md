@@ -1,6 +1,6 @@
 # How to read the results of experiment 12
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/archive/12_formulation2_vs_4_corr_vs_ce_80_20_splits_start_10Nov2026_end_10Nov2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/archive/12_formulation2_vs_4_corr_vs_ce_80_20_splits_start_10Nov2026_end_10Nov2026/HOW_TO_READ_RESULTS.md>
 
 **TLDR:** All scores in [results.md](results.md) are measured on held-out test tasks that were not used to choose or fit the judge. "②" and "④" name how a judge was **chosen**: ② by correlation, ④ by cross-entropy (CE), both on training tasks only. Both are then scored with the **same** metric on the **same** test tasks. (This guide was added on 11-13-2026; `results.md` is a frozen copy and is unchanged.)
 

@@ -1,6 +1,6 @@
 # How to read experiment 34
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/34_g_d_theory_vs_ce_where_reliability_agrees_and_fails_start_25Nov2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/34_g_d_theory_vs_ce_where_reliability_agrees_and_fails_start_25Nov2026/HOW_TO_READ_RESULTS.md>
 
 **TLDR:** Every number is an expectation under a known synthetic conditional distribution, for a forecast fitted only on training ratings of the same fixed items. Ranked probability score (RPS), cross-entropy (CE), and total variation distance (TVD) score the conditional distribution. The generalizability coefficient Eρ² and the dependability coefficient Φ score repeatability. A difference subtracts the same metric for two forecasts on the same items.
 

@@ -1,6 +1,6 @@
 # Experiment 55 protocol: does the judge verdict depend on which strictly proper rule is used? (frozen 11-27-2026, before the analysis script was run)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/55_all_three_proper_rules_skill_ranking_strata_power_start_27Nov2026/PROTOCOL.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/55_all_three_proper_rules_skill_ranking_strata_power_start_27Nov2026/PROTOCOL.md>
 
 **TLDR:** The thesis is a strictly proper score matched to the label encoding, not "use RPS". Experiments 44, 46 and 50 score each set with its matched rule (multiclass Brier for the unordered NLI sets and the binary alphaNLI set, normalized ranked probability score for the ordinal DICES sets) and cross-entropy as secondary. This experiment reads the same saved forecasts and reports risk, base-rate skill, judge ranking, human-agreement strata and paired-comparison power under all three rules on every set, with the matched rule labeled, so a reader can see what changes when the rule changes. CPU only, $0, no model calls.
 

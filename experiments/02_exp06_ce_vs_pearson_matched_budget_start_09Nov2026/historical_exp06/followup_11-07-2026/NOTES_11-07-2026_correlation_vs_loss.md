@@ -110,4 +110,4 @@ Note: one human vote per item does not reveal that item's distribution. Repeated
 ## 5. Relation to existing work in this repo pair
 
 - `trustworthy-theorem-judges/experiments/06_information_loss_vs_correlation_judge_selection` already runs the matched selection and fitting comparison on cached data. Its README reports the primary comparison did not resolve a CE-selection advantage, and the Pearson head comparison has a nonconvergence limitation.
-- `judges-dont-need-psychometrics-or-corr` is the general position-paper repo (correlation objective vs standard ML loss). See the 11-07/08-2026 weekly update for the plan.
+- `corr-vs-ce-llm-judges-need-proper-scores-evals` is the general position-paper repo (correlation objective vs standard ML loss). See the 11-07/08-2026 weekly update for the plan.

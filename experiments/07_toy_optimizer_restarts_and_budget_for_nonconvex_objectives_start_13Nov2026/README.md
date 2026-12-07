@@ -1,6 +1,6 @@
 # 07_toy_optimizer_restarts_and_budget_for_nonconvex_objectives
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/07_toy_optimizer_restarts_and_budget_for_nonconvex_objectives_start_13Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/07_toy_optimizer_restarts_and_budget_for_nonconvex_objectives_start_13Nov2026/README.md>
 
 **TLDR:** In experiments 13 and 06, the RPS-, Pearson-, Spearman-, Kendall- and ½ Pearson + ½ Spearman-trained judges were fitted by one L-BFGS-B run from one start with a 400-iteration budget. Those objectives are not convex, so their results could reflect the optimizer. This experiment logs convergence, gives the optimizer 5× the budget, and takes the best of 5 starts (chosen by the training objective), then checks whether any conclusion changes. Synthetic toy that works by construction; not evidence about real ratings.
 

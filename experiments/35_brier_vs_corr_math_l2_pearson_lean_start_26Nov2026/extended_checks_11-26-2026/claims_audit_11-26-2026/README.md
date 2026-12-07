@@ -1,6 +1,6 @@
 # Claims audit: every mathematical line on the handwritten pages, checked with Lean and numerics (11-26-2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/claims_audit_11-26-2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/claims_audit_11-26-2026/README.md>
 
 **TLDR:** Brando asked whether the proofs are checked with Lean and quick numerics, because some of what he sent might be wrong. This folder audits the four pages he sent (the 12:03 and 13:01 derivation pages and the annotated 6.437 page) line by line: 24 items, of which 11 are right as written, 4 are right with a note, 4 are wrong or cannot be shown, 2 are imprecise, 1 has an invalid reason for a true conclusion, and 2 are questions. 45 Lean 4 theorems compile with no `sorry` and only the three standard axioms; 36 of 36 deterministic numeric checks pass. Synthetic data and exact arithmetic only; no human ratings.
 

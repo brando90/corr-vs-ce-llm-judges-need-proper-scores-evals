@@ -1,6 +1,6 @@
 # Experiment 84: Impropriety of Entropy Pearson Correlation (Uma et al., 2020 / Plank, 2022) on ChaosNLI-SNLI
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/84_entropy_correlation_improper_plank_uma_lean_start_01Dec2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/84_entropy_correlation_improper_plank_uma_lean_start_01Dec2026/README.md>
 
 > **Scope note 12-01-2026 (mid QA).** "Improper" in this experiment's title and summary means not strictly proper (non-identifying): the Lean theorem `cleared_corr_one_of_eq` shows that the truthful forecast attains r = +1, so it is never beaten, and the results show that relabeled or rescaled forecasts attain the same value. Experiment 83's [amendment](../83_entropy_correlation_label_swap_not_strictly_proper_lean_start_01Dec2026/AMENDMENT_12-01-2026.md) records the matching scope corrections. The Doc links in this README and in `HOW_TO_READ_RESULTS.md` now use `github.com/brando90`; `results/summary.md` is a generated output whose SHA-256 is recorded above, so it keeps the old owner in its header, as does `scripts/run_exp84.py` (line 402), which writes it.
 

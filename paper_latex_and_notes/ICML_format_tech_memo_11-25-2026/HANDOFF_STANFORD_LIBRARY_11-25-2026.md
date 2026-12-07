@@ -1,6 +1,6 @@
 # Hand-off: Stanford library deposit of the 11-25-2026 technical memo
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/paper_latex_and_notes/ICML_format_tech_memo_11-25-2026/HANDOFF_STANFORD_LIBRARY_11-25-2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/paper_latex_and_notes/ICML_format_tech_memo_11-25-2026/HANDOFF_STANFORD_LIBRARY_11-25-2026.md>
 
 **Status (11-25-2026): deposited** as <https://purl.stanford.edu/pr787bn6444> (DOI 10.25740/pr787bn6444); the record is in [DEPOSIT_11-25-2026.md](DEPOSIT_11-25-2026.md). The text below is the note the deposit used, and its hashes are the deposited ones.
 
@@ -10,8 +10,8 @@
 
 Both files are committed in `paper_latex_and_notes/ICML_format_tech_memo_11-25-2026/deposit/`, so a depositor can download them from GitHub, and `SHA256SUMS.txt` in that folder lists both hashes.
 
-1. PDF, `ce-not-correlation-memo-11-25-2026.pdf` (https://github.com/brando90/judges-dont-need-psychometrics-or-corr/raw/main/paper_latex_and_notes/ICML_format_tech_memo_11-25-2026/deposit/ce-not-correlation-memo-11-25-2026.pdf). It is a byte-for-byte copy of `memo_11-25-2026.pdf` in this folder, 40 pages. SHA-256: `0aa9fc1bd5769c9173532d28896f2b0f1151736875a49b55700335b6612997a9` (787,405 bytes).
-2. Source archive, `ce-not-correlation-memo-sources-11-25-2026.zip` (https://github.com/brando90/judges-dont-need-psychometrics-or-corr/raw/main/paper_latex_and_notes/ICML_format_tech_memo_11-25-2026/deposit/ce-not-correlation-memo-sources-11-25-2026.zip). It holds the 50 tracked source files of this folder: the LaTeX source, the generated figures and tables, the bibliography, the ICML kit, the build and check scripts, the log of every number the figure script prints, and a README. `make pdf` rebuilds the PDF from it. `make` also regenerates the figures and tables, which needs the rest of the repository. SHA-256: `8e663cfe07d5b4d463f23bd281a13f4e644faf3ccf391d15fe14c2304bd4dcd5` (1,114,614 bytes).
+1. PDF, `ce-not-correlation-memo-11-25-2026.pdf` (https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/raw/main/paper_latex_and_notes/ICML_format_tech_memo_11-25-2026/deposit/ce-not-correlation-memo-11-25-2026.pdf). It is a byte-for-byte copy of `memo_11-25-2026.pdf` in this folder, 40 pages. SHA-256: `0aa9fc1bd5769c9173532d28896f2b0f1151736875a49b55700335b6612997a9` (787,405 bytes).
+2. Source archive, `ce-not-correlation-memo-sources-11-25-2026.zip` (https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/raw/main/paper_latex_and_notes/ICML_format_tech_memo_11-25-2026/deposit/ce-not-correlation-memo-sources-11-25-2026.zip). It holds the 50 tracked source files of this folder: the LaTeX source, the generated figures and tables, the bibliography, the ICML kit, the build and check scripts, the log of every number the figure script prints, and a README. `make pdf` rebuilds the PDF from it. `make` also regenerates the figures and tables, which needs the rest of the repository. SHA-256: `8e663cfe07d5b4d463f23bd281a13f4e644faf3ccf391d15fe14c2304bd4dcd5` (1,114,614 bytes).
 
 The earlier deposit used the same pair (a PDF and a source archive), so this follows that route. If either file is rebuilt, replace it in `deposit/` and record the new hash here and in `SHA256SUMS.txt`.
 
@@ -23,7 +23,7 @@ The earlier deposit used the same pair (a PDF and a source archive), so this fol
 - **Keywords:** LLM-as-a-judge, proper scoring rules, ranked probability score, cross-entropy, evaluation, scaling laws
 - **License:** CC BY 4.0, as for the 11-23-2026 deposit (see decision 1 below)
 - **Related item:** continues and extends the earlier preprint "What Correlation Can and Cannot Identify in Human-Rating Judges", DOI 10.25740/bh388th6008 (<https://purl.stanford.edu/bh388th6008>)
-- **Code and data:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr>. Every experiment result the memo reads was committed at or before commit `2bd73d9`. The memo's own files are in the commit that last changed `memo_11-25-2026.pdf` (find it with `git log -1 --format=%h -- paper_latex_and_notes/ICML_format_tech_memo_11-25-2026/memo_11-25-2026.pdf`).
+- **Code and data:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals>. Every experiment result the memo reads was committed at or before commit `2bd73d9`. The memo's own files are in the commit that last changed `memo_11-25-2026.pdf` (find it with `git log -1 --format=%h -- paper_latex_and_notes/ICML_format_tech_memo_11-25-2026/memo_11-25-2026.pdf`).
 - **Length and format:** 40 pages, ICML 2026 style (preprint option). The main text ends on page 9, the references are pages 10 to 11, and Appendices A to H are pages 12 to 40.
 
 **Abstract (copied from the memo):**

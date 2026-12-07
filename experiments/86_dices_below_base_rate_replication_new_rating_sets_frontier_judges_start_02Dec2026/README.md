@@ -1,6 +1,6 @@
 # Experiment 86: does the DICES below-base-rate finding replicate on new human-rating sets? | start 12-02-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/86_dices_below_base_rate_replication_new_rating_sets_frontier_judges_start_02Dec2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/86_dices_below_base_rate_replication_new_rating_sets_frontier_judges_start_02Dec2026/README.md>
 
 **TLDR:** Status: RUNNING (results section filled in when the run finishes). Task PPCI-25. Run by Grok Bot for Brando Miranda.
 

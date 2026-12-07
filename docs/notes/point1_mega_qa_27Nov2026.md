@@ -1,6 +1,6 @@
 # Point 1 mega QA record (Friday 11-27-2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/docs/notes/point1_mega_qa_27Nov2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/docs/notes/point1_mega_qa_27Nov2026.md>
 
 **TLDR:** Three sequential Opus 5.5 maximum-effort reviews checked the Point 1 changes. The numbers matched their committed sources every time; what the reviews found were claims that outran their evidence, ranges that pooled two metrics, and missing credit for classical results (Murphy 1988; Kumar and Hoerling 2000). Every finding that held up is fixed on `main`; the venue main body still runs about two columns past page 4 (an optional cut is saved as a patch), and no Codex or Fable stage ran.
 

@@ -399,7 +399,7 @@ def render_summary_md(payload: dict[str, Any]) -> str:
     lines = [
         "# Experiment 84 Results Summary",
         "",
-        "**Doc link:** <https://github.com/brandomiranda/judges-dont-need-psychometrics-or-corr/blob/main/experiments/84_entropy_correlation_improper_plank_uma_lean_start_01Dec2026/results/summary.md>",
+        "**Doc link:** <https://github.com/brandomiranda/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/84_entropy_correlation_improper_plank_uma_lean_start_01Dec2026/results/summary.md>",
         "",
         f"**TLDR:** On `{ds['n_items']}` ChaosNLI-SNLI items (`{ds['n_image_groups']}` image groups, prior-exposure real data), Uma et al.'s (2020) Shannon entropy Pearson correlation assigns **identical** scores (`r = {oe['r_ent']['mean']:.4f}` vs. `{cs['r_ent']['mean']:.4f}`, diff `{inv['abs_r_ent_diff_cyclic_vs_oracle']:.1e}`) to `Oracle-Emp` and label-permuted `Cyclic-Shift`, even while single-rating multiclass Brier explodes from `{oe['brier_single']['mean']:.4f}` to `{cs['brier_single']['mean']:.4f}` (worse than `Constant-Base` `{cb['brier_single']['mean']:.4f}`), cross-entropy (CE) explodes from `{oe['ce_single']['mean']:.4f}` to `{cs['ce_single']['mean']:.4f}` nats, and single-rating accuracy collapses from `{oe['acc_single']['mean']:.4f}` to `{cs['acc_single']['mean']:.4f}` (all `4/4` pre-registered hypotheses pass at Holm `p = 0.0040`).",
         "",

@@ -1,6 +1,6 @@
 # Experiment 81 results: judge-pool selection regret on the complete Experiment 46 panel (12-01-2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/81_calibrated_judge_pool_selection_exp46_panel_start_01Dec2026/results.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/81_calibrated_judge_pool_selection_exp46_panel_start_01Dec2026/results.md>
 
 **Run by:** Claude Opus 5.5 (`claude-opus-5-5`), effort high, in the Claude Code CLI (personal lane), on `skampere2.stanford.edu`, CPU only
 (`CUDA_VISIBLE_DEVICES=""`, zero GPUs touched), the four provider API keys unset, no model calls, **API spend $0.00**. Judges (all

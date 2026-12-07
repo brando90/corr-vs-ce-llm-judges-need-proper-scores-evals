@@ -1,6 +1,6 @@
 # Cross-entropy versus correlation: the information gap
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/05_cross_entropy_vs_correlation_information_gap_start_13Nov2026/DERIVATION.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/05_cross_entropy_vs_correlation_information_gap_start_13Nov2026/DERIVATION.md>
 
 **TLDR:** Cross-entropy (CE) training is optimal only at the human rating distribution, and that optimum also maximizes correlation. The converse fails: correlation fixes only the mean of each forecast, so every distribution with the right mean is correlation-optimal. The gap is exactly the entropy deficit of the human distribution against the maximum-entropy distribution with the same mean.
 

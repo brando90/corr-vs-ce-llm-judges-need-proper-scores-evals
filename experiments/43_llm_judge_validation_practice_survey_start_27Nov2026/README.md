@@ -1,6 +1,6 @@
 # How are LLM judges validated in practice? A literature check of the "broken ruler" premise (27 Nov 2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/43_llm_judge_validation_practice_survey_start_27Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/43_llm_judge_validation_practice_survey_start_27Nov2026/README.md>
 
 **Earlier 37-paper Google Doc copy (private to Brando; this README is the updated 49-paper canonical text):** <https://docs.google.com/document/d/1xyjd_VDgXnGued5w2PdK8z4M6sy_Ix1bAdmiw-V0VkI/edit>
 

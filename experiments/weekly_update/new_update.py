@@ -11,7 +11,7 @@ FOLDER_RE = re.compile(r"^(\d{8})_(\d{2}-\d{2}-\d{4})_(.+)$")
 
 TEMPLATE = """# Judge-Objectives Weekly Update, {date}
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/weekly_update/{folder}/{file}>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/weekly_update/{folder}/{file}>
 
 **TLDR:** Draft weekly-update note for {date}: Part 1A gives the copy-paste additive update for item 3 in Brando's weekly updates Google Doc, Part 1B gives the compact Slack version, and Part 2 gives the full provenance and Q&A appendix.
 
@@ -29,7 +29,7 @@ TEMPLATE = """# Judge-Objectives Weekly Update, {date}
 
 ...
 
-full update: https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/weekly_update/{folder}/{file}
+full update: https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/weekly_update/{folder}/{file}
 
 ---
 

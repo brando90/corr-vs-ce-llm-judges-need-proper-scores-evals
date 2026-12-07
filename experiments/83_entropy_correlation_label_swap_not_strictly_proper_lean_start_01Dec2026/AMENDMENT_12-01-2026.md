@@ -1,6 +1,6 @@
 # Experiment 83 amendment, 12-01-2026 (additive; nothing frozen was changed)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/83_entropy_correlation_label_swap_not_strictly_proper_lean_start_01Dec2026/AMENDMENT_12-01-2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/83_entropy_correlation_label_swap_not_strictly_proper_lean_start_01Dec2026/AMENDMENT_12-01-2026.md>
 
 **TLDR:** A two-reviewer QA pass over the pushed state found no error in the Lean files, the numerics or the real-data table, and six wording or counting problems around them. This file corrects them without touching `PROTOCOL.md`, the Lean sources, `scripts/numeric_checks.py`, `scripts/run_exp83_real.py` or any stored result: (1) the exploratory H3 line miscounts pairs, (2) the A7 witness mixes a label swap into its gap, (3) "a forecast and its swap both score 1" holds for the truthful forecast only, (4) the pre-registration wording is stronger than git shows, (5) the bundle hash differs from the file the reviewers loaded, (6) two secondary results were computed but not stated.
 

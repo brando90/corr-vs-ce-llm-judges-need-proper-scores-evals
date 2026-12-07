@@ -1,6 +1,6 @@
 # Mega QA of experiment 04 and its paper appendix: common brief
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/04_g_theory_reliability_vs_distribution_accuracy_start_13Nov2026/qa/mega_qa_11-14-2026/COMMON.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/04_g_theory_reliability_vs_distribution_accuracy_start_13Nov2026/qa/mega_qa_11-14-2026/COMMON.md>
 
 **TLDR:** Brando requested a sequential Mega QA on 11-14-2026: Carbon (Antigravity) → Codex → a fresh Carbon. Each stage reviews experiment 04 and the new paper appendix for correctness first, fixes what it can prove wrong, verifies, and writes a report plus a runtime marker.
 

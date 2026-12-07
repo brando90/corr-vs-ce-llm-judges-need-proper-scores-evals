@@ -1,6 +1,6 @@
 # 08_toy_target_complexity_and_tuned_regularization_vs_ratings_needed
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/08_toy_target_complexity_and_tuned_regularization_vs_ratings_needed_start_14Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/08_toy_target_complexity_and_tuned_regularization_vs_ratings_needed_start_14Nov2026/README.md>
 
 **TLDR:** Brando's conjecture (11-13-2026): with little rating data, training a judge on correlation may work better because it only has to get the first moment (the mean) right, while cross-entropy (CE) tries to fit structure the data cannot yet support. If so, the number of ratings a CE-trained judge needs to win should grow with the complexity of the target rating distribution. This experiment tests that on the experiment 13 toy, adding targets whose information lies only in the mean, and gives every objective a validation-tuned regularizer. Synthetic toy that works by construction; not evidence about real ratings.
 

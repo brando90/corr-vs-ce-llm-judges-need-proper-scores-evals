@@ -1,6 +1,6 @@
 # 04: Falsifiable plan for reliability versus distribution accuracy
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/04_g_theory_reliability_vs_distribution_accuracy_start_13Nov2026/PLAN.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/04_g_theory_reliability_vs_distribution_accuracy_start_13Nov2026/PLAN.md>
 
 **TLDR:** First test whether matching means, variances and reliability coefficients can leave human-rating distributions wrong. Then test generalizability theory on its own evaluation-design objective, including a condition where it should succeed; do not turn a prediction-target mismatch into a claim that the theory is false.
 

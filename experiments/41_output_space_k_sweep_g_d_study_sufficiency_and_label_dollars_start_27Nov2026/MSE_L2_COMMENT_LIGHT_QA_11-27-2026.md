@@ -1,6 +1,6 @@
 # Did we address Sanmi's MSE plus L2 comment? A light QA
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/41_output_space_k_sweep_g_d_study_sufficiency_and_label_dollars_start_27Nov2026/MSE_L2_COMMENT_LIGHT_QA_11-27-2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/41_output_space_k_sweep_g_d_study_sufficiency_and_label_dollars_start_27Nov2026/MSE_L2_COMMENT_LIGHT_QA_11-27-2026.md>
 
 **TLDR:** Yes, we addressed it, and the verdict is "refined, not disproved". Sanmi is right that a regularized squared-error objective is a reasonable way to train a judge: an MSE-trained head, given the same per-head calibration step as every other head, is within 0.0004 normalized ranked probability score (RPS) of the cross-entropy-trained head on all 16 views. He is not right that this makes correlation a good evaluation metric, because correlation is the squared error after both sides are standardized, which throws away exactly the level and spread that the raw 0.05 to 0.13 gaps measure. Light QA means my own checks, not the Opus max review.
 

@@ -1,6 +1,6 @@
 # Conditional judge distribution — whiteboard received 11-09-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/paper_latex_and_notes/notes/correlation_and_loss_formulations_received_11-09-2026/assets/conditional_judge_whiteboard.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/paper_latex_and_notes/notes/correlation_and_loss_formulations_received_11-09-2026/assets/conditional_judge_whiteboard.md>
 
 **TLDR:** This is a visual transcription of the whiteboard's correlation and loss objectives, conditional rating distribution, and green scaling expression. Literal notation issues are preserved and listed separately from a possible mathematical interpretation.
 

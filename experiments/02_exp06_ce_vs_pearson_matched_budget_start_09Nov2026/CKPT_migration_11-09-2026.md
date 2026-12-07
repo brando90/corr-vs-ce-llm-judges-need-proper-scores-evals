@@ -1,6 +1,6 @@
 # Historical objective experiment migration checkpoint
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/02_exp06_ce_vs_pearson_matched_budget_start_09Nov2026/CKPT_migration_11-09-2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/02_exp06_ce_vs_pearson_matched_budget_start_09Nov2026/CKPT_migration_11-09-2026.md>
 
 **TLDR:** This chat's historical objective experiments and private inputs now live here; transfer checks passed. The repaired CE/Pearson comparison was already complete and has not been rerun.
 Created: 11-09-2026 12:16 PST

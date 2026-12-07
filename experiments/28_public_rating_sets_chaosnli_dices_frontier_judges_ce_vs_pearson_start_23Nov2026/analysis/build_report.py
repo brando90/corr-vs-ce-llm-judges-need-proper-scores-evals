@@ -3,7 +3,7 @@ import json, sys
 from pathlib import Path
 
 exp = Path(sys.argv[1]); T = json.loads((exp / "report" / "tables.json").read_text())
-URL = "https://github.com/brando90/judges-dont-need-psychometrics-or-corr/tree/main/experiments/28_public_rating_sets_chaosnli_dices_frontier_judges_ce_vs_pearson_start_23Nov2026"
+URL = "https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/tree/main/experiments/28_public_rating_sets_chaosnli_dices_frontier_judges_ce_vs_pearson_start_23Nov2026"
 
 COST_RATES = [("0.05", "ChaosNLI, observed (up to 0.50 per batch of ten examples)"), ("0.15", "Chaganty et al., observed (per summary judgment)"), ("1", "illustrative"), ("5", "illustrative")]
 NS = [8, 20, 64, 256, 1000]

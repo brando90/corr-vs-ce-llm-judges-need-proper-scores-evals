@@ -1,6 +1,6 @@
 # Experiment 46, amendment A2: API judge panel, staged spend, stopping rule (frozen 11-27-2026, before any API call)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/46_real_llm_judge_rank_reversal_corr_vs_proper_scores_start_27Nov2026/AMENDMENT_A2_API_PANEL.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/46_real_llm_judge_rank_reversal_corr_vs_proper_scores_start_27Nov2026/AMENDMENT_A2_API_PANEL.md>
 
 **TLDR:** Brando raised the API ceiling to \$2,000 total, a ceiling and not a target. It is shared with Claude Code's overnight runs and excludes Claude/Codex subscription credits. This amendment fixes, before any call:
 - which API judges, elicitations and items are run;

@@ -2,7 +2,7 @@
 
 **Status as of 11-21-2026:** The transcription, mathematics, two synthetic sweeps and retrospective human-rating sweep are complete. The [sweep results](RESULTS_11-21-2026.md) and [matched-protocol reconciliation of single-judge selection](reconcile_single_judge_selection_21Nov2026/RECONCILE_11-21-2026.md) report how the conclusions depend on the judge pool and scoring protocol.
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/18_when_does_ce_beat_correlation_notebook_page_math_and_sweep_start_21Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/18_when_does_ce_beat_correlation_notebook_page_math_and_sweep_start_21Nov2026/README.md>
 **TLDR:** Brando's notebook page (11-21-2026) asks for (a) the equation per loss term of the correlation objective versus CE and a checked derivation of what Pearson correlation between mean ratings can identify, and (b) the experiment that says when CE wins. This folder holds the page and Sanmi Koyejo's 11-16-2026 5:15 PM Discord message as images plus a word-for-word transcription, then the math and the sweep.
 
 ## Rating budgets and conditional spread

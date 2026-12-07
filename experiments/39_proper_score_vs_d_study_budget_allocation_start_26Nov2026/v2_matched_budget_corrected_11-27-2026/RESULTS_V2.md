@@ -1,6 +1,6 @@
 # Experiment 39, Study A v2: corrected matched-information re-run (results)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/39_proper_score_vs_d_study_budget_allocation_start_26Nov2026/v2_matched_budget_corrected_11-27-2026/RESULTS_V2.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/39_proper_score_vs_d_study_budget_allocation_start_26Nov2026/v2_matched_budget_corrected_11-27-2026/RESULTS_V2.md>
 
 **Date:** 11-27-2026 (America/Los_Angeles). **Machine:** local CPU, `$0`, no model calls. **Run:** started 18:41:56 PT, 247.78 s, 150 replications × 5 datasets = 750 rows. **Git order (checkable):** the frozen protocol and the code were committed in `4065d0f` before the run; the results, analysis and figures are in `b1ddf6e`.
 

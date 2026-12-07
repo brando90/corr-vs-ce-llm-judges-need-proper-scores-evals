@@ -1,6 +1,6 @@
 # Experiment 11: MSE-Trained and Regularized Score-Then-Calibrate Toy Baselines vs Cross-Entropy
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/11_toy_mse_and_tuned_head_calibration_vs_ce_start_17Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/11_toy_mse_and_tuned_head_calibration_vs_ce_start_17Nov2026/README.md>
 
 **Pre-registration (`workflows/ml-research-practice.md`, 11-17-2026):** Written before executing `scripts/run_sweep.py`. Directly addresses Sanmi Koyejo's Point 2 feedback (`paper_latex_and_notes/notes/2026-11-16_sanmi_feedback_corr_vs_ce.md`): testing (1) whether separately tuning slope regularization and cross-fitting Stage 2 eliminates the `Pearson + calibrated head` small-`n` spike (`n <= 32`) while preserving the 1D bottleneck gap at large `n`, and (2) how directly MSE-trained 78-weight judges compare against CE, Pearson, and score-then-calibrate baselines.
 

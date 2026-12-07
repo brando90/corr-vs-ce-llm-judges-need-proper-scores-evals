@@ -2,7 +2,7 @@
 
 **As of 11-26-2026:** read the [dated QA corrections and evidence limits](QA_CORRECTIONS_11-26-2026.md). Historical values and scored tables below are preserved.
 
-Date: 11-23-2026 (as of 11-23-2026). Project: judges-dont-need-psychometrics-or-corr. PDF twin: `METHOD_AND_RESULTS_11-23-2026.pdf` (same content, typeset).
+Date: 11-23-2026 (as of 11-23-2026). Project: corr-vs-ce-llm-judges-need-proper-scores-evals. PDF twin: `METHOD_AND_RESULTS_11-23-2026.pdf` (same content, typeset).
 
 **TLDR:** On 160 UNT short answers (10 assignments, 2 graders, grades 0-5), a CE-fitted calibration of five frontier judges had lower held-out RPS than a Pearson-fitted one in 35 of 35 judge-by-budget cells. The pre-registered descending test passes for GPT-6 Astra and Kimi K3 (256 down to 8 training ratings) and fails at 256 for Claude Opus 5.5, GLM 5.3 and DeepSeek V4.1 Flash. At 4 training ratings CE is not significantly better in RPS for four of five judges. Total new spend about $1.34 of a $100 cap.
 

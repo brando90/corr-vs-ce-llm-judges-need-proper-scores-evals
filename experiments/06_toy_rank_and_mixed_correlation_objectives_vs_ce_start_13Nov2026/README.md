@@ -1,6 +1,6 @@
 # 06_toy_rank_and_mixed_correlation_objectives_vs_ce
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/06_toy_rank_and_mixed_correlation_objectives_vs_ce_start_13Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/06_toy_rank_and_mixed_correlation_objectives_vs_ce_start_13Nov2026/README.md>
 
 **TLDR:** Does training a judge with a rank correlation (Spearman or Kendall), or with an equal mix of Pearson and Spearman, fix what training with Pearson misses? This runs those three objectives on experiment 13's synthetic toy, on exactly the same training and test tasks, and compares them with experiment 13's saved cross-entropy-trained and Pearson-trained judges. Synthetic toy that works by construction; not evidence about real ratings.
 

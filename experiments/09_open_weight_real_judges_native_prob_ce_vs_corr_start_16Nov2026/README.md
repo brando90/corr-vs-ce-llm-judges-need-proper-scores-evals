@@ -1,6 +1,6 @@
 # 09_open_weight_real_judges_native_prob_ce_vs_corr_start_16Nov2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/09_open_weight_real_judges_native_prob_ce_vs_corr_start_16Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/09_open_weight_real_judges_native_prob_ce_vs_corr_start_16Nov2026/README.md>
 
 **TLDR:** Systematically tests whether and when cross-entropy (CE) and ranked probability score (RPS) optimization beat correlation optimization on **real open-weight large language model (LLM) judges** across all three optimization mechanisms requested for Sanmi (`ii.a` prompt optimization, `ii.b` harness optimization, and `ii.c` real neural weight updates via PyTorch low-rank adaptation (LoRA) backpropagation and hidden-state heads) on `mercury2` (`10x NVIDIA RTX A4000`, `$0.00` free GPUs, no differential testing (no DT)), alongside a complete audit of `i.` (what the synthetic studies changed). Companion Experiment 10 (`experiments/10_frontier_ai_judges_native_prob_and_prompt_search_ce_vs_corr_start_16Nov2026/`) tests `iii.a` prompt optimization and `iii.b` harness optimization on frontier artificial intelligence (AI) judges.
 

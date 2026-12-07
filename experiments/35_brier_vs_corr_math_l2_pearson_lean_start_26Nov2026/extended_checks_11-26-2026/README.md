@@ -1,6 +1,6 @@
 # Experiment 35, extended checks: Brier, squared error and correlation: what is proper and why training on correlation is not training on Brier, 11-26-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/README.md>
 
 **TLDR:** Correlation is squared error after an oracle shift-and-stretch fitted on the evaluation data, so it is not a proper score and is blind to calibration and to everything beyond the conditional mean; exact counterexamples (machine-checked in Lean 4) show equal correlation with different Brier scores and a judge with higher correlation but strictly worse Brier and ranked probability score (RPS), and a synthetic training run shows the Pearson-trained judge never learns the level, scale or shape that Brier- and cross-entropy-trained judges recover. For a discrete rating, matching all K indicator means recovers the distribution (as next-token cross-entropy does for a language model), but the single mean rating does so only at K = 2.
 

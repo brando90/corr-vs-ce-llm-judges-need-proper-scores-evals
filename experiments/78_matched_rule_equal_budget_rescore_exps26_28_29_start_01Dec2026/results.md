@@ -1,6 +1,6 @@
 # Experiment 78 results: matched-rule, equal-label-budget re-score of Experiments 26, 28 and 29/24/25 (12-01-2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/78_matched_rule_equal_budget_rescore_exps26_28_29_start_01Dec2026/results.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/78_matched_rule_equal_budget_rescore_exps26_28_29_start_01Dec2026/results.md>
 
 **As of:** 12-01-2026 (Pacific time).
 **Ran this experiment:** Claude Opus 5.5 (`claude-opus-5-5`), effort high, in the Claude Code CLI (personal lane), acting as ub9sc for

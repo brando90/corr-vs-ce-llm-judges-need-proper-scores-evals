@@ -1,6 +1,6 @@
 # Correction to Experiment 39 (11-27-2026), paste-ready for the Experiment 39 Google Doc
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/39_proper_score_vs_d_study_budget_allocation_start_26Nov2026/CORRECTION_NOTE_EXP39.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/39_proper_score_vs_d_study_budget_allocation_start_26Nov2026/CORRECTION_NOTE_EXP39.md>
 
 **Where to paste it:** at the very top of the Experiment 39 Google Doc (<https://docs.google.com/document/d/1WtzpWNuUbkf3eGLOERMIvcyI7Sjec1hLfIZ1rJKfKvE/edit>), above the old verdict, and leave the old text below it. Everything below this line is the paste.
 

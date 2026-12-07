@@ -1,6 +1,6 @@
 # Loss formulations 3 and 4 — photo received 11-09-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/paper_latex_and_notes/notes/correlation_and_loss_formulations_received_11-09-2026/assets/loss_formulations_3_4.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/paper_latex_and_notes/notes/correlation_and_loss_formulations_received_11-09-2026/assets/loss_formulations_3_4.md>
 
 **TLDR:** This is a visual transcription of the original paper photo containing circled formulations 3 and 4 and the author's conjectures. The inserted “eval/level” word, final circled comparator, and crowded hat placement remain unresolved rather than being silently corrected.
 

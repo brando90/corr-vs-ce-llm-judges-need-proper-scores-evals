@@ -2,7 +2,7 @@
 
 **QA correction date: 11-26-2026; finding g7-H2.** The comparison below keeps the earlier value beside the corrected comparator. Verification: `docs/qa_11-25-2026/phase2/verify_g7-H2.py` (saved aggregate attribution; private rating-level inputs are unavailable).
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/weekly_update/79738882_11-17-2026_judges_ce_vs_corr_and_g_theory/judges_ce_vs_corr_and_g_theory_11-17-2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/weekly_update/79738882_11-17-2026_judges_ce_vs_corr_and_g_theory/judges_ce_vs_corr_and_g_theory_11-17-2026.md>
 
 **TLDR:** Copy-ready weekly update for item `3 corr not needed judges` under `17 November 2026` in *Vals AI Brando's Weekly Updates*: answers `Q: CE vs Corr for sanmi` across synthetic (`i`), open-weight (`ii.a–c`), and frontier (`iii.a–b`) large language model (LLM) judges plus Sanmi Koyejo's 11-16 feedback, answers Nicole's generalizability theory (`G-theory`) / decision study (`D-study`) question (`04`), and summarizes the AAAI-27 4-page paper integration and Version 25 one-pager update. Google Drive Model Context Protocol (MCP) returned `Unauthorized`, so manual paste into the Google Doc is required.
 
@@ -28,7 +28,7 @@ Keep the existing lines under `3 corr not needed judges` untouched and paste the
 
 **Update Nov 17, 2026**:
 
-3. **Correlation vs proper-loss judges (`judges-dont-need-psychometrics-or-corr`)**. Hypothesis being de-risked: Does training or selecting an LLM judge by proper probability loss (CE/RPS) outperform correlation across synthetic (`i`), open-weight (`ii.a–c`), and frontier (`iii.a–b`) models, and is G-theory/D-theory redundant under CE learning?
+3. **Correlation vs proper-loss judges (`corr-vs-ce-llm-judges-need-proper-scores-evals`)**. Hypothesis being de-risked: Does training or selecting an LLM judge by proper probability loss (CE/RPS) outperform correlation across synthetic (`i`), open-weight (`ii.a–c`), and frontier (`iii.a–b`) models, and is G-theory/D-theory redundant under CE learning?
    - **Open-weight & frontier native-probability judges (`09_open_weight_real_judges_native_prob_ce_vs_corr_start_16Nov2026`, `10_frontier_ai_judges_native_prob_and_prompt_search_ce_vs_corr_start_16Nov2026`; model reading / no DT, retrospective `75` VeriBench Lean-4 artifacts / `19` task families):** Replacing 3-sample scalar votes with native 6-category probabilities fixes the `1e-6` empty-bin CE blowup (`5.49` / `3.48` -> `1.416` nats frontier `Native-15`, `1.629`/`1.606` nats open-weight, beating the `1.93`/`1.89` constant), flips single-judge selection to favor proper loss (`0.1252` CE & `0.1360` RPS vs `0.1426` Pearson on `Native-15`; `+0.0174 [+0.0016, +0.0413] p-val=n/a`), and shows proper-loss gains on calibrated harness mixtures (`+0.0511 [+0.0222, +0.0833] p-val=0.0053`), `48`-wt heads from `~52` ratings (`+0.0426` open-weight, `+0.0250` frontier), PyTorch LoRA weights (`+0.1344` on Qwen3-4B, `+0.2088` on Qwen2.5-7B), and score-then-calibrate (`Pearson-LoRA + CE head = 0.1412` RPS), while coarse single-prompt search stays noisy (`-0.0261` / `+0.0418` / `-0.0060` RPS, `p-val=0.278` / `n/a`).
    - **G-theory / D-theory (`04_g_theory_reliability_vs_distribution_accuracy_start_13Nov2026`):** Complementary, not redundant—reliability (`Eρ²`, `Φ`) fails to identify conditional distributions (`A1_max` TVD `0.446`; `H0_opus` `Eρ² = 0.983` had worst test RPS `0.273`), whereas D-study REML variance decomposition allocates `#raters × #occasions` (`256/256` oracle designs, `-0.107 [-0.149, -0.065] p-val=n/a`) where single-rating CE/RPS cannot.
    - **Paper & One-Pager:** AAAI-27 draft updated to 4 body pages (`00_main_aaai_2027.pdf`, due `11-20-2026`); one-pager updated to Version 25 (`judge-objectives-status.html`) addressing all of Sanmi's 11-16 feedback points.
@@ -36,7 +36,7 @@ Keep the existing lines under `3 corr not needed judges` untouched and paste the
 
 TLDR: Native 6-category probabilities fix the historical 3-sample CE failure (`5.49 -> 1.42` nats), flip single-judge selection and LoRA/harness/head optimization to favor proper loss while coarse discrete single-prompt search stays noisy, and G-theory/D-theory complements CE for annotation design without certifying distributions.
 
-full update: https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/weekly_update/79738882_11-17-2026_judges_ce_vs_corr_and_g_theory/judges_ce_vs_corr_and_g_theory_11-17-2026.md
+full update: https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/weekly_update/79738882_11-17-2026_judges_ce_vs_corr_and_g_theory/judges_ce_vs_corr_and_g_theory_11-17-2026.md
 
 ---
 

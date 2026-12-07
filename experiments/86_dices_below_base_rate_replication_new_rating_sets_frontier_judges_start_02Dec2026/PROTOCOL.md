@@ -1,6 +1,6 @@
 # Experiment 86 protocol (preregistered 12-02-2026, before any judge call and any label join)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/86_dices_below_base_rate_replication_new_rating_sets_frontier_judges_start_02Dec2026/PROTOCOL.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/86_dices_below_base_rate_replication_new_rating_sets_frontier_judges_start_02Dec2026/PROTOCOL.md>
 
 **TLDR:** Does the DICES finding (frontier judges with high top-1 agreement score *below the marginal base rate* in raw normalized RPS skill) replicate on four new public multi-rater sets? Same five gateway judges, same verbalized elicitation, same scoring, base, calibrator and bootstrap as Experiments 28/46. Task PPCI-25. Written by Grok Bot for Brando Miranda.
 

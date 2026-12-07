@@ -1,6 +1,6 @@
 # How to read the Experiment 41 results
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/41_output_space_k_sweep_g_d_study_sufficiency_and_label_dollars_start_27Nov2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/41_output_space_k_sweep_g_d_study_sufficiency_and_label_dollars_start_27Nov2026/HOW_TO_READ_RESULTS.md>
 
 **TLDR:** Every head number is a held-out test number unless a row says otherwise; every difference subtracts the same metric on the same test items for two methods named by how they were trained; positive means the cross-entropy-trained head (or the one-rating-per-item head) is better. Two kinds of runs sit side by side: the PREREGISTERED runs (ridge penalty fixed at 0.01, nothing tuned) and the SENSITIVITY runs (penalty chosen on validation prompts, not preregistered). Every file name says which.
 

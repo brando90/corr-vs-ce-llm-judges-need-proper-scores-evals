@@ -1,6 +1,6 @@
 # Transcription of the handwriting on a printed 6.437 notes page (11-26-2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/assets/TRANSCRIPTION_6437_PAGE_11-26-2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/assets/TRANSCRIPTION_6437_PAGE_11-26-2026.md>
 
 Date: 11-26-2026. One photograph (PNG, 3,024 by 4,032 pixels) of a printed page of lecture notes that the project owner calls the 6.437 notes (the printed page number is 2), covered in handwritten margin notes in blue, teal and black ink. It was supplied to the session at about 12:25 PST, with the request to show that the Brier score is proper in the same style of argument as this page. The answer is in [`../extended_checks_11-26-2026/brier_proper_6437_style_11-26-2026/`](../extended_checks_11-26-2026/brier_proper_6437_style_11-26-2026/README.md).
 

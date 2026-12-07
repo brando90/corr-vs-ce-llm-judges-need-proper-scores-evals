@@ -1,6 +1,6 @@
 # Experiment 46 results: complete local llama.cpp panel (30 Nov 2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/46_real_llm_judge_rank_reversal_corr_vs_proper_scores_start_27Nov2026/results.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/46_real_llm_judge_rank_reversal_corr_vs_proper_scores_start_27Nov2026/results.md>
 
 **As of:** 30 Nov 2026, Pacific time. Analysis of the finished 12-cell local panel. Frozen protocol: [PROTOCOL.md](PROTOCOL.md). Read this with [ERRATUM_11-27-2026.md](ERRATUM_11-27-2026.md) and [HOW_TO_READ_RESULTS.md](HOW_TO_READ_RESULTS.md). Interim 3-local files in `results/` are unchanged.
 

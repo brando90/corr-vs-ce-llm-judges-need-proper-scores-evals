@@ -1,6 +1,6 @@
 # Experiment 34: where generalizability theory agrees with cross-entropy, and where it does not
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/34_g_d_theory_vs_ce_where_reliability_agrees_and_fails_start_25Nov2026/results.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/34_g_d_theory_vs_ce_where_reliability_agrees_and_fails_start_25Nov2026/results.md>
 
 **TLDR:** On known ordinal rating distributions, a generalizability coefficient and an absolute dependability coefficient agree with cross-entropy when the conditional distribution is a binomial, and when one is only ranking noisy raters. They do not replace a proper score. A lenient point-mass judge has judge-only reliability 1 and Pearson 0.961, and its expected ranked probability score (RPS) is worse than a constant forecast by 0.0492 [0.0477, 0.0506]. A same-mean, same-variance shape change leaves both coefficients unchanged and leaves a 0.0205 RPS gap that cross-entropy closes.
 

@@ -1,6 +1,6 @@
 # QA of Cursor's Experiment 40 push (commit a4ccb30)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/41_output_space_k_sweep_g_d_study_sufficiency_and_label_dollars_start_27Nov2026/qa_of_experiment_40_push_a4ccb30_11-27-2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/41_output_space_k_sweep_g_d_study_sufficiency_and_label_dollars_start_27Nov2026/qa_of_experiment_40_push_a4ccb30_11-27-2026/README.md>
 
 **TLDR:** An independent reviewer (Claude Opus at maximum effort, about 25 minutes, CPU only) re-ran Cursor's Experiment 40 (`experiments/40_g_d_theory_dollar_pareto_crps_start_27Nov2026/`). The code reproduces exactly, the six copied sister-repository files are byte-identical to their source, no rater name or identifier leaks, and the four general scoring-rule theorems (Brier and ranked probability score decomposition and strict properness) are real proofs with only the standard axioms. The headline claims do not hold: the one "detectable misallocation" (VeriBench, budget 64) stops being significant once resampled by task or corrected for multiple comparisons, the "agreement once the budget is large" paragraph is a hard-coded string that contradicts the folder's own results file, the dollar frontier is met by a constant forecast that ignores the text, and the Lean "G-theory blindness" witness uses a table cell that no rating law on its own scale can have.
 

@@ -2,7 +2,7 @@
 
 **QA correction (11-26-2026):** Current verified corrections, evidence limits and score-first companion panels are in [QA_CORRECTIONS_11-26-2026.md](QA_CORRECTIONS_11-26-2026.md). Original wording and scored tables below are retained as the historical record.
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/11_toy_mse_and_tuned_head_calibration_vs_ce_start_17Nov2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/11_toy_mse_and_tuned_head_calibration_vs_ce_start_17Nov2026/HOW_TO_READ_RESULTS.md>
 
 **TLDR:** Synthetic baseline follow-up testing Sanmi Koyejo's Point-2 baselines (`pearson_head_tuned`, `pearson_head_in_tuned`, `mse_fixed`, `mse_valrps`, and `mse_head_tuned`) on Experiment 08's exact four scenarios, sample sizes, and seeds. Scores compare held-out test distributions against both the true distribution (`RPS excess`, `CE excess`) and the constant training-histogram baseline (`Judge minus Constant`), without ratio-of-excess compression.
 

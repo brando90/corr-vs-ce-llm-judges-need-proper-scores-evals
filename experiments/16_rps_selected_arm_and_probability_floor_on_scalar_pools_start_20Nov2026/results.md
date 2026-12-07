@@ -2,7 +2,7 @@
 
 **QA correction (11-26-2026):** Read the [dated correction and evidence limits](QA_CORRECTIONS_11-26-2026.md) before the historical text below; original scored tables remain unchanged.
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/16_rps_selected_arm_and_probability_floor_on_scalar_pools_start_20Nov2026/results.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/16_rps_selected_arm_and_probability_floor_on_scalar_pools_start_20Nov2026/results.md>
 
 **TLDR:** On the scalar-vote pools, picking one judge by train RPS does not fix single-judge selection: it is no better than picking by CE (clearly worse on the open-weight pool) and no better than picking by correlation, and no single-judge picker clearly beats the constant at the original floor (correlation 0.1797 against 0.1836, within noise; CE and RPS picks are worse). Mixing judges by train RPS is the best fitted arm on every pool, and beats the constant by 0.05 to 0.06 RPS on the five cached judges; on the open-weight pool no arm, mixture included, beats the constant (0.2601 against 0.1836). The floor matters a lot for CE (8.9 down to 2.2 at 5e-2) but not enough to put CE-picked single judges below the constant. Retrospective, same 75 artifacts and 195 expert ratings, 1,000 task-grouped 20/5 splits, CPU only, $0.
 

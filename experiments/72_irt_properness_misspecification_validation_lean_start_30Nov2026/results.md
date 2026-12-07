@@ -1,9 +1,9 @@
 # Experiment 72 Results — Is Item Response Theory (IRT) Proper or Misspecified in LLM Evaluation and LLM Judges?
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/72_irt_properness_misspecification_validation_lean_start_30Nov2026/results.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/72_irt_properness_misspecification_validation_lean_start_30Nov2026/results.md>
 
 **As of:** 11-30-2026 12:35 PT (`Status: COMPLETE`, reconciled post-Stage-1 & Stage-2 Mid QA)
-**Pre-registration:** `PROTOCOL.md` committed at [`f1d7aff`](https://github.com/brando90/judges-dont-need-psychometrics-or-corr/commit/f1d7aff) before real-data execution (with dated post-QA amendments in Section 7).
+**Pre-registration:** `PROTOCOL.md` committed at [`f1d7aff`](https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/commit/f1d7aff) before real-data execution (with dated post-QA amendments in Section 7).
 **Spend:** \$0.00 (CPU only, existing frozen datasets, Lean 4.36.0 + Mathlib `v4.36.0` cache).
 
 ---
@@ -161,4 +161,4 @@ All `44` declarations compiled cleanly under `leanprover/lean4:v4.36.0` with Mat
 - **Harness & compute:** Plain Python (`~/uv_envs/no-gold-ref-judge/bin/python`, NumPy 2.2.6, SciPy 1.16.3, scikit-learn 1.8.0rc1, Matplotlib) on CPU only (\$0.00); Lean 4.36.0 (`leanprover/lean4:v4.36.0`) + Mathlib `v4.36.0` (`fc4f59e5`).
 - **Receipts:** `lean/build_output_30Nov2026.txt`, `lean/axioms_output_30Nov2026.txt`, `results/theorem_numerics_output_30Nov2026.txt`, `results/pytest_output_30Nov2026.txt`, `results/manifest_hashes.json`, `results/real_study_a.json`, `results/real_study_b.json`, `results/real_study_c.json`, `derivation/irt_properness_derivation_11-30-2026.pdf`, `qa/MID_QA_REPORT_11-30-2026.md`.
 
-**TLDR-end:** [judges-dont-need-psychometrics-or-corr: exp72-irt-audit] IRT's MLE fitting objective is strictly proper on observables when well-specified (44 Lean declarations; 1D GRM beats `item_only` on 4/4 human datasets), yet unidimensionality (uniform KL floor under $\det(\Delta L)\neq 0$ in Lean), SummEval local independence (`Brier 0.4211 -> 0.4012` Gaussian copula), Exp 46 dimensionality & transfer, discrimination rulers (`DICES-350/990`), and correlation validation fail sharply.
+**TLDR-end:** [corr-vs-ce-llm-judges-need-proper-scores-evals: exp72-irt-audit] IRT's MLE fitting objective is strictly proper on observables when well-specified (44 Lean declarations; 1D GRM beats `item_only` on 4/4 human datasets), yet unidimensionality (uniform KL floor under $\det(\Delta L)\neq 0$ in Lean), SummEval local independence (`Brier 0.4211 -> 0.4012` Gaussian copula), Exp 46 dimensionality & transfer, discrimination rulers (`DICES-350/990`), and correlation validation fail sharply.

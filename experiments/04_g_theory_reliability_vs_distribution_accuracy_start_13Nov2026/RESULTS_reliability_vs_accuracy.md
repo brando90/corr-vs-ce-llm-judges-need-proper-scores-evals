@@ -1,6 +1,6 @@
 # 04: Results — reliability versus human-rating distribution accuracy
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/04_g_theory_reliability_vs_distribution_accuracy_start_13Nov2026/RESULTS_reliability_vs_accuracy.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/04_g_theory_reliability_vs_distribution_accuracy_start_13Nov2026/RESULTS_reliability_vs_accuracy.md>
 
 **TLDR:** Reliability coefficients and matched means/variances do not identify the human-rating distribution: exact counterexamples tie on the mean, the variance and every population reliability coefficient while strictly proper losses separate them, and among the historical judges the most repeatable one had the worst held-out ranked probability score (RPS), a descriptive comparison on previously exposed ratings. Variance decomposition did its own job well: decision-study allocation chose the best design in every simulated replication, its in-model error formulas met the tolerance in 35 of 36 checks, and its predictions or design choices broke under the assumption violations tested. Complementary tools, not substitutes.
 

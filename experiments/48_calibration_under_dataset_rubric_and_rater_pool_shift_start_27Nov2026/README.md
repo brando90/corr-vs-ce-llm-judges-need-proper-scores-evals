@@ -1,6 +1,6 @@
 # Experiment 48: does a calibration map transfer across datasets, rubrics and rater pools?
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/48_calibration_under_dataset_rubric_and_rater_pool_shift_start_27Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/48_calibration_under_dataset_rubric_and_rater_pool_shift_start_27Nov2026/README.md>
 
 **TLDR:** Mostly it does not. "Calibrate once and the correlation-validated judge is fine" fails under shift. For the five frozen frontier LLM judges, a map fitted on one set and applied to another reopens the proper-score gap in 53 of 82 (judge, source, target) cases. In 33 of those it makes the judge significantly worse than not calibrating at all. The exception is the near shift between the two DICES rater pools, where the map transfers (0 of 10 reopen). For Experiment 41's linear heads, the gap reopens in 5 of 6 expert-to-crowd rater-pool shifts and in all 16 leave-one-dataset-out views. So each new target needs its own held-out human labels scored with a proper rule, which is the paper's recommendation.
 

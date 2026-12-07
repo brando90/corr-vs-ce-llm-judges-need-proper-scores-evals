@@ -1,6 +1,6 @@
 # Completed objective-comparison follow-ups
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/archive/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/archive/README.md>
 
 **TLDR:** These completed studies belong to the position paper's question about training and selecting judges. They form a progression of related conditions, not independent human-rating datasets. Their original experiment numbers and scientific files are preserved; new applied collection remains in trustworthy-theorem-judges.
 

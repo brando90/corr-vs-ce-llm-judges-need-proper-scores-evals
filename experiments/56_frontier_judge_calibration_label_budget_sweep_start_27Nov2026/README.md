@@ -1,6 +1,6 @@
 # Experiment 56: how many held-out human ratings does per-judge calibration of the frontier LLM judges need?
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/56_frontier_judge_calibration_label_budget_sweep_start_27Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/56_frontier_judge_calibration_label_budget_sweep_start_27Nov2026/README.md>
 
 > **Note 11-28-2026 (QA; results unchanged).** "About 100" means that n = 100 is the smallest tested budget at which every judge's mean calibrated skill is above the base rate on all five sets (budgets tested: 10, 25, 50, 100, 200); it is not a threshold derived from theory, and 8 of 25 judge-set cases are still below their uncalibrated skill at n = 100. The same wording appears in the section "Does this support or undercut the thesis?".
 

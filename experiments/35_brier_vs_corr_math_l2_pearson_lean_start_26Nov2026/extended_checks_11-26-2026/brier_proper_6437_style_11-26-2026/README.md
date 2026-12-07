@@ -1,6 +1,6 @@
 # Brier score is proper, in the style of the 6.437 notes (11-26-2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/brier_proper_6437_style_11-26-2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/brier_proper_6437_style_11-26-2026/README.md>
 
 **TLDR:** The log-loss properness proof from the MIT 6.437 notes, redone for the Brier score: expected Brier equals $\lVert q-p\rVert^2+(1-\lVert p\rVert^2)$, so the Brier score is strictly proper, but it is local only for two outcomes. The ranked probability score (RPS) inherits both facts. 8 of 8 checks PASS; the Lean 4 file compiles with no `sorry`. Synthetic and exact arithmetic only; no human ratings.
 

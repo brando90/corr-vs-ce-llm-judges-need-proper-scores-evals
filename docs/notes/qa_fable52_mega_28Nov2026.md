@@ -1,6 +1,6 @@
 # Fable 5.2 (max) mega QA of aafdfea, 28 Nov 2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/docs/notes/qa_fable52_mega_28Nov2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/docs/notes/qa_fable52_mega_28Nov2026.md>
 
 **TLDR:** The Fable 5.2 review at maximum effort (the first attempt on the Mac could not run, see `qa_fable52_28Nov2026.md`) ran on commit aafdfea as a read-only reviewer inside the main session. It found 0 blockers, 11 findings to fix and 13 nits, plus six decisions that are Brando's. Twenty-one of the 24 findings are applied: eighteen in the paper and notes (findings 5 and 8 also got a slide edit) and three of the four deck findings (4, 10, 15) in the defense deck on 28 November 2026; finding 16 (slide sources in the form paper, table, page) is not applied because the page numbers it relies on have moved, and two are open (22, hygiene; 23, names and links, Brando's call). The report text is saved below byte for byte.
 

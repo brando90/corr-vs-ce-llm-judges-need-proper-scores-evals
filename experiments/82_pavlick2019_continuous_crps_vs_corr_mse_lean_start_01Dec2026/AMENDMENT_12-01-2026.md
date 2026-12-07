@@ -1,6 +1,6 @@
 # Experiment 82 amendment, 12-01-2026 (additive; nothing frozen was changed)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/82_pavlick2019_continuous_crps_vs_corr_mse_lean_start_01Dec2026/AMENDMENT_12-01-2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/82_pavlick2019_continuous_crps_vs_corr_mse_lean_start_01Dec2026/AMENDMENT_12-01-2026.md>
 
 **TLDR:** A two-reviewer QA pass found the Lean file, the pytest checks and every README number consistent with `results/exp82_results.json`, and five disclosure gaps around them. This file records them without touching `PROTOCOL.md`, the scripts or the stored results: two arms are post hoc, Design A's "5/5 pass" is mostly by construction, the Pearson-linear arm did not converge, the cited local commit is not in the repository, and the README and reading guide linked to the wrong GitHub owner (the generated summary and its generator script still do).
 

@@ -1,6 +1,6 @@
 # Experiment 44 protocol: is the rater pool the construct, are peaky forecasts right on consensus items, and what do binned JSD and k_test = 1 power say about real judges? (frozen 11-27-2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/44_pool_as_construct_consensus_sharpness_binned_jsd_power_start_27Nov2026/PROTOCOL.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/44_pool_as_construct_consensus_sharpness_binned_jsd_power_start_27Nov2026/PROTOCOL.md>
 
 **TLDR:** Four small CPU analyses of the five frozen frontier judges of Experiment 28 on public multi-annotator rating sets. (P) Does changing the rater pool that defines p* change the score or the judge ranking beyond sampling noise? (S) Do proper scores reward a sharper forecast on consensus items and penalize it on contested items? (J) Where does binned JSD (Elangovan et al., ICLR 2025) agree or disagree with proper scores, and is it blind to item-level forecast quality? (M) How many held-out items does a paired judge comparison need at one rating per item? Frozen before any analysis script exists.
 

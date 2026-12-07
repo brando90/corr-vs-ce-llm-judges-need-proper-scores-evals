@@ -1,6 +1,6 @@
 # How to read Experiment 39, Study A v2 (corrected re-run)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/39_proper_score_vs_d_study_budget_allocation_start_26Nov2026/v2_matched_budget_corrected_11-27-2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/39_proper_score_vs_d_study_budget_allocation_start_26Nov2026/v2_matched_budget_corrected_11-27-2026/HOW_TO_READ_RESULTS.md>
 
 **TLDR:** Every number in `results/` is a held-out test score of a forecast trained on a small, simulated rating budget, on frozen test items of five public multi-annotator tables. A "gain" subtracts the mean test score of one selection rule from another's on the same items and replications; positive means the first rule is better. "Beats" means a lower mean and a Holm-adjusted two-way bootstrap p-value below 0.05. Full results: [RESULTS_V2.md](RESULTS_V2.md).
 

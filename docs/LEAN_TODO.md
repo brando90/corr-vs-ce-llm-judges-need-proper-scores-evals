@@ -1,6 +1,6 @@
 # Lean TODO: claims not yet Lean-checked
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/docs/LEAN_TODO.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/docs/LEAN_TODO.md>
 
 **TLDR:** Every theorem, proposition, lemma or proof in the paper, notes or docs that is not yet machine-checked in Lean 4 is listed here with its status label (rule: `AGENTS.md`, section "Every proof in Lean 4, with a quick numerical check first"). Remove a row once the Lean file is cited next to the claim.
 

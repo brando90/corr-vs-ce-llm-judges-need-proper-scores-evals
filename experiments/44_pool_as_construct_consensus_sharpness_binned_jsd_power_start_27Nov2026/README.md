@@ -1,6 +1,6 @@
 # Experiment 44: the rater pool is the construct, consensus items, binned JSD, and power at one rating per item
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/44_pool_as_construct_consensus_sharpness_binned_jsd_power_start_27Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/44_pool_as_construct_consensus_sharpness_binned_jsd_power_start_27Nov2026/README.md>
 
 **TLDR:** Pre-registered, CPU-only diagnostics of five frozen frontier judges on public multi-annotator sets: whether the choice of rater pool that defines p* changes scores or judge rankings, whether proper scores reward a peaked forecast on consensus items, what binned JSD can and cannot see, and how many held-out items a paired comparison needs at one rating per item. The protocol is frozen in `PROTOCOL.md` (amended in `AMENDMENT_A1.md` before any run); results are in `RESULTS.md`: pool changes did not detectably move distributions, scores or the judge ranking (low power), sharpening is cheaper on consensus than on contested items in 25 of 25 cells, binned JSD is exactly blind to within-bin forecast shuffles that proper scores penalize, and at one rating per item and 400 items 0 to 6 of the 10 judge pairs per set are resolvable.
 

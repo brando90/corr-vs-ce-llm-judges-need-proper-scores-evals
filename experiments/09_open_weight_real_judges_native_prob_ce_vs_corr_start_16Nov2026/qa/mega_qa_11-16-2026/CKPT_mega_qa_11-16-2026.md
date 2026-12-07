@@ -1,6 +1,6 @@
 # Mega QA of Experiments 09 (Open-Weight Real Judges) and 10 (Frontier AI Judges): Checkpoint
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/09_open_weight_real_judges_native_prob_ce_vs_corr_start_16Nov2026/qa/mega_qa_11-16-2026/CKPT_mega_qa_11-16-2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/09_open_weight_real_judges_native_prob_ce_vs_corr_start_16Nov2026/qa/mega_qa_11-16-2026/CKPT_mega_qa_11-16-2026.md>
 
 **TLDR:** Completed the 3-stage sequential cross-company Mega QA chain (`OpenAI Codex gpt-6-astra ultra` -> `Gemini 4 Carbon High` -> fresh `OpenAI Codex gpt-6-astra ultra`) on 11-16-2026 covering Experiment 09, Experiment 10, and `experiments/README.md` from base `233d5047d20da8591b4609ab52242ceed8717152`. Final verdict: **ACCEPT (`CRITICAL_ISSUES: 0`)**; ready to land on `origin/main`.
 

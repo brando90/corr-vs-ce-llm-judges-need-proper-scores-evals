@@ -1,6 +1,6 @@
 # Codex gpt-6.2-astra (ultra) mega QA of aafdfea, 28 Nov 2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/docs/notes/qa_codex_vals_astra62_ultra_28Nov2026c.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/docs/notes/qa_codex_vals_astra62_ultra_28Nov2026c.md>
 
 **TLDR:** The third Codex review of the paper (model gpt-6.2-astra, reasoning effort ultra) ran on commit aafdfea and returned thirteen findings (three that block submission, nine to fix, one that blocks sharing the clone as an anonymous artifact). Twelve were applied or tested; finding 13 (names and private links in tracked files) is Brando's decision. The report text is saved below byte for byte.
 

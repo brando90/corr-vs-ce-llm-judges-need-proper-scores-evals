@@ -1,6 +1,6 @@
 # Experiment 35: Brier score, scalar L2, and Pearson correlation
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/README.md>
 
 **TLDR:** On seeded synthetic laws, the Brier score is strictly proper and its empirical minimizer is the vector of frequencies, while scalar squared error returns only the mean. Pearson correlation is unchanged by a positive affine map, so it ties forecasts whose mean squared error (MSE), Brier score, and ranked probability score (RPS) differ. `BrierCorr.lean` proves the nine algebraic theorems in Lean 4.36.0 with no Mathlib and no `sorry`.
 

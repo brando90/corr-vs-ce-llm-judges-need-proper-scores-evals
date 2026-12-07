@@ -1,6 +1,6 @@
 # The Brier score is proper, and local only for two outcomes: the 6.437 argument redone for Brier
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/brier_proper_6437_style_11-26-2026/BRIER_PROPER_6437_STYLE_11-26-2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/brier_proper_6437_style_11-26-2026/BRIER_PROPER_6437_STYLE_11-26-2026.md>
 
 **TLDR:** Redoing the log-loss properness proof from the MIT 6.437 notes (Inference and Information) with the Brier cost gives the exact identity $\mathbb{E}[\mathrm{Brier}\mid y]=\lVert q-p\rVert^2+(1-\lVert p\rVert^2)$. The Brier score is therefore strictly proper, and the price of a dishonest report is exactly its squared Euclidean distance from the truth. The Brier score is local only when there are two outcomes; for three or more it is not, as Theorem 1 of the notes requires. The ranked probability score (RPS) inherits both facts. All checks pass (8 of 8), and the Lean 4 file compiles with no `sorry`.
 

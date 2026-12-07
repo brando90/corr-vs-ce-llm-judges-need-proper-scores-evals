@@ -1,6 +1,6 @@
 # Experiment 48 protocol: does a calibration map fitted on one dataset, rubric or rater pool transfer to another? (frozen 11-27-2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/48_calibration_under_dataset_rubric_and_rater_pool_shift_start_27Nov2026/PROTOCOL.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/48_calibration_under_dataset_rubric_and_rater_pool_shift_start_27Nov2026/PROTOCOL.md>
 
 **TLDR:** "Calibration closes the gap" assumes in-domain held-out labels. We fit the calibrator on a source and score it on a different target (leave-one-dataset-out, rubric shift, rater-pool shift) and ask whether the proper-score gap reopens. Frozen before the script exists.
 

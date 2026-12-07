@@ -1,6 +1,6 @@
 # How to read the results of experiment 00
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/00_synthetic_pearson_vs_kl_squashed_judge_0to5_start_07Nov2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/00_synthetic_pearson_vs_kl_squashed_judge_0to5_start_07Nov2026/HOW_TO_READ_RESULTS.md>
 
 **TLDR:** Nothing is trained and there is no train/test split. Every number in the [README](README.md) table describes the same 2,000 synthetic items, comparing two hand-written judges with the synthetic human scores.
 

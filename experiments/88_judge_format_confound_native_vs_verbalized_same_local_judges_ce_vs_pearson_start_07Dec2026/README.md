@@ -1,6 +1,6 @@
 # Experiment 88: judge-format confound, native vs verbalized probabilities of the same local judges, CE-fit vs Pearson-fit | start 12-07-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/88_judge_format_confound_native_vs_verbalized_same_local_judges_ce_vs_pearson_start_07Dec2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/88_judge_format_confound_native_vs_verbalized_same_local_judges_ce_vs_pearson_start_07Dec2026/README.md>
 
 **Status:** preregistered (`PROTOCOL.md`, committed before scoring). Results: done 12-07-2026, see `results.md` (corrected after QA; `../QA_87_88_89_12-07-2026.md`).
 

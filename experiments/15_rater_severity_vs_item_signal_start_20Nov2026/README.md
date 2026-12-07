@@ -2,7 +2,7 @@
 
 **QA correction (11-26-2026):** Current verified corrections, evidence limits and score-first companion panels are in [QA_CORRECTIONS_11-26-2026.md](QA_CORRECTIONS_11-26-2026.md). Original wording and scored tables below are retained as the historical record.
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/15_rater_severity_vs_item_signal_start_20Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/15_rater_severity_vs_item_signal_start_20Nov2026/README.md>
 
 **TLDR:** Sanmi Koyejo's 11-16 point 4 asked whether the ratings measure item signal or just rater severity, with only 2 to 3 raters. The three expert raters are fixed people (slots 1-3: 1 and 2 rated all 75 artifacts, 3 rated 45), so each rater's constant offset is estimable. Result: item signal dominates, rater offsets are small and explain about 2% of within-artifact variance (interval includes 0), and correcting for them leaves the best judge and the RPS ranking unchanged (Spearman and Pearson judge rankings agree with a Kendall tau of at least 0.996). CPU only, no model calls, $0. Exploratory, not pre-registered: a 200-draw smoke run of this script was read before this file was written.
 

@@ -1,6 +1,6 @@
 # Experiment 25 Budget Tables and Full Held-Out Metric Panel | 11-21-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/25_helpsteer2_lora_scale_and_second_family_ce_vs_pearson_start_21Nov2026/BUDGET_TABLES_11-21-2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/25_helpsteer2_lora_scale_and_second_family_ce_vs_pearson_start_21Nov2026/BUDGET_TABLES_11-21-2026.md>
 
 As of 11-21-2026. All held-out test metrics evaluate on all `1,038` responses (`519` prompts, `3,610` votes) of `nvidia/HelpSteer2` (`validation.jsonl.gz`). Primary metric: normalized individual-rating **ranked probability score (RPS)** (`0–1`, lower is better; leave-one-vote-out human reference `0.14567`). Differences compute `comparator minus calibrated CE-trained LoRA` (`> 0` favors CE). Bootstrap: `4,000` prompt-clustered draws (`seed = 20261125`).
 

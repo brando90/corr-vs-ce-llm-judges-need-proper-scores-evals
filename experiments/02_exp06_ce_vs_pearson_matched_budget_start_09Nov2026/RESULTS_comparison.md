@@ -1,6 +1,6 @@
 # Matched cross-entropy versus Pearson: results
 
-**Doc link:** [https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/03_exp06_ce_vs_pearson_matched_budget/RESULTS_comparison.md](https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/03_exp06_ce_vs_pearson_matched_budget/RESULTS_comparison.md) · [Google findings companion](https://docs.google.com/document/d/1f6AtTPIoHx-B3jaOy4ot8TNH__t_Kbiut5KwO0kKuX0/edit)
+**Doc link:** [https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/03_exp06_ce_vs_pearson_matched_budget/RESULTS_comparison.md](https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/03_exp06_ce_vs_pearson_matched_budget/RESULTS_comparison.md) · [Google findings companion](https://docs.google.com/document/d/1f6AtTPIoHx-B3jaOy4ot8TNH__t_Kbiut5KwO0kKuX0/edit)
 
 **Status, 11-09-2026:** comparison complete; independent primary-prediction and metric reconstruction passed. Paper integration remains a live dependency.
 

@@ -1,6 +1,6 @@
 # How to read the results of the squared-difference note, 11-26-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/squared_difference_vs_distribution_11-26-2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/squared_difference_vs_distribution_11-26-2026/HOW_TO_READ_RESULTS.md>
 
 **Data.** Every number is analytic or exact rational arithmetic on small discrete laws written in `check_squared_difference_vs_distribution.py` (the six-rating pair $p=(\tfrac12,0,0,0,0,\tfrac12)$ and $q=(0,0,\tfrac12,\tfrac12,0,0)$, the pairs on $\lbrace0,\dots,4\rbrace$, and random joint pmfs drawn with fixed numpy `default_rng` seeds 1, 2, 7, 8, 9 and 10). No human ratings are used, so no train, validation or test split applies and there is no prior exposure. "Random joint pmf" means integer weights drawn uniformly from 0 to 5 (some forced to zero) and normalised, so every weight is an exact fraction.
 

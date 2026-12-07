@@ -1,6 +1,6 @@
 # Mega QA Stage 1 Report — `qa1_carbon` (Experiment 04 & AAAI-27 Reliability Appendix)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/04_g_theory_reliability_vs_distribution_accuracy_start_13Nov2026/qa/mega_qa_11-14-2026/qa1_carbon.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/04_g_theory_reliability_vs_distribution_accuracy_start_13Nov2026/qa/mega_qa_11-14-2026/qa1_carbon.md>
 
 **TLDR:** Stage 1 clean-eyes review (`Gemini 4 Carbon`, effort `High`) audited 100% of experiment 04 and the AAAI-27 reliability appendix (`9-appendix-reliability.tex`). All core mathematics, variance-component and proper-scoring-rule formulas, frozen measurement scripts (`FREEZE.json`), and reported numeric values match exact hand derivations and saved JSON outputs (`945/945` formula checks, `134/134` independent recomputations). We fixed 1 `major` claim-versus-measurement overstatement on Phase B assumption violations, 4 `minor` issues (`4-proposal.tex` sentence-per-line check failure, unexpanded `RPS` and missing draw count on plot axes, ambiguous "absolute error" / missing optimizer-and-choice context in appendix and reading guide, and an amendment-diff bug in `scripts/freeze.py`), and 1 `nit` status drift across READMEs/checkpoint, leaving only 2 out-of-scope `nit` items open. **Verdict: accept with minor open issues** (`0` open critical, `0` open major, `0` open in-scope minor).
 

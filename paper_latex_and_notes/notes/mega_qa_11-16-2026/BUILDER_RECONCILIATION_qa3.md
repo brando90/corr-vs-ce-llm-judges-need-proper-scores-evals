@@ -1,6 +1,6 @@
 # Builder reconciliation after stage 3 (qa3_codex) and final verification
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/paper_latex_and_notes/notes/mega_qa_11-16-2026/BUILDER_RECONCILIATION_qa3.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/paper_latex_and_notes/notes/mega_qa_11-16-2026/BUILDER_RECONCILIATION_qa3.md>
 
 **TLDR:** All six stage 3 fixes are accepted; its Cramér-distance correction reverses an error the builder introduced after stage 1. The builder closed the open acronym finding (QA3-F8) within the four-page body. The only open item is the workshop's page-limit rule for appendices, which needs Brando or the organizers.
 

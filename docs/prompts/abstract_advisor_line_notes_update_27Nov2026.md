@@ -1,12 +1,12 @@
 # Prompt: abstract update from the advisor's line-by-line notes (27 Nov 2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/docs/prompts/abstract_advisor_line_notes_update_27Nov2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/docs/prompts/abstract_advisor_line_notes_update_27Nov2026.md>
 
 **TLDR:** Self-contained prompt for a coding agent (Claude Code style). It rewrites the paper abstract to about 200 words in answer to the advisor's notes S1 to S9 on the abstract committed in `42a4dd5`, after checking the Experiment 43 audit coding, re-expressing the Experiment 41 result as skill scores with confidence intervals, and finding published examples of raw judge scores used where level and scale matter. Paste the fenced block into the agent.
 
 ```text
 CONTEXT
-Repo: https://github.com/brando90/judges-dont-need-psychometrics-or-corr (position paper on validating LLM judges).
+Repo: https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals (position paper on validating LLM judges).
 Paper: paper_latex_and_notes/AAAI_2027_EvalAIScientists_JudgesKL/ (abstract in 1-abstract.tex, with
 "% CS197 Move N" comments above each sentence; build with `make` in that folder: pdfLaTeX + BibTeX, both
 editions 00_main_aaai_2027.pdf and 00_main_arxiv.pdf). The current abstract is the one committed in 42a4dd5.

@@ -1,6 +1,6 @@
-# Project: judges-dont-need-psychometrics-or-corr
+# Project: corr-vs-ce-llm-judges-need-proper-scores-evals
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/AGENTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/AGENTS.md>
 
 **TLDR:** Shared agent policy lives in agents-config. Read it first, then the project facts below. `AGENTS.md` and `CLAUDE.md` are identical.
 

@@ -1,6 +1,6 @@
 # Handwritten notes received 11-08-2026: correlation versus loss, and the data split
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/cursor/handwritten-corr-loss-notes-30d6/paper_latex_and_notes/notes/handwritten_corr_vs_loss_splits_received_11-08-2026/transcription.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/cursor/handwritten-corr-loss-notes-30d6/paper_latex_and_notes/notes/handwritten_corr_vs_loss_splits_received_11-08-2026/transcription.md>
 
 **TLDR:** Two handwritten pages received 11-08-2026 are transcribed below next to the original PNGs. They list four circled setups; a separate author clarification from the same day says the comparison to run is circled 2 against circled 4, with the training set as the objective, the validation set for hyperparameters, and an untouched test set.
 

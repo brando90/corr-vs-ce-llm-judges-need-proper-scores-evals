@@ -1,6 +1,6 @@
 # How to read this folder
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/43_llm_judge_validation_practice_survey_start_27Nov2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/43_llm_judge_validation_practice_survey_start_27Nov2026/HOW_TO_READ_RESULTS.md>
 
 This is a literature check, not an experiment. It has no train, validation or test split and no judge results.
 

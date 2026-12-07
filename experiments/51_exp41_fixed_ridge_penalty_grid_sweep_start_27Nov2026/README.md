@@ -1,6 +1,6 @@
 # Experiment 51: Experiment 41's raw and matched gaps across a fixed ridge-penalty grid
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/51_exp41_fixed_ridge_penalty_grid_sweep_start_27Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/51_exp41_fixed_ridge_penalty_grid_sweep_start_27Nov2026/README.md>
 
 > **Note 11-28-2026 (QA; results unchanged).** The comparison below scores a cross-entropy-trained head and a Pearson-trained head with a proper rule, which is circular as evidence for the evaluation claim: the first head is trained on the loss that scores it (Experiment 41's note, Experiment 53). Read "It supports the thesis" in the section "Does this support or undercut the thesis?" as: the raw gap is mostly a calibration (scale) effect that the fitted maps remove from λ = 1e-4 up (the exception is nearly unregularized heads on POPQUORN politeness), which is consistent with the two heads differing mainly in calibration; it is a check on the sweep, not independent evidence for the evaluation claim. The largest matched gap here, 0.0081 normalized RPS on POPQUORN politeness at λ ≤ 1e-5, is −0.034 in skill over the base rate; report both units, never one for the other.
 

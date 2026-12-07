@@ -5,7 +5,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = sys.argv[1] if len(sys.argv) > 1 else str(HERE.parents[1])
 tabs = subprocess.run([sys.executable, str(HERE / "make_summary_tables.py"), ROOT], capture_output=True, text=True, check=True).stdout
 blk = {m.group(1): m.group(2).strip() for m in re.finditer(r"<!-- (\w+) -->\n(.*?)(?=\n<!-- |\Z)", tabs, re.S)}
-C = "https://github.com/brando90/judges-dont-need-psychometrics-or-corr/commit/"
+C = "https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/commit/"
 E28 = "../28_public_rating_sets_chaosnli_dices_frontier_judges_ce_vs_pearson_start_23Nov2026"
 E26 = "../26_five_new_frontier_judges_on_fresh_homework_and_independent_recheck_start_23Nov2026"
 E29 = "../29_four_objectives_lora_and_shape_control_chaosnli_dices_helpsteer2_start_23Nov2026"

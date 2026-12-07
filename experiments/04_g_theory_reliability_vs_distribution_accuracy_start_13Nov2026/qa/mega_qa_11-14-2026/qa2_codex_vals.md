@@ -1,6 +1,6 @@
 # Mega QA stage 2: experiment 04 and the reliability appendix
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/04_g_theory_reliability_vs_distribution_accuracy_start_13Nov2026/qa/mega_qa_11-14-2026/qa2_codex_vals.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/04_g_theory_reliability_vs_distribution_accuracy_start_13Nov2026/qa/mega_qa_11-14-2026/qa2_codex_vals.md>
 
 **TLDR:** **Accept with minor open issues.** The required rerun reproduced the saved measurements: 945/945 formula checks and 134/134 recomputation checks passed, with the same three frozen prediction misses. I corrected scientific overstatements, disclosed selection of the historical comparison pair on the test results, corrected stage 1's mathematical explanations, and rebuilt the six-page paper. No frozen measurement code or numerical result changed. One unimplemented secondary analysis remains explicitly documented; no critical or major finding remains open.
 

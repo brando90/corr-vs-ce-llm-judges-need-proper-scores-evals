@@ -1,6 +1,6 @@
 # Experiment 53 protocol: Experiment 41's heads re-expressed as skill scores over the human base rate (27 Nov 2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/53_exp41_heads_as_skill_scores_with_item_bootstrap_cis_start_27Nov2026/PROTOCOL.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/53_exp41_heads_as_skill_scores_with_item_bootstrap_cis_start_27Nov2026/PROTOCOL.md>
 
 **Status:** frozen before `scripts/skill_reanalysis.py` produced any number. Committed to `main` before the run.
 

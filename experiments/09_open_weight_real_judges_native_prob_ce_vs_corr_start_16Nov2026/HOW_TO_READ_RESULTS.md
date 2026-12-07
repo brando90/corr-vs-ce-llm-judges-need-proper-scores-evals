@@ -1,6 +1,6 @@
 # How to Read Results: 09_open_weight_real_judges_native_prob_ce_vs_corr_start_16Nov2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/09_open_weight_real_judges_native_prob_ce_vs_corr_start_16Nov2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/09_open_weight_real_judges_native_prob_ce_vs_corr_start_16Nov2026/HOW_TO_READ_RESULTS.md>
 
 **TLDR:** Reference sheet answering the five mandatory result-clarity questions (`AGENTS.md`, 11-13-2026) for every table, plot, and headline contrast in `experiments/09_open_weight_real_judges_native_prob_ce_vs_corr_start_16Nov2026/`.
 

@@ -1,6 +1,6 @@
 # Experiment 16: RPS-selected arm and probability-floor ablation on the historical scalar-vote pools
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/16_rps_selected_arm_and_probability_floor_on_scalar_pools_start_20Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/16_rps_selected_arm_and_probability_floor_on_scalar_pools_start_20Nov2026/README.md>
 
 **TLDR:** Sanmi Koyejo's 11-16 point 1 asked for an RPS-selected arm on the human ratings and suggested that the 1e-6 probability floor drives the loss of cross-entropy (CE) selection on 3-sample histograms. This reruns experiments 12 and 14 (same 1,000 task-grouped 20/5 splits, same cached judges, same 75 artifacts and 195 expert ratings) and adds judges picked or mixed by train RPS, a Spearman-picked single judge, and a sweep of the floor. CPU only, no model calls, $0. Retrospective: the same ratings as every other human-rating experiment here.
 

@@ -1,6 +1,6 @@
 # Point 1: the target is a distribution; what we add is the ruler
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/docs/notes/point1_target_vs_ruler_27Nov2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/docs/notes/point1_target_vs_ruler_27Nov2026.md>
 
 **TLDR:** Pavlick and Kwiatkowski (2019) and Plank (2022) established the target: a human label is a distribution. We adopt that and do not claim it. Our contribution is the ruler: how a judge should be scored once the target is a distribution, and whether current practice scores it that way. It has four parts: a measured practice gap, an identification result, a protocol, and evidence. Real-judge rank reversal is established only narrowly (Experiment 46, interim: none under the pre-registered Pearson test, two Spearman reversals for one judge pair), so we claim only that. We concede the two points of the advisor's Point 1 (define the rater pool and rubric up front; on consensus items a peaked judge is correct) and softened the appendix wording to "cannot identify the distribution in general".
 

@@ -1,6 +1,6 @@
 # How to read the Experiment 44 results
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/44_pool_as_construct_consensus_sharpness_binned_jsd_power_start_27Nov2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/44_pool_as_construct_consensus_sharpness_binned_jsd_power_start_27Nov2026/HOW_TO_READ_RESULTS.md>
 
 **TLDR:** Nothing in this experiment is trained or fitted. Five frozen judges forecast every item once; every number is a score of those fixed forecasts against human ratings that were collected before the judges were run. There is no train, validation or test split, no held-out raters and no search over judges; "held out" here means only that, in Arm S, the ratings that score a stratum are a different random half from the ratings that define it.
 

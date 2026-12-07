@@ -1053,7 +1053,7 @@ def render_summary_md(payload: dict[str, Any]) -> str:
     lines = [
         "# Experiment 82 Results Summary",
         "",
-        "**Doc link:** <https://github.com/brandomiranda/judges-dont-need-psychometrics-or-corr/blob/main/experiments/82_pavlick2019_continuous_crps_vs_corr_mse_lean_start_01Dec2026/results/summary.md>",
+        "**Doc link:** <https://github.com/brandomiranda/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/82_pavlick2019_continuous_crps_vs_corr_mse_lean_start_01Dec2026/results/summary.md>",
         "",
         f"**TLDR:** Design A (`{ds['n_items']}` Pavlick & Kwiatkowski 2019 NLI items, `{ds['n_unique_normalized_premises']}` unique premises) passes `5/5` Design A primary hypotheses at Holm `p = 0.0060` (`Oracle-Emp` CRPS `{da['methods']['Oracle-Emp']['crps_single']['mean']:.2f}` beats `Oracle-Gauss` `{da['methods']['Oracle-Gauss']['crps_single']['mean']:.2f}`, `Point-Mean` `{da['methods']['Point-Mean']['crps_single']['mean']:.2f}`, and `Constant-Base` `{da['methods']['Constant-Base']['crps_single']['mean']:.2f}`, while `Oracle-Emp`, `Oracle-Gauss`, and `Point-Mean` tie identically on `MSE = {da['methods']['Oracle-Emp']['mse_single']['mean']:.1f}`, `r = {da['methods']['Oracle-Emp']['pearson_single']['mean']:.3f}`, `rho = {da['methods']['Oracle-Emp']['spearman_single']['mean']:.3f}`, and `tau_b = {da['methods']['Oracle-Emp']['kendall_single']['mean']:.3f}`); Design B `5`-fold premise-disjoint `{db['n_features']}`-feature TF-IDF heads at `396`–`397` single-rating training items have H5 null (`{h5['estimate']:+.2f} [{h5['ci_low']:+.2f}, {h5['ci_high']:+.2f}]`, Holm `p = {h5['p_holm']:.4f}`).",
         "",

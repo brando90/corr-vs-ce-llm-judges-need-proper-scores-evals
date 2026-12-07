@@ -1,6 +1,6 @@
 # 10_frontier_ai_judges_native_prob_and_prompt_search_ce_vs_corr_start_16Nov2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/10_frontier_ai_judges_native_prob_and_prompt_search_ce_vs_corr_start_16Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/10_frontier_ai_judges_native_prob_and_prompt_search_ce_vs_corr_start_16Nov2026/README.md>
 
 **TLDR:** Answers Part `iii` ("frontier artificial intelligence (AI) judges too") of the three-part comparison of proper-loss optimization versus correlation optimization for building trustworthy AI judges on human ratings: **`iii.a` prompt optimization** and **`iii.b` harness optimization**, plus their **2x2 interaction** and a **multi-family native-probability frontier judge pool** (OpenAI GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-5.6 Sol, GPT-5.6 Terra, GPT-5.4 mini; Mistral Codestral 25.08) versus historical 3-sample scalar frontier judges across the 19 VeriBench task families (75 artifacts, 25 Python tasks, 195 expert ratings). No differential testing (no DT) is run; all human ratings are existing retrospective annotations and raw ratings remain strictly private.
 

@@ -1,6 +1,6 @@
 # Optimizing a difference of random variables does not match a distribution (11-26-2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/squared_difference_vs_distribution_11-26-2026/SQUARED_DIFFERENCE_VS_DISTRIBUTION_11-26-2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/squared_difference_vs_distribution_11-26-2026/SQUARED_DIFFERENCE_VS_DISTRIBUTION_11-26-2026.md>
 
 **TLDR:** A difference of two random variables compares them through one coupling and sees only a few moments of it, so driving a mean difference, a squared difference, or a correlation to its optimum does not make two laws equal. The raw squared difference splits exactly as $(\mu_X-\mu_Y)^2+(\sigma_X-\sigma_Y)^2+2\sigma_X\sigma_Y(1-\rho)$; a mean difference constrains one number and leaves $K-2$ free directions for a pmf on $K$ ratings (four for $K=6$); correlation is blind to location and scale. A loss on the whole predicted distribution (Brier, log-loss, ranked probability score) is what identifies the conditional law. 10 of 10 deterministic checks PASS (exact fractions, one linear program); the Lean 4 file compiles with no `sorry`. Synthetic and exact arithmetic only; no human ratings.
 

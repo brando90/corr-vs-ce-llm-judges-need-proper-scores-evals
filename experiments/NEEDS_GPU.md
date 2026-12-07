@@ -1,6 +1,6 @@
 # GPU work is not the next step for the generalizability question
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/NEEDS_GPU.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/NEEDS_GPU.md>
 
 **TLDR:** Nicole's question, whether generalizability theory or a decision study is needed once cross-entropy is available, is answered by the known-distribution simulation in experiment 34. No open-weight GPU run is the next step, and no Stanford Network Analysis Project (SNAP) script is queued.
 

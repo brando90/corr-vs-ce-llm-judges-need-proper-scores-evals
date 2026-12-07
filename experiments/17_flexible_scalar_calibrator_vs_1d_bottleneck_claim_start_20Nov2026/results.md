@@ -2,7 +2,7 @@
 
 **QA correction (11-26-2026):** Read the [dated correction and evidence limits](QA_CORRECTIONS_11-26-2026.md) before the historical text below; original scored tables remain unchanged.
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/17_flexible_scalar_calibrator_vs_1d_bottleneck_claim_start_20Nov2026/results.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/17_flexible_scalar_calibrator_vs_1d_bottleneck_claim_start_20Nov2026/results.md>
 
 **TLDR:** Giving the Stage-2 head a flexible (nonlinear) shape changes the picture. With the true mean rating as the score, the flexible head matches or beats end-to-end cross-entropy (CE) training in all four scenarios at n >= 512, so a single number is NOT a representational bottleneck in these toys. With a score learned by Pearson training, the flexible head closes the gap to CE at n >= 1024 in scenarios B, C and D but not in scenario A (+0.0052 RPS at n = 2,048). So the remaining gap is the quality of the learned score (a correlation-trained score carries almost no information about spread when the mean barely moves, scenario A), not the one-dimensional shape. Synthetic data, prospective (pre-registered in commit `aaf3f06` before the sweep), $0, CPU only.
 

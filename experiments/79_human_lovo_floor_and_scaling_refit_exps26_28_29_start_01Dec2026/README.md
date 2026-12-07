@@ -1,6 +1,6 @@
 # Experiment 79: Human Leave-One-Vote-Out Floor and Human-Referenced Scaling-Law Re-Fit Across Experiments 26, 28, and 29
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/79_human_lovo_floor_and_scaling_refit_exps26_28_29_start_01Dec2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/79_human_lovo_floor_and_scaling_refit_exps26_28_29_start_01Dec2026/README.md>
 
 **As of:** 12-01-2026. **Status:** Stage 2 complete (run 12-01-2026 by Claude Opus 5.5 via the Claude Code CLI, personal lane, effort high, on `skampere2` CPUs and core Lean 4.36.0; `$0.00` API spend; committed to main after QA (12-01-2026)). Stage 1 pre-registration ([`PROTOCOL.md`](PROTOCOL.md)) is unchanged; deviations and readings are in [`AMENDMENTS_12-01-2026.md`](AMENDMENTS_12-01-2026.md).
 

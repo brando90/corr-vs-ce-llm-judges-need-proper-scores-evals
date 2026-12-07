@@ -9,7 +9,7 @@ ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parents[1]
 rd = lambda p: list(csv.DictReader(open(p)))
 fits = rd(HERE / "results/fits_11-25-2026.csv"); pairs = rd(HERE / "results/floor_comparisons_11-25-2026.csv")
 fl = lambda v: float(v) if v not in ("", None) else float("nan")
-RAW = "https://raw.githubusercontent.com/brando90/judges-dont-need-psychometrics-or-corr/main/experiments/" + HERE.name + "/figures/"
+RAW = "https://raw.githubusercontent.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/main/experiments/" + HERE.name + "/figures/"
 MN = {"rps": "RPS", "ce": "CE (nats)", "tvd": "TVD"}
 D = 3
 

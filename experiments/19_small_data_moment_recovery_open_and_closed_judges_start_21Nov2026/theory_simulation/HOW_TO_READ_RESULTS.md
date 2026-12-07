@@ -1,6 +1,6 @@
 # Reading the exact moment-recovery calculations | 11-21-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/19_small_data_moment_recovery_open_and_closed_judges_start_21Nov2026/theory_simulation/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/19_small_data_moment_recovery_open_and_closed_judges_start_21Nov2026/theory_simulation/HOW_TO_READ_RESULTS.md>
 
 Date: 11-21-2026. As of 11-21-2026, the verifier also reports sensitivity to the priority of the two mean curves.
 

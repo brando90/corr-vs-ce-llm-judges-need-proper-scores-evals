@@ -1,6 +1,6 @@
 # How to read experiment 39
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/39_proper_score_vs_d_study_budget_allocation_start_26Nov2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/39_proper_score_vs_d_study_budget_allocation_start_26Nov2026/HOW_TO_READ_RESULTS.md>
 
 > **Corrected 11-27-2026.** This file describes the first version (v1) of Study A with the errors found by the independent review fixed in place. The corrected Study A is described in [v2_matched_budget_corrected_11-27-2026/HOW_TO_READ_RESULTS.md](v2_matched_budget_corrected_11-27-2026/HOW_TO_READ_RESULTS.md); its results are in [RESULTS_V2.md](v2_matched_budget_corrected_11-27-2026/RESULTS_V2.md).
 

@@ -5,7 +5,7 @@ As of 11-21-2026. On KonIQ-10k, a cross-entropy (CE) fit beat a Pearson fit and 
 | Question | Evidence |
 |---|---|
 | Which public benchmarks preserve human disagreement? Who really trains on correlation? | [Primary-paper and release inventory](PUBLIC_RATING_EVIDENCE_11-21-2026.md) |
-| Which training objectives and held-out outcomes were decided in advance? | [Fixed benchmark design](PROTOCOL_11-21-2026.md) · [Exact fitting implementation before scoring](https://github.com/brando90/judges-dont-need-psychometrics-or-corr/commit/8d238e6) |
+| Which training objectives and held-out outcomes were decided in advance? | [Fixed benchmark design](PROTOCOL_11-21-2026.md) · [Exact fitting implementation before scoring](https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/commit/8d238e6) |
 | What are the human and judge inputs? | [SummEval experts and archived GPT-4](summeval/DATA_11-21-2026.md) · [KonIQ crowd votes and image features](koniq/DATA_11-21-2026.md) |
 | What do the test comparisons, uncertainty bands and metrics mean? | [Interpreting and reproducing the outputs](HOW_TO_READ_RESULTS.md) · [Learning curves as PDF](figures/public_rating_budget.pdf) · [Independent scoring verification](VERIFICATION_11-21-2026.md) |
 | How sensitive was the result to judge design? | [Jointly trained multivariable models](continuous/RESULTS_11-21-2026.md) · [Same distribution calibration for all scores](matched_calibration/RESULTS_11-21-2026.md) · [Smoothing and training-sample sensitivity plan](SENSITIVITIES_11-21-2026.md) |

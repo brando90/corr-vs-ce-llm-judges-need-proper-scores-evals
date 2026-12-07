@@ -2,7 +2,7 @@
 
 **QA correction (11-26-2026):** Current verified corrections, evidence limits and score-first companion panels are in [QA_CORRECTIONS_11-26-2026.md](QA_CORRECTIONS_11-26-2026.md). Original wording and scored tables below are retained as the historical record.
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/04_g_theory_reliability_vs_distribution_accuracy_start_13Nov2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/04_g_theory_reliability_vs_distribution_accuracy_start_13Nov2026/HOW_TO_READ_RESULTS.md>
 
 **TLDR:** Three kinds of evidence: exact synthetic counterexamples (Phase A), a simulated test of decision-study design allocation (Phase B) and a retrospective check on old human ratings (Phase C). Reliability numbers say how repeatable a score is; ranked probability score (RPS), cross-entropy (CE) and total variation distance (TVD) say how well a forecast matches human ratings. Never read one as the other.
 

@@ -1,6 +1,6 @@
 # Mega QA of the learning study, experiments 06–08 and the paper: checkpoint
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/paper_latex_and_notes/notes/mega_qa_11-16-2026/CKPT_mega_qa_11-16-2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/paper_latex_and_notes/notes/mega_qa_11-16-2026/CKPT_mega_qa_11-16-2026.md>
 
 **TLDR:** Brando requested a Mega QA on 11-16-2026 ("mega qa, go") of this session's work (paper learning study, RPS appendix and edits; experiments 06–08; experiment 13 plot script; one-page summary; result-clarity rules). Three sequential stages run in an owned detached worktree; all three stages finished and the reviewed work landed on main on 11-16-2026.
 

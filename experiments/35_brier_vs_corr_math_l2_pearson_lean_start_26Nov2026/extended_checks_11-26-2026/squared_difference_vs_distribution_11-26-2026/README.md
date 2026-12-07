@@ -1,6 +1,6 @@
 # Optimizing a difference of random variables does not match a distribution (11-26-2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/squared_difference_vs_distribution_11-26-2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/squared_difference_vs_distribution_11-26-2026/README.md>
 
 **TLDR:** The "next step" from page three of Brando's 13:01 derivation photographs: a mean difference, a squared difference and a correlation each constrain a few moments of a coupling, so optimizing them does not give distribution matching. The raw squared difference is $(\mu_X-\mu_Y)^2+(\sigma_X-\sigma_Y)^2+2\sigma_X\sigma_Y(1-\rho)$; a mean difference leaves $K-2$ free directions (four for $K=6$); a squared difference between independent draws rewards collapse to the mean; a free coupling does see the law, a fixed pairing does not. 10 of 10 deterministic checks PASS; the Lean 4 file compiles with no `sorry`. Synthetic and exact arithmetic only; no human ratings.
 

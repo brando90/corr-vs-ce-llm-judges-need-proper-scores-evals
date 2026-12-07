@@ -1,6 +1,6 @@
 # Experiment 34: G-theory and D-theory versus cross-entropy, where they agree and where they fail
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/34_g_d_theory_vs_ce_where_reliability_agrees_and_fails_start_25Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/34_g_d_theory_vs_ce_where_reliability_agrees_and_fails_start_25Nov2026/README.md>
 
 **TLDR:** A CPU simulation with known ordinal distributions. Cross-entropy and a mean-matched binomial projection agree when the conditional distribution is binomial. A lenient point mass with generalizability coefficient 1 loses to a constant forecast on ranked probability score (RPS), cross-entropy (CE), and total variation distance (TVD). A same-mean, same-variance shape change is invisible to both reliability coefficients and visible to CE. Results: [results.md](results.md).
 

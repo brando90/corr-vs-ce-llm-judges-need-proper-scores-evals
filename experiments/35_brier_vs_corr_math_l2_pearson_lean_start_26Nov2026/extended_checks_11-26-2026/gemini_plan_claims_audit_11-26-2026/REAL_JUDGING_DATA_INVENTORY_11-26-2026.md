@@ -1,6 +1,6 @@
 # Real multi-annotator judging data: what we hold, what was run, what is missing | 11-26-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/gemini_plan_claims_audit_11-26-2026/REAL_JUDGING_DATA_INVENTORY_11-26-2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/gemini_plan_claims_audit_11-26-2026/REAL_JUDGING_DATA_INVENTORY_11-26-2026.md>
 
 **TLDR:** Brando asked (11-26-2026, 14:53 PST) whether we already have real judging data for the top-conference claim, and whether the VeriBench formal specification coverage (FSC) ratings can join the suite. Yes to both. Of the plan's five datasets (SummEval, FSC, POPQUORN, DICES, ChaosNLI, with HelpSteer2 optional), every one except POPQUORN already has a real-data run in this repository, and POPQUORN's files load from a repository that Experiment 36 did not find. The FSC ratings are usable only through the sealed splits in the sister repo, and neither Cursor experiment (37, 38) follows them.
 

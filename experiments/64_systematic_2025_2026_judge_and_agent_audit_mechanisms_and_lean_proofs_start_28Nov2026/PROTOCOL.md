@@ -2,9 +2,9 @@
 ## Systematic 2025–2026 LLM + Agent-as-a-Judge Validation Audit, Why-Correlation Mechanisms, Lean 4 Proofs, and Empirical Analysis
 
 **Date committed (prior to any queries, Lean checks, or empirical script runs):** `2026-11-28`  
-**Repository:** `brando90/judges-dont-need-psychometrics-or-corr` (`HEAD` at pre-registration: `918245c`)  
+**Repository:** `brando90/corr-vs-ce-llm-judges-need-proper-scores-evals` (`HEAD` at pre-registration: `918245c`)  
 **Scope & spend ceiling:** `$0.00` extra spend (public arXiv/ACL/OpenReview primary reads, local frozen Exp 28/39 multi-annotator judge forecasts, local Lean 4.36.0, local TeX Live 2024; included subscription CLIs used strictly for 3-stage Mega QA).  
-**Sister-repo separation:** `brando90/correlation-is-not-trust` is NOT edited; this experiment belongs exclusively to the objective/ruler project (`judges-dont-need-psychometrics-or-corr`).
+**Sister-repo separation:** `brando90/correlation-is-not-trust` is NOT edited; this experiment belongs exclusively to the objective/ruler project (`corr-vs-ce-llm-judges-need-proper-scores-evals`).
 
 ---
 

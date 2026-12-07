@@ -1,6 +1,6 @@
 # Transcription of three handwritten derivation pages, round 2 (11-26-2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/assets/TRANSCRIPTION_DERIVATION_PAGES_ROUND2_11-26-2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/assets/TRANSCRIPTION_DERIVATION_PAGES_ROUND2_11-26-2026.md>
 
 Date: 11-26-2026. Three photographs of handwritten pages, supplied to the session at about 13:01 PST with no accompanying text (PNG, 3,024 by 4,032 pixels each). The exact supplied bytes are kept next to this file and were compared byte for byte with the attachments after copying. The 12:03 photographs and their transcription ([`TRANSCRIPTION_DERIVATION_PAGES_11-26-2026.md`](TRANSCRIPTION_DERIVATION_PAGES_11-26-2026.md)) are left as they were.
 

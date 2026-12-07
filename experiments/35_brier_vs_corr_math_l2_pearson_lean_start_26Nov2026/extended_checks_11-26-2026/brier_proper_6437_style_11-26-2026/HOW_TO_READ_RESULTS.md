@@ -1,6 +1,6 @@
 # How to read the results of the Brier properness note (6.437 style), 11-26-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/brier_proper_6437_style_11-26-2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/brier_proper_6437_style_11-26-2026/HOW_TO_READ_RESULTS.md>
 
 **Data.** Every number is analytic, exact rational arithmetic, or computed on synthetic distributions drawn with fixed seeds in `check_brier_proper_6437_style.py` (numpy `default_rng` seeds 1 to 7 and 100 to 104) and `make_figures.py` (seed 7). No human ratings are used, so no train, validation or test split applies and there is no prior exposure. The "true distribution" $p$ is either a fixed vector written in the script, for example $(0.2,0.5,0.3)$ or $(0.7,0.3)$, or a draw from a flat Dirichlet distribution.
 

@@ -1,6 +1,6 @@
 # Experiment 33: checks of the moment derivation (what correlation and cross-entropy identify), 11-25-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/33_moment_derivation_checks_what_correlation_and_ce_identify_start_25Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/33_moment_derivation_checks_what_correlation_and_ce_identify_start_25Nov2026/README.md>
 
 **TLDR:** One CPU script, `verify_moment_derivation.py`, checks every identity and bound of Appendix B of the 11-25-2026 technical memo on seeded random instances with exact finite sums: Pearson factors through the conditional mean, the cross-entropy (CE) gap bounds every bounded moment, the first K-1 moments determine a distribution, and the logit gradients of CE, Brier, ranked probability score (RPS), mean squared error (MSE) and Pearson are as stated. It samples no human rating, fits no judge and calls no model.
 

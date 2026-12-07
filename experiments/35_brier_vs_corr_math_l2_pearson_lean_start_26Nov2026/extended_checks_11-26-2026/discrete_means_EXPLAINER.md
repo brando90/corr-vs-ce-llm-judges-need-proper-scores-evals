@@ -1,6 +1,6 @@
 # Does matching expectations recover a discrete distribution? Indicator means, the mean rating, Brier and correlation
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/discrete_means_EXPLAINER.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/extended_checks_11-26-2026/discrete_means_EXPLAINER.md>
 
 **TLDR:** For a discrete rating the K indicator means are the probabilities, so matching all K of them recovers the distribution (that part of the statement is right). The single mean rating is one number: it fixes the distribution at K = 2 and leaves K - 2 shape directions open at K >= 3. Next-token cross-entropy is the vector version, not correlation. Brier is a different object from correlation even at K = 2, because correlation ignores level and scale.
 

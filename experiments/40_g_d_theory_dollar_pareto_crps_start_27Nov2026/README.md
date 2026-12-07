@@ -1,6 +1,6 @@
 # Experiment 40: G-theory, D-theory, dollar Pareto, and finite-grid CRPS
 
-**Doc link:** https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/40_g_d_theory_dollar_pareto_crps_start_27Nov2026/README.md
+**Doc link:** https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/40_g_d_theory_dollar_pareto_crps_start_27Nov2026/README.md
 
 **TLDR:** A finite witness has the same mean, the same variance, and therefore the same generalizability coefficients, while Brier, ranked probability score (RPS), and cross-entropy separate the calibrated law from a distorted one. On real multi-annotator sets the D-study's k and the proper-score allocation agree in held-out cross-entropy once the budget is large, except on VeriBench `native_main`. Read `HOW_TO_READ_RESULTS.md` before quoting a number. Narrative: `REPORT.md`.
 

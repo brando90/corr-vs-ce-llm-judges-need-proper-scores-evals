@@ -1,6 +1,6 @@
 # Mega QA of experiment 04 and its reliability appendix: checkpoint
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/04_g_theory_reliability_vs_distribution_accuracy_start_13Nov2026/qa/mega_qa_11-14-2026/CKPT_mega_qa_11-14-2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/04_g_theory_reliability_vs_distribution_accuracy_start_13Nov2026/qa/mega_qa_11-14-2026/CKPT_mega_qa_11-14-2026.md>
 
 **TLDR:** Brando requested a Mega QA (Carbon high in Antigravity, Codex on the Stanford account) of experiment 04 and the new paper appendix on 11-14-2026. Three sequential stages run in an owned detached worktree; nothing lands on main until stage 3 accepts.
 

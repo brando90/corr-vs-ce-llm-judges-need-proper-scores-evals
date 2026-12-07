@@ -1,6 +1,6 @@
 # Derivation: standardized squared error, Pearson correlation, and excess Brier risk
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/DERIVATION.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/35_brier_vs_corr_math_l2_pearson_lean_start_26Nov2026/DERIVATION.md>
 
 **TLDR:** After centering and scaling, expected squared error equals $2(1-\mathrm{Corr}(X,Y))$. Restoring the original units adds a squared bias and a squared scale gap. Excess Brier risk is the squared distance between two distributions; scalar squared error and Pearson correlation compare scalar random variables, and those two comparisons agree, up to a factor of 2, when the outcome is binary.
 

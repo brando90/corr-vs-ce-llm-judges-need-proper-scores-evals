@@ -1,6 +1,6 @@
 # Conditional rating shape and annotation budget | Protocol | 11-21-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/18_conditional_shape_and_rating_budget_start_21Nov2026/PROTOCOL.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/18_conditional_shape_and_rating_budget_start_21Nov2026/PROTOCOL.md>
 
 Date: 11-21-2026
 

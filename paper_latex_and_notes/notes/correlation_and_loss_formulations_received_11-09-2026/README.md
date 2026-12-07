@@ -1,6 +1,6 @@
 # Correlation and loss formulations — originals received 11-09-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/paper_latex_and_notes/notes/correlation_and_loss_formulations_received_11-09-2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/paper_latex_and_notes/notes/correlation_and_loss_formulations_received_11-09-2026/README.md>
 
 **TLDR:** The three JPEGs received 11-09-2026 are preserved byte for byte with individual transcripts and a combined transcription below. The earlier author clarification makes methods 2 versus 4 the primary comparison; ambiguous handwriting, provisional formula typography, and interpretation are kept distinct.
 

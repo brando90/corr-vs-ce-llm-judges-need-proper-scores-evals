@@ -344,7 +344,7 @@ def build_budget_tables_md(summary: dict, s_map: dict, c_map: dict) -> str:
     bt = [
         "# Experiment 25 Budget Tables and Full Held-Out Metric Panel | 11-21-2026",
         "",
-        "**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/25_helpsteer2_lora_scale_and_second_family_ce_vs_pearson_start_21Nov2026/BUDGET_TABLES_11-21-2026.md>",
+        "**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/25_helpsteer2_lora_scale_and_second_family_ce_vs_pearson_start_21Nov2026/BUDGET_TABLES_11-21-2026.md>",
         "",
         "As of 11-21-2026. All held-out test metrics evaluate on all `1,038` responses (`519` prompts, `3,610` votes) of `nvidia/HelpSteer2` (`validation.jsonl.gz`). Primary metric: normalized individual-rating **ranked probability score (RPS)** (`0–1`, lower is better; leave-one-vote-out human reference `0.14567`). Differences compute `comparator minus calibrated CE-trained LoRA` (`> 0` favors CE). Bootstrap: `4,000` prompt-clustered draws (`seed = 20261125`).",
         "",
@@ -424,7 +424,7 @@ def build_results_md(summary: dict, s_map: dict, c_map: dict, prov_q: dict, prov
     res_lines = [
         "# Experiment 25 Results: HelpSteer2 Scale (`B_total <= 8,192`, `20` Draws) and Second-Family (`Llama-3.1-8B-Instruct`) Replication (11-21-2026)",
         "",
-        "**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/25_helpsteer2_lora_scale_and_second_family_ce_vs_pearson_start_21Nov2026/RESULTS_11-21-2026.md>",
+        "**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/25_helpsteer2_lora_scale_and_second_family_ce_vs_pearson_start_21Nov2026/RESULTS_11-21-2026.md>",
         "",
         "Date: 11-21-2026",
         "",
@@ -459,7 +459,7 @@ def build_how_to_read_md(uniform_rps: float) -> str:
     htr_lines = [
         "# How to Read Experiment 25 Results (11-21-2026)",
         "",
-        "**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/25_helpsteer2_lora_scale_and_second_family_ce_vs_pearson_start_21Nov2026/HOW_TO_READ_RESULTS.md>",
+        "**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/25_helpsteer2_lora_scale_and_second_family_ce_vs_pearson_start_21Nov2026/HOW_TO_READ_RESULTS.md>",
         "",
         "Date: 11-21-2026",
         "",
@@ -484,7 +484,7 @@ def build_readme_md(summary: dict, s_map: dict, c_map: dict) -> str:
     lines = [
         "# Experiment 25 (`25_helpsteer2_lora_scale_and_second_family_ce_vs_pearson_start_21Nov2026`): HelpSteer2 Scale & Llama-3.1-8B Replication (11-21-2026)",
         "",
-        "**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/25_helpsteer2_lora_scale_and_second_family_ce_vs_pearson_start_21Nov2026/README.md>",
+        "**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/25_helpsteer2_lora_scale_and_second_family_ce_vs_pearson_start_21Nov2026/README.md>",
         "",
         f"**Bottom line (11-21-2026):** In Study A (`Qwen3-4B-Instruct-2507`, `20` draws, `B_total` up to `8,192`), calibrated cross-entropy (CE) low-rank adaptation (LoRA) reaches held-out ranked probability score (RPS) **{float(q_ce_s['rps']):.5f}** vs **{float(q_pe_s['rps']):.5f}** for calibrated Pearson LoRA at `B_total = {q_max_b:,}` (diff = **{float(q_pc['diff_comparator_minus_target']):+.5f}**, cond. sim. threshold **{fmt_sust(q_sust['conditional_sim_95'])}**, crossed sim. threshold **{fmt_sust(q_sust['crossed_sim_95'])}**). In Study B (`unsloth/Llama-3.1-8B-Instruct`, `10` draws, `B_total = 16..2,048`), calibrated CE LoRA reaches **{float(l_ce_s['rps']):.5f}** vs **{float(l_pe_s['rps']):.5f}** at `B_total = {l_max_b:,}` (diff = **{float(l_pc['diff_comparator_minus_target']):+.5f}**, cond. sim. threshold **{fmt_sust(l_sust['conditional_sim_95'])}**, crossed sim. threshold **{fmt_sust(l_sust['crossed_sim_95'])}**).",
         "",

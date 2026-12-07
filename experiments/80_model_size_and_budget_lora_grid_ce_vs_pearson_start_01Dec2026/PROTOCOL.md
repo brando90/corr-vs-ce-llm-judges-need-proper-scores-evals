@@ -1,6 +1,6 @@
 # Experiment 80 Protocol: Model-Size and Rating-Budget LoRA Scaling Grid (Cross-Entropy (`CE`) vs `Pearson` and `Pearson-Then-Calibrate`)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/80_model_size_and_budget_lora_grid_ce_vs_pearson_start_01Dec2026/PROTOCOL.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/80_model_size_and_budget_lora_grid_ce_vs_pearson_start_01Dec2026/PROTOCOL.md>
 
 **As of:** 12-01-2026 (Pacific time). Pre-registered before any training or analysis script for Experiment 80 is written or executed. Orchestrator: Gemini 4 Carbon (High) in Antigravity CLI (`agy`) on `skampere1.stanford.edu` at base commit `08fedb6e72da23516203dbe512f290d334d221ce`.
 

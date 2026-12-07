@@ -1,6 +1,6 @@
 # Experiment 50 protocol: proper-score gaps and correlation stratified by human agreement (frozen 11-27-2026)
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/50_stratification_by_human_agreement_proper_gap_vs_corr_start_27Nov2026/PROTOCOL.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/50_stratification_by_human_agreement_proper_gap_vs_corr_start_27Nov2026/PROTOCOL.md>
 
 **TLDR:** The protocol in the paper promises scores split by human agreement. Bin test items into quintiles of human rating entropy, computed on a held-out half of each item's ratings, and report proper-score gaps, the skill score, correlation and majority agreement per bin. Frozen before the script exists.
 

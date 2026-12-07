@@ -2,7 +2,7 @@
 
 **As of 11-26-2026:** read the [dated QA corrections and evidence limits](QA_CORRECTIONS_11-26-2026.md). Historical values and scored tables below are preserved.
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/25_helpsteer2_lora_scale_and_second_family_ce_vs_pearson_start_21Nov2026/README.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/25_helpsteer2_lora_scale_and_second_family_ce_vs_pearson_start_21Nov2026/README.md>
 
 **Bottom line (11-21-2026):** In Study A (`Qwen3-4B-Instruct-2507`, `20` draws, `B_total` up to `8,192`), calibrated cross-entropy (CE) low-rank adaptation (LoRA) reaches held-out ranked probability score (RPS) **0.15080** vs **0.15089** for calibrated Pearson LoRA at `B_total = 8,192` (diff = **+0.00009**, cond. sim. threshold **None within tested budgets**, crossed sim. threshold **None within tested budgets**). In Study B (`unsloth/Llama-3.1-8B-Instruct`, `10` draws, `B_total = 16..2,048`), calibrated CE LoRA reaches **0.16005** vs **0.15893** at `B_total = 2,048` (diff = **-0.00112**, cond. sim. threshold **None within tested budgets**, crossed sim. threshold **None within tested budgets**).
 

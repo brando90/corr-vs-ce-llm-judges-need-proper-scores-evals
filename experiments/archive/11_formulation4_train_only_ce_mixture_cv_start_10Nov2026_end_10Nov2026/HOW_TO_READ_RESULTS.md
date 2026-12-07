@@ -1,6 +1,6 @@
 # How to read the results of experiment 11
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/archive/11_formulation4_train_only_ce_mixture_cv_start_10Nov2026_end_10Nov2026/HOW_TO_READ_RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/archive/11_formulation4_train_only_ce_mixture_cv_start_10Nov2026_end_10Nov2026/HOW_TO_READ_RESULTS.md>
 
 **TLDR:** All scores in [results.md](results.md) are out-of-fold: each is measured on a held-out test fold whose tasks were not used to fit that judge. "④ minus comparator" subtracts the **same** test metric for two judges. (This guide was added on 11-13-2026; `results.md` is a frozen copy and is unchanged.)
 

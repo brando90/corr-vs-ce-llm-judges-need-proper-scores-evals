@@ -1,6 +1,6 @@
 # Audit of judge experiments, and the generalizability result of 11-25-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/RESULTS.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/RESULTS.md>
 
 **TLDR:** Synthetic studies change analytic forecasts or toy weights, not a language-model prompt. Open-weight work already covers prompts, harnesses, and low-rank adaptation. Frontier work covers native probabilities, prompt search, and harness search. The new result, experiment 34, is a CPU simulation: a lenient point mass with generalizability coefficient 1 is 0.0492 ranked probability score (RPS) worse than a constant forecast, and a same-moment shape change leaves a 0.0205 RPS gap that cross-entropy closes.
 

@@ -1,6 +1,6 @@
 # HelpSteer2 LoRA Budget Tables and Full Held-Out Metric Panel | 11-21-2026
 
-**Doc link:** <https://github.com/brando90/judges-dont-need-psychometrics-or-corr/blob/main/experiments/24_trained_open_weight_judge_helpsteer2_ce_vs_pearson_start_21Nov2026/BUDGET_TABLES_11-21-2026.md>
+**Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/24_trained_open_weight_judge_helpsteer2_ce_vs_pearson_start_21Nov2026/BUDGET_TABLES_11-21-2026.md>
 
 As of 11-21-2026. All metrics are evaluated on the `1,038` held-out responses (`519` unique source prompts, `3,610` human helpfulness votes on `0–4`) of `nvidia/HelpSteer2` (`validation.jsonl.gz` joined to `disagreements.jsonl.gz`).
 Positive RPS differences subtract calibrated cross-entropy (CE) LoRA test RPS from the named comparator's test RPS, so **positive values favor CE**.

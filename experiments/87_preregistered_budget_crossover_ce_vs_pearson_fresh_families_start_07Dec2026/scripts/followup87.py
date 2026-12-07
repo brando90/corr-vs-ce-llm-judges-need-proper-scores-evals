@@ -65,11 +65,12 @@ def descriptives(res):
         b = collections.Counter(r["verdict"] for r in allc if int(r["N"]) == n and r["dataset"] != "mhs_hate")
         lines.append(f"| {n} | {fmt(a)} | {fmt(b)} |")
     lines += ["", "## Raw judge forecast vs CE-fit, mean RPS point estimates only (no interval): cells where the raw forecast has the lower mean RPS", "",
-              "| N | cells | raw forecast lower | CE-fit lower |", "|---|---|---|---|"]
+              "| N | cells | raw forecast lower | exact tie (to 6 decimals) | CE-fit lower |", "|---|---|---|---|---|"]
     for n in Ns:
         cs = [c for c in cells if (c[0], c[1], n) in sc]
-        lo = sum(raw[c] < sc[(c[0], c[1], n)]["ce"] for c in cs)
-        lines.append(f"| {n} | {len(cs)} | {lo} | {len(cs) - lo} |")
+        lo = sum(raw[c] < sc[(c[0], c[1], n)]["ce"] - 5e-7 for c in cs)
+        tie = sum(abs(raw[c] - sc[(c[0], c[1], n)]["ce"]) <= 5e-7 for c in cs)
+        lines.append(f"| {n} | {len(cs)} | {lo} | {tie} | {len(cs) - lo - tie} |")
     (res / "followup_descriptives_87.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 

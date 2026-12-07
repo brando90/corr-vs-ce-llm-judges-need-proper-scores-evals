@@ -23,9 +23,12 @@ for sp in ("train", "validation", "test"):
 tree = j("https://api.github.com/repos/Jiaxin-Pei/potato-prolific-dataset/git/trees/HEAD?recursive=1")["tree"]
 for t in tree: 
     if "offens" in t["path"].lower() or t["path"].endswith(".csv"): print("gh", t["path"], t.get("size"))
+cands["popquorn_off.csv"] = ["https://raw.githubusercontent.com/Jiaxin-Pei/potato-prolific-dataset/HEAD/dataset/offensiveness/raw_data.csv"]   # added after QA (12-07-2026): the first version listed it but did not download it
+bad = []
 for name, urls in cands.items():
     dest = out / name
     for u in urls:
         try:
-            get(u, dest); print(name, sha(dest) == man[name], sha(dest)[:12], u); break
+            get(u, dest); ok = sha(dest) == man[name]; print(name, ok, sha(dest)[:12], u); (None if ok else bad.append(name)); break
         except Exception as e: print(name, "fail", u, repr(e)[:150])
+if bad: sys.exit("hash mismatch: " + ", ".join(bad))

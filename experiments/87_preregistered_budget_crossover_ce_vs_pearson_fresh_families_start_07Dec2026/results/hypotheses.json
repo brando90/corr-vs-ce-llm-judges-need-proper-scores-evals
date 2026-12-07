@@ -1,0 +1,225 @@
+{
+ "counts": {
+  "hist|N=8": {
+   "ce_better": 19,
+   "indeterminate": 1
+  },
+  "hist|N=16": {
+   "ce_better": 19,
+   "indeterminate": 1
+  },
+  "hist|N=32": {
+   "ce_better": 19,
+   "indeterminate": 1
+  },
+  "hist|N=64": {
+   "ce_better": 19,
+   "indeterminate": 1
+  },
+  "hist|N=128": {
+   "ce_better": 19,
+   "indeterminate": 1
+  },
+  "hist|N=256": {
+   "ce_better": 14,
+   "indeterminate": 1
+  },
+  "hist|N=512": {
+   "ce_better": 14,
+   "indeterminate": 1
+  },
+  "pcal|N=8": {
+   "ce_better": 19,
+   "indeterminate": 1
+  },
+  "pcal|N=16": {
+   "ce_better": 19,
+   "indeterminate": 1
+  },
+  "pcal|N=32": {
+   "indeterminate": 6,
+   "ce_better": 14
+  },
+  "pcal|N=64": {
+   "comparator_better": 4,
+   "indeterminate": 6,
+   "ce_better": 10
+  },
+  "pcal|N=128": {
+   "comparator_better": 5,
+   "indeterminate": 6,
+   "ce_better": 9
+  },
+  "pcal|N=256": {
+   "indeterminate": 8,
+   "comparator_better": 1,
+   "ce_better": 6
+  },
+  "pcal|N=512": {
+   "indeterminate": 8,
+   "comparator_better": 1,
+   "ce_better": 6
+  },
+  "pearson|N=8": {
+   "ce_better": 20
+  },
+  "pearson|N=16": {
+   "ce_better": 20
+  },
+  "pearson|N=32": {
+   "ce_better": 20
+  },
+  "pearson|N=64": {
+   "ce_better": 20
+  },
+  "pearson|N=128": {
+   "ce_better": 20
+  },
+  "pearson|N=256": {
+   "ce_better": 15
+  },
+  "pearson|N=512": {
+   "ce_better": 14,
+   "indeterminate": 1
+  },
+  "rps|N=8": {
+   "ce_better": 15,
+   "indeterminate": 3,
+   "comparator_better": 2
+  },
+  "rps|N=16": {
+   "ce_better": 15,
+   "comparator_better": 3,
+   "indeterminate": 2
+  },
+  "rps|N=32": {
+   "ce_better": 12,
+   "comparator_better": 4,
+   "indeterminate": 4
+  },
+  "rps|N=64": {
+   "indeterminate": 8,
+   "ce_better": 7,
+   "comparator_better": 5
+  },
+  "rps|N=128": {
+   "indeterminate": 7,
+   "ce_better": 6,
+   "comparator_better": 7
+  },
+  "rps|N=256": {
+   "comparator_better": 5,
+   "indeterminate": 7,
+   "ce_better": 3
+  },
+  "rps|N=512": {
+   "comparator_better": 5,
+   "indeterminate": 8,
+   "ce_better": 2
+  },
+  "uniform|N=8": {
+   "ce_better": 20
+  },
+  "uniform|N=16": {
+   "ce_better": 20
+  },
+  "uniform|N=32": {
+   "ce_better": 20
+  },
+  "uniform|N=64": {
+   "ce_better": 20
+  },
+  "uniform|N=128": {
+   "ce_better": 20
+  },
+  "uniform|N=256": {
+   "ce_better": 15
+  },
+  "uniform|N=512": {
+   "ce_better": 15
+  }
+ },
+ "H87-1": {
+  "rule": "N=16: CE better than raw Pearson (simultaneous lower > 0) in >= 70% of cells and Pearson better in <= 10%",
+  "ce_better": 20,
+  "pearson_better": 0,
+  "cells": 20,
+  "holds": true
+ },
+ "H87-2": {
+  "rule": "N=16: CE better than Pearson-then-calibrate in >= 50% of cells",
+  "ce_better": 19,
+  "cells": 20,
+  "holds": true
+ },
+ "H87-4": {
+  "rule": "N=256: CE better than raw Pearson in >= 70% of feasible cells",
+  "ce_better": 15,
+  "cells": 15,
+  "holds": true
+ },
+ "claim_C": {
+  "rule": "SUPPORTED: CE better than Pearson-then-calibrate in >= 70% of feasible cells at every N <= 256; REFUTED: Pearson-then-calibrate better in >= 30% of feasible cells at N=256; else MIXED",
+  "per_budget_ce_better_vs_pcal": {
+   "8": [
+    19,
+    20
+   ],
+   "16": [
+    19,
+    20
+   ],
+   "32": [
+    14,
+    20
+   ],
+   "64": [
+    10,
+    20
+   ],
+   "128": [
+    9,
+    20
+   ],
+   "256": [
+    6,
+    15
+   ],
+   "512": [
+    6,
+    15
+   ]
+  },
+  "per_budget_pcal_better": {
+   "8": [
+    0,
+    20
+   ],
+   "16": [
+    0,
+    20
+   ],
+   "32": [
+    0,
+    20
+   ],
+   "64": [
+    4,
+    20
+   ],
+   "128": [
+    5,
+    20
+   ],
+   "256": [
+    1,
+    15
+   ],
+   "512": [
+    1,
+    15
+   ]
+  },
+  "verdict": "MIXED"
+ }
+}

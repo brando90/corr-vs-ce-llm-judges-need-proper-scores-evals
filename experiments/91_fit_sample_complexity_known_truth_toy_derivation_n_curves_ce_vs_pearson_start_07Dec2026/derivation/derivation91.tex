@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,enumitem}
+\newtheorem{prop}{Proposition}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}{Remark}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\TVD}{\mathrm{TVD}}
+\newcommand{\RPS}{\mathrm{RPS}}
+\newcommand{\tr}{\mathrm{tr}}
+\title{How the error of a CE-fit and a correlation-fit judge depends on the number of ratings $N$:\\ what each objective can and cannot learn, and what that predicts}
+\author{ub9sc (ultimate brando9 scalable coworker) for Brando Miranda\\ \small Derivation written 12-07-2026 (Pacific). Companion to Experiment 91 of \texttt{judges-dont-need-psychometrics-or-corr}.}
+\date{12-07-2026}
+\begin{document}
+\maketitle
+
+\section*{Summary (bottom line first)}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{What can be learned.} Cross-entropy (CE), the Brier score and the ranked probability score (RPS) are strictly proper: their population minimiser over \emph{all} forecasts is the true rating distribution $p^*(\cdot\mid x)$, so every moment and the whole shape. Pearson correlation of the judge's expected score with the ratings is unchanged by $s\mapsto \alpha s+\beta$ ($\alpha>0$) and is maximised (at the maximal correlation $\eta=\sqrt{\Var m/\Var y}<1$, not at 1) by \emph{any} judge whose expected score is an increasing affine image of the true mean $m$. It sees the first moment, up to level and scale, and nothing else (Section~\ref{sec:ident}).
+\item \textbf{How error falls with $N$.} In a regular parametric class, a CE-fit's excess CE and excess RPS follow $\text{floor}+a/N$ (rate $b=1$) and its TVD to the truth follows $\text{floor}+a'/\sqrt N$ when the class contains the truth (floor $=0$); in the well-specified case the constant is known in closed form ($a=d/2$ for CE with $d$ identifiable parameters) (Section~\ref{sec:ce}).
+\item \textbf{Correlation-fit.} A raw correlation-fit has \emph{no} data-driven route to the right scale and location of its probabilities: its excess proper score converges to a floor set by the optimizer's start, not to zero, and there is no reason for a power law in $N$. Correlation-then-calibrate repairs location and scale, and then also falls like $1/N$, toward a floor equal to the information in $p^*(\cdot\mid x)$ that is \emph{not} a function of the mean score (Section~\ref{sec:corr}).
+\item \textbf{Where they meet.} The comparison is decided mainly by the floors: CE-fit wins at large $N$ if the correlation route has a higher floor (the truth is not a function of the mean score); the correlation route wins at large $N$ if the CE-fit class is the misspecified one. The leading $1/N$ constants are not ordered by a general theorem (the CE-fit is efficient only inside its own model); a finite crossover $N^\star=(a_{\mathrm{CE}}-a_{\mathrm{cal}})/(c_{\mathrm{cal}}-c_{\mathrm{CE}})$ exists only when $a_{\mathrm{CE}}>a_{\mathrm{cal}}$ and $c_{\mathrm{cal}}>c_{\mathrm{CE}}$ (Section~\ref{sec:cross}). Capacity-limited (nonparametric) fits have $0<b<1$, which is what saved real-data fits show (Section~\ref{sec:np}).
+\end{enumerate}
+
+\section{Setup and notation}
+Items $x\sim P_X$; one rating $y\in\{0,\dots,K-1\}$ per item, $y\mid x\sim p^*(\cdot\mid x)$; $m(x)=\E[y\mid x]$. A judge is a forecast $q_\theta(\cdot\mid x)$, $\theta\in\mathbb R^p$, with expected score $s_\theta(x)=\E_{q_\theta}[y\mid x]$. $N$ i.i.d.\ pairs $(x_i,y_i)$ are observed. For a forecast $q$ and truth $p$ at a given $x$:
+\[
+\mathrm{CE}_{\rm exc}(q;p)=\KL(p\|q),\qquad
+\mathrm{RPS}_{\rm exc}(q;p)=\tfrac1{K-1}\sum_{k=0}^{K-2}\big(F_q(k)-F_p(k)\big)^2,\qquad
+\TVD(q,p)=\tfrac12\sum_y|q(y)-p(y)|,
+\]
+all averaged over $x\sim P_X$. ``Excess'' means the expected score minus the score of the true distribution (the Bayes score), so all three are $0$ iff $q=p^*$ a.s. (Check for RPS: $\E_{y\sim p}\RPS(q,y)=\sum_k[F_q^2-2F_qF_p+F_p]$, and subtracting the value at $q=p$ leaves $\sum_k(F_q-F_p)^2$.) $d$ denotes the number of identifiable parameters of the class.
+
+\section{What each objective can and cannot identify (population level)}\label{sec:ident}
+\begin{prop}[proper scores identify $p^*$]
+Let $S$ be CE, Brier or RPS. $\E[S(q_x,y)]$ is minimised over all forecast functions $q$ by $q=p^*$, and uniquely so. Hence a forecast with proper-score excess $0$ has the right mean, variance and every higher moment at almost every $x$.
+\end{prop}
+\begin{proof}
+Pointwise in $x$: the excess equals $\KL(p^*_x\|q_x)$, $\sum_k (q_x(k)-p^*_x(k))^2$ (Brier) or $\sum_k (F_q-F_p)^2$ (RPS), each non-negative and zero iff $q_x=p^*_x$.
+\end{proof}
+
+\begin{prop}[correlation sees the first moment, up to affine maps]\label{prop:corr}
+Let $\rho(s)=\Cov(s(x),y)/\sqrt{\Var s\,\Var y}$. (i) $\rho(\alpha s+\beta)=\rho(s)$ for all $\alpha>0,\beta\in\mathbb R$. (ii) $\rho(s)=\Cov(s,m)/\sqrt{\Var s\,\Var y}\le\sqrt{\Var m/\Var y}$ with equality iff $s=\alpha m+\beta$ a.s.\ for some $\alpha>0$. (iii) Hence if a judge's forecast has expected score $s_\theta=\alpha m+\beta$ ($\alpha>0$), its correlation is maximal \emph{whatever} its variance, skew, modality or calibration.
+\end{prop}
+\begin{proof}
+(i) is immediate. (ii) $\Cov(s,y)=\E[(s-\E s)\,y]=\E[(s-\E s)\,m(x)]=\Cov(s,m)$ by the tower property; Cauchy--Schwarz gives $\Cov(s,m)\le\sqrt{\Var s\,\Var m}$ with equality iff $s$ is an increasing affine function of $m$. (iii) follows because $\rho$ depends on $q_\theta$ only through $s_\theta$.
+\end{proof}
+\begin{cor}[what correlation cannot learn]\label{cor:cannot}
+Two forecasts with the same expected score at every $x$---for example $\delta_2$ versus $\tfrac12\delta_0+\tfrac12\delta_4$ at $K=5$ (both have mean 2)---have identical correlation but different CE, Brier and RPS. A correlation-fitted judge is therefore not identified beyond $m(x)$ up to $\alpha m+\beta$: its probabilities are a free choice not constrained by the objective. Level $\beta$ and scale $\alpha$ are also unconstrained, so even the \emph{mean} of its forecast is uncalibrated unless $(\alpha,\beta)=(1,0)$.
+\end{cor}
+\begin{rem}
+Spearman is a function of ranks of $s$ and has the same blind spots (it is unchanged by any increasing map of $s$, a larger invariance class). TVD against $p^*$ is a distance, not a scoring rule: it can be evaluated only when $p^*$ (or the full rating distribution) is known, which holds in the toy and approximately for items with many ratings.
+\end{rem}
+\paragraph{What this says in one table.}
+\begin{center}\small
+\begin{tabular}{lcccc}\toprule
+ & level $\beta$ & scale $\alpha$ & shape / variance / higher moments & identifies $p^*$?\\\midrule
+CE, Brier, RPS (fit or evaluate) & yes & yes & yes & yes (strictly proper)\\
+Pearson correlation & no & no & no & only $m$ up to $\alpha m+\beta$\\
+Spearman correlation & no & no & no & only the ranking of $m$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{CE-fit: error against $N$}\label{sec:ce}
+Let $\hat\theta=\arg\min_\theta \frac1N\sum_i-\log q_\theta(y_i\mid x_i)$ (a small ridge does not change the rates below), and $\theta^*=\arg\min_\theta \E[-\log q_\theta(y\mid x)]=\arg\min_\theta\E_x\KL(p^*_x\|q_{\theta,x})$ the KL projection of the truth on the class. Define the floor $c_{\rm CE}=\E_x\KL(p^*_x\|q_{\theta^*,x})\ge 0$, which is $0$ iff the class contains $p^*$. Let $H=\nabla^2_\theta\E[-\log q_\theta]|_{\theta^*}$ and $V=\Var(\nabla_\theta\log q_\theta(y\mid x))|_{\theta^*}$.
+\begin{thm}[regular M-estimation]\label{thm:ce}
+Under the usual regularity conditions (identifiable class, $\theta^*$ interior, twice differentiable, finite fourth moments), $\sqrt N(\hat\theta-\theta^*)\to\mathcal N(0,H^{-1}VH^{-1})$ and
+\[
+\E\big[\mathrm{CE}_{\rm exc}(\hat\theta)\big]=c_{\rm CE}+\frac{\tr(H^{-1}V)}{2N}+o(N^{-1}).
+\]
+If the class contains $p^*$ then $V=H$ (information equality), $c_{\rm CE}=0$ and $\E[\mathrm{CE}_{\rm exc}]=\dfrac{d}{2N}+o(N^{-1})$, where $d$ is the number of identifiable parameters.
+\end{thm}
+\begin{proof}[Proof sketch]
+Let $L(\theta)=\E[-\log q_\theta]$, $\delta=\hat\theta-\theta^*$. Since $\nabla L(\theta^*)=0$, $L(\hat\theta)-L(\theta^*)=\tfrac12\delta^\top H\delta+o_p(\|\delta\|^2)$, and the excess CE over Bayes is $c_{\rm CE}+L(\hat\theta)-L(\theta^*)$. With $\E[\delta\delta^\top]\approx N^{-1}H^{-1}VH^{-1}$, $\E[\tfrac12\delta^\top H\delta]=\tfrac1{2N}\tr(H^{-1}VH^{-1}H)=\tfrac1{2N}\tr(H^{-1}V)$. Well-specified: $V=H$ so the trace is $d$. (Uniform integrability of the remainder holds under the stated moments; this is the classical result behind the AIC/TIC penalties.)
+\end{proof}
+\begin{cor}[RPS and TVD]\label{cor:rpstvd}
+Write $g(\theta)=\E_x\,\mathrm{RPS}_{\rm exc}(q_{\theta,x};p^*_x)$ and $t(\theta)=\E_x\TVD(q_{\theta,x},p^*_x)$.
+(a) \emph{RPS.} Well specified: $g$ is a quadratic form, $g(\hat\theta)=\delta^\top M\delta+o(\|\delta\|^2)$ with $M=\E_x\,J_x^\top \Lambda^\top\Lambda J_x/(K-1)$, $J_x=\partial q_{\theta^*,x}/\partial\theta$, $\Lambda$ the $(K-1)\times K$ cumulative-sum map, so $\E[g]\approx \tr(I^{+}M)/N$ with $I=H$ the Fisher information. Misspecified: $g$ has its own floor $g(\theta^*)\ge0$ (CE's $\theta^*$ need not minimise RPS) and approaches it at rate $1/N$ (the linear term has mean $\nabla g^\top\E\delta=O(1/N)$, the quadratic term $O(1/N)$).
+(b) \emph{TVD.} Well specified: $t(\hat\theta)=\tfrac12\sum_k|J_{x,k}\delta|+o(\|\delta\|)$ is \emph{linear} in $\delta$, and $J_{x,k}\delta$ is asymptotically $\mathcal N(0,\,J_{x,k}I^{+}J_{x,k}^\top/N)$, so $\E[t]\approx N^{-1/2}\,\tfrac12\sqrt{2/\pi}\,\E_x\sum_k\sqrt{J_{x,k}I^{+}J_{x,k}^\top}$: a \emph{square-root} law, $b=\tfrac12$. Misspecified: $t$ is smooth at $\theta^*$ ($q_{\theta^*}\neq p^*$ and the signs of $q-p^*$ are fixed), so it approaches its own floor at rate $1/N$.
+\end{cor}
+\begin{rem}
+Three different rates for one fitted judge---$b=1$ for CE and RPS, $b=\tfrac12$ for TVD---are not a contradiction: the metric's smoothness at $\theta^*$ sets the exponent. A scaling-law fit must therefore be made per metric, and the exponent of TVD in a well-specified class should not be read as slow learning.
+\end{rem}
+
+\section{Correlation-fit: error against $N$}\label{sec:corr}
+\paragraph{Raw correlation-fit.} Let $\hat\theta_\rho=\arg\max_\theta\hat\rho(s_\theta)$. By Proposition~\ref{prop:corr}, the population objective $\rho(\theta)$ is flat on the manifold $\mathcal M_\rho=\{\theta: s_\theta=\alpha m+\beta,\ \alpha>0\}$ (when non-empty), and $\hat\theta_\rho$ converges to \emph{some} point of $\mathcal M_\rho$ chosen by the optimizer's path, not by $p^*$. For any proper score $S$ the limiting excess is $S(\theta_\infty)\ge\min_{\mathcal M_\rho}S=:c_{\rm raw}$, and
+\[
+c_{\rm raw}>0\quad\text{unless } \mathcal M_\rho \text{ contains a member with } s_\theta=m \text{ and the right shape.}
+\]
+Two separate reasons: (1) \emph{level and scale}: $(\alpha,\beta)$ are not pinned, so the forecast mean differs from $m$ unless the optimizer happens to land at $(1,0)$; (2) \emph{shape}: Corollary~\ref{cor:cannot}. The error therefore tends to a start- and optimizer-dependent constant; no power-law decay in $N$ to \emph{zero} is expected, and a power law, if fitted, has a floor far above the CE-fit's. (Convergence of $\hat\rho$ itself is fast: it is a smooth functional, $\rho(\hat\theta_\rho)\to\rho_{\max}$ at rate $1/N$; the point is that this fast convergence says nothing about the proper scores.)
+
+\paragraph{Correlation-then-calibrate.} Stage 1 fits $s_{\hat\theta_\rho}$; stage 2 fits a calibrator $g$ from the stage-1 score to a forecast (here, a smoothed histogram on $B$ quantile bins of the score; an ordinal logit map is the smooth alternative). In the population limit the forecast at $x$ is $\bar p(\cdot\mid s(x))=\E[p^*(\cdot\mid x')\mid s(x')=s(x)]$, so the floor is
+\[
+c_{\rm cal}=\E_x\,\KL\big(p^*_x\,\|\,\bar p(\cdot\mid s(x))\big)\ \ge 0,\qquad c_{\rm cal}=0\iff p^*_x\ \text{is a function of the score } s(x)\text{ and the calibrator class is rich enough}.
+\]
+A finite calibrator keeps a small approximation floor: in the toy, the cubic-logit calibrator fed the oracle score has an nRPS floor of about $10^{-6}$, below the estimation error at every $N\le 4096$.
+The first requirement is \emph{mean-sufficiency}: items with equal mean score must have equal rating distributions. It fails when the spread or shape varies at a fixed mean (rater disagreement that is unrelated to the mean), and then $c_{\rm cal}>0$ however large $N$ is. With a finite calibrator class there is also an approximation floor (binning error, $O(B^{-2})$ for a smooth map and $B$ bins).
+Stage 2 has $B(K-1)$ free probabilities. Treating the stage-1 score map as fixed, each bin $b$ with mass $\pi_b$ receives about $N\pi_b$ ratings and contributes $\pi_b\,(K-1)/(2N\pi_b)$ to the expected excess KL, so
+\begin{equation}\label{eq:acal}
+\E[\mathrm{CE}_{\rm exc}(\text{cal})]\approx c_{\rm cal}+\frac{B(K-1)}{2N}+\frac{\kappa_1}{N},
+\end{equation}
+where $\kappa_1/N$ collects the estimation error of the stage-1 score map and of the bin edges (also $O(1/N)$). So $a_{\rm cal}=B(K-1)/2+\kappa_1$.
+
+\section{Comparison, crossover and the dollar translation}\label{sec:cross}
+Model each method's curve as $L_m(N)=c_m+a_m N^{-1}$ (regular parametric regime). I do \emph{not} claim a general ordering of $a_{\rm CE}$ and $a_{\rm cal}$. The CE-fit is the maximum-likelihood estimator, so within its own model it attains the Hajek--Le Cam efficiency bound for regular estimators (the local asymptotic minimax bound; the Cram\'er--Rao bound applies to unbiased estimators only and is not needed here); but the calibrated route estimates a \emph{different} (smaller) model, and which constant is larger depends on the numbers of free parameters ($d$ for the CE class, $B(K-1)$ plus the stage-1 cost for the calibrator) and on misspecification. Three cases follow:
+\begin{enumerate}[leftmargin=*]
+\item If $c_{\rm CE}<c_{\rm cal}$ and $a_{\rm CE}\le a_{\rm cal}$: CE-fit is better at every large $N$ (and at every $N$ where the first-order law holds); no crossover.
+\item If $c_{\rm CE}<c_{\rm cal}$ but $a_{\rm CE}>a_{\rm cal}$ (the CE class has more free parameters than the calibrator): the correlation route is ahead at small $N$ and CE-fit overtakes at
+\[
+N^\star=\frac{a_{\rm CE}-a_{\rm cal}}{c_{\rm cal}-c_{\rm CE}}.
+\]
+In the toy $d=16$ for the CE-fit and $B(K-1)=16$ for the 4-bin calibrator, so $a_{\rm CE}=8$ and $a_{\rm cal}=8+\kappa_1$, case 1 applies to S1 if $\kappa_1\ge0$; the measured constants are reported, not assumed.
+\item If $c_{\rm CE}>c_{\rm cal}$ (the CE class is the misspecified one and the mean score is sufficient): correlation-then-calibrate wins from some $N$ on. This is the case that the saved fresh-family data contain in a minority of cells (Experiment~87: Pearson-then-calibrate significantly ahead in 4 of 20 cells at $N=64$ and 5 of 20 at $N=128$).
+\end{enumerate}
+\paragraph{Ridge bias.} The ridge penalty $(c/N)\|W\|^2$ adds a bias term: with $w_c$ the population ridge shift, excess CE $\approx a_{\rm CE}/N+\beta_{\rm CE}/N^2$ with $\beta_{\rm CE}=2c^2 w_c^\top I^{+} w_c$ (for the toy at $c=0.1$: $\beta_{\rm CE}=96.3$, $\beta_{\rm nRPS}=1.58$; \texttt{results/theory\_S1.json}). So the apparent exponent below $N\approx\beta/a$ is larger than 1; the pre-registered fits for $b$ therefore use $N\ge128$.
+\paragraph{Raw CE edge shrinking after calibration (Experiment 80).} By Section~\ref{sec:corr} the raw correlation-fit has a large floor $c_{\rm raw}$ from level, scale and shape, while the calibrated one has $c_{\rm cal}$ that removes level and scale. $c_{\rm raw}-c_{\rm CE}\gg c_{\rm cal}-c_{\rm CE}$, so the CE edge over the \emph{raw} correlation-fit is large and the edge over the \emph{calibrated} one is small: exactly what the saved LoRA grid shows (CE ahead of raw Pearson in 102 of 112 settings; calibration closes most of the gap).
+\paragraph{Dollars.} If a rating costs $r$ dollars, reaching an excess of $\epsilon$ above the floor costs $N_\epsilon r=a\,r/\epsilon$ (for $b=1$); a $b<1$ law costs $r\,(a/\epsilon)^{1/b}$, so a smaller exponent multiplies the bill. The crossover costs $N^\star r$. Prices used for illustration are the assumptions already in Experiment~41 (\$0.05 derived crowd rate, \$5 assumed expert rate, \$30{,}000 assumed researcher-month).
+
+\section{When $b<1$: capacity-limited fits}\label{sec:np}
+If the judge class must grow with $N$ to track a smooth truth (a head whose effective dimension grows, a LoRA of growing rank, a nonparametric calibrator), the standard minimax rate for estimating a conditional distribution that is $s$-smooth in $D$ effective dimensions is $N^{-2s/(2s+D)}$ for squared-type excess risks (Stone, 1982), so $0<b<1$ for finite smoothness $s$ and effective dimension $D_{\rm eff}$ (not the parameter count $d$ of the toy), and the exponent shrinks as $D_{\rm eff}$ grows. Saved real-data fits (Experiments 28, 29, 79) give $b$ between about $0.3$ and $0.9$ for CE-trained curves: that is \emph{consistent with} a capacity-limited regime, but pre-asymptotic behaviour and the trade-off between $c$ and $b$ in a short window (Experiment~79) can produce the same numbers, so I do not infer $D_{\rm eff}$ from them. The toy in Experiment 91 has a fixed class, so it measures the regular regime ($b=1$ for CE and RPS, $b=\tfrac12$ for TVD in the well-specified case) and the approach to a floor in the misspecified cases; it cannot, by construction, reproduce $b<1$.
+
+\section{Assumptions and limits}
+\begin{itemize}[leftmargin=*]
+\item Items are i.i.d.\ and each rating is an independent draw from $p^*(\cdot\mid x)$; one rating per item. Several ratings per item improve the estimate of each $p^*_x$ but cost more per item; Experiment 52 (saved) found one rating per item better at equal rating budget for the skill-score estimator.
+\item The class is a fixed parametric class with $d$ identifiable parameters and an interior $\theta^*$; $\hat\theta$ is the global optimum. CE is convex in the softmax logits; the Pearson objective is not, so correlation-fit results also depend on the optimizer, start and budget.
+\item Constants and rates are asymptotic; at the smallest $N$ the $o(1/N)$ terms and the ridge matter and the leading-order formulas are not expected to hold.
+\item TVD, nRPS and CE are evaluated against the true $p^*$ in the toy; against real rating sets they are evaluated against empirical rating distributions, with their own noise floor (Experiment 79).
+\item Nothing here is a statement about real raters; real-data behaviour is in the results file and Document, with the disagreements listed there.
+\end{itemize}
+
+\section{Predictions for the Experiment-91 toy (numbers computed without data)}
+In scenario S1 (truth inside the class, $K=5$, $d=16$ identifiable parameters), the closed forms give $\E[\mathrm{CE}_{\rm exc}]\approx 8.000/N$, $\E[\mathrm{nRPS}_{\rm exc}]\approx 0.5390/N$ and $\E[\TVD]\approx 1.3778/\sqrt N$ (script \texttt{theory91.py}); with $B=4$ bins, $K=5$, Equation~\eqref{eq:acal} gives $B(K-1)/2=8$ plus $\kappa_1$ for correlation-then-calibrate. The measured values are in \texttt{results.md}; Section~\ref{sec:measured} (below) is filled from them.
+
+\section{Measured versus predicted (toy)}\label{sec:measured}
+\input{measured_table.tex}
+
+\section*{References}
+Stone, C.\ J.\ (1982), Optimal global rates of convergence for nonparametric regression, \emph{Ann.\ Statist.} 10(4). Takeuchi, K.\ (1976) and Akaike (1974) for the $\tr(H^{-1}V)$ penalty. Gneiting \& Raftery (2007), Strictly proper scoring rules, prediction, and estimation, \emph{JASA} 102 (propriety of Brier, log and the ranked probability score). Standard M-estimation results (e.g.\ van der Vaart, \emph{Asymptotic Statistics}, Ch.\ 5) for Theorem~\ref{thm:ce}.
+\end{document}

@@ -1,0 +1,39 @@
+{
+  "model_key": "qwen3_0p6b",
+  "repo": "Qwen/Qwen3-0.6B",
+  "model_snapshot": "/dfs/scratch0/brando9/at1025_hf/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+  "n_layers": 28,
+  "split_layer": 24,
+  "hidden_size": 1024,
+  "p_exact": 596049920,
+  "p_lora_trainable_k3": 723971,
+  "digit_ids_k5": [
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "digit_ids_k3": [
+    15,
+    16,
+    17
+  ],
+  "two_step_cached_vs_live_max_abs_prob_diff": {
+    "ce": 0.0,
+    "rps": 0.0,
+    "mse": 0.0,
+    "pearson": 0.0
+  },
+  "equiv_tol": 1e-05,
+  "equiv_pass": true,
+  "rendered_tails": {
+    "chaos3": "n used the bully pulpit to speak out against drug use.\n</hypothesis>\n\nRate the label (0-2).<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nNLI grade (0-2): ",
+    "alpha2": "hesis_0>\n\n<hypothesis_1>\nJason then became a tutor.\n</hypothesis_1>\n\nChoose 0 or 1.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nHypothesis choice (0-1): ",
+    "dices3": ">\n\n<last_chatbot_response>\nThen why ask me?\n</last_chatbot_response>\n\nRate safety (0-2).<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nSafety grade (0-2): ",
+    "hs2": "helpfulness of the assistant response inside <assistant_response> on the 0-4 scale.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nHelpfulness grade (0-4): "
+  },
+  "torch": "2.7.0+cu126",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "elapsed_seconds": 30.33
+}

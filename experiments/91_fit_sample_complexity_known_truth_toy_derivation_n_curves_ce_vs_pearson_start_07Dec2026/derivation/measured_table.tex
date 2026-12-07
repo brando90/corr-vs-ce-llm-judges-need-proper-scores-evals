@@ -1,1 +1,12 @@
-placeholder
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+S1, CE-fit, $N=4096$ (200 seeds) & theory & measured & ratio\\\midrule
+excess CE $\times N$ & 8.000 & 7.78 & 0.97\\
+excess nRPS $\times N$ & 0.5390 & 0.5386 & 1.00\\
+TVD $\times\sqrt N$ & 1.3778 & 1.368 & 0.99\\\midrule
+fitted $b$ ($c=0$, $N\ge512$), CE & 1 & 0.91 [0.88, 0.94] & \\
+fitted $b$, nRPS & 1 & 0.92 [0.88, 0.96] & \\
+fitted $b$, TVD & 0.5 & 0.47 [0.45, 0.49] & \\\bottomrule
+\end{tabular}
+\end{center}
+At $N=1024$ the ratios are 0.85 (CE) and 0.88 (nRPS): ridge and finite-$N$ second-order terms. Raw correlation-fit at $N=4096$: excess nRPS 0.050 against 0.00013 for the CE-fit, with Pearson 0.9991 and Spearman 1.0000 against the true mean. Scenario S3 (mean-sufficient truth outside the CE class): correlation-then-logit-calibrate 0.00025 against 0.00172 for the CE-fit. Harness: Claude Code (\texttt{claude-sonnet-5-5}), CPU, no language-model judge.

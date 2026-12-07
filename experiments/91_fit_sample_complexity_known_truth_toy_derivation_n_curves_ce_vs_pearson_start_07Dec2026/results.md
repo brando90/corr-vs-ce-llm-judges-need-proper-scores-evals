@@ -1,0 +1,59 @@
+# Experiment 91 results (12-07-2026): how fast do CE-fit and correlation-fit judges approach the truth as N grows?
+
+**As of:** 12-07-2026 (Pacific). **Ran this work:** Claude Code with `claude-sonnet-5-5` wrote and ran numpy/scipy code on CPU (`skampere1`, 24 processes; analysis there too), for ub9sc (ultimate brando9 scalable coworker) working for Brando Miranda. **No judge model was called**: the toy has no LLM; "judges" are softmax-cubic classifiers fitted to simulated ratings. Part B re-reads saved Exp 87 tables (their judges are named there). Provider API spend **$0.00**. Pre-registration: `PROTOCOL.md` + `AMENDMENT_01_12-07-2026.md` + `AMENDMENT_02_12-07-2026.md`, committed to main (02bf1e4) before the full run. Plan reviews before the run: Claude Opus 5.5 via Claude Code (Stanford account, low effort) and Vals Codex CLI `gpt-6-astra` xhigh (`gpt-6.2-astra` ultra errored at start on that lane; the chain fell back), both in `qa/`. Post-run review: `qa/RESULT_QA_12-07-2026.md`. Division of work: Exp 90 (Grok Bot) covers which *ruler* picks the better judge; this experiment covers the *fit*.
+
+## Bottom line (lead metrics: excess nRPS, excess CE, TVD; Pearson and Spearman last)
+1. **Closed-form theory matches the exact toy.** S1, CE-fit, N = 4096: measured / (a/N) = 0.97 (CE), 1.00 (nRPS), TVD x sqrt(N) / 1.3778 = 0.99. Fitted exponents (c = 0, N >= 512): CE 0.91 [0.88, 0.94], nRPS 0.92 [0.88, 0.96], TVD 0.47 [0.45, 0.49]. Below 1 because of finite-N ridge effects (first-order bias is 1/N^2; the review showed second-order terms of opposite sign), so "b = 1" is the large-N limit, not what a window to 4096 shows.
+2. **Raw correlation-fit has no N-law, and correlation cannot see it.** S1 at N = 4096: raw Pearson-fit excess nRPS 0.050 (CE-fit 0.00013, 390x lower); its Pearson with the truth is 0.9991 and Spearman 1.0000. Slope of its excess between N = 1024 and 4096: -0.03 (S1), +0.04 (S2), +0.03 (S3); its output is set by start, ridge and optimizer (||W|| about 1 to 2.6).
+3. **Pearson-then-calibrate works, but its floor depends on the calibrator and the truth.** nRPS floor (extrapolated; relative RMSE < 0.10 unless noted): 4-bin calibrator 0.0035 (S1), 0.0043 (S2, fit not evaluable), 0.0031 (S3); cubic-logit calibrator 0.00008 (S1), 0.0044 (S2), 0.00008 (S3); CE-fit 0 (S1), 0.00008 (S2), 0.0003 (S3, fit not evaluable). In S2 (equal-mean items with different distributions) both calibrators have a floor about 50x the CE-fit's.
+4. **CE does not always win: S3 is the counter-case (exploratory H8, registered before the run).** S3 is mean-sufficient but outside the cubic CE class. There Pearson-then-logit-calibrate beats CE-fit at every N >= 64 (N = 4096: 0.00025 vs 0.00172; 100% of seeds at N >= 1024) because the Pearson objective spends all 16 parameters on the mean function and the calibrator then supplies the shape. This is the "c_CE > c_cal" case of the derivation and the minority of Exp 87 cells (4 of 20 at N = 64) where Pearson-then-calibrate is significantly ahead.
+5. **Crossover.** CE-fit beats both calibrators from N = 8 on in S1 and S2 (N* = 8 on the mean; the logit calibrator is beaten in >= 98% of seeds at every N, the 4-bin one in >= 95% of seeds from N = 32), and beats the 4-bin calibrator in S3 from N* = 512.
+6. **Dollars (Exp 41 assumptions: $0.05 per crowd rating derived, $5 expert assumed, $30,000 researcher-month assumed).** To reach excess nRPS 0.001 in S1 the CE-fit needs about 445 ratings (crowd $22, expert $2,224 = 0.07 researcher-months); the logit-calibrated Pearson route about 750 ($37 / $3,749); the 4-bin route never (floor 0.0035). In S2: CE-fit about 870 ratings ($44 crowd, $4,363 expert); both calibrated routes never. At the top of the grid, N = 4096 itself costs $205 crowd or $20,480 expert (0.68 researcher-months). The expert-rating bill, not compute, dominates; crowd ratings are cheap against a researcher-month at these N (`results/dollars_exp91.csv`; fitted floors are extrapolations).
+
+## Pre-registered verdicts (rules frozen in the amendments; code `scripts/analyze91.py`)
+| Hyp | Verdict | Evidence |
+|---|---|---|
+| H1 CE-fit S1 regular rate | **met** | b (c = 0, N >= 512): CE 0.908 [0.878, 0.941], nRPS 0.920 [0.880, 0.962], inside [0.8, 1.2]; ratio to a/N at N = 2048 / 4096: CE 0.97 / 0.97, nRPS 0.97 / 1.00. N = 1024: 0.85 / 0.88 (exploratory) |
+| H2 TVD is a square-root law | **met** by the amended rule (b interval inside [0.4, 0.6], ratio at 4096 = 0.99) | b 0.470 [0.450, 0.491]; the interval does **not** contain 0.5 (the pre-amendment rule); the first analysis code still used that older clause, I fixed the code to the amended text before the final analysis and report both |
+| H3 raw Pearson-fit no N-law | **met** | slopes -0.03 to +0.10 (< -0.25 would fail); S1 raw / CE-fit excess CE at 4096 = 185 |
+| H4 higher floors for correlation-then-calibrate | **not met** | the S2 4-bin nRPS fit has relative RMSE 0.115 (> 0.10), so by the rule it is not evaluable; the other floor clauses hold, and S2 4-bin floor / CE-fit floor = 51 |
+| H5 crossover N* | **met** (S1, S2: N* = 8 <= 128 for both calibrators; S3 4-bin: N* = 512 <= 1024); S3 logit: none (pre-registered as reported only) | `hypotheses_exp91.json` |
+| H6 correlation cannot tell them apart; proper scores can | **met** | CE-fit vs 4-bin Pearson-then-calibrate at N = 4096: |Pearson diff| 0.035 (S1), 0.035 (S2); nRPS ratio 31x (S1), 18x (S2). Weak Pearson clause, as the review said (oracle 4-bin correlation about 0.965) |
+| H8 (exploratory) S3: logit calibrator below CE-fit at N >= 1024 | **met** | table below |
+
+## Tables: mean excess over 200 seeds (seeds 1000-1199), exact against the known truth; Claude Code `claude-sonnet-5-5`, CPU, no LLM judge
+excess nRPS (lower is better; 95% bootstrap intervals in `results/curves_exp91.csv`):
+| scenario | method | N=16 | N=128 | N=1024 | N=4096 | fitted floor c | b (free-c fit) |
+|---|---|---|---|---|---|---|---|
+| S1 | CE-fit | 0.0193 | 0.0032 | 0.00047 | 0.00013 | 0 | 0.89 [0.88, 0.91] |
+| S1 | Pearson-then-calibrate, cubic logit | 0.0792 | 0.0067 | 0.00074 | 0.00020 | 0.00008 | 1.15 [1.13, 1.17] |
+| S1 | Pearson-then-calibrate, 4 bins | 0.0444 | 0.0092 | 0.0044 | 0.0040 | 0.0035 | 0.88 [0.85, 0.90] |
+| S1 | Pearson-fit, raw | 0.0526 | 0.0519 | 0.0524 | 0.0504 | no law | 0.005 |
+| S2 | CE-fit | 0.0293 | 0.0049 | 0.00085 | 0.00034 | 0.00008 | 0.86 [0.84, 0.88] |
+| S2 | cubic logit | 0.1087 | 0.0153 | 0.0056 | 0.0049 | 0.0044 | 1.04 [1.02, 1.06] |
+| S2 | 4 bins | 0.0470 | 0.0144 | 0.0069 | 0.0062 | 0.0043 (fit not evaluable) | 0.60 |
+| S2 | Pearson-fit, raw | 0.0265 | 0.0336 | 0.0364 | 0.0385 | rises | |
+| S3 | CE-fit | 0.0567 | 0.0150 | 0.0030 | 0.0017 | 0.0003 (not evaluable) | 0.69 |
+| S3 | cubic logit | 0.0766 | 0.0076 | 0.00092 | 0.00025 | 0.00008 | 1.10 [1.08, 1.11] |
+| S3 | 4 bins | 0.0409 | 0.0095 | 0.0042 | 0.0036 | 0.0031 | 0.84 [0.82, 0.86] |
+excess CE (nats), N = 16 / 128 / 1024 / 4096: S1 CE-fit 0.293 / 0.0438 / 0.0067 / 0.0019; S1 logit 27.6 (extrapolation blow-ups) / 0.118 / 0.0094 / 0.0024; S1 4-bin 0.361 / 0.090 / 0.034 / 0.029; S1 raw 0.338 / 0.352 / 0.347 / 0.352; S2 CE-fit 0.336 / 0.054 / 0.0091 / 0.0036; S2 4-bin 0.345 / 0.146 / 0.084 / 0.079; S3 CE-fit 0.578 / 0.145 / 0.031 / 0.0183; S3 logit 24.8 / 0.109 / 0.0108 / 0.0028. Mean CE of the logit calibrator is dominated by rare small-N blow-ups (medians in `results/medians_exp91.csv`), so nRPS is the primary metric.
+TVD, same N: S1 CE-fit 0.249 / 0.106 / 0.041 / 0.021 (b = 0.47 for c = 0, N >= 512); S1 4-bin 0.310 / 0.151 / 0.092 / 0.084; S1 raw 0.332 / 0.336 / 0.332 / 0.329; S3 logit 0.423 / 0.139 / 0.050 / 0.025.
+Pearson / Spearman with the true mean at N = 4096 (secondary): S1 CE-fit 0.9996 / 1.0000, raw Pearson-fit 0.9991 / 1.0000, 4-bin 0.965 / 0.968; S2 CE-fit 0.995 / 0.996, raw 0.995 / 0.993, 4-bin 0.960 / 0.963; S3 CE-fit 0.990 / 0.983, logit 0.9988 / 0.9988.
+Figures (grid on, harness in the title): `figures/fig_S{1,2,3}_error_vs_N.png`.
+
+## What is new here (one line each)
+- **New toy:** exact errors (no test noise) for three truths, so floor and exponent are identified, which real rating sets cannot do (Exp 79). S2 shows equal-mean items with different distributions; S3 shows the case where correlation-then-calibrate wins.
+- **Derivation** (`derivation/derivation91.pdf`, 6 pages): what each metric identifies, CE-fit error E = c + a/N with a = d/2 in the well-specified case, TVD as a sqrt(N) law, why a raw correlation-fit has no N-law, the crossover formula and its conditions, dollars, capacity-limited b < 1; assumptions listed.
+- **How the three fit together.** The toy confirms the derivation's constants (to 1-3%) and its two structural claims (a floor for correlation-then-calibrate when the score is not sufficient; none for raw Pearson). The derivation explains why the curves in Part B look the way they do. The N-curves say when each route wins.
+
+## Part B: saved real-data curves (no new model call)
+Refit `L = c + a N^-b` per cell on the Exp 87 absolute held-out scores (20 cells = 4 sets x 5 judges, N = 8..512; harness and judges as in Exp 87; `results/partB_exp87_summary.csv`). Medians over cells with 95% cell-bootstrap intervals: CE-fit b = 0.98 [0.89, 1.09] (CE), 0.88 [0.76, 1.03] (RPS), 0.83 [0.72, 1.24] (TVD); Pearson-then-calibrate 0.57 [0.50, 0.58], 0.67 [0.63, 0.73], 0.50 [0.48, 0.58]; raw Pearson-fit 0.09 [0.03, 0.21], 0.06 [0.01, 0.09], 0.04 [0.00, 0.08] (a quarter to a half of its fits sit on the b = 0 boundary). **Caveat:** these are absolute scores, so the fitted "floor" is mostly rating noise (99% of the N = 512 value for CE-fit), the power-law share is trivially 100% and b is weakly identified; do not read the CE-fit's b near 1 as proof. Quoted, not refit: Exp 79 (CE-selected Exp 28 curves, human-floor referenced, 1 rating per item, n = 25): median b 0.58 (nRPS), 0.46 (CE), raw Pearson-trained curves fit in only 1 of 25 (median b 0.08); CE curves approach but never reach the human floor in 30 of 30 fits. Exp 80 (1,260 LoRA trainings): raw CE ahead of raw Pearson in 102 of 112 settings, after calibration 73 of 112 by point estimate and 1 Holm win.
+
+## Where this agrees and disagrees with what was already known
+- **Agrees:** Exp 79 and Exp 87 show raw Pearson-fit curves without an N-law (b about 0.05-0.09), as the toy and derivation predict; CE-fit curves fall as a power law toward a floor.
+- **Disagrees, or needs care:** (a) The toy's CE-fit b (0.9 on N >= 512) is above the real-data b of Exp 79 (0.46-0.58); the toy has a fixed class, real judges are capacity-limited and noisy, so b < 1 there is consistent with the capacity-limited regime of the derivation but also with a pre-asymptotic window and the c-b trade-off (Exp 79), so I do not claim to have explained it. (b) Exp 80's finding that the raw CE edge shrinks after calibration is reproduced: the logit-calibrated Pearson route is within 1.5x of CE-fit at N = 4096 in S1 and beats it in S3; calibration is a real alternative, not a straw man. (c) Exp 87's MIXED verdict is reproduced by S3 versus S1/S2. (d) H4 failed by an evaluability rule, not by a floor reversal.
+
+## Deviations and limits (all logged)
+- Plan reviews changed the design before the run (AMENDMENT_01, 02); the H2 interval clause in the analysis code was the pre-amendment one in the first analysis run and was fixed to the amended text (verdict met under the amended text, not met under the old); the analysis was rerun with 500 bootstrap replicates after that fix.
+- Toy only: one cubic softmax class, one rating per item, K = 5, uniform x; extrapolated floors; seeds 1000-1199 only (smoke seeds 0-24 and 5000-5001 were not used in any number here). Mean CE for the logit calibrator is outlier-dominated at small N.
+- QA by another frontier model after the run: see `qa/RESULT_QA_12-07-2026.md`.

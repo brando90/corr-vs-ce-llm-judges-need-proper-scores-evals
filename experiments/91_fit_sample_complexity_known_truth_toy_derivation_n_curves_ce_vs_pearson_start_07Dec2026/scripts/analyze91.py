@@ -114,7 +114,8 @@ def main():
     H["H1"] = dict(met=bool(ok), detail=det)
     r = cur("S1", "ce_fit", "tvd", 4096) * 64 / THEORY["tvd"]
     t = c0["tvd"]
-    H["H2"] = dict(met=bool(t["b_lo"] <= 0.5 <= t["b_hi"] and 0.4 <= t["b_lo"] and t["b_hi"] <= 0.6 and 0.8 <= r <= 1.25), detail=dict(t, ratio_sqrtN_tvd_to_theory_N4096=r))
+    # AMENDMENT_02 item 3 (frozen before the run): b interval inside [0.4, 0.6] and sqrt(N) x TVD at 4096 within [0.8, 1.25] of a_TVD. ("Contains 0.5" was the older rule; reported, not used.)
+    H["H2"] = dict(met=bool(0.4 <= t["b_lo"] and t["b_hi"] <= 0.6 and 0.8 <= r <= 1.25), detail=dict(t, ratio_sqrtN_tvd_to_theory_N4096=r, interval_contains_0_5=bool(t["b_lo"] <= 0.5 <= t["b_hi"])))
     det = {}; ok = True
     for sc in ("S1", "S2", "S3"):
         for mt in ("ce_excess", "nrps_excess"):
@@ -157,6 +158,14 @@ def main():
         pa = sub[sub.method == "ce_fit"].set_index("seed").pearson; pb = sub[sub.method == "pearson_cal_4bin"].set_index("seed").pearson
         det[sc] = dict(abs_diff_of_mean_pearson=dp, mean_paired_abs_pearson_diff_exploratory=float((pa - pb).abs().mean()), n_nan=int(pa.isna().sum() + pb.isna().sum()), nrps_ratio=rr, met=bool(dp < 0.05 and rr >= 10)); ok &= det[sc]["met"]
     H["H6"] = dict(met=bool(ok), detail=det)
+    det = {}
+    for n in (1024, 2048, 4096):
+        sub = d[(d.scenario == "S3") & (d.N == n)]
+        x1 = sub[sub.method == "pearson_cal_logit"].set_index("seed").nrps_excess; x2 = sub[sub.method == "ce_fit"].set_index("seed").nrps_excess
+        det[str(n)] = dict(mean_logit=float(x1.mean()), mean_ce_fit=float(x2.mean()), median_logit=float(x1.median()), median_ce_fit=float(x2.median()), share_seeds_logit_better=float((x1 < x2).mean()))
+    H["H8_exploratory"] = dict(met=bool(all(v["mean_logit"] < v["mean_ce_fit"] for v in det.values())), detail=det)
+    med = d[d.method.isin(METHODS)].groupby(["scenario", "method", "N"])[["ce_excess", "nrps_excess", "tvd"]].median().reset_index()
+    med.to_csv(f"{A.out}/medians_exp91.csv", index=False)
     json.dump(H, open(f"{A.out}/hypotheses_exp91.json", "w"), indent=1, default=float)
 
     # figures (grid on, title names harness)

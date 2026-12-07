@@ -588,10 +588,8 @@ dimension (15 articles x 16 systems, 3 expert ratings each). The loader's per-ju
 1. **Host:** `skampere2`, not `skampere1` (the prompt for this run named `skampere2`). CPU only.
 2. **Workers and time:** the production run used `--workers 100` (20 min 30 s wall, 118,116 CPU-seconds;
    `logs/run_production_workers100.log`); the protocol's 15 to 25 minute estimate at 8 to 16 workers was too low by about 8x. The same
-   script was started again with `--workers 8` and with `--workers 1` for the byte-identity check required by `PROTOCOL.md` Section 7 (item 2);
-   both runs were still running at 14:40 on 12-01-2026 and `results/determinism_check.md` does not exist. **Byte-identity of the full
-   outputs across worker counts is not verified at the time of writing**; only a smoke run (3 + 3 draws, workers 1 versus 6, 13 of 13
-   files identical) and the reduced-grid workers 1 versus 3 pytest check (`logs/pytest.log`) were done.
+   script was run again with `--workers 8` (finished 12-01-2026 16:18 PST) and with `--workers 1` (finished 12-02-2026 08:05 PST, exit 0) for the byte-identity check required by `PROTOCOL.md` Section 7 (item 2).
+   `scripts/compare_runs.py` (run 12-07-2026) wrote `results/determinism_check.md`: **13 of 13 files are byte-identical across `--workers 100`, `8` and `1`** (`results/draws_primary.csv.gz`, `cells.csv`, `pairs.csv`, `families.csv`, `hypotheses.json`, `summary_tables.md`, `run_manifest.json`, `figures/figure_values.csv`, the four figures and `_build/outer_draws.csv.gz`). This replaces the earlier "not verified" statement (written 12-01-2026 14:40); no result number changes.
 3. **Details the protocol left open**, fixed in `ANALYSIS_DECISIONS.md` before the first real-data run: the R3 candidate pool (R2's valid
    pool; `R3full` reported as a sensitivity), the R3 rounding (45/52/53 and 5/5/5 groups, matching the protocol's counts), the RNG order
    inside a draw, the `nocal`/`pooled` variants of R3, the formula for the secondary interval (S-a and S-b), and the decision precedence.

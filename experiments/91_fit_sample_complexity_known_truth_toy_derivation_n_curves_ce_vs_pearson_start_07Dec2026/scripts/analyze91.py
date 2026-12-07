@@ -115,7 +115,7 @@ def main():
     r = cur("S1", "ce_fit", "tvd", 4096) * 64 / THEORY["tvd"]
     t = c0["tvd"]
     # AMENDMENT_02 item 3 (frozen before the run): b interval inside [0.4, 0.6] and sqrt(N) x TVD at 4096 within [0.8, 1.25] of a_TVD. ("Contains 0.5" was the older rule; reported, not used.)
-    H["H2"] = dict(met=bool(0.4 <= t["b_lo"] and t["b_hi"] <= 0.6 and 0.8 <= r <= 1.25), detail=dict(t, ratio_sqrtN_tvd_to_theory_N4096=r, interval_contains_0_5=bool(t["b_lo"] <= 0.5 <= t["b_hi"])))
+    H["H2"] = dict(met=bool(0.4 <= t["b_lo"] and t["b_hi"] <= 0.6 and 0.8 <= r <= 1.25), detail=dict(t, ratio_sqrtN_tvd_to_theory_N4096=r, interval_contains_0_5=bool(t["b_lo"] <= 0.5 <= t["b_hi"])), detail_clauses=dict(b_lo_ge_0_4=bool(0.4 <= t["b_lo"]), b_hi_le_0_6=bool(t["b_hi"] <= 0.6), ratio_in_0_8_1_25=bool(0.8 <= r <= 1.25)))
     det = {}; ok = True
     for sc in ("S1", "S2", "S3"):
         for mt in ("ce_excess", "nrps_excess"):

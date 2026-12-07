@@ -50,3 +50,11 @@ pearson_cal_logit                {'ce_excess': 0, 'pearson': 0}
 pearson_raw                      {'ce_excess': 0, 'pearson': 0}
 pearson_raw_alt_start            {'ce_excess': 0, 'pearson': 0}
 pearson_stage1_score_sd    {'ce_excess': 6000, 'pearson': 6000}
+
+## Near-constant stage-1 score (AMENDMENT_02 item 7; added 12-07-2026 after the result review)
+Stage-1 (Pearson-fit) expected-score SD on training items, 200 seeds per cell, counts below a threshold (no score was exactly constant: minimum 1.8e-9, exact zeros 0; histogram fallbacks 0):
+| N | 8 | 16 | 32 | 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| SD < 1e-6, all 3 scenarios | 37 | 17 | 4 | 11 | 3 | 1 | 2 | 1 | 0 | 0 |
+| SD < 1e-4, all 3 scenarios | 483 | 361 | 299 | 242 | 177 | 132 | 70 | 48 | 24 | 15 |
+The calibrator standardises the score on the training items before the cubic features (`scripts/toy91.py` lines 130-132, SD floored at 1e-9), so a small scale alone does not break it. Mean-CE blow-ups of the logit calibrator (excess CE > 10 nats): 962 of 6000 fits, all at N <= 64 (N = 8: 542, 16: 317, 32: 93, 64: 10); 726 of those 962 (75%) have stage-1 SD < 1e-4, against 31% (1851 of 6000) of all fits. So blow-ups go with a near-constant score; I did not test that this is the cause (the nRPS medians of flat and non-flat fits differ little at N >= 32).

@@ -47,7 +47,16 @@
    "b_hi": 0.4913926444580399,
    "ratio_sqrtN_tvd_to_theory_N4096": 0.9927904554678584,
    "interval_contains_0_5": false
-  }
+  },
+  "detail_clauses": {
+   "b_lo_ge_0_4": true,
+   "b_hi_le_0_6": true,
+   "ratio_in_0_8_1_25": true,
+   "old_clause_interval_contains_0_5": false,
+   "met_under_amended_rule": true,
+   "met_under_pre_amendment_code": false
+  },
+  "audit_note": "Pre-registered text (AMENDMENT_02 item 3, commit 02bf1e4): b interval inside [0.4, 0.6] and ratio in [0.8, 1.25]. The analysis code committed in 02bf1e4 still carried the older extra clause 'interval contains 0.5'; the code was corrected to the amended text in ea713c9, after a full-data analysis had shown H2 not met under the old clause. The first-run JSON was overwritten, not archived."
  },
  "H3": {
   "met": true,
@@ -89,8 +98,11 @@
     0.0003151539212339063,
     7.863370277526957e-05,
     0.003142612822949683
-   ]
-  }
+   ],
+   "measured_N4096_ratio_S2_4bin_over_ce_fit_nrps": 18.235294117647058,
+   "measured_N4096_ratio_S2_logit_over_ce_fit_nrps": 14.411764705882351
+  },
+  "label": "not met (not evaluable): the S2 4-bin nRPS fit has relative RMSE 0.115 > 0.10"
  },
  "H5": {
   "met": true,
@@ -242,6 +254,7 @@
     "median_ce_fit": 0.00171340827184105,
     "share_seeds_logit_better": 1.0
    }
-  }
+  },
+  "registration_note": "Registered after the 2-seed smoke test showed the pattern; the full run (seeds 1000-1199) is a fresh-seed replication, not an a priori prediction."
  }
 }

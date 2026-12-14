@@ -1,6 +1,6 @@
 \section{Additional details}
 \label{app:details}
-\paragraph{Scoring.} The expected $\nRPS$ of a forecast $q$ against a rating distribution $h$ is $\frac{1}{K-1}\sum_{k<K}\big(F_k(q)^2-2F_k(q)F_k(h)+F_k(h)\big)$, which is linear in $h$. Forecasts are floored at $10^{-6}$ per class before scoring.
+\paragraph{Scoring.} The expected $\nRPS$ of a forecast $q$ against a rating distribution $h$ is $\frac{1}{K-1}\sum_{k<K}\big(F_k(q)^2-2F_k(q)F_k(h)+F_k(h)\big)$, which is linear in $h$. Before scoring, forecasts are smoothed as $(1-K\cdot10^{-6})q+10^{-6}$, which keeps every class positive and the total at 1.
 
 \paragraph{Calibrator choice (Exp~93, post hoc).} Exp~92's calibrator (ridge $10^{-3}$, 500 L-BFGS iterations) failed to converge on up to 81\% of fits on the 5-class sets. Raising the iteration cap gave identical cross-validated scores to 5 decimals, so the failures were unfinished optimization, not different fits. Among candidates with clipping of $\log q$ at $10^{-3}$, the ridge-0.1 variant had the best 3-fold CV score within the labeled draws (0.25513) and zero failures; it was frozen for Exp~94.
 
@@ -14,6 +14,8 @@
 \label{app:lean}
 \begin{table}[h]
 \centering
+\caption{Lean~4 theorems cited in \cref{sec:theory}. Sources: \texttt{experiments/90\_*/lean/SelectionSC/Basic.lean} and \texttt{Hoeffding.lean}, \texttt{experiments/95\_*/lean}; axiom logs in the same folders.}
+\label{tab:lean}
 \small
 \begin{tabular}{@{}p{5.6cm}p{8.6cm}@{}}
 \toprule
@@ -22,8 +24,8 @@ Lean name & Statement \\
 \texttt{ebrier\_decomp}, \texttt{ebrier\_gap} & $\E_{Y\sim\mathrm{Bern}(p)}(q-Y)^2=p(1-p)+(q-p)^2$; Brier gaps equal squared-distance gaps \\
 \texttt{affRisk\_eq\_avg} & mean of $(a+bq_i-p_i)^2$ equals $(a+b\bar q-\bar p)^2+b^2V_q-2bC+V_p$ \\
 \texttt{affRisk\_ge}, \texttt{affRisk\_ols}, \texttt{recal\_excess\_rho} & the minimum over $(a,b)$ is $V_p(1-\rho^2)$, attained by least squares \\
-\texttt{pearson\_orders\_recal}, \texttt{label\_corr\_same\_order} & larger $\rho^2$ means strictly smaller recalibrated excess; label noise keeps the order \\
-\texttt{toy\_*} & three-judge example with three disagreeing orders, in exact rationals \\
+\texttt{pearson\_orders\_recal}, \texttt{label\_corr\_same\_order} & larger $\rho^2$ means strictly smaller recalibrated excess; multiplying correlations by a common $s>0$ keeps their order \\
+\texttt{toy\_*} & exact rational values and orders of raw risk, $\rho^2$ and affine-recalibrated risk for three judges; strict monotonicity facts for the monotone step \\
 \texttt{wrong\_pick\_hoeffding}, \texttt{n\_for\_delta} & $P(\text{wrong pick})\le\exp(-2N\Delta^2/w^2)$; sample size for error $\delta$ \\
 \texttt{mul\_exp\_neg\_sq\_le} & $x\,e^{-ax^2}\le 1/\sqrt{2ea}$ for $a>0$, $x\ge0$ \\
 \texttt{pairwise\_regret\_le} & $\Delta\,p_w\le w/(2\sqrt{eN})$ whenever $p_w\le e^{-2N\Delta^2/w^2}$ \\

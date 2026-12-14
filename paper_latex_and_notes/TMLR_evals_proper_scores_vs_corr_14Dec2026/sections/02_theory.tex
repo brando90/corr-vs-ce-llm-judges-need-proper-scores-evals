@@ -9,16 +9,16 @@ and for unordered labels with the Brier score \citep{brier1950verification}. Bot
 \paragraph{Lean status.} Statements marked [L] are machine-checked in Lean~4 with Mathlib; \texttt{\#print axioms} lists only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, with no \texttt{sorry} (Exp~90 and Exp~95). Statements marked [P] are paper proofs that are not Lean-checked; [N] marks numerical checks.
 
 \subsection{What correlation identifies}
-For a binary event with probability $p$ and forecast $q$, $\E_{Y\sim\mathrm{Bern}(p)}(q-Y)^2=p(1-p)+(q-p)^2$, so the Brier gap between two judges equals the gap in their squared distance to $p^*$ [L, \texttt{ebrier\_decomp}, \texttt{ebrier\_gap}]. Correlation sees a different quantity.
+For a binary event with probability $p$ and forecast $q$, $\E_{Y\sim\mathrm{Bern}(p)}(q-Y)^2=p(1-p)+(q-p)^2$, so the Brier gap between two judges equals the gap in their squared distance to $p^*$ [L, \texttt{ebrier\_decomp}, \texttt{ebrier\_gap}]; this is the binary case of the classical partition of the probability score \citep{murphy1973vector}. Correlation sees a different quantity.
 
 \begin{proposition}[Pearson orders judges after affine recalibration]
 \label{prop:pearson}
 Let $q_1,\dots,q_M$ be a judge's scalar forecasts and $p_1,\dots,p_M$ the targets, with empirical variances $V_q,V_p>0$, covariance $C$ and correlation $\rho=C/\sqrt{V_qV_p}$. For all $a,b$,
 \[\frac1M\sum_i(a+bq_i-p_i)^2\;\ge\;V_p-\frac{C^2}{V_q}=V_p(1-\rho^2),\]
-with equality at the least-squares $(a,b)$ [L, \texttt{affRisk\_eq\_avg}, \texttt{affRisk\_ge}, \texttt{affRisk\_ols}, \texttt{recal\_excess\_rho}]. Hence a larger $\rho^2$ means a strictly smaller best-affine-recalibrated risk, and replacing $p_i$ by noisy labels multiplies all correlations by a common positive factor, which leaves the order unchanged [L, \texttt{pearson\_orders\_recal}, \texttt{label\_corr\_same\_order}].
+with equality at the least-squares $(a,b)$ [L, \texttt{affRisk\_eq\_avg}, \texttt{affRisk\_ge}, \texttt{affRisk\_ols}, \texttt{recal\_excess\_rho}]. Hence a larger $\rho^2$ means a strictly smaller best-affine-recalibrated risk [L, \texttt{pearson\_orders\_recal}]. In the population limit, if labels $Y$ satisfy $\E[Y\mid x,q]=p^*(x)$, then every judge's correlation with $Y$ equals its correlation with $p^*$ times a common positive factor [P; this does not hold exactly for finite samples], and a common positive factor preserves the order [L, \texttt{label\_corr\_same\_order}].
 \end{proposition}
 
-\Cref{prop:pearson} says what correlation is \emph{for}: it ranks judges by how good they would be after the best affine fix. It says nothing about risk as deployed. In particular:
+\Cref{prop:pearson} says what correlation is \emph{for}: it ranks judges by how good they would be after the best affine fix. It says nothing about risk as deployed. (Least squares orders by $\rho^2$ and allows $b<0$; selector AP uses signed $\rho$, which gives the same order among positively correlated judges. Murphy's decomposition of the mean-squared-error skill score into $\rho^2$ minus conditional and unconditional bias terms \citep{murphy1988skill} is the population analogue.) In particular:
 
 \begin{remark}[No correlation threshold certifies a forecaster; P]
 \label{rem:invariance}
@@ -27,7 +27,7 @@ Pearson correlation is unchanged when a judge's scalar forecast $q$ is replaced 
 
 \begin{proposition}[Three rulers, three orders; L]
 \label{prop:toy}
-There is a three-judge example, in exact rationals, in which raw Brier risk, Pearson correlation and best-monotone-recalibrated risk rank the judges in three different orders [L, \texttt{toy\_raw}, \texttt{toy\_rho2}, \texttt{toy\_aff}, \texttt{toy\_mono\_recal}, \texttt{toy\_orders}].
+There is a three-judge example, in exact rationals, in which raw Brier risk orders the judges (Cal, Aff, Mono), Pearson correlation orders them (Aff, Cal, Mono), and best-monotone-recalibrated risk puts Aff and Mono tied at 0 ahead of Cal [L for the raw, $\rho^2$ and affine values and their orders, \texttt{toy\_raw}, \texttt{toy\_rho2}, \texttt{toy\_aff}, \texttt{toy\_orders}, and for the strict monotonicity facts, \texttt{toy\_mono\_recal}; that monotone recalibration then attains risk 0 for Aff and Mono is a one-line paper argument, P].
 \end{proposition}
 
 Each ruler is consistent for a different deployment target: the raw proper score for deploying the judge as is, correlation for deploying it after an affine recalibration fitted on labels, and recalibrated proper scores for deploying after a flexible recalibration. This frames the empirical hypotheses below: H4 concerns the as-is target, H3 the recalibrated target.
@@ -35,7 +35,7 @@ Each ruler is consistent for a different deployment target: the raw proper score
 \subsection{How many single ratings proper-score selection needs}
 \begin{proposition}[Wrong-pick bound; L]
 \label{prop:hoeffding}
-Let two judges have true risk gap $\Delta\ge0$, and let the per-item loss gaps $D_i$ be independent with mean $\Delta$ and range of width $w$. The raw-proper-score ruler with $N$ items picks the worse judge with probability at most $\exp(-2N\Delta^2/w^2)$ \citep{hoeffding1963probability} [L, \texttt{wrong\_pick\_hoeffding}, \texttt{hoeffding\_closed\_form}], and $N\ge w^2\log(1/\delta)/(2\Delta^2)$ suffices for error at most $\delta$ [L, \texttt{n\_for\_delta}].
+Let two judges have true risk gap $\Delta\ge0$, and let the per-item loss gaps $D_i$ be independent with mean $\Delta$ and range of width $w>0$. For $N\ge1$, the raw-proper-score ruler with $N$ items picks the worse judge or ties (empirical gap $\le0$) with probability at most $\exp(-2N\Delta^2/w^2)$ \citep{hoeffding1963probability} [L, \texttt{wrong\_pick\_hoeffding}, \texttt{hoeffding\_closed\_form}], and for $\Delta>0$ and $\delta\in(0,1)$, $N\ge w^2\log(1/\delta)/(2\Delta^2)$ suffices for error at most $\delta$ [L, \texttt{n\_for\_delta}].
 \end{proposition}
 
 \begin{proposition}[Finite-$N$ regret bound]

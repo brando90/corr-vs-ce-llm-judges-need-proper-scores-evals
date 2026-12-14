@@ -1,4 +1,4 @@
-# TMLR draft: correlation cannot certify an LLM judge; proper scores can select one (14 Dec 2026)
+# TMLR draft: correlation cannot certify an LLM judge; proper-score selection in miscalibrated judge pools (14 Dec 2026)
 
 Scoped evals paper draft (TMLR style, single author). Sources only; this folder does not touch the ICML memo or the AAAI paper.
 

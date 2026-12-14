@@ -5,7 +5,7 @@ Automatic judges, usually large language models (LLMs) prompted with a rubric, n
 This paper asks two separate questions and keeps the evidence for each apart.
 
 \paragraph{Q1: can correlation certify a judge as a forecaster of $p^*$?}
-We argue no, and give both theory and a descriptive check. Correlation is invariant to transformations that change what a forecaster asserts: a judge whose expected rating is an increasing affine function of the human mean has perfect Pearson correlation regardless of its level or scale. Pearson orders judges by their excess risk \emph{after} the best affine recalibration, $V_p(1-\rho^2)$, rather than by their risk as deployed (\cref{sec:theory}; the identity is Lean-checked). On 9 multi-rater sets with 5 frontier judges, judges with Spearman $\ge 0.5$ are worse than a constant human-base-rate predictor in 3 sets (\cref{sec:h1}). This part is descriptive: those cells were inspected before any preregistration.
+We argue no, and give both theory and a descriptive check. Correlation is invariant to transformations that change what a forecaster asserts: a judge whose expected rating is an increasing affine function of the human mean has perfect Pearson correlation regardless of its level or scale. For scalar forecasts under squared error, Pearson orders judges by their excess risk \emph{after} the best affine recalibration, $V_p(1-\rho^2)$, rather than by their risk as deployed (\cref{sec:theory}; the identity is Lean-checked). On 9 multi-rater sets with 5 frontier judges, judges with Spearman $\ge 0.5$ are worse than a constant human-base-rate predictor in 3 sets (\cref{sec:h1}). This part is descriptive: those cells were inspected before any preregistration.
 
 \paragraph{Q2: does selecting a judge by a proper score beat selecting by correlation?}
 A practitioner with a small budget of single human ratings must pick one judge from several candidates and then deploy it as is. We compare picking by an item-level strictly proper score (the ranked probability score for ordinal labels) against picking by Spearman or Pearson correlation, measuring held-out regret relative to the best judge. Our main evidence is a preregistered confirmatory test (Exp~94) on four rating sets the project had never used (Humicroedit, SBIC and two DynaSent rounds), with seven open-weight judges. The verdict under the frozen rule is CONFIRMED for as-is selection in this miscalibrated pool: proper-score selection is better in 3 of 4 sets, covering all 3 families, against both correlations (\cref{sec:exp94}). The data were unused, but the design (50 splits, the all-families bar, the calibrator) was informed by our earlier post hoc analyses of seen data (Exp~92/93), and two amendments were filed after elicitation began and before any forecast was scored.
@@ -31,11 +31,11 @@ The advantage depends strongly on the judge pool, and we state the caveats raise
 \toprule
 Exp. & Data & Status & Outcome \\
 \midrule
-90, 95 & toy + theory & Lean-checked & identities, toy example, Hoeffding wrong-pick bound, pairwise regret bound; averaged bound and label-noise scaling are paper proofs \\
+90, 95 & toy + theory & Lean-checked (two steps are paper proofs) & identities, toy example (monotone-recalibration step is a paper argument), Hoeffding wrong-pick bound, pairwise regret bound; averaged bound and label-noise scaling are paper proofs \\
 92 & 9 seen sets, 5 frontier judges & \prereg & H4 INCONCLUSIVE (0 of 9 sets); H2 supported (7 of 9) \\
 92 A02, 93 & same & \posthoc & H4 vs Spearman 3 of 9, vs Pearson 1 of 9 (two-sided Holm); H3 not distinguishable \\
 94 & 4 unused sets, 7 open-weight judges & \prereg\ (2 amendments, pre-scoring) & H4 CONFIRMED vs Spearman and Pearson (3 of 4 sets, 3 of 3 families) \\
-96 & 4$\times$300 items + Codex & \prereg\ (amended pre-scoring) & H4f INCONCLUSIVE (dominant judge); $n{=}25$: 4 of 4 vs Spearman, 2 of 4 vs Pearson \\
+96 & 4$\times$300 items + Codex & \prereg\ (amended pre-scoring) & H4f INCONCLUSIVE (dominant judge); secondary, descriptive: at $n{=}25$, 4 of 4 vs Spearman, 2 of 4 vs Pearson \\
 96 Part D & Exp~94 data, judges above base rate & \posthoc, descriptive & DynaSent R1 +4.48, R2 null \\
 97 & DynaSent, Exp~94 data & \posthoc, descriptive & Cram\'er's $V$ and 4-class Brier checks \\
 \bottomrule

@@ -3,12 +3,12 @@
 **Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/93_calibrator_convergence_fix_and_nominal_association_rerun_nine_sets_start_13Dec2026/README.md>
 
 **TLDR:** Status: DONE (12-13-2026 23:58 PST). SNAP CPU, no model calls, **USD 0**. This is a corrected re-analysis of the 9 frozen sets from Exp 92. Those sets were already seen, so it is not confirmatory; Exp 94 is the confirmatory test. Two known defects were fixed.
-- **Calibrator.** The Exp 92 calibrator failures were non-convergence. L-BFGS hit its 500-iteration cap on the two K = 5 sets, where log q reaches the 1e-6 floor and small samples miss classes. The calibrator F3 (log q clipped at 1e-3, ridge 0.1) was chosen by a rule fixed in advance that uses the labeled half only. It has **0 fit failures** (Exp 92: up to 81%).
+- **Calibrator.** The Exp 92 calibrator failures were non-convergence. L-BFGS hit its 500-iteration cap on the two K = 5 sets, where log q reaches the 1e-6 floor and small samples miss classes. The calibrator F3 (log q clipped at 1e-3, ridge 0.1) was chosen by a rule fixed in advance. The rule uses labeled draws only, not any regret, but those draws come from all items of the same seen sets, not a held-out half. It has **0 fit failures** (Exp 92: up to 81%).
 - **Nominal labels.** Correlation selectors on SNLI and MNLI-m now use macro one-vs-rest correlations, which do not depend on how the labels are coded.
 
 Results, two-sided Holm across the 9 sets:
 - **H4** (as-is selection): proper selection beats Spearman selection in **3 of 9** sets and Pearson selection in **1 of 9**. This is unchanged from the Exp 92 post hoc run, so those two defects did not drive the Exp 92 picture.
-- **H3** (after recalibration): no difference anywhere. Intervals are about half as wide, but equivalence (95% interval inside +/-1 point) is shown in only 1 of 9 sets.
+- **H3** (after recalibration): no significant difference in any set. Intervals are narrower (median 0.65 times the Exp 92 A02 width), but equivalence (95% interval inside +/-1 point) is shown in only 1 of 9 sets.
 - **H5** (Exp 59 path B): not reproduced.
 
 Run by Grok Bot for Brando Miranda.
@@ -47,10 +47,10 @@ Values are regret of the correlation-selected judge minus regret of the raw-prop
 | POPQUORN | +2.29 [-0.12, +4.80] | +2.36 | +1.43 [-0.23, +3.60] |
 | MD-Agreement | +0.36 [-1.62, +2.54] | +0.28 | +0.13 [-1.44, +1.80] |
 
-No set favours correlation. On the non-circular TVD target, the same 3 sets are Holm-significant against Spearman (DICES-350 +7.13, DICES-990 +5.98, Wikipedia Toxicity +3.70 TVD points).
+No set significantly favours correlation (alphaNLI's point estimates are slightly negative). On the non-circular TVD target, the same 3 sets are Holm-significant against Spearman (DICES-350 +7.13, DICES-990 +5.98, Wikipedia Toxicity +3.70 TVD points).
 
 ## H3: after recalibration, n = 100 (Spearman-then-recalibrate minus cross-validated calibrated proper selection B)
-All 9 differences lie between -0.53 and +0.57 points, and none is significant. Intervals are about 2.5 to 3.5 points wide, against 3.5 to 6 in Exp 92 A02. Equivalence within +/-1 point holds only on POPQUORN (-0.14 [-0.97, +0.66]). The Pearson version is similar (-0.53 to +0.06), again with equivalence only on POPQUORN.
+All 9 differences lie between -0.53 and +0.57 points, and none is significant. Interval widths are 1.63 to 3.50 points, against 3.07 to 6.06 in Exp 92 A02, a median ratio of 0.65; the intervals halve only on POPQUORN and Wikipedia Toxicity. Eight of 9 intervals extend past +/-1 point, so the result is "not distinguishable", not "no difference". Equivalence within +/-1 point holds only on POPQUORN (-0.14 [-0.97, +0.66]). The Pearson version is similar (-0.53 to +0.06), again with equivalence only on POPQUORN.
 
 ## H5: Pearson-then-recalibrate minus path B, n = 25
 All 9 sets fall between -1.16 and -0.06, every interval includes 0, and the result is not reproduced. With the fixed calibrator the point estimates also shrink toward 0 (Exp 92 A02: -1.2 to -4.8).
@@ -58,4 +58,6 @@ All 9 sets fall between -1.16 and -0.06, every interval includes 0, and the resu
 ## Limits
 - Seen data. Everything here is descriptive and does not replace the Exp 92 preregistered INCONCLUSIVE verdict.
 - The first rerun was killed to fix BLAS thread oversubscription on the shared node. Its resumed draws file had a corrupted gzip member, so it was discarded and the run was redone from scratch. Its coded labels (H4 "inconclusive" under Exp 92's rule) were visible, but no table was read.
-- The macro one-vs-rest correlation is one reasonable nominal measure; Cramer's V was not run.
+- The macro one-vs-rest correlation is one reasonable nominal measure; Cramer's V was not run. The descriptive Part 1 cells (`part1_cells.csv`) still use the 0/1/2 coding for SNLI and MNLI-m; only the Part 3 selectors were changed.
+- p-values here are k/1000 (no +1 floor); Holm decisions do not change with the floor. `sel93.py` counts convergence on the full-n fits only, not the CV-fold fits; the rerun itself logged 0 failures over all fits.
+- Results QA: Cursor CLI and Gemini via agy, both GO-AFTER-FIXES on wording (applied: "significantly favours", interval-width numbers, the labeled-draw description); raw reviews in `qa/`.

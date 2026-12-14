@@ -1,0 +1,29 @@
+**TASK [corr-vs-ce: Exp 93/95 skeptical review]:** Static check that README claims match `summary_two_sided_holm.json` / Lean / paper-proof math; Fitbit already running.  
+**PREDICTED TIME [corr-vs-ce: Exp 93/95 skeptical review]:** File cross-check + bound algebra **Set Fitbit timer: 8 mins (± 3 mins)**
+
+Exp 93 numbers match `summary_two_sided_holm.json`; Exp 95’s averaged bound algebra is right, but the README oversells what Lean covers.
+
+### (1) Exp 93
+Headline counts check out under two-sided Holm on the nine sets: Spearman H4 `sig` on DICES-350 / DICES-990 / Wikipedia Toxicity only (**3/9**); Pearson H4 only DICES-350 (**1/9**). Table diffs, CIs, and `p_Holm` round from the JSON. H3 A−B diffs sit in **[−0.53, +0.57]** with `eq1` only on POPQUORN; AP−B in **[−0.53, +0.06]**; H5 n=25 in **[−1.16, −0.06]** with all CIs covering 0; Exp 93 `fit_fail_share` all **0**. TVD Holm-three match (+7.13 / +5.98 / +3.70).
+
+Calibrator rule in `PROTOCOL_93.md` / `sel93.py` is **not outcome-peeking** on H3/H4/H5: selection uses labeled-draw convergence + 3-fold CV proper score only (`SeedSequence([93,7,si])`), separate from rerun seed `20261293`. Choosing F3 by lowest CV among ≥99% converged candidates is protocol-legitimate for this **seen-data** fix. Same-corpus hyperparameter pooling can shrink post-calibration gaps (stronger ridge); that is design bias, not peeking, and the README already marks the run descriptive.
+
+Mild overstatements: “No set favours correlation” ignores alphaNLI’s negative point estimates (nonsignificant). H3 intervals are ~**0.65×** Exp 92 A02 mean width, not really “half.” `calibrator_choice.json` is not in this packet, so the F0–F3 CV table is unverified here.
+
+### (2) Exp 95
+Lean names/`pairwise_regret_le` / `mul_exp_neg_sq_le` / `integral_mul_exp_neg_sq` match README rows 1–3 (static read; no `sorry`; **no `lake`**). Algebra: max of \(x e^{-a x^2}\) is \(1/\sqrt{2ea}\); with \(a=2N/w^2\) get \(\Delta P(\mathrm{wrong})\le w/(2\sqrt{eN})\). Averaged bound is correct:
+\[
+\mathbb{E}[\Delta P(\mathrm{wrong})]\le\mathbb{E}[\Delta e^{-2N\Delta^2/w^2}]\le f_{\max}\int_0^\infty x e^{-b x^2}\,dx=\frac{f_{\max}}{2b}=\frac{f_{\max} w^2}{4N}
+\]
+(\(b=2N/w^2\)). `numerical_checks.json` matches those formulas. **No math error** in that row.
+
+Doc problems: row 4 is **Hoeffding + integral (row 3)**, not “rows 2 and 3”; Lean does **not** prove \(f_{\max} w^2/(4N)\); the TLDR’s “proves … counterpart in Lean” oversells the Exp 90 \(f(0)\sigma^2/(4N)\) analogue. Equality-at-maximizer is calculus, not in the Lean statement. Axiom/zero-`sorry` claims unread without `lake`.
+
+**Verdict: GO-AFTER-FIXES** (Exp 95: fix “rows 2+3” / separate Lean \(N^{-1/2}\) vs paper \(f_{\max}w^2/(4N)\); Exp 93: “no set *significantly* favours corr”; drop or soften “half as wide”)
+
+[p 9/10] Patch Exp 95 README TLDR + row-4 provenance before citing in the paper.  
+[p 7/10] Soften Exp 93 “favours” / width wording; attach `calibrator_choice.json` in the packet.  
+[p 5/10] Optional `lake` axiom check on `Regret95.lean` when allowed.  
+[p 3/10] Keep Exp 94 as the only confirmatory claim path.
+
+**TLDR-end:** [corr-vs-ce: Exp 93/95 skeptical review] Exp 93 JSON-backed and calibrator rule clean of regret peeking; Exp 95 \(f_{\max}w^2/(4N)\) math OK but README must not credit Lean for that row.

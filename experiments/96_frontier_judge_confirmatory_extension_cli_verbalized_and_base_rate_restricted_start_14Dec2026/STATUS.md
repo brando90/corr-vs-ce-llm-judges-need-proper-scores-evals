@@ -6,7 +6,7 @@ DONE
 
 RUNNING
 - Mac: Codex elicitation, nohup python3 elicit_cli.py (dir ~/agent-tools/cevc96, output out/codex.jsonl, log codex_run.log). Resumable: rerun the same command.
-- SNAP skampere2: Part D (descriptive), nohup scripts/run_partD.sh, log cevc_overnight_13dec/logs/exp96_partD.log, outputs results_partD_dynasent_r1/ and _r2/.
+- (finished) Part D on SNAP: results_partD_dynasent_r1/ r2/ and results_partD_combined.json (scripts/combine_partD.py). R1 n100 raw: vs Spearman +4.48 [2.26, 6.82], vs Pearson +3.71 [1.71, 5.67], Holm-2 p 0.004; R2: -0.77 [-3.04, 1.76] and -0.52 [-2.38, 1.27], n.s. Descriptive only.
 - Mac PID 17380 (Exp 94 Gemini results review, scheduled about 3:30 AM).
 
 NEXT

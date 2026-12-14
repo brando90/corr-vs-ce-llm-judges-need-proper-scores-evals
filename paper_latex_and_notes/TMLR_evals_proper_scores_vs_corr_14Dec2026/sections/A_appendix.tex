@@ -1,0 +1,33 @@
+\section{Additional details}
+\label{app:details}
+\paragraph{Scoring.} The expected $\nRPS$ of a forecast $q$ against a rating distribution $h$ is $\frac{1}{K-1}\sum_{k<K}\big(F_k(q)^2-2F_k(q)F_k(h)+F_k(h)\big)$, which is linear in $h$. Forecasts are floored at $10^{-6}$ per class before scoring.
+
+\paragraph{Calibrator choice (Exp~93, post hoc).} Exp~92's calibrator (ridge $10^{-3}$, 500 L-BFGS iterations) failed to converge on up to 81\% of fits on the 5-class sets. Raising the iteration cap gave identical cross-validated scores to 5 decimals, so the failures were unfinished optimization, not different fits. Among candidates with clipping of $\log q$ at $10^{-3}$, the ridge-0.1 variant had the best 3-fold CV score within the labeled draws (0.25513) and zero failures; it was frozen for Exp~94.
+
+\paragraph{Exp~94 elicitation.} Each open-weight judge received the item and a rubric and was scored by the next-token probabilities of the label tokens. For tokenizers that emit a separate whitespace token before a digit, the label probability is $P(d)+P(w)P(d\mid w)$, which sums disjoint prefixes (Amendment~01). The preregistered gate required median label mass of at least 0.5 per set and judge; all cells passed after the fix.
+
+\paragraph{Exp~96 elicitation.} Codex received 30 items per call and was asked for each item's distribution over what a random human annotator would answer; an item counted as valid if it had $K$ non-negative numbers summing to between 0.98 and 1.02 (then renormalized). The usability gate required at least 95\% valid items on every set. The 40 calls used 384{,}580 tokens. Gemini and Claude were not used (quota).
+
+\paragraph{Data licences.} Humicroedit (SemEval-2020 Task~7 release), SBIC and DynaSent are released under CC BY 4.0; the frozen derived files in the repository carry an attribution notice and SHA-256 checksums.
+
+\section{Lean statements}
+\label{app:lean}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}p{5.6cm}p{8.6cm}@{}}
+\toprule
+Lean name & Statement \\
+\midrule
+\texttt{ebrier\_decomp}, \texttt{ebrier\_gap} & $\E_{Y\sim\mathrm{Bern}(p)}(q-Y)^2=p(1-p)+(q-p)^2$; Brier gaps equal squared-distance gaps \\
+\texttt{affRisk\_eq\_avg} & mean of $(a+bq_i-p_i)^2$ equals $(a+b\bar q-\bar p)^2+b^2V_q-2bC+V_p$ \\
+\texttt{affRisk\_ge}, \texttt{affRisk\_ols}, \texttt{recal\_excess\_rho} & the minimum over $(a,b)$ is $V_p(1-\rho^2)$, attained by least squares \\
+\texttt{pearson\_orders\_recal}, \texttt{label\_corr\_same\_order} & larger $\rho^2$ means strictly smaller recalibrated excess; label noise keeps the order \\
+\texttt{toy\_*} & three-judge example with three disagreeing orders, in exact rationals \\
+\texttt{wrong\_pick\_hoeffding}, \texttt{n\_for\_delta} & $P(\text{wrong pick})\le\exp(-2N\Delta^2/w^2)$; sample size for error $\delta$ \\
+\texttt{mul\_exp\_neg\_sq\_le} & $x\,e^{-ax^2}\le 1/\sqrt{2ea}$ for $a>0$, $x\ge0$ \\
+\texttt{pairwise\_regret\_le} & $\Delta\,p_w\le w/(2\sqrt{eN})$ whenever $p_w\le e^{-2N\Delta^2/w^2}$ \\
+\texttt{integral\_mul\_exp\_neg\_sq} & $\int_0^\infty x e^{-bx^2}dx=1/(2b)$ for $b>0$ \\
+\bottomrule
+\end{tabular}
+\end{table}

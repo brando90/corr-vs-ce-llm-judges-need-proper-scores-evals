@@ -1,0 +1,43 @@
+\section{Introduction}
+\label{sec:intro}
+Automatic judges, usually large language models (LLMs) prompted with a rubric, now grade much of the output of other models \citep{zheng2023judging,liu2023geval}. The standard way to decide whether a judge can be trusted is to collect human ratings on a sample of items and report the correlation or agreement between judge and humans \citep{han2025judgesverdict}. For many rating tasks, however, humans disagree with each other systematically, not just by noise \citep{pavlick2019inherent,plank2022problem,nie2020chaosnli,aroyo2023dices}. Then there is no single correct label per item. What exists is a distribution $p^*(\cdot\mid x)$ over the ratings a random qualified human would give, and an evaluation question such as \q{what fraction of people find this response offensive} is a question about $p^*$. A judge that outputs a distribution $q(\cdot\mid x)$ is then a probabilistic forecaster of $p^*$, and the natural yardstick for a forecaster is a strictly proper scoring rule \citep{brier1950verification,epstein1969scoring,gneiting2007strictly}.
+
+This paper asks two separate questions and keeps the evidence for each apart.
+
+\paragraph{Q1: can correlation certify a judge as a forecaster of $p^*$?}
+We argue no, and give both theory and a descriptive check. Correlation is invariant to transformations that change what a forecaster asserts: a judge whose expected rating is an increasing affine function of the human mean has perfect Pearson correlation regardless of its level or scale. Pearson orders judges by their excess risk \emph{after} the best affine recalibration, $V_p(1-\rho^2)$, rather than by their risk as deployed (\cref{sec:theory}; Lean-checked). On 9 multi-rater sets with 5 frontier judges, judges with Spearman $\ge 0.5$ are worse than a constant human-base-rate predictor in 3 sets (\cref{sec:h1}). This part is descriptive: those cells were inspected before any preregistration.
+
+\paragraph{Q2: does selecting a judge by a proper score beat selecting by correlation?}
+A practitioner with a small budget of single human ratings must pick one judge from several candidates and then deploy it as is. We compare picking by an item-level strictly proper score (the ranked probability score for ordinal labels) against picking by Spearman or Pearson correlation, measuring held-out regret relative to the best judge. Our main evidence is a preregistered confirmatory test (Exp~94) on four rating sets the project had never used (Humicroedit, SBIC and two DynaSent rounds), with seven open-weight judges. The verdict under the frozen rule is CONFIRMED: proper-score selection is better in 3 of 4 sets, covering all 3 families, against both correlations (\cref{sec:exp94}).
+
+\paragraph{What the evidence does not show.}
+The advantage depends strongly on the judge pool, and we state the caveats raised in review directly. (i) Humicroedit, where all seven judges are worse than the base rate, supplies 76--84\% of the pooled gain. (ii) Argmax accuracy selection, an improper hard-label rule, ties proper selection on 3 of 4 sets, so much of correlation's failure is consistent with blindness to level and scale rather than lack of full calibration. (iii) 18 of the 28 judge--set cells have raw skill below 0. When we add a frontier judge (Codex, verbalized distributions) that is best on every set, both selectors pick it and the same frozen rule returns INCONCLUSIVE (Exp~96, \cref{sec:exp96}). After recalibration, correlation-based and proper selection are often indistinguishable (\cref{sec:h3}). An earlier preregistered test on the 9 seen sets (Exp~92) was inconclusive because of an underpowered bootstrap design; its higher-precision reruns are post hoc (\cref{sec:limits}).
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item A formal separation of what correlation can and cannot identify about a probabilistic judge, with the core identities and a finite-$N$ regret bound for proper-score selection machine-checked in Lean~4 \citep{demoura2021lean4,mathlib2020} (\cref{sec:theory}).
+\item A preregistered confirmatory selection experiment on unused data with a symmetric decision rule, plus a frontier-judge extension under the same frozen rule (\cref{sec:results}).
+\item An honest map of when the advantage appears: miscalibrated but well-correlated pools, low-agreement items (H2: calibration cost concentrates on low-agreement items in 7 of 9 sets), and labels without a natural order (Cram\'er's $V$ and 4-class checks).
+\end{enumerate}
+\Cref{tab:status} lists every analysis and whether it was preregistered.
+
+\begin{table}[t]
+\centering
+\caption{Status of each analysis. \prereg: analysis plan committed before the outcome was computed. \posthoc: anything else, including reruns and sensitivity checks on seen data.}
+\label{tab:status}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lllp{6.0cm}@{}}
+\toprule
+Exp. & Data & Status & Outcome \\
+\midrule
+90, 95 & toy + theory & Lean-checked & identities, Hoeffding wrong-pick bound, finite-$N$ regret bound (one averaging step is a paper proof) \\
+92 & 9 seen sets, 5 frontier judges & \prereg & H4 INCONCLUSIVE (0 of 9 sets); H2 supported (7 of 9) \\
+92 A02, 93 & same & \posthoc & H4 vs Spearman 3 of 9, vs Pearson 1 of 9 (two-sided Holm); H3 not distinguishable \\
+94 & 4 unused sets, 7 open-weight judges & \prereg & H4 CONFIRMED vs Spearman and Pearson (3 of 4 sets, 3 of 3 families) \\
+96 & 4$\times$300 items + Codex & \prereg\ (amended pre-scoring) & H4f INCONCLUSIVE (dominant judge) \\
+96 Part D & Exp~94 data, judges above base rate & \posthoc, descriptive & DynaSent R1 +4.48, R2 null \\
+97 & DynaSent, Exp~94 data & \posthoc, descriptive & Cram\'er's $V$ and 4-class Brier checks \\
+\bottomrule
+\end{tabular}}
+\end{table}

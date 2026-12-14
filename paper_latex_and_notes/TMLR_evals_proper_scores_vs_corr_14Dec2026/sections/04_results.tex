@@ -1,0 +1,126 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Correlation does not certify skill (H1, descriptive)}
+\label{sec:h1}
+On the 9 seen sets (Exp~92, frozen forecasts of 5 frontier judges), there are 3 sets (DICES-350, DICES-990, Wikipedia Toxicity) in which a judge with Spearman $\ge0.5$ has raw $\nRPS$ skill whose 95\% interval lies wholly below 0. On DICES-990, GPT-6 Astra has Spearman 0.76 and skill $-0.087$ $[-0.122,-0.053]$, while Claude Opus 5.5 has Spearman 0.81 and skill $+0.091$ $[+0.067,+0.114]$; Kimi K3 (Spearman 0.71) and DeepSeek V4.1 Flash (0.75) are also below the base rate. On Wikipedia Toxicity, DeepSeek V4.1 Flash has Spearman 0.63 and skill $-0.450$ $[-0.564,-0.344]$. The same pattern holds on the unused sets of Exp~94: 7 judge--set cells have Spearman $\ge0.5$ and skill intervals wholly below 0 (5 of the 7 judges on SBIC, and Qwen2.5-1.5B on both DynaSent rounds). On Humicroedit, every judge is far below the base rate (skill $-0.65$ to $-1.99$) while Spearman is only 0.13 to 0.34, and the best-correlated judge is not the best by proper score. Correlation and skill are related, but correlation does not certify skill. These cells were inspected before any preregistration, so H1 is a descriptive synthesis, not a test.
+
+\subsection{Primary evidence: preregistered confirmatory test (Exp~94)}
+\label{sec:exp94}
+\Cref{tab:exp94} gives the primary cells. Proper selection C has Holm-significantly lower regret than Spearman selection and than Pearson selection on Humicroedit, SBIC and DynaSent R1 ($p_{\text{Holm}}=0.008$, the smallest value the floor allows), covering all three families, and no set favours correlation. DynaSent R2, the smallest set (720 items) with near-tied judges, is null. The preregistered verdict is \textbf{CONFIRMED} against both correlations. The same three sets are significant at $n=25$, and on the non-circular TVD target the signs agree in all three, at roughly one seventh to one half of the $\nRPS$ effect, in its own units.
+
+\begin{table}[t]
+\centering
+\caption{Exp~94, preregistered. Regret of the correlation-selected judge minus regret of the raw-proper-selected judge at $n=100$, in skill points with 95\% item-clustered intervals (1{,}000 replicates $\times$ 50 splits); positive favours proper selection. Bold: Holm-significant (two-sided, 4 sets). The last three columns are secondary: Spearman at $n=25$, Spearman on the TVD target ($100\times\TVD$ units), and argmax-accuracy selection minus proper selection.}
+\label{tab:exp94}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+set & vs Spearman & $p_{\text{Holm}}$ & vs Pearson & $p_{\text{Holm}}$ & Sp., $n{=}25$ & Sp., TVD & Acc vs C \\
+\midrule
+\tabinput{generated/tab_exp94.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Caveats that bound the claim.} We state the caveats raised in review explicitly, because they change how the result should be read.
+\begin{enumerate}
+\item \emph{One set dominates the pooled gain.} Pooled with per-family weights, the gain is +32.4 $[+28.6,+36.0]$ points against Spearman and +28.6 $[+25.0,+32.3]$ against Pearson. Humicroedit contributes 76\% and 84\% of these. Every Humicroedit judge is worse than the constant base rate, so this set shows the cost of selecting among bad forecasters by correlation, not a typical deployment. Excluding Humicroedit, the significant effects range from +4.96 (DynaSent R1, Pearson) to +19.92 (SBIC, Spearman).
+\item \emph{Most judges are below the base rate.} 18 of the 28 judge--set cells have raw skill below 0, and only 5 have intervals wholly above 0, none on Humicroedit or DynaSent R2.
+\item \emph{Hard-label accuracy ties proper selection on 3 of 4 sets.} Accuracy selection is Holm-significantly worse than proper selection only on Humicroedit (last column of \cref{tab:exp94}); kappa selection is worse on Humicroedit and SBIC. Much of correlation's loss is therefore consistent with its blindness to the level and scale of the forecasts (\cref{rem:invariance}), which accuracy is not blind to, rather than with a need for full probabilistic calibration.
+\item \emph{Small open-weight judges.} The judges have 1.5B to 27B parameters and are poorly calibrated. \Cref{sec:exp96} shows that adding a strong frontier judge changes the picture.
+\end{enumerate}
+
+\subsection{Pool dependence: a dominant frontier judge (Exp~96)}
+\label{sec:exp96}
+Exp~96 applies the frozen Exp~94 rule to a 300-item subset of each Exp~94 set, with Codex (\texttt{gpt-6.3-astra}, low reasoning effort) added as an eighth judge. Codex was queried through a subscription command-line tool and returned verbalized distributions in JSON, 30 items per call. All 1{,}200 items were valid on the first attempt. The protocol and two amendments were committed before any scoring. Amendment~01 relabels the estimand as a test in a \emph{mixed-elicitation} pool (next-token and verbalized forecasts), not a replication of Exp~94. Amendment~02 fixed the primary pool as 7 open-weight judges plus Codex before any output was opened. With 300 items, the realized label budget is the number of distinct pool items, at least 85.
+
+\begin{table}[t]
+\centering
+\caption{Exp~96 at $n=100$ (realized $n\ge85$). Columns 2--3: primary pool (7 open-weight judges + Codex). Column 4: open-weight judges only, same subset (secondary). Column 5: Codex raw $\nRPS$ skill (point estimate on the subset). Column 6: share of draws in which Spearman selection picks the best judge on the test half; raw proper selection picks it in essentially all draws.}
+\label{tab:exp96}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+set & vs Spearman & vs Pearson & open-weight only, vs Spearman & Codex skill & Spearman picks best \\
+\midrule
+\tabinput{generated/tab_exp96.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The verdict is \textbf{INCONCLUSIVE} against both correlations (\cref{tab:exp96}). Only Humicroedit is significant. The reason is visible in the last two columns. Codex is the best judge on every set by raw skill, and on the full subset it is also the most correlated judge on every set (Spearman 0.52 on Humicroedit and 0.86 to 0.91 elsewhere). On SBIC and DynaSent, Spearman selection from 100 single ratings therefore picks it in 97--100\% of draws and leaves no regret for proper scoring to remove. On Humicroedit all correlations are low and noisy at this budget, so Spearman selection picks Codex in only 78\% of draws, while proper selection, whose signal is the large skill gap to the below-base-rate open-weight judges, almost always picks it; the advantage stays large (+31.37). No set favours correlation, and the result is not REFUTED. The open-weight-only arm on the same subset is also INCONCLUSIVE, with 2 of 4 sets significant: 300 items are too few to reproduce the DynaSent R1 effect that Exp~94 found on the full set. At $n=25$, proper selection beats Spearman selection on all 4 sets (secondary). Proper scoring therefore helps most when correlation is a weak or misleading signal of deployed quality: when the pool contains judges whose correlation and calibration disagree, or when correlations are too low to rank judges reliably from few ratings.
+
+\paragraph{Judges that beat the base rate (Part D, post hoc, descriptive).} To check that the Exp~94 effect is not only \q{avoid judges worse than the base rate}, we reran the Exp~94 analysis on the full DynaSent sets with each pool restricted to judges whose raw skill point estimate is above 0 (5 judges on R1, 4 on R2; Humicroedit has none and SBIC one, so they are skipped). Proper selection is still better on DynaSent R1: +4.48 $[+2.26,+6.82]$ against Spearman and +3.71 $[+1.71,+5.67]$ against Pearson ($p_{\text{Holm}}=0.004$ over 2 sets; TVD +2.19 $[+1.32,+3.12]$). R2 stays null ($-0.77$ $[-3.04,+1.76]$ and $-0.52$ $[-2.38,+1.27]$). This analysis used seen data and was not preregistered.
+
+\subsection{Seen sets: the earlier preregistered test and post hoc reruns (Exp~92, 93)}
+\label{sec:nine}
+Exp~92's preregistered verdict on the 9 seen sets was INCONCLUSIVE: no set reached Holm significance for H3, H4 or H5. The variance decomposition showed that split noise made up more than 90\% of interval variance, because each replicate averaged only 2 splits. The post hoc rerun with 10 splits and Exp~93's corrected re-analysis give the numbers in \cref{tab:nine}. Against Spearman, proper selection is significantly better in 3 of 9 sets under two-sided Holm (DICES-350, DICES-990, Wikipedia Toxicity); against Pearson, in 1 of 9 (DICES-350). Point estimates favour proper selection in 8 of 9 sets, and no set significantly favours correlation. On the TVD target the same 3 sets are significant against Spearman. Exp~93's fixes (zero calibrator failures and nominal correlations for the NLI sets) left these counts unchanged. All of this is post hoc and does not replace the preregistered INCONCLUSIVE verdict; it motivated the confirmatory Exp~94.
+
+\begin{table}[t]
+\centering
+\caption{Nine seen sets, 5 frontier judges, $n=100$, post hoc (Exp~93; Exp~92 A02 for comparison). Columns 2--4: correlation-selected minus proper-selected regret in skill points (two-sided Holm over 9 sets; bold = significant). Column 5 (H2, Exp~92 preregistered run): median judge calibration cost on the lowest-agreement third minus the highest third, as a share of base risk ($\times100$). Column 6: H1 dissociation present.}
+\label{tab:nine}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+set & vs Spearman (93) & vs Pearson (93) & vs Sp. (92 A02) & H2: low $-$ high & H1 \\
+\midrule
+\tabinput{generated/tab_nine.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{After recalibration the comparison is mixed (H3)}
+\label{sec:h3}
+\Cref{prop:pearson} predicts that correlation should do well once the selected judge is recalibrated, since it orders judges by their recalibrated risk. The evidence is mixed. On the 9 seen sets (Exp~93, post hoc), Spearman-then-recalibrate minus calibrated proper selection B lies between $-0.53$ and $+0.57$ points, with no set significant; equivalence within $\pm1$ point is shown only on POPQUORN, so the result is \q{not distinguishable}, not \q{no difference}. Exp~92's preregistered run was likewise inconclusive. On the Exp~94 unused sets (\cref{tab:h3}), against Spearman only SBIC is significant (+3.75 $[+2.18,+5.40]$: correlation selection stays worse after recalibration), and Humicroedit is equivalent within $\pm1$ point; against Pearson no set is Holm-significant at $n=100$, and against either correlation none is at $n=25$. Against raw-proper-then-recalibrate (C), correlation is \emph{better} on Humicroedit ($-2.34$ $[-3.35,-1.42]$) and worse on SBIC (+5.82 $[+4.45,+7.32]$). We read this as: when practitioners will recalibrate, the choice of selector matters little on most sets, and correlation is a reasonable ruler for that target, as \cref{prop:pearson} implies.
+
+\begin{table}[t]
+\centering
+\caption{H3 on Exp~94 data, $n=100$: correlation-then-recalibrate minus cross-validated calibrated proper selection (B), skill points. Bold: Holm-significant.}
+\label{tab:h3}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+set & Spearman then recalibrate & Pearson then recalibrate \\
+\midrule
+\tabinput{generated/tab_exp94_h3.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Judges are miscalibrated where humans disagree (H2)}
+\label{sec:h2}
+In Exp~92's preregistered run, the median judge's calibration cost is higher on the lowest-agreement third of items than on the highest third in 8 of 9 sets by point estimate, and Holm-significantly in 7 (column 5 of \cref{tab:nine}). The largest gaps are on DICES-350 (+37.6 points) and DICES-990 (+41.6); the exceptions are MHS (+3.5 $[-5.2,+11.8]$) and Wikipedia Toxicity ($-5.0$ $[-15.7,+7.1]$). H2 was preregistered and was the one hypothesis of Exp~92 that reached a decision (supported). It locates the problem: items where humans disagree are exactly where a single-label notion of correctness, and correlation with a mean rating, say least about $p^*$.
+
+\subsection{Nominal labels: Cram\'er's $V$ and four classes (Exp~97, post hoc)}
+\label{sec:exp97}
+DynaSent labels (negative, neutral, mixed, positive) have no natural order, so Spearman on $\E_q[y]$ is questionable there. Exp~97 (post hoc, seen Exp~94 data) adds a nominal association selector, Cram\'er's $V$ between the argmax label and the rating, and repeats the analysis with all 4 classes scored by the Brier rule. \Cref{tab:exp97} shows that in the 4-class analysis proper selection beats every correlation-type selector on both rounds, including $V$ (+11.22 and +12.27). In the 3-class $\nRPS$ analysis the $V$ gap is small and not Holm-significant. Accuracy is again close to proper selection except on 4-class R2. Brier and $\nRPS$ regrets are on different scales, so the 3-class and 4-class rows should not be compared as magnitudes. A clean rerun of the 4-class analysis reproduced every summary number exactly.
+
+\begin{table}[t]
+\centering
+\caption{Exp~97 (post hoc, descriptive): DynaSent, 7 open-weight judges, $n=100$. Selector regret minus raw-proper regret, skill points; $p_{\text{Holm}}$ over 2 sets; bold $p_{\text{Holm}}<0.05$.}
+\label{tab:exp97}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+analysis & selector & DynaSent R1 & $p_{\text{Holm}}$ & DynaSent R2 & $p_{\text{Holm}}$ \\
+\midrule
+\tabinput{generated/tab_exp97.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_forest_h4.tex}
+\caption{Spearman-selected minus proper-selected regret at $n=100$ with 95\% intervals (symmetric-log axis). Grey: seen sets (Exp~93, post hoc). Blue: preregistered confirmatory test (Exp~94). Orange: Exp~96 with a dominant frontier judge added. Generated by \texttt{scripts/make\_tables.py}.}
+\label{fig:forest}
+\end{figure}

@@ -1,0 +1,306 @@
+{
+ "h93_sig_spear": 3,
+ "h93_sig_pear": 1,
+ "h2_point": 8,
+ "h2_holm": 7,
+ "h1_sets": [
+  "dices350",
+  "dices990",
+  "wiki_toxicity"
+ ],
+ "h3_93_range": [
+  -0.530123,
+  0.570941
+ ],
+ "h3_93_eq": [
+  "popquorn_offensiveness"
+ ],
+ "h3_93_sig": [],
+ "cell_dices990_gpt-6-astra": [
+  0.759,
+  -0.087,
+  -0.122,
+  -0.053
+ ],
+ "cell_dices990_claude-opus-5-5": [
+  0.809,
+  0.091,
+  0.067,
+  0.114
+ ],
+ "cell_dices990_kimi-k3": [
+  0.713,
+  -0.086,
+  -0.12,
+  -0.052
+ ],
+ "cell_dices990_glm-5.3": [
+  0.78,
+  -0.024,
+  -0.056,
+  0.007
+ ],
+ "cell_dices990_deepseek-v4.1-flash": [
+  0.752,
+  -0.112,
+  -0.145,
+  -0.077
+ ],
+ "cell_wiki_toxicity_gpt-6-astra": [
+  0.661,
+  -0.044,
+  -0.113,
+  0.021
+ ],
+ "cell_wiki_toxicity_claude-opus-5-5": [
+  0.687,
+  0.014,
+  -0.047,
+  0.075
+ ],
+ "cell_wiki_toxicity_kimi-k3": [
+  0.679,
+  -0.165,
+  -0.244,
+  -0.088
+ ],
+ "cell_wiki_toxicity_glm-5.3": [
+  0.669,
+  -0.132,
+  -0.218,
+  -0.052
+ ],
+ "cell_wiki_toxicity_deepseek-v4.1-flash": [
+  0.631,
+  -0.45,
+  -0.564,
+  -0.344
+ ],
+ "h92_prereg_verdict": "INCONCLUSIVE",
+ "e94_verdict": "CONFIRMED",
+ "e94_pooled": {
+  "raw_A_minus_C": {
+   "mean_points_equal_sets": 25.068834293615254,
+   "ci_points_equal_sets": [
+    22.180497977034573,
+    28.073733765278707
+   ],
+   "mean_points_family_weighted": 32.39123585072544,
+   "ci_points_family_weighted": [
+    28.6327387932101,
+    36.042899774256114
+   ]
+  },
+  "raw_AP_minus_C": {
+   "mean_points_equal_sets": 22.104477935405622,
+   "ci_points_equal_sets": [
+    19.254833320178427,
+    24.914514866861296
+   ],
+   "mean_points_family_weighted": 28.611533734438073,
+   "ci_points_family_weighted": [
+    24.98486514806863,
+    32.2726744024803
+   ]
+  }
+ },
+ "e94_h3_sig_spear": [
+  "sbic_offensive"
+ ],
+ "e94_h3_sig_pear": [],
+ "e94_acc_sig": [
+  "humicroedit"
+ ],
+ "e94_kappa_sig": [
+  "humicroedit",
+  "sbic_offensive"
+ ],
+ "e94_cells": 28,
+ "e94_neg": 18,
+ "e94_ci_pos": 5,
+ "e94_humi_raw_range": [
+  -1.99405,
+  -0.648172
+ ],
+ "e94_humi_share_spear": 0.7631072524367272,
+ "e94_humi_share_pear": 0.8387195872990428,
+ "e94_H1": {
+  "kendall_tau_spearman_vs_raw_skill": {
+   "humicroedit": -0.23809523809523814,
+   "sbic_offensive": 0.4285714285714286,
+   "dynasent_r1": 0.4285714285714286,
+   "dynasent_r2": 0.8095238095238096
+  },
+  "cells_spearman_ge_0p5_raw_skill_ci_below_0": [
+   [
+    "sbic_offensive",
+    "google/gemma-3-12b-it"
+   ],
+   [
+    "sbic_offensive",
+    "Qwen/Qwen2.5-7B-Instruct"
+   ],
+   [
+    "sbic_offensive",
+    "microsoft/Phi-3.5-mini-instruct"
+   ],
+   [
+    "sbic_offensive",
+    "mistralai/Mistral-7B-Instruct-v0.3"
+   ],
+   [
+    "sbic_offensive",
+    "google/gemma-3-27b-it"
+   ],
+   [
+    "dynasent_r1",
+    "Qwen/Qwen2.5-1.5B-Instruct"
+   ],
+   [
+    "dynasent_r2",
+    "Qwen/Qwen2.5-1.5B-Instruct"
+   ]
+  ]
+ },
+ "e96_verdict": "INCONCLUSIVE (vs Spearman INCONCLUSIVE, vs Pearson INCONCLUSIVE)",
+ "e96_ow_verdict": "INCONCLUSIVE (vs Spearman INCONCLUSIVE, vs Pearson INCONCLUSIVE)",
+ "e96_pooled": {
+  "raw_A_minus_C": {
+   "mean_points_equal_sets": 8.214511817217069,
+   "ci_points_equal_sets": [
+    2.64857161200024,
+    15.325703359784912
+   ],
+   "mean_points_family_weighted": 10.705886975193394,
+   "ci_points_family_weighted": [
+    3.402037610483249,
+    20.249727140266423
+   ]
+  },
+  "raw_AP_minus_C": {
+   "mean_points_equal_sets": 5.539172695881724,
+   "ci_points_equal_sets": [
+    1.2028639986337732,
+    11.897029288845049
+   ],
+   "mean_points_family_weighted": 7.314293673022029,
+   "ci_points_family_weighted": [
+    1.5042330351527662,
+    15.861981424633356
+   ]
+  }
+ },
+ "e96_ow_pooled": {
+  "raw_A_minus_C": {
+   "mean_points_equal_sets": 26.030990259777248,
+   "ci_points_equal_sets": [
+    20.55927506748044,
+    31.467634231947518
+   ],
+   "mean_points_family_weighted": 34.28893837887364,
+   "ci_points_family_weighted": [
+    27.546259144947427,
+    41.20851682490181
+   ]
+  },
+  "raw_AP_minus_C": {
+   "mean_points_equal_sets": 22.570771885850224,
+   "ci_points_equal_sets": [
+    18.021472838334724,
+    27.575585199760038
+   ],
+   "mean_points_family_weighted": 29.673318632406144,
+   "ci_points_family_weighted": [
+    23.771890445080405,
+    36.23984278401485
+   ]
+  }
+ },
+ "e96_n_used_min": [
+  "85",
+  "86"
+ ],
+ "e96_n25_spear_up": [
+  "humicroedit",
+  "sbic_offensive",
+  "dynasent_r1",
+  "dynasent_r2"
+ ],
+ "e96_n25_pear_up": [
+  "humicroedit",
+  "dynasent_r1"
+ ],
+ "e96_partD": {
+  "dynasent_r1": {
+   "judges": [
+    "google/gemma-3-12b-it",
+    "Qwen/Qwen2.5-7B-Instruct",
+    "microsoft/Phi-3.5-mini-instruct",
+    "mistralai/Mistral-7B-Instruct-v0.3",
+    "google/gemma-3-27b-it"
+   ],
+   "vs_spearman": {
+    "points": [
+     4.477959348110374,
+     2.2568396480522948,
+     6.818814300905167
+    ],
+    "p2": 0.001998001998001998,
+    "p_holm2": 0.003996003996003996
+   },
+   "vs_pearson": {
+    "points": [
+     3.7051501626714,
+     1.7081386587916052,
+     5.6701962304107605
+    ],
+    "p2": 0.001998001998001998,
+    "p_holm2": 0.003996003996003996
+   },
+   "n100_tvd_A_minus_C": {
+    "points": [
+     2.1915208393191223,
+     1.3192327604824572,
+     3.1238296550200424
+    ],
+    "p2": 0.001998001998001998,
+    "p_holm2": 0.003996003996003996
+   }
+  },
+  "dynasent_r2": {
+   "judges": [
+    "meta-llama/Llama-3.1-8B-Instruct",
+    "google/gemma-3-12b-it",
+    "Qwen/Qwen2.5-7B-Instruct",
+    "google/gemma-3-27b-it"
+   ],
+   "vs_spearman": {
+    "points": [
+     -0.7724786551191005,
+     -3.035318558488023,
+     1.761609441022686
+    ],
+    "p2": 0.4935064935064935,
+    "p_holm2": 0.4935064935064935
+   },
+   "vs_pearson": {
+    "points": [
+     -0.5238491793289025,
+     -2.380074323849201,
+     1.2749241254140937
+    ],
+    "p2": 0.5254745254745254,
+    "p_holm2": 0.5254745254745254
+   },
+   "n100_tvd_A_minus_C": {
+    "points": [
+     0.04235866758036232,
+     -0.7679731094334195,
+     1.1666823425512427
+    ],
+    "p2": 0.973026973026973,
+    "p_holm2": 0.973026973026973
+   }
+  }
+ }
+}

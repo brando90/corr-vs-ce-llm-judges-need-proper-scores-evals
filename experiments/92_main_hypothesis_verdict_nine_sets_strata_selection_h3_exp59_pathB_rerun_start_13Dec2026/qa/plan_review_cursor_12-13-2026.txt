@@ -1,0 +1,18 @@
+The scoring and the split are in good shape. Brier and normalized ranked probability score (nRPS) are the expected score of one draw from the item’s rating histogram (the nRPS `+G` term is `E[I²] = G` for a one-hot draw, the same average as `lib44.risk_items`). That risk is linear in the histogram, so one rating is unbiased for it. The calibrator is the convex multinomial map on `log q`, ridge `1e-3` toward the identity; temperature is `q^(1/T)` on `[e^{-3}, e^3]`. Part 1 fits the map and the base rate on other groups. Part 3 sends every bootstrap copy of an SNLI (Stanford Natural Language Inference) image (the id before `#`) wholly to the pool or the test set, and the three inner folds are grouped the same way. Regret differences cancel the test-set oracle. Intervals are percentiles of the 100 replicate means. Spearman uses average ranks, so ties are handled.
+
+Do not quote the printed verdict strings.
+
+H4 is a fair paired test of a precommitted loss: as-is regret is raw Brier or nRPS, and selector C minimizes that same loss on the labeled pool. A win for C is what empirical risk minimization predicts when the two rankings differ. Frame it as: if the deployed loss is the raw proper score, select on it. The dissociation (Spearman at least 0.5 with the raw-skill interval entirely below 0) is what shows correlation failing as a check on `p*`, and that pattern was already seen on these cells. `CONFIRMED` is that synthesis plus H4. Report the skill gaps. Five of nine is a high bar for a zero gap and a low bar for a meaningful one, and the three Natural Language Inference sets, and the two DICES sets, are not nine independent votes. Kappa is never computed. On SNLI and MNLI, Spearman uses the stored contradiction–neutral–entailment codes; Brier does not.
+
+H3’s residual is the loaded rule. Fewer than five intervals clearing zero is labeled “correlation catches up,” which turns a non-result into the secondary thesis. Call that case inconclusive, and separately count intervals inside ±0.01 skill. On the recalibrated target, the matched selector is B (cross-validated calibrated risk), not C. Lead with A minus B and with Pearson minus B.
+
+H5 does not rerun Experiment 59. That experiment selected by Pearson; this decision uses Spearman (`cal_A_minus_B`). Recompute it from `part3_draws.csv` as the recalibrated regret of AP minus B. The script never stores whether L-BFGS succeeded, so spot-check `success` before trusting path B.
+
+Count two implementation choices before naming winners: an undefined correlation is stored as −∞, so a constant forecast cannot win selector A, and exact ties go to the earliest judge in the list.
+
+**Verdict: GO-AFTER-FIXES** — recompute H5 on Pearson; rename H3’s residual to inconclusive and lead with A/AP versus B; frame H4 as criterion-matched regret plus an already-seen dissociation; confirm calibrator convergence; report gap sizes, −∞/tie rates, and set dependence. Let the run finish.
+
+[p 9/10] Rewrite the H3, H4, and H5 sentences before quoting `main_verdict`.
+[p 6/10] After the run, recompute Pearson minus path B and spot-check L-BFGS `success`.
+
+**TLDR-end:** [corr-vs-ce: exp 92 pre-result review]

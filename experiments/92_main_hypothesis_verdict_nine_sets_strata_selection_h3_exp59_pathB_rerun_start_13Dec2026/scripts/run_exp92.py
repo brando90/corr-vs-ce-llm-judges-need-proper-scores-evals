@@ -108,7 +108,10 @@ def load(labels86, smoke):
     return data, meta
 
 
-def _init(labels86, smoke):
+def _init(labels86, smoke, splits=None):
+    global SPLITS
+    if splits:
+        SPLITS = splits
     G["data"], G["meta"] = load(labels86, smoke)
 
 
@@ -286,14 +289,18 @@ def decide(r, better_label="proper better"):
 def main():
     global SPLITS, BOOT1
     ap = argparse.ArgumentParser(); ap.add_argument("--labels86", required=True); ap.add_argument("--workers", type=int, default=8); ap.add_argument("--smoke", action="store_true")
-    a = ap.parse_args()
+    ap.add_argument("--splits", type=int, default=2); ap.add_argument("--budgets", default="25,50,100,200"); ap.add_argument("--outdir", default="results")
+    a = ap.parse_args(); SPLITS = a.splits
+    bud = [int(x) for x in a.budgets.split(",")]
+    for k in list(REPS_N):
+        if k not in bud: REPS_N[k] = 0
     if a.smoke:
         for k in REPS_N: REPS_N[k] = 3
         BOOT1 = 20
-    out = EXP / ("results_smoke" if a.smoke else "results"); out.mkdir(exist_ok=True)
+    out = EXP / ("results_smoke" if a.smoke else a.outdir); out.mkdir(exist_ok=True)
     _init(a.labels86, a.smoke); t0 = time.time()
-    hyp = dict(meta=G["meta"], reps_per_budget=REPS_N, splits=SPLITS, boot_part1=BOOT1, amendment="AMENDMENT_01.md")
-    with Pool(a.workers, initializer=_init, initargs=(a.labels86, a.smoke)) as pool:
+    hyp = dict(meta=G["meta"], reps_per_budget=REPS_N, splits=a.splits, boot_part1=BOOT1, amendment="AMENDMENT_01.md")
+    with Pool(a.workers, initializer=_init, initargs=(a.labels86, a.smoke, a.splits)) as pool:
         res = pool.starmap(part12, list(enumerate(SETS)))
     cells, strata, h1sets, taus, pooled, h2 = [], [], [], {}, [], {}
     for r in res:
@@ -325,14 +332,23 @@ def main():
     write_csv(out / "part1_cells.csv", cells); write_csv(out / "part2_strata.csv", strata)
     print(f"part 1+2 done {time.time()-t0:.0f}s", flush=True)
     # part 3, resumable: draws appended to part3_draws.jsonl
-    dfile = out / "part3_draws.jsonl"; done = set(); rows = []
+    import gzip
+    dfile = out / "part3_draws.jsonl.gz"; done = set(); rows = []  # gzip members appended per task (disk-light, resumable)
     if dfile.exists():
-        for l in dfile.read_text().splitlines():
-            if l.strip():
-                r = json.loads(l); rows.append(r); done.add((r["set"], r["n_grid"], r["rep"]))
+        try:
+            with gzip.open(dfile, "rt") as fz:
+                for l in fz:
+                    if l.strip():
+                        try:
+                            r = json.loads(l)
+                        except Exception:
+                            continue
+                        rows.append(r); done.add((r["set"], r["n_grid"], r["rep"]))
+        except (EOFError, OSError):
+            pass
     tasks = [(si, ni, r) for ni in (2, 0, 1, 3) for si in range(len(SETS)) for r in range(REPS_N[GRID[ni]]) if (SETS[si], GRID[ni], r) not in done]
     print(f"part 3: {len(tasks)} tasks to run, {len(done)} done", flush=True)
-    with Pool(a.workers, initializer=_init, initargs=(a.labels86, a.smoke)) as pool, open(dfile, "a") as fh:
+    with Pool(a.workers, initializer=_init, initargs=(a.labels86, a.smoke, a.splits)) as pool, gzip.open(dfile, "at") as fh:
         for k, lst in enumerate(pool.imap_unordered(rep_task, tasks, chunksize=2)):
             for x in lst:
                 fh.write(json.dumps(x) + "\n"); rows.append(x)
@@ -342,6 +358,8 @@ def main():
     for s in SETS:
         for n in GRID:
             rs = [r for r in rows if r["set"] == s and r["n_grid"] == n]
+            if not rs:
+                continue
             reps = sorted({r["rep"] for r in rs}); byrep = {k: [r for r in rs if r["rep"] == k] for k in reps}
             row = dict(set=s, n_grid=n, n_used_mean=float(np.mean([r["n_used"] for r in rs])), n_used_min=int(min(r["n_used"] for r in rs)), reps=len(reps), draws=len(rs),
                        fit_fail_share=float(sum(r["fit_fail"] for r in rs) / max(1, sum(r["fit_calls"] for r in rs))))

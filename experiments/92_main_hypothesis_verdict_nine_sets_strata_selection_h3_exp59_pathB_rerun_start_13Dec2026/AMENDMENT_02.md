@@ -1,0 +1,7 @@
+# Experiment 92, Amendment 02 (12-13-2026, POST HOC: written after the Amendment 01 results were read)
+
+**TLDR:** Amendment 01's preregistered verdict, **INCONCLUSIVE**, stands as the preregistered result, and nothing here replaces it. The run gave no Holm-significant set for H3, H4 or H5. The cause was the interval construction: each bootstrap replicate averaged only 2 random pool/test splits. A variance decomposition from the Amendment 01 draws shows that the split-to-split noise of a single 100-label selection makes up more than 90% of the variance of the replicate means in every set (`results/variance_decomposition.txt`). The interval therefore described the luck of one selection, not uncertainty about the *expected* regret. This amendment reruns the two budgets that carry decisions, n = 100 (H3, H4) and n = 25 (H5), with 10 splits per replicate and the same 1,000 item-clustered replicates. That shrinks the split part of the variance five-fold. Seeds, code and rules are otherwise unchanged; the first 2 splits of each replicate are the same draws as before. Outputs are in `results_a02/`.
+
+The rerun's decision labels are **post hoc sensitivity results**. In the README they are reported beside the preregistered verdict, never instead of it.
+
+Command: `python scripts/run_exp92.py --labels86 <labels.json> --workers 9 --splits 10 --budgets 25,100 --outdir results_a02`. The script gained `--splits`, `--budgets` and `--outdir` flags; the defaults reproduce the Amendment 01 run.

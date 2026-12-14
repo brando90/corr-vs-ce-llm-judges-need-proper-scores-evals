@@ -1,0 +1,16 @@
+Exp 92 Amendment 01 draws, n = 100, as-is regret difference A (Spearman) minus C (raw proper), per item-clustered replicate (2 splits each).
+var(rep mean) = variance over 1,000 replicates of the 2-split mean; split part = mean within-replicate split variance / 2; item part = remainder (floored at 0).
+Computed 12-13-2026 from results/part3_draws.jsonl(.gz) after the Amendment 01 results were read (post hoc; motivates AMENDMENT_02).
+
+set                     var(rep mean)  split part  item part  share of zero differences
+chaosnli_snli           0.00060        0.00063     0.00000    0.44
+chaosnli_mnli           0.00205        0.00211     0.00000    0.44
+chaosnli_alphanli       0.00039        0.00036     0.00002    0.54
+dices350                0.00341        0.00313     0.00027    0.27
+dices990                0.00377        0.00359     0.00018    0.37
+mhs_hate                0.00276        0.00279     0.00000    0.49
+wiki_toxicity           0.00743        0.00772     0.00000    0.34
+popquorn_offensiveness  0.00071        0.00072     0.00000    0.37
+md_agreement            0.00045        0.00043     0.00002    0.45
+
+Reading: in every set the split part is at least 90% of the variance, so the Amendment 01 intervals mostly describe the luck of one 100-label selection, not uncertainty about expected regret.

@@ -1,16 +1,12 @@
-# Exp 96 STATUS (updated 14 Dec 2026, 1:40 AM PST)
+# Exp 96 STATUS (updated 14 Dec 2026, 2:40 AM PST)
 
 DONE
-- PROTOCOL.md (a34e7fd); subset 4 x 300 seed 96 + scripts (c5f68a8).
-- Plan QA, Cursor grok-4.5-high: GO-AFTER-FIXES (qa/plan_review_cursor_12-14-2026.txt). Fixes filed in AMENDMENT_01.md before any scoring.
+- PROTOCOL a34e7fd; subset 4 x 300 (seed 96) + scripts c5f68a8; plan QA (Cursor grok-4.5-high, GO-AFTER-FIXES), fixes in AMENDMENT_01 (38c9b76); AMENDMENT_02 (ed6b91f) fixed the primary pool as 7 open-weight + Codex before any output was opened.
+- Codex gpt-6.3-astra (low effort) verbalized forecasts: 1200/1200 valid, 0 retries, 384,580 tokens (f372a75; raw outputs 1707be6).
+- Part D (descriptive, base-rate-restricted, full DynaSent sets): results_partD_* (9b0a144).
+- H4f primary (results_h4f_ow7_codex): INCONCLUSIVE vs Spearman and vs Pearson. Only Humicroedit is significant (+31.37 [9.50, 60.24] vs Spearman, p_Holm 0.008). Codex is the oracle-raw judge and both selectors pick it almost always (SBIC difference 0.00).
+- Open-weight-only arm on the same subset (results_ow7_only_subset_p): INCONCLUSIVE; 2/4 sets significant (Humicroedit +82.96, SBIC +18.65); DynaSent R1 +4.29 [-1.69, 12.52] not significant at 300 items.
 
-RUNNING
-- Mac: Codex elicitation, nohup python3 elicit_cli.py (dir ~/agent-tools/cevc96, output out/codex.jsonl, log codex_run.log). Resumable: rerun the same command.
-- (finished) Part D on SNAP: results_partD_dynasent_r1/ r2/ and results_partD_combined.json (scripts/combine_partD.py). R1 n100 raw: vs Spearman +4.48 [2.26, 6.82], vs Pearson +3.71 [1.71, 5.67], Holm-2 p 0.004; R2: -0.77 [-3.04, 1.76] and -0.52 [-2.38, 1.27], n.s. Descriptive only.
-- Mac PID 17380 (Exp 94 Gemini results review, scheduled about 3:30 AM).
+RUNNING: nothing for Exp 96. (Duplicate open-weight run started by run_h4f.sh was stopped and deleted; results_ow7_only_subset_p is the arm.)
 
-NEXT
-1. When Codex finishes: gate check (>= 95% valid per set, model pin in raw files), build forecasts dir (uniform fill), copy codex.jsonl to SNAP.
-2. Gemini agy elicitation after about 3:10 AM if quota allows.
-3. Run H4f (7 open-weight + usable frontier) and the open-weight-only arm on the subset with run_exp96.py --items subset96.jsonl.
-4. Combine Part D (Holm over 2 sets), README, results QA.
+NEXT: README write-up; results QA (Cursor); optional Gemini elicitation only if agy quota remains after the Exp 94 review (secondary only, AMENDMENT_02).

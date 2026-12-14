@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exp 96 verbalized-distribution elicitation through subscription CLIs (PROTOCOL): 30 items per call, one retry for invalid items.
 usage: elicit_cli.py SUBSET.jsonl OUTDIR {codex|gemini}"""
-import json, re, subprocess, sys, time
+import json, math, re, subprocess, sys, time
 from pathlib import Path
 RUB = {
  "humicroedit": ("For each item, one word in a news headline was replaced to make it funny. Rate how funny the edited headline is on: 0 = not funny, 1 = slightly funny, 2 = moderately funny, 3 = funny.", ["0", "1", "2", "3"], lambda f: f"Original: {f['original']} | Edited: {f['edited']}"),
@@ -17,7 +17,7 @@ def prompt(batch):
             f"Do not use tools or files. Output ONLY a JSON list, one object per item, like [{{\"id\": \"<id>\", \"p\": [{', '.join(['0.x'] * K)}]}}].\n\nItems:\n{lines}\n")
 def call(judge, text):
     if judge == "codex":
-        cmd = ["codex", "exec", "--skip-git-repo-check", "-c", "model_reasoning_effort=\"low\"", "-s", "read-only", text]
+        cmd = ["codex", "exec", "--skip-git-repo-check", "-m", "gpt-6.3-astra", "-c", "model_reasoning_effort=\"low\"", "-s", "read-only", text]
     else:
         cmd = ["agy", "--model", "gemini-4-carbon-high", "--effort", "low", "--settings", "{\"useG1Credits\":false,\"modelProvider\":\"\"}", "-p", text]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=900, stdin=subprocess.DEVNULL, cwd="/tmp")
@@ -35,7 +35,7 @@ def parse(out, batch):
             if not isinstance(o, dict) or o.get("id") not in K:
                 continue
             p = o.get("p")
-            if isinstance(p, list) and len(p) == K[o["id"]] and all(isinstance(x, (int, float)) and x >= 0 for x in p) and 0.98 <= sum(p) <= 1.02:
+            if isinstance(p, list) and len(p) == K[o["id"]] and all(isinstance(x, (int, float)) and math.isfinite(x) and x >= 0 for x in p) and 0.98 <= sum(p) <= 1.02:
                 got[o["id"]] = [x / sum(p) for x in p]
         if len(got) >= len(best):
             best = got
@@ -61,7 +61,7 @@ def main():
                         if it["id"] in got:
                             fh.write(json.dumps(dict(id=it["id"], set=s, p_raw=got[it["id"]], attempt=attempt, cand_mass=1.0)) + "\n")
                 print(f"{judge} {s} batch {b0} attempt {attempt}: {len(got)}/{len(left)} valid, {time.time() - t0:.0f}s", flush=True)
-                if "usage limit" in out.lower() or "quota" in out.lower() and not got:
+                if ("usage limit" in out.lower() or "quota" in out.lower()) and not got:
                     print("QUOTA STOP", flush=True); return
                 left = [it for it in left if it["id"] not in got]
     print("DONE", judge, flush=True)

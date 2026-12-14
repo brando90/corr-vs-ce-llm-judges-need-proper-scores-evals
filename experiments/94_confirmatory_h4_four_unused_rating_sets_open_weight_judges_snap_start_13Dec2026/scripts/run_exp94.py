@@ -18,12 +18,13 @@ HERE = Path(__file__).resolve().parent
 EXP = HERE.parent
 SEED = 20261294
 JUDGES = ["meta-llama/Llama-3.1-8B-Instruct", "google/gemma-3-12b-it", "Qwen/Qwen2.5-7B-Instruct", "Qwen/Qwen2.5-1.5B-Instruct",
-          "microsoft/Phi-3.5-mini-instruct", "mistralai/Mistral-7B-Instruct-v0.3"]
+          "microsoft/Phi-3.5-mini-instruct", "mistralai/Mistral-7B-Instruct-v0.3",
+          "google/gemma-3-27b-it"]  # AMENDMENT_02: one larger judge added before scoring
 SETS = ["humicroedit", "sbic_offensive", "dynasent_r1", "dynasent_r2"]
 FAMILY = {"humicroedit": "Humicroedit", "sbic_offensive": "SBIC", "dynasent_r1": "DynaSent", "dynasent_r2": "DynaSent"}
 RULE = {s: "nrps" for s in SETS}
 GRID = [25, 100]
-SPLITS, BOOT1 = 10, 2000
+SPLITS, BOOT1 = 50, 2000  # AMENDMENT_02: 50 splits per replicate
 REPS_N = {25: 1000, 100: 1000}
 FAIL = [0, 0]
 EQ = 0.01
@@ -41,9 +42,17 @@ def item_risk(q, h, rule):
     return (F * F - 2 * F * Gc + Gc).mean(-1)
 
 
-def fit_cal(q, cnt, ridge=1e-3):
+CAL = dict(clip=1e-3, ridge=1e-1, maxiter=2000)  # AMENDMENT_02: Exp 93 calibrator F3
+
+
+def feats(q):
+    return np.column_stack([np.log(np.maximum(q, CAL["clip"])), np.ones(len(q))])
+
+
+def fit_cal(q, cnt, ridge=None):
+    ridge = CAL["ridge"] if ridge is None else ridge
     """Experiment 86 calibrator: multinomial affine map on log q, ridge toward identity."""
-    x = np.column_stack([np.log(q), np.ones(len(q))]); n, d = x.shape; k = q.shape[1]; tot = cnt.sum()
+    x = feats(q); n, d = x.shape; k = q.shape[1]; tot = cnt.sum()
     def f(wf):
         W = wf.reshape(d, k); z = x @ W; z -= z.max(1, keepdims=True)
         lp = z - np.log(np.exp(z).sum(1, keepdims=True)); p = np.exp(lp)
@@ -51,13 +60,13 @@ def fit_cal(q, cnt, ridge=1e-3):
         pen = W.copy(); pen[-1] = 0; pen[:k, :] -= np.eye(k)
         return ll + 0.5 * ridge * (pen ** 2).sum(), (g + ridge * pen).ravel()
     w0 = np.zeros((d, k)); w0[:k, :] = np.eye(k)
-    res = minimize(f, w0.ravel(), jac=True, method="L-BFGS-B", options={"maxiter": 500})
+    res = minimize(f, w0.ravel(), jac=True, method="L-BFGS-B", options={"maxiter": CAL["maxiter"]})
     FAIL[1] += 1; FAIL[0] += int(not res.success)
     return res.x.reshape(d, k)
 
 
 def apply_cal(W, q):
-    z = np.column_stack([np.log(q), np.ones(len(q))]) @ W; z -= z.max(1, keepdims=True); e = np.exp(z); return floor(e / e.sum(1, keepdims=True))
+    z = feats(q) @ W; z -= z.max(1, keepdims=True); e = np.exp(z); return floor(e / e.sum(1, keepdims=True))
 
 
 def temp_apply(T, q):
@@ -238,6 +247,7 @@ def load(items, fdir, smoke):
             p = np.array([fc[j][it["id"]]["p_raw"] for it in ids], float)
             if s.startswith("dynasent"):  # PROTOCOL: neutral + mixed collapsed to the midpoint
                 p = np.column_stack([p[:, 0], p[:, 1] + p[:, 2], p[:, 3]])
+            assert p.shape == (len(ids), C.shape[1]) and np.all(np.isfinite(p)), (s, j, p.shape, C.shape)  # AMENDMENT_02
             Ps.append(floor(p)); gate[f"{s}|{j}"] = float(np.median([fc[j][it["id"]]["cand_mass"] for it in ids]))
         data[s] = dict(P=np.stack(Ps, 1), C=C, groups=np.arange(len(ids)), K=C.shape[1])
     if smoke:
@@ -263,7 +273,7 @@ DIFFS = [("raw", "A", "C"), ("raw", "AP", "C"), ("raw", "K", "C"), ("raw", "Acc"
          ("cal", "A", "B"), ("cal", "AP", "B"), ("cal", "A", "C"), ("cal", "AP", "C"), ("cal", "A", "B2")]
 
 
-def rule94(summ, n, tgt, a, b):
+def rule94(summ, n, tgt, a, b, primary=True):
     """PROTOCOL decision rule: two-sided p, Holm across the 4 sets; units are skill points (x100)."""
     rows = {r["set"]: r for r in summ if r["n_grid"] == n}
     key = f"{tgt}_{a}_minus_{b}"
@@ -274,7 +284,10 @@ def rule94(summ, n, tgt, a, b):
     dn = [s for i, s in enumerate(SETS) if ph[i] < 0.05 and m[s][0] < 0]
     small = [s for s in SETS if m[s][2] < 1.0]
     eq = [s for s in SETS if m[s][1] >= -1.0 and m[s][2] <= 1.0]
-    if len(up) >= 3 and not dn:
+    fams = sorted(set(FAMILY.values()))
+    if not primary:
+        dec = "descriptive (secondary)"  # AMENDMENT_02: the +1-point REFUTED gate applies only to the primary raw-nRPS cells
+    elif len(up) >= 3 and sorted({FAMILY[s] for s in up}) == fams and not dn:  # AMENDMENT_02: all 3 families
         dec = "CONFIRMED"
     elif dn or len(small) >= 3:
         dec = "REFUTED"
@@ -332,6 +345,11 @@ def main():
                         continue
         except (EOFError, OSError):
             pass
+    cnt = {}
+    for r in rows:
+        cnt[(r["set"], r["n_grid"], r["rep"])] = cnt.get((r["set"], r["n_grid"], r["rep"]), 0) + 1
+    done = {k for k, v in cnt.items() if v == SPLITS}  # AMENDMENT_02: a replicate counts only with all its splits
+    rows = [r for r in rows if (r["set"], r["n_grid"], r["rep"]) in done]
     tasks = [(si, ni, r) for ni in (1, 0) for si in range(len(SETS)) for r in range(REPS_N[GRID[ni]]) if (SETS[si], GRID[ni], r) not in done]
     print(f"part 3: {len(tasks)} tasks, {len(done)} done", flush=True)
     with Pool(a.workers, initializer=_init, initargs=(a.items, a.forecasts, a.smoke, SPLITS)) as pool, gzip.open(dfile, "at") as fh:
@@ -358,20 +376,26 @@ def main():
                 dd = np.array([np.mean([r[f"reg{tgt}_{x1}"] - r[f"reg{tgt}_{x2}"] for r in byrep[k]]) for k in reps])
                 key = f"{tgt}_{x1}_minus_{x2}"
                 row[key] = float(np.mean(dd)); row[key + "_lo"], row[key + "_hi"] = pci(dd)
-                row[key + "_p_up"] = float((dd <= 0).mean()); row[key + "_p_dn"] = float((dd >= 0).mean())
+                row[key + "_p_up"] = float(((dd <= 0).sum() + 1) / (len(dd) + 1)); row[key + "_p_dn"] = float(((dd >= 0).sum() + 1) / (len(dd) + 1))  # AMENDMENT_02 floor
+                row[key + "_point_mean_over_all_draws"] = float(np.mean([r[f"reg{tgt}_{x1}"] - r[f"reg{tgt}_{x2}"] for r in rs]))
             row["oracle_raw_skill"] = float(np.mean([r["oracle_raw_skill"] for r in rs]))
             summ.append(row)
     write_csv(out / "part3_selection.csv", summ)
     vs_s = rule94(summ, 100, "raw", "A", "C"); vs_p = rule94(summ, 100, "raw", "AP", "C")
-    if vs_s["decision"] == "CONFIRMED" and vs_p["decision"] == "CONFIRMED":
+    ds, dp = vs_s["decision"], vs_p["decision"]  # AMENDMENT_02: symmetric overall verdict
+    if ds == "CONFIRMED" and dp == "CONFIRMED":
         verdict = "CONFIRMED"
-    elif vs_s["decision"] == "CONFIRMED":
-        verdict = "CONFIRMED AGAINST SPEARMAN ONLY"
-    elif vs_s["decision"] == "REFUTED" and vs_p["decision"] == "REFUTED":
+    elif ds == "REFUTED" and dp == "REFUTED":
         verdict = "REFUTED"
+    elif "CONFIRMED" in (ds, dp) and "REFUTED" in (ds, dp):
+        verdict = f"SPLIT (vs Spearman {ds}, vs Pearson {dp})"
+    elif ds == "CONFIRMED":
+        verdict = "CONFIRMED AGAINST SPEARMAN ONLY"
+    elif dp == "CONFIRMED":
+        verdict = "CONFIRMED AGAINST PEARSON ONLY"
     else:
-        verdict = "INCONCLUSIVE"
-    sec = {f"n{n}_{t}_{x}_minus_{y}": rule94(summ, n, t, x, y) for n in GRID for (t, x, y) in DIFFS if not (n == 100 and t == "raw" and x in ("A", "AP"))}
+        verdict = f"INCONCLUSIVE (vs Spearman {ds}, vs Pearson {dp})"
+    sec = {f"n{n}_{t}_{x}_minus_{y}": rule94(summ, n, t, x, y, primary=(t == "raw")) for n in GRID for (t, x, y) in DIFFS if not (n == 100 and t == "raw" and x in ("A", "AP"))}
     pooled = {}
     for x in ("A", "AP"):
         key = f"raw_{x}_minus_C"; per = {s: [] for s in SETS}
@@ -387,7 +411,10 @@ def main():
             mean_by[s] = {k: np.mean(v) for k, v in acc.items()}
         common = [k for k in reps if all(k in mean_by[s] for s in SETS)]
         mm = np.array([np.mean([mean_by[s][k] for s in SETS]) for k in common])
-        pooled[key] = dict(mean_points=100 * float(mm.mean()), ci_points=[100 * v for v in pci(mm)])
+        wf = np.array([1 / 3 if FAMILY[s] != "DynaSent" else 1 / 6 for s in SETS])  # AMENDMENT_02: per-family weights
+        mf = np.array([np.sum(wf * np.array([mean_by[s][k] for s in SETS])) for k in common])
+        pooled[key] = dict(mean_points_equal_sets=100 * float(mm.mean()), ci_points_equal_sets=[100 * v for v in pci(mm)],
+                           mean_points_family_weighted=100 * float(mf.mean()), ci_points_family_weighted=[100 * v for v in pci(mf)])
     hyp.update(H4_primary=dict(vs_spearman=vs_s, vs_pearson=vs_p, verdict=verdict), secondary=sec, pooled_mean_over_sets=pooled)
     (out / "hypotheses.json").write_text(json.dumps(hyp, indent=2, default=float))
     print(f"done {time.time()-t0:.0f}s", flush=True)

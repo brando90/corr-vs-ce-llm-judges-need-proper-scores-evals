@@ -1,0 +1,22 @@
+Criterion-matched raw normalized Ranked Probability Score (nRPS) target is the right estimand for as-is deployment, not a confirmation cheat: selectors see n=100 single ratings; the target scores held-out full human distributions. Correlation can still win under label noise. The REFUTED rule (any Holm-significant negative Δ, or ≥3/4 sets with 95% CI upper bound &lt; +1 skill point) is anti-confirmation and appropriate given Exp 92’s weak signal. Confirmation needing ≥3/4 Holm-significant positive Δ with no negatives is a high bar.
+
+**Design hole:** the “3 of 4 sets” count treats `dynasent_r1` and `dynasent_r2` as independent confirmations though they are one family. CONFIRMED can be 2 families sold as 3/4. File an amendment before unblinding: require Holm-positive Δ in ≥2 families (ideally all 3), and report set and family tallies.
+
+**`run_exp94.py`:** Two-sided p = `min(1, 2·min(P(Δ≤0), P(Δ≥0)))`, Holm across 4 sets, and ×100 skill points match `PROTOCOL.md`. Primary Δ averages 10 splits per bootstrap replicate first—correct. Pooled mean equally weights 4 sets (DynaSent double-counted; secondary only). DynaSent forecast collapse `p[:,1]+p[:,2]` matches the fixed midpoint coding; must assert `counts.shape[-1]==3` at load. Seeds are deterministic (`SeedSequence([20261294, 92, …])`).
+
+Real bug: resume marks `(set, n_grid, rep)` done on any written line. A crash mid-rep leaves &lt;10 splits; summarization silently averages the partial rep and changes replicate variance. Fix: treat a rep as done only if it has exactly `SPLITS` rows (drop/rewrite incompletes).
+
+nRPS via `(F−G)²` expanded as `F²−2FG+G` is expected one-hot RPS under `h` (equals histogram RPS iff `G∈{0,1}`). Oracle gaps match true RPS; skill denominators differ by `Σ G(1−G)`. Consistent with the Exp 92 copy and the docstring; say so explicitly in the README so “full empirical distribution” is not read as histogram RPS.
+
+**`run_judges.py`:** Amendment two-step `P(digit)+P(w*)P(digit|w*)` then renormalize is sound for SentencePiece; argmax-`w` (not sum over whitespace) is a fine approximation once median mass≈1. Gate on `cand_mass` before scoring is correct. Amendment’s “pick freest GPU” is not in this file copy—irrelevant if forecasts are already frozen.
+
+**Adequacy:** 6 mid-size open-weight judges and 4 sets / 3 families are enough for a confirmatory H4 on a fixed menu if rank disagreement between nRPS and Spearman/Pearson exists. Must-fix before scoring: (1) complete-rep resume filter; (2) family-aware CONFIRM amendment; (3) DynaSent `K=3` assert + elicitation-gate medians ≥0.5. Nice-to-have: more families, one stronger model, sum-over-whitespace tokens, TVD already secondary.
+
+GO-AFTER-FIXES (complete-rep resume filter; family-aware CONFIRM bar in an amendment before scoring; DynaSent K=3 load assert)
+
+[p 10/10] Patch resume + DynaSent assert in `run_exp94.py`, file family-CONFIRM as `AMENDMENT_02.md`, then run analysis.  
+[p 7/10] Document E_y[nRPS] vs histogram nRPS in README.  
+[p 4/10] Optional: sum whitespace paths; add a frontier judge in a later experiment.  
+[p 2/10] Do not broaden the CONFIRM bar after seeing labels.
+
+**TLDR-end:** [exp94: pre-score QA] Decision rule is mostly anti-rigged; fix resume completeness and family double-counting before unblinding.

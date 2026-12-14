@@ -5,10 +5,10 @@
 **TLDR:** Status: DONE (12-14-2026 00:40 PST). This is a preregistered confirmatory test of H4: for a judge deployed as is, choosing it by a strictly proper score (nRPS) on 100 single-rated items gives lower held-out regret than choosing it by Spearman or Pearson correlation. **Preregistered verdict: CONFIRMED against both Spearman and Pearson.**
 - Proper selection is Holm-significantly better in 3 of 4 sets, covering all 3 families: Humicroedit, SBIC, and DynaSent round 1.
 - No set favours correlation. DynaSent round 2, with 720 items and near-tied judges, is null.
-- Effect sizes range from +5 to +74 skill points, with intervals that exclude 0.
+- In the 3 significant sets, effects range from +5 to +74 skill points, with intervals that exclude 0. The DynaSent family counts only through round 1; round 2 is null, so the DynaSent replication holds in one of its two rounds.
 - The same 3 sets are significant at n = 25 and on the non-circular TVD target.
 
-Caveats: the judges are 1.5B to 27B open-weight models, and most score below the human base rate as deployed. Humicroedit's huge effect comes from all 7 judges being badly miscalibrated. Data never used in the repo: Humicroedit, SBIC, and DynaSent R1/R2. Judges ran locally on SNAP GPUs, **USD 0**. Run by Grok Bot for Brando Miranda.
+Caveats: the judges are 1.5B to 27B open-weight models, and most score below the human base rate as deployed. Humicroedit's huge effect (+74) comes from all 7 judges being badly miscalibrated, with raw skill from -0.65 to -1.99. This does **not** show the effect for frontier judges: on Exp 92's frontier judges the comparison was significant in only 3 of 9 sets against Spearman and 1 of 9 against Pearson (seen data, post hoc). Data never used in the repo: Humicroedit, SBIC, and DynaSent R1/R2. Judges ran locally on SNAP GPUs, **USD 0**. Run by Grok Bot for Brando Miranda.
 
 | File | What |
 |---|---|
@@ -30,7 +30,7 @@ The difference is the regret of the correlation-selected judge minus the regret 
 | DynaSent R1 (valence) | 3,600 | **+6.78 [+3.85, +10.19]** | 0.008 | **+4.96 [+2.65, +7.61]** | 0.008 |
 | DynaSent R2 (valence) | 720 | -0.58 [-3.04, +2.59] | 0.61 | +0.21 [-1.92, +2.66] | 0.84 |
 
-The p-values carry the (count + 1) / (B + 1) floor, so 0.002 is the smallest two-sided p and 0.008 the smallest Holm value. Pooled over the sets with per-family weights, the means are +32.4 [+28.6, +36.0] points against Spearman and +28.6 [+25.0, +32.3] against Pearson. With equal weight per set they are +25.1 [+22.2, +28.1] and +22.1 [+19.3, +24.9]. At n = 100, raw-proper selection picks the test-half best judge in 99.99% of draws on Humicroedit, 99.0% on SBIC, 58% on DynaSent R1 and 21% on DynaSent R2. Spearman selection does so in 5.9%, 16.2%, 12.1% and 25.3%.
+The p-values carry the (count + 1) / (B + 1) floor, so 0.002 is the smallest two-sided p and 0.008 the smallest Holm value. The pooled means below are dominated by Humicroedit and are secondary; read the per-set rows first. Pooled over the sets with per-family weights, the means are +32.4 [+28.6, +36.0] points against Spearman and +28.6 [+25.0, +32.3] against Pearson. With equal weight per set they are +25.1 [+22.2, +28.1] and +22.1 [+19.3, +24.9]. At n = 100, raw-proper selection picks the test-half best judge in 99.99% of draws on Humicroedit, 99.0% on SBIC, 58% on DynaSent R1 and 21% on DynaSent R2. Spearman selection does so in 5.9%, 16.2%, 12.1% and 25.3%.
 
 ## Secondary
 - **n = 25:** the same verdict by the same rule. Humicroedit +72.5, SBIC +15.5, DynaSent R1 +4.6 against Spearman; DynaSent R2 +0.3 [-2.2, +3.0].
@@ -43,7 +43,8 @@ The p-values carry the (count + 1) / (B + 1) floor, so 0.002 is the smallest two
 - **Shows:** on fresh data, with every choice fixed in advance, the claim that proper-score selection beats correlation selection for as-is deployment holds in 3 of 3 families, against both correlations, at 25 and 100 labels, and on a target that neither selector optimizes.
 - **Does not show that the effect is large for frontier judges.** These 1.5B to 27B judges are poorly calibrated: most raw skills are below 0, and Humicroedit's are far below. In that regime, picking by correlation often picks an overconfident judge. On Exp 92's frontier judges the same comparison was significant in only 3 of 9 sets against Spearman and 1 of 9 against Pearson (seen data, post hoc). The size of the gain scales with how miscalibrated the candidate judges are.
 - **Does not show that correlation is fine once you recalibrate.** H3 is mixed (equivalent on 1 set, proper better on SBIC).
-- The target is criterion-matched by design (deployed loss = proper score). TVD is the non-circular check.
+- The target is criterion-matched by design (deployed loss = proper score). TVD is the non-circular check. It agrees in sign on the same 3 sets, at about 1/3 to 1/7 of the nRPS effect size (in its own units), so it supports but does not settle the circularity concern.
+- **Results QA:** Cursor CLI (Grok 4.5, because the default model's weekly quota ran out) said GO-AFTER-FIXES on framing; the numbers and the CONFIRMED call match the amended protocol. Applied: scope of the effect-size sentence, DynaSent counted through R1 only, pooled means marked as Humicroedit-dominated, frontier caveat in the TLDR. Gemini via agy hit its quota at 00:50 PST (it resets around 03:10 PST); its results review is pending. Raw review: `qa/results_review_cursor_12-14-2026.txt`.
 
 ## Limits
 - 7 open-weight judges with one prompt each, next-token label probabilities, temperature-free. 4 sets in 3 families. All are short-text human-rating tasks, not grading LLM outputs.

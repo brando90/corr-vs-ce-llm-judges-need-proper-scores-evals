@@ -1,0 +1,35 @@
+**TASK [corr-vs-ce: Exp 96 prereg QA]:** Skeptical methods review of Exp 96 PROTOCOL + `elicit_cli.py` before scoring; deliver MUST-FIX / SHOULD-FIX / GO|GO-AFTER-FIXES|NO-GO.  
+**PREDICTED TIME [corr-vs-ce: Exp 96 prereg QA]:** Cross-check vs Exp 94 token elicitation and AMENDMENT_02. **Set Fitbit timer: 8 mins (± 4 mins)**
+
+**Verdict: GO-AFTER-FIXES.** Design is usable after a short amendment; as written, an H4f “CONFIRMED” would not be a clean confirmatory extension of Exp 94.
+
+### MUST-FIX (invalidate confirmatory H4f if left as-is)
+1. **Elicitation construct ≠ Exp 94.** Exp 94 forecasts are next-token label probabilities after a digit prompt. Exp 96 frontier forecasts are verbalized annotator distributions in JSON. PROTOCOL still says analysis changes “only” the judge list and item subset. That is false: the pool mixes two forecast objects. Either (a) amend H4f to an explicitly heterogeneous / CLI-verbalized estimand, or (b) drop “confirmatory extension of Exp 94 H4” and treat frontier addition as exploratory. Secondary open-weight-only does not fix the primary mixed-pool claim.
+
+2. **“Same rubric” is false.** Exp 94 prompts demand a single digit (DynaSent labels `1–4`); `elicit_cli.py` asks for a K-way human-annotator distribution with named DynaSent strings. Freeze the verbalized prompt as new, and freeze the 4→3 collapse for `p_raw` (order + `neutral+mixed`) in the scoring path before any score is computed.
+
+3. **Models not pinned as claimed.** Codex call has no `gpt-6.3-astra` pin (default CLI model). PROTOCOL says `gemini-4-carbon`; script uses `gemini-4-carbon-high`. Pin exact model IDs and effort in PROTOCOL and script.
+
+4. **Primary `n = 100` is not available.** With 300 items, item-bootstrap → half-split leaves ~95 distinct pool items; `run_exp94.py` already does `n = min(100, |uP|)`. Calling this the Exp 94 primary is a silent n-change. Amend primary to `n_used = min(100, |uP|)` (log minima) or enlarge the subset until `|uP|≥100` almost always.
+
+5. **Stop-rule ambiguity.** “If no frontier judge passes the gate on at least 3 sets” can mean (¬∃ judge usable on ≥3 sets) or (&lt;3 sets have any usable frontier judge). Pick one Boolean and what happens to H4f when it fires.
+
+### SHOULD-FIX
+- Quota stop: `"usage limit" in out or "quota" in out and not got` is wrong precedence; use explicit parentheses.
+- Parse: require `math.isfinite`; prefer last/full `json.loads` of a balanced array over the fragile regex.
+- Gate/imputation: state that uniform fill is only after the 95% gate (and that open-weight `cand_mass` vs frontier `cand_mass=1.0` stays asymmetric).
+- Part D is correctly non-confirmatory; do not let Holm-over-2 sets be read as the Exp 94 confirm bar.
+- Frontier-only secondary needs ≥2 usable frontier judges; with Claude out, Gemini failure makes that arm dead—say so up front.
+
+### What is fine
+Confirmation bar matches Exp 94 AMENDMENT_02 (3/4 sets + all 3 families). Subset seed `96`, 300/set, retry-once, 95% gate, symmetric CONFIRMED/REFUTED/INCONCLUSIVE, and descriptive Part D are coherent. Local `subset96.jsonl` is 1,200 unique items as specified.
+
+**Do not score H4f until MUST-FIX 1–5 are amended and committed.**
+
+[p 9/10] File AMENDMENT_01 locking estimand (heterogeneous vs exploratory), model pins, primary `n_used`, stop-rule Boolean, and DynaSent collapse.  
+[p 8/10] Patch `elicit_cli.py` model flags + quota parentheses; re-run only if model ID changes mid-collection.  
+[p 7/10] Enlarge subset or accept logged `n_used≈95` as the frozen primary.  
+[p 5/10] Keep Part D / frontier-only clearly out of the H4f headline.  
+[p 3/10] Optional: re-verbalize open-weight judges on the subset for a same-construct sensitivity.
+
+**TLDR-end:** [corr-vs-ce: Exp 96 prereg QA] GO-AFTER-FIXES — confirmatory H4f is blocked until elicitation mismatch, model pins, primary-n, and stop-rule are amended.

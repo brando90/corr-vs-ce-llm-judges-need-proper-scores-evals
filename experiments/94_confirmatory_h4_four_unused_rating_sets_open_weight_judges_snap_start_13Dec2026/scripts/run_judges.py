@@ -18,16 +18,32 @@ PROMPTS = {
                  "Answer with a single digit (1, 2, 3 or 4) and nothing else.", ["1", "2", "3", "4"]),
 }
 
+VOCAB = {}
+
+def scan_vocab(tok):
+    """AMENDMENT_01 fix: every single token whose decoded text, stripped, equals a label digit; and the whitespace-only tokens.
+    SentencePiece tokenizers (Mistral, Phi-3.5) emit a lone space token before the digit, which the first version missed."""
+    if VOCAB:
+        return VOCAB
+    dig, ws = {}, []
+    for i in range(len(tok)):
+        try:
+            d = tok.decode([i])
+        except Exception:
+            continue
+        s = d.strip()
+        if s in "0123456789" and len(s) == 1:
+            dig.setdefault(s, []).append(i)
+        else:
+            piece = tok.convert_ids_to_tokens(i) or ""
+            if (d != "" and s == "" and "\n" not in d) or (piece != "" and set(piece) <= set("\u2581\u0120 ")):
+                ws.append(i)
+    VOCAB.update(dig=dig, ws=ws)
+    return VOCAB
+
 def cand_ids(tok, labels):
-    ids = []
-    for s in labels:
-        v = set()
-        for t in (s, " " + s):
-            e = tok.encode(t, add_special_tokens=False)
-            if len(e) >= 1:
-                v.add(e[-1] if len(e) == 1 or tok.decode(e[:-1]).strip() == "" else e[0])
-        ids.append(sorted(v))
-    return ids
+    v = scan_vocab(tok)
+    return [sorted(v["dig"].get(s, [])) for s in labels]
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("items"); ap.add_argument("outdir"); ap.add_argument("model")
@@ -62,11 +78,20 @@ def main():
         with torch.no_grad():
             lg = model(**enc).logits[:, -1, :].float()
         lp = torch.log_softmax(lg, -1).cpu()
+        # AMENDMENT_01: two-step path through the most likely whitespace-only token w: P(digit) = P(digit) + P(w) P(digit | w)
+        ws = torch.tensor(VOCAB["ws"]); wbest = ws[lp[:, ws].argmax(1)]
+        enc2 = tok([t for t in texts], return_tensors="pt", padding=True, add_special_tokens=False)
+        ids2 = torch.cat([enc2["input_ids"], wbest[:, None]], 1).to("cuda:0"); am2 = torch.cat([enc2["attention_mask"], torch.ones(len(bt), 1, dtype=enc2["attention_mask"].dtype)], 1).to("cuda:0")
+        with torch.no_grad():
+            lp2 = torch.log_softmax(model(input_ids=ids2, attention_mask=am2).logits[:, -1, :].float(), -1).cpu()
         for i, it in enumerate(bt):
-            pr = [float(sum(math.exp(lp[i, t].item()) for t in ids)) for ids in cands[i]]
+            pw = math.exp(lp[i, wbest[i]].item())
+            pd = [float(sum(math.exp(lp[i, t].item()) for t in ids)) for ids in cands[i]]
+            pv = [pw * float(sum(math.exp(lp2[i, t].item()) for t in ids)) for ids in cands[i]]
+            pr = [a + b for a, b in zip(pd, pv)]
             mass = sum(pr); p = [x / mass for x in pr]
             top = int(lp[i].argmax())
-            fh.write(json.dumps(dict(id=it["id"], set=it["set"], p_raw=p, cand_mass=mass, top_token=tok.decode([top]))) + "\n"); n += 1
+            fh.write(json.dumps(dict(id=it["id"], set=it["set"], p_raw=p, cand_mass=mass, mass_direct=sum(pd), mass_via_space=sum(pv), ws_token=tok.decode([int(wbest[i])]), top_token=tok.decode([top]))) + "\n"); n += 1
         fh.flush()
         if (s0 // a.batch) % 20 == 0:
             print(f"{a.model} {s0 + len(bt)}/{len(items)} {time.time() - t0:.0f}s", flush=True)

@@ -27,7 +27,8 @@ Units are skill points (×100) of regret, Spearman-selected (or Pearson-selected
 
 Pooled over sets (family-weighted): +10.71 [3.40, 20.25] vs Spearman and +7.31 [1.50, 15.86] vs Pearson.
 
-**Why it is inconclusive.** Codex is the best judge on every set by raw nRPS skill against the human base rate:
+**Why it is inconclusive.** Codex is the best judge on every set by raw nRPS skill against the human base rate. The skills and Spearman correlations below are full-subset point estimates from results_h4f_ow7_codex/part1_cells.csv. They differ slightly from the test-half oracle_raw_skill in part3_selection.csv (for example, 0.621 on DynaSent R2). The open-weight column is the best open-weight judge on the full Exp 94 sets.
+
 
 | set | Codex raw skill | Codex Spearman | best open-weight raw skill |
 |---|---|---|---|
@@ -36,7 +37,7 @@ Pooled over sets (family-weighted): +10.71 [3.40, 20.25] vs Spearman and +7.31 [
 | DynaSent R1 | 0.570 | 0.89 | 0.153 (gemma-3-27b) |
 | DynaSent R2 | 0.617 | 0.91 | 0.090 (gemma-3-27b) |
 
-Codex also has the highest correlation on SBIC and both DynaSent sets. Raw-score selection picked the oracle judge in essentially 100% of draws (share 0.9999 to 1.0). Spearman picked it in 99.8% to 99.996% of draws on SBIC and DynaSent, and in 78.3% on Humicroedit. When one judge is both the best calibrated and the most correlated, the two selectors agree, and there is no regret left for proper scoring to remove.
+Its correlation is also high enough that Spearman almost always picks it, as the selection shares below show. Raw-score selection picked the oracle judge in essentially 100% of draws (share 0.9999 to 1.0). Spearman picked it in 99.996% of draws on SBIC, 97.2% on DynaSent R1, 99.8% on DynaSent R2, and 78.3% on Humicroedit (share_oracle_raw_A in results_h4f_ow7_codex/part3_selection.csv). When one judge is both the best calibrated and the most correlated, the two selectors agree, and there is no regret left for proper scoring to remove.
 
 The H4 claim is about cases where correlation and calibration disagree. Adding a judge that dominates on both removes that disagreement on 3 of the 4 sets. On Humicroedit, Codex has the best skill but not always the best correlation, and the proper-score advantage remains large and significant.
 
@@ -67,6 +68,12 @@ DynaSent R1 keeps a significant advantage even after the miscalibrated judges be
 - The frozen rule gives **INCONCLUSIVE** for the mixed pool with a frontier judge. The reason is a ceiling: one dominant judge makes the selectors agree. No set favours correlation.
 - The 300-item subset is also too small to reproduce Exp 94's DynaSent R1 result, even with open-weight judges only.
 - The Exp 94 confirmatory result stands as stated for its 7-judge open-weight pool. The paper should report that the advantage depends on the pool, and is largest when calibration and correlation disagree (Humicroedit).
+
+## QA
+
+- Plan review: Cursor (grok-4.5-high), GO-AFTER-FIXES; fixes are in AMENDMENT_01.
+- Results review: Cursor (grok-4.5-high), GO-AFTER-FIXES (qa/results_review_cursor_12-14-2026.txt). It agreed that INCONCLUSIVE is correct. Its three must-fixes (the R1 selection share, the source of the Codex skill numbers, and citing the source of the table) are applied.
+- R2 vs Pearson has a CI of [0.00, 0.00] with point +0.02. This comes from degenerate draws in which both selectors pick Codex.
 
 ## Files
 

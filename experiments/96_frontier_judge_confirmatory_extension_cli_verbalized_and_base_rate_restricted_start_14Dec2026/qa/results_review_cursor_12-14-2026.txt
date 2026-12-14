@@ -1,0 +1,20 @@
+Exp 96 H4f (Hypothesis 4 frontier mixed pool) is correctly **INCONCLUSIVE**; README needs a few numeric/ceiling fixes before the write-up is clean.
+
+1) **Decision rule.** Frozen bar needs ≥3/4 Holm-significant sets covering all 3 families and none the other way (CONFIRMED), or ≥1 reverse Holm / ≥3/4 with 95% upper bound < +1 (REFUTED); else INCONCLUSIVE. Primary (`rqa_h4f_hyp.json`): only Humicroedit Holm-significant for proper scoring vs Spearman (`p_Holm` 0.008) and Pearson (0.024); no reverse signals; upper-bound-below-1 only on SBIC (Spearman) and SBIC+DynaSent R2 (Pearson)—not 3 sets. **INCONCLUSIVE is correct** for both comparators.
+
+2) **Spot-checks.** Humicroedit +31.37 [9.50, 60.24] / +21.73 [4.51, 47.56] and pooled +10.71 [3.40, 20.25] / +7.31 [1.50, 15.86] match hyp. Part D +4.48 [2.26, 6.82], −0.77 [−3.04, 1.76], TVD +2.19 [1.32, 3.12], `p_Holm` 0.004/0.004/0.49/0.53 match `rqa_results_partD_combined.json`. Errors: (a) Codex DynaSent R2 raw skill **0.617** vs `oracle_raw_skill` **0.6208→0.621** in `rqa_h4f_sel.csv`; (b) “Spearman … 99.8%–99.996% on SBIC and DynaSent” is false for R1 (`share_oracle_raw_A` **0.97184**); (c) Codex Spearman / best open-weight skill cells are **not in** the three provided files.
+
+3) **Ceiling.** Supported on SBIC/R2 (raw≈1.0, Spearman ≥99.8%). R1 is weaker (Spearman **97.2%**) but still near-zero regret. Humicroedit (78.3%) is the disagreement case with a large effect—consistent with the narrative if R1’s share is fixed.
+
+4) **Part D.** Correctly labeled descriptive/post hoc; judges match protocol; claims that R1 stays positive after dropping below-base-rate judges and R2 stays null are fair and not sold as confirmatory.
+
+5) **MUST-FIX:** (i) Correct DynaSent R1 Spearman oracle share to ~97.2% (drop “both DynaSent ≥99.8%”). (ii) Align Codex raw skills with `oracle_raw_skill` (esp. R2 0.621) or cite the part-1 source. (iii) Cite or drop unverifiable Spearman/gemma rows. (iv) Keep Part D / pooled / n=25 clearly non-primary (already mostly done).
+
+**Verdict: GO-AFTER-FIXES**
+
+[p 9/10] Patch the three MUST-FIX numeric/ceiling lines in `rqa_README.md`.  
+[p 7/10] Point the skill/Spearman table at the part-1 artifact if kept.  
+[p 4/10] Optional note on R2 Pearson CI [0,0] with point +0.02 (raw degeneracy, not a README invent).  
+[p 2/10] No re-run needed for these text fixes.
+
+**TLDR-end:** [corr-vs-ce: Exp 96 results QA] INCONCLUSIVE is right; GO-AFTER-FIXES for R1 selection-share and Codex skill table mismatches.

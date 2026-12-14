@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/92_main_hypothesis_verdict_nine_sets_strata_selection_h3_exp59_pathB_rerun_start_13Dec2026/README.md>
 
-**TLDR:** Status: DONE (12-13-2026). CPU only on Brando's Mac, no model calls, **USD 0**. The data are 5 frozen frontier judges on 9 multi-rater sets (45 cells). The **preregistered verdict (Amendment 01) is INCONCLUSIVE**: no set reached Holm significance for H3, H4 or H5. The cause is that each bootstrap replicate averaged only 2 splits, and split noise made up more than 90% of the interval variance. A **post hoc** rerun (Amendment 02) used the same 1,000 item-clustered replicates with 10 splits each. In it, H4 holds: at 100 single-rated items, choosing the judge by raw proper score beats choosing by Spearman for as-is deployment, Holm-significant in 5 of 9 sets (4 of 6 families). Correlation never wins significantly. The effect depends on the selector, and against Pearson selection it is significant in 1 of 9 sets. After recalibration there is no significant difference anywhere (H3 inconclusive), and Exp 59's path B result does not reproduce under this bootstrap (H5). Calibration cost is concentrated on low-agreement items (H2 supported, 7 of 9 sets). Task PPCI-25 (absorbed). Run by Grok Bot for Brando Miranda.
+**TLDR:** Status: DONE (12-13-2026). CPU only on Brando's Mac, no model calls, **USD 0**. The data are 5 frozen frontier judges on 9 multi-rater sets (45 cells). The **preregistered verdict (Amendment 01) is INCONCLUSIVE**: no set reached Holm significance for H3, H4 or H5. The cause is that each bootstrap replicate averaged only 2 splits, and split noise made up more than 90% of the interval variance. A **post hoc** rerun (Amendment 02) used the same 1,000 item-clustered replicates with 10 splits each. Post hoc only: at 100 single-rated items, choosing the judge by raw proper score beats choosing by Spearman for as-is deployment, Holm-significant in 5 of 9 sets (4 of 6 families, but ChaosNLI counts on MNLI-m alone, 1 of its 3 sets). Correlation never wins significantly. The effect depends on the selector, and against Pearson selection it is significant in 1 of 9 sets. After recalibration there is no significant difference anywhere (H3 inconclusive), and Exp 59's path B result does not reproduce under this bootstrap (H5). Calibration cost is concentrated on low-agreement items (H2 supported, 7 of 9 sets). Task PPCI-25 (absorbed). Run by Grok Bot for Brando Miranda.
 
 | File | What |
 |---|---|
@@ -27,21 +27,23 @@
 | ChaosNLI MNLI-m | 6.26 | 1.00 | **+5.26 [+1.28, +9.35]** | +2.47 [-0.26, +5.93] |
 | ChaosNLI alphaNLI | 1.69 | 2.11 | -0.42 [-2.16, +1.28] | -0.10 [-1.14, +0.80] |
 | DICES-350 | 12.83 | 0.15 | **+12.68 [+6.93, +17.53]** | **+11.61 [+6.21, +17.11]** |
-| DICES-990 | 10.44 | 0.28 | **+10.16 [+5.22, +15.47]** | +4.74 [+0.00, +10.35] |
-| MHS | 7.07 | 0.22 | **+6.85 [+1.59, +12.55]** | +3.95 [+0.00, +9.37] |
-| Wikipedia Toxicity | 12.06 | 0.86 | **+11.20 [+4.29, +20.36]** | +5.97 [+0.54, +13.52] |
+| DICES-990 | 10.44 | 0.28 | **+10.16 [+5.22, +15.47]** | +4.74 [+0.00, +10.35] (not Holm) |
+| MHS (mean 88.7 labels, min 81: pool cap) | 7.07 | 0.22 | **+6.85 [+1.59, +12.55]** | +3.95 [+0.00, +9.37] (not Holm) |
+| Wikipedia Toxicity | 12.06 | 0.86 | **+11.20 [+4.29, +20.36]** | +5.97 [+0.54, +13.52] (not Holm) |
 | POPQUORN | 4.08 | 1.71 | +2.36 [+0.14, +4.99] (not Holm) | +1.36 [-0.30, +3.29] |
 | MD-Agreement | 3.08 | 2.79 | +0.28 [-1.68, +2.26] | +0.08 [-1.44, +1.90] |
 
+   Bold means Holm-significant. The differences are means of paired differences, so they can differ by 0.01 from the difference of the two rounded regret columns.
+
    **Framing.** Both reviewers note that H4 is criterion-matched: when the deployed loss is the raw proper score, selecting on it is what empirical risk minimization predicts. The result measures how much the standard practice costs at a realistic label budget. On the non-circular TVD target, which neither selector optimizes, the same 5 sets are Holm-significant for Spearman versus raw proper. Agreement-based selectors were also compared with raw proper on the as-is target. Accuracy selection loses in 5 of 9 sets (verdict "proper better"); kappa selection loses in 4 of 9 (inconclusive). **Pearson selection loses Holm-significantly only on DICES-350 (1 of 9, inconclusive).** The size of the advantage therefore depends on which correlation is used. Point estimates favour proper selection in 8 of 9 sets for both correlations.
-3. **After recalibration, correlation catches up, or at least does not lose (H3, inconclusive in both runs).** Spearman-then-recalibrate minus cross-validated calibrated proper selection (B) at n = 100 is between -1.06 and -0.00 points in all 9 sets, and every interval includes 0. Examples: DICES-350 -1.06 [-3.11, +0.73]; MNLI-m -0.53 [-2.37, +1.09]. No interval fits inside +/-1 point, so equivalence is not shown either. The sensitivities agree. Compared with raw-proper-then-recalibrate (C), Spearman selection is worse on DICES-990 (+1.65 [+0.18, +3.40]) and MHS (+1.70 [+0.06, +3.86]) without Holm significance.
+3. **After recalibration, no significant difference, and equivalence is not shown either (H3, inconclusive in both runs).** Spearman-then-recalibrate minus cross-validated calibrated proper selection (B) at n = 100 is between -1.06 and -0.00 points in all 9 sets, and every interval includes 0. Examples: DICES-350 -1.06 [-3.11, +0.73]; MNLI-m -0.53 [-2.37, +1.09]. No interval fits inside +/-1 point, so equivalence is not shown either. The sensitivities agree. Compared with raw-proper-then-recalibrate (C), Spearman selection is worse on DICES-990 (+1.65 [+0.18, +3.40]) and MHS (+1.70 [+0.06, +3.86]) without Holm significance.
 4. **Exp 59 path B rerun (H5): not reproduced.** At n = 25, Pearson-then-recalibrate minus path B is between -1.2 and -4.8 points in every set, with all intervals including 0. One example is DICES-990, at -4.80 [-12.15, +1.09]. Exp 59's split-percentile intervals overstated the certainty of that result, although the direction (path B is a poor selector at 25 labels) is the same.
-5. **Agreement strata (H2, supported; confirmatory, unseen).** Calibration cost, as a share of full-set base risk, is higher on the lowest-agreement third of items than on the highest third in 8 of 9 sets by point estimate, and Holm-significant in 7. The largest gaps are on DICES-350 (+37.6 points [29.8, 43.8]) and DICES-990 (+41.6 [37.7, 45.2]). The exceptions are MHS (+3.6 [-5.3, +11.8]) and Wikipedia Toxicity (-5.0 [-15.7, +7.1]). Judges are miscalibrated mostly where humans disagree.
+5. **Agreement strata (H2, supported; confirmatory, unseen).** Calibration cost, as a share of full-set base risk, is higher on the lowest-agreement third of items than on the highest third in 8 of 9 sets by point estimate, and Holm-significant in 7. The largest gaps are on DICES-350 (+37.6 points [29.8, 43.8]) and DICES-990 (+41.6 [37.7, 45.2]). The exceptions are MHS (+3.5 [-5.2, +11.8]) and Wikipedia Toxicity (-5.0 [-15.7, +7.1]). Judges are miscalibrated mostly where humans disagree.
 
 ## Verdict on the project's main hypothesis
-- **"Correlation cannot validate a judge as a forecaster of p\*; a proper score can": supported.** The evidence is the dissociation cells in 3 of 9 sets (descriptive, seen before the preregistration) and the Exp 90 theory.
-- **"Proper scores choose better judges for as-is deployment, even with one rating per item": preregistered test INCONCLUSIVE.** The post hoc higher-precision rerun supports it in 5 of 9 sets against Spearman selection, but only 1 of 9 against Pearson.
-- **"After recalibration, correlation is as good": not distinguishable.** The differences are within about +/-1 point, with no significant set.
+- **"Correlation cannot validate a judge as a forecaster of p\*": shown descriptively, not tested.** In 3 of 9 sets, Spearman of 0.5 or higher sits beside proper skill below the base rate. These cells were seen before preregistration, and H1 was removed from the rule. Whether a proper score *can* validate rests on its strict propriety and on the Exp 90 theory, not on this experiment.
+- **"Proper scores choose better judges for as-is deployment, even with one rating per item": preregistered verdict INCONCLUSIVE.** In the post hoc higher-precision rerun, proper selection beats Spearman selection in 5 of 9 sets, Holm-significant. Against Pearson selection it wins in 1 of 9 (DICES-350), which is inconclusive.
+- **"After recalibration, correlation is as good": not distinguishable, and equivalence is not shown.** Point estimates range from -1.06 to 0.00 points. Every interval includes 0, and none lies inside +/-1 point.
 
 ## Limits
 - Five temperature-0 judges, and 9 sets in 6 families.
@@ -61,6 +63,7 @@
 | TVD target, kappa/accuracy | kappa missing | add both | added |
 | Holm, families | set dependence | Holm + family counts | added |
 | post hoc 10-split rerun | (not asked) | (not asked) | run as labeled sensitivity; the preregistered verdict is kept |
+| final write-up review | GO-AFTER-FIXES: label the post hoc verdict, demote H1, say H3 equivalence not shown, rounding, MHS labels, family count | see `qa/` | all applied |
 
 ## Spend
 USD 0: no model calls. Compute was CPU on Brando's MacBook Pro (about 12 min for Amendment 01 and about 26 min for Amendment 02). SNAP SSH from the Mac failed at 12-13 19:00 PST; the fallback is recorded in the agent-sync claim.

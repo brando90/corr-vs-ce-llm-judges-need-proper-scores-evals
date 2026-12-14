@@ -2,6 +2,7 @@
 import sys, json, collections, importlib.util, numpy as np
 from scipy.optimize import minimize
 R = str(__import__('pathlib').Path(__file__).resolve().parents[3])
+E92 = R + "/experiments/92_main_hypothesis_verdict_nine_sets_strata_selection_h3_exp59_pathB_rerun_start_13Dec2026/scripts/run_exp92.py"
 spec = importlib.util.spec_from_file_location("e92", E92); M = importlib.util.module_from_spec(spec); spec.loader.exec_module(M)
 M._init(sys.argv[1], False)
 D = M.G["data"]

@@ -11,7 +11,7 @@ Verdict: **GO-AFTER-FIXES.** Commit as DRAFT v0 (done); do not run until items 1
 - Exp 96 Amendment 02 defines no quantitative dominance threshold (no match for "dominan" or "threshold"), so the draft's claim that the rule is new is right.
 
 ## Needs a decision before freeze
-1. **The pilot dominance gate may stop the experiment.** In Exp 94, with this same pool, the Pearson selector picks the RPS-best judge in 99.99% of draws on Humicroedit and 98.95% on SBIC at n=100 (`results/part3_selection.csv`, `share_oracle_raw_C`; DynaSent R2 is near 20%). One judge can dominate a whole set. The draft's gate (one judge best on RPS, Spearman and Pearson in at least 90% of pilot draws, on all three sets) could therefore end in INCONCLUSIVE before any confirmatory scoring. Decide now: accept that outcome as an informative result, or lower the bar before the freeze. The 90% threshold is a new design choice with no validation.
+1. **The pilot dominance gate is untested on these sets, and is a new threshold.** In Exp 94 with this same pool, at n=100 the Spearman and Pearson selectors picked the RPS-best judge in only 6-25% of draws across the four sets (`results/part3_selection.csv`, `share_oracle_raw_A` and `_AP`), so that pool was not dominated there. Whether it is dominated on HelpSteer2, SummEval and MT-Bench is unknown: the gate (one judge best on RPS, Spearman and Pearson in at least 90% of pilot draws, on all three sets) may stop the experiment as INCONCLUSIVE before confirmatory scoring. Decide now whether that outcome is acceptable. The 90% threshold has no validation.
 2. **SummEval is not a modern chat-LLM set** (the draft says so). Decide whether "raters grade model outputs" is the scope, or replace it before freeze; the draft forbids a silent swap after.
 3. **Data and licences are unverified.** HelpSteer2 files at the pinned revision, SummEval annotations and the MT-Bench human parquet are not fetched; the SummEval and MT-Bench terms are UNVERIFIED. Readiness fails if any join fails.
 4. **Wrapper is untested.** Section 7's five overrides (source-group IDs, CE postprocessor, one-Holm-family of six tests) need deterministic tests passing before registration.
@@ -24,4 +24,4 @@ Verdict: **GO-AFTER-FIXES.** Commit as DRAFT v0 (done); do not run until items 1
 ## Launch status
 Not launchable now: blockers above, SNAP GPUs, and Nora's one-skampere-connection-an-hour rule. Next steps for ub9cw or gb are in section 11 of PROTOCOL.md.
 
-TLDR-end: [corr vs ce: Exp 98] Draft v0 committed with review; the pilot dominance gate may stop it (Exp 94 pool had one judge nearly always best on 2 of 4 sets); no run.
+TLDR-end: [corr vs ce: Exp 98] Draft v0 committed with review; the pilot dominance gate is untested and may stop it; no run.

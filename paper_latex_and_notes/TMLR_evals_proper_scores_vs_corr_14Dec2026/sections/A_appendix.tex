@@ -22,8 +22,8 @@
 Lean name & Statement \\
 \midrule
 \texttt{ebrier\_decomp}, \texttt{ebrier\_gap} & $\E_{Y\sim\mathrm{Bern}(p)}(q-Y)^2=p(1-p)+(q-p)^2$; Brier gaps equal squared-distance gaps \\
-\texttt{affRisk\_eq\_avg} & mean of $(a+bq_i-p_i)^2$ equals $(a+b\bar q-\bar p)^2+b^2V_q-2bC+V_p$ \\
-\texttt{affRisk\_ge}, \texttt{affRisk\_ols}, \texttt{recal\_excess\_rho} & the minimum over $(a,b)$ is $V_p(1-\rho^2)$, attained by least squares \\
+\texttt{affRisk\_eq\_avg} & mean of $(a+\beta q_i-p_i)^2$ equals $(a+\beta\bar q-\bar p)^2+\beta^2V_q-2\beta\sigma_{qp}+V_p$ \\
+\texttt{affRisk\_ge}, \texttt{affRisk\_ols}, \texttt{recal\_excess\_rho} & the minimum over $(a,\beta)$ is $V_p(1-\rho^2)$, attained by least squares \\
 \texttt{pearson\_orders\_recal}, \texttt{label\_corr\_same\_order} & larger $\rho^2$ means strictly smaller recalibrated excess; multiplying correlations by a common $s>0$ keeps their order \\
 \texttt{toy\_*} & exact rational values and orders of raw risk, $\rho^2$ and affine-recalibrated risk for three judges; strict monotonicity facts for the monotone step \\
 \texttt{wrong\_pick\_hoeffding}, \texttt{n\_for\_delta} & $P(\text{wrong pick})\le\exp(-2N\Delta^2/w^2)$; sample size for error $\delta$ \\

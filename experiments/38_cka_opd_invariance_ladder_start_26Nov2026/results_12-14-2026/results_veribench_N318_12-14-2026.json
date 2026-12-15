@@ -1,0 +1,396 @@
+{
+  "label": "post-hoc re-run on a later snapshot, not preregistered",
+  "tag": "N318_12-14-2026",
+  "veribench_note": "VeriBench functional semantic correctness scores, native_main, column final_score_0_5, integer grades 0 through 5, dated 12-14-2026 snapshot of Exp 09 (trustworthy-theorem-judges 2c6e19ba), packet text pinned at 460466dd. Scored rows kept: 318. Packet files missing (fell back to task+candidate name): 0. Split group is item_id. Post hoc re-run on a later snapshot, not preregistered.",
+  "dataset": {
+    "veribench_fsc_exp09": {
+      "summary": {
+        "name": "veribench_fsc_exp09",
+        "kind": "ordinal",
+        "n_items": 100,
+        "n_ratings": 318,
+        "ratings_per_item_min": 2,
+        "ratings_per_item_median": 3.0,
+        "ratings_per_item_max": 5,
+        "n_classes": 6,
+        "class_values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0
+        ],
+        "notes": "VeriBench functional semantic correctness scores, native_main, column final_score_0_5, integer grades 0 through 5, dated 12-14-2026 snapshot of Exp 09 (trustworthy-theorem-judges 2c6e19ba), packet text pinned at 460466dd. Scored rows kept: 318. Packet files missing (fell back to task+candidate name): 0. Split group is item_id. Post hoc re-run on a later snapshot, not preregistered."
+      },
+      "n_train": 60,
+      "n_val": 20,
+      "n_test": 20,
+      "fit": {
+        "success": true,
+        "nit": 19,
+        "fun": 0.7626624523518002,
+        "convex_in_weights": true,
+        "optimizer": "L-BFGS-B",
+        "start": "zero",
+        "maxiter": 40,
+        "l2": 0.01,
+        "optimum_guaranteed": false,
+        "svd_components": 24,
+        "temperature": 1.0,
+        "validation_ce": 0.9392090673204667
+      },
+      "rbf_gamma_frozen_on_identity_logits": 1.2385074247388697,
+      "transforms": {
+        "identity": {
+          "linear_cka": 0.4213304829440777,
+          "normalized_opd": 0.885342051460872,
+          "cca_sq": 1.265219374433832,
+          "pearson_expected_rating": 0.5694283031289606,
+          "rbf_cka": 0.46389701668718986,
+          "proper": {
+            "ce": {
+              "mean": 0.45179717383313334,
+              "lo": 0.2988170091005478,
+              "hi": 0.6296841559961867,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "brier": {
+              "mean": 0.21779134370910597,
+              "lo": 0.11258827580412065,
+              "hi": 0.3355781165196669,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "rps": {
+              "mean": 0.13367900457199805,
+              "lo": 0.07780684834995033,
+              "hi": 0.199299139211371,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "sqrt_rps": {
+              "mean": 0.3656213951234228,
+              "lo": 0.2789387560279253,
+              "hi": 0.44642929552032506,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile of sqrt(mean RPS)"
+            }
+          }
+        },
+        "sign_flip": {
+          "linear_cka": 0.4213304829440777,
+          "normalized_opd": 0.885342051460872,
+          "cca_sq": 1.265219374433832,
+          "pearson_expected_rating": 0.5359642130247685,
+          "rbf_cka": 0.46389701668718986,
+          "proper": {
+            "ce": {
+              "mean": 5.873338127461816,
+              "lo": 5.580438579012732,
+              "hi": 6.157821755649262,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "brier": {
+              "mean": 1.4004206680957538,
+              "lo": 1.397641697393965,
+              "hi": 1.4032193386501843,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "rps": {
+              "mean": 3.275511592573051,
+              "lo": 3.118949887346455,
+              "hi": 3.3925011099654037,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "sqrt_rps": {
+              "mean": 1.809837449212788,
+              "lo": 1.7660548928173978,
+              "hi": 1.8418743465814766,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile of sqrt(mean RPS)"
+            }
+          }
+        },
+        "reversal_permutation": {
+          "linear_cka": 0.4213304829440778,
+          "normalized_opd": 0.885342051460872,
+          "cca_sq": 1.2652193744328377,
+          "pearson_expected_rating": -0.5694283031289606,
+          "rbf_cka": 0.4638970166871908,
+          "proper": {
+            "ce": {
+              "mean": 5.346431695906456,
+              "lo": 5.031386127718047,
+              "hi": 5.6491520430201865,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "brier": {
+              "mean": 1.6036612834515054,
+              "lo": 1.5302829176277593,
+              "hi": 1.671553750103407,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "rps": {
+              "mean": 4.064827870909861,
+              "lo": 3.8106076750488693,
+              "hi": 4.301724404551194,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "sqrt_rps": {
+              "mean": 2.016141828074072,
+              "lo": 1.952077783945287,
+              "hi": 2.0740598794672622,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile of sqrt(mean RPS)"
+            }
+          }
+        },
+        "cycle_permutation": {
+          "linear_cka": 0.42133048294407777,
+          "normalized_opd": 0.8853420514608721,
+          "cca_sq": 1.2652193744334104,
+          "pearson_expected_rating": 0.5736335390447415,
+          "rbf_cka": 0.4638970166871899,
+          "proper": {
+            "ce": {
+              "mean": 4.93432807645565,
+              "lo": 4.288497783680668,
+              "hi": 5.488270236075591,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "brier": {
+              "mean": 1.4444612464243733,
+              "lo": 1.2794381843598772,
+              "hi": 1.600408174733498,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "rps": {
+              "mean": 0.9331129631663829,
+              "lo": 0.8295254304795525,
+              "hi": 1.0189451050313125,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "sqrt_rps": {
+              "mean": 0.9659777239493584,
+              "lo": 0.9107828603548137,
+              "hi": 1.00942810728742,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile of sqrt(mean RPS)"
+            }
+          }
+        },
+        "orthogonal": {
+          "linear_cka": 0.42133048294407766,
+          "normalized_opd": 0.885342051460872,
+          "cca_sq": 1.2652193744363955,
+          "pearson_expected_rating": 0.6477490313461457,
+          "rbf_cka": 0.4638970166871907,
+          "proper": {
+            "ce": {
+              "mean": 0.9409316606182447,
+              "lo": 0.49572221116242865,
+              "hi": 1.4874595673722872,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "brier": {
+              "mean": 0.30984263587099803,
+              "lo": 0.16529069434740468,
+              "hi": 0.47388814953707065,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "rps": {
+              "mean": 0.4054253454901822,
+              "lo": 0.2803643346902892,
+              "hi": 0.5407437727108345,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "sqrt_rps": {
+              "mean": 0.6367301983494911,
+              "lo": 0.529494413153865,
+              "hi": 0.7353528110415176,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile of sqrt(mean RPS)"
+            }
+          }
+        },
+        "shear": {
+          "linear_cka": 0.4147433002216783,
+          "normalized_opd": 0.8923878173101351,
+          "cca_sq": 1.2652193744311566,
+          "pearson_expected_rating": 0.6393627427524047,
+          "rbf_cka": 0.46223641014710687,
+          "proper": {
+            "ce": {
+              "mean": 0.4188997384688161,
+              "lo": 0.26807921612791025,
+              "hi": 0.593534613583962,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "brier": {
+              "mean": 0.21162289908880658,
+              "lo": 0.10379998851674414,
+              "hi": 0.3318260793946832,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "rps": {
+              "mean": 0.12009365287171529,
+              "lo": 0.06515328725133145,
+              "hi": 0.19034927913627522,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "sqrt_rps": {
+              "mean": 0.34654531142653666,
+              "lo": 0.25525132817501883,
+              "hi": 0.43629035537743455,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile of sqrt(mean RPS)"
+            }
+          }
+        }
+      },
+      "collapse": {
+        "n_prompts_with_orthogonal_residual": 19,
+        "n_prompts": 20,
+        "linear_cka_uncollapsed": 0.00998943766401128,
+        "linear_cka_collapsed": 0.20534154964842646,
+        "normalized_opd_uncollapsed": 1.341680159824003,
+        "normalized_opd_collapsed": 1.0458046869059328,
+        "pearson_uncollapsed": 0.09994717436731906,
+        "pearson_collapsed": 0.4531462784227919,
+        "proper_uncollapsed": {
+          "ce": {
+            "mean": 0.45179717383313334,
+            "lo": 0.2988170091005478,
+            "hi": 0.6296841559961867,
+            "draws": 1000,
+            "level": 0.95,
+            "interval": "item-clustered percentile",
+            "unit": "test prompt"
+          },
+          "brier": {
+            "mean": 0.21779134370910597,
+            "lo": 0.11258827580412065,
+            "hi": 0.3355781165196669,
+            "draws": 1000,
+            "level": 0.95,
+            "interval": "item-clustered percentile",
+            "unit": "test prompt"
+          },
+          "rps": {
+            "mean": 0.13367900457199805,
+            "lo": 0.07780684834995033,
+            "hi": 0.199299139211371,
+            "draws": 1000,
+            "level": 0.95,
+            "interval": "item-clustered percentile",
+            "unit": "test prompt"
+          },
+          "sqrt_rps": {
+            "mean": 0.3656213951234228,
+            "lo": 0.2789387560279253,
+            "hi": 0.44642929552032506,
+            "draws": 1000,
+            "level": 0.95,
+            "interval": "item-clustered percentile of sqrt(mean RPS)"
+          }
+        },
+        "proper_pointmass": {
+          "ce": {
+            "mean": Infinity,
+            "lo": null,
+            "hi": null,
+            "draws": 1000,
+            "unit": "test prompt"
+          },
+          "brier": {
+            "mean": 0.4333333333333333,
+            "lo": 0.175,
+            "hi": 0.7335416666666664,
+            "draws": 1000,
+            "level": 0.95,
+            "interval": "item-clustered percentile",
+            "unit": "test prompt"
+          },
+          "rps": {
+            "mean": 0.21666666666666665,
+            "lo": 0.0875,
+            "hi": 0.3667708333333332,
+            "draws": 1000,
+            "level": 0.95,
+            "interval": "item-clustered percentile",
+            "unit": "test prompt"
+          },
+          "sqrt_rps": {
+            "mean": 0.4654746681256314,
+            "lo": 0.2958039891549808,
+            "hi": 0.605615840637715,
+            "draws": 1000,
+            "level": 0.95,
+            "interval": "item-clustered percentile of sqrt(mean RPS)"
+          }
+        }
+      },
+      "notes": "VeriBench functional semantic correctness scores, native_main, column final_score_0_5, integer grades 0 through 5, dated 12-14-2026 snapshot of Exp 09 (trustworthy-theorem-judges 2c6e19ba), packet text pinned at 460466dd. Scored rows kept: 318. Packet files missing (fell back to task+candidate name): 0. Split group is item_id. Post hoc re-run on a later snapshot, not preregistered."
+    }
+  },
+  "seconds": 3.942695379257202
+}

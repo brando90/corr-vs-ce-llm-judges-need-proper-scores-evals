@@ -92,6 +92,21 @@ TTJ_EXP09_REL = "experiments/09_prepare_packets_and_collect_human_ratings_start_
 TTJ_MANIFEST_SHA = "3db24dd8aa0c764454fc05f17c866550a6ccd37e47646fee0f7a5d61289ee33b"
 TTJ_PACKET_TREE_SHA = "2a4fed2cbc08d563351698d36097e92d4b547f98c210a0f619f46add8a43274e"
 
+# Dated loader switch (added 12-14-2026, post hoc, not preregistered). Default is unchanged: the
+# 11-26-2026 sync of 250 ratings. Setting VERIBENCH_NATIVE_RATINGS_SNAPSHOT=12-14-2026 reads the
+# per-rater ratings from the 12-14-2026 snapshot (318 ratings) instead. The packet texts, the
+# item -> (task, candidate) map and the packet tree SHA stay pinned at TTJ_REV, so the 100 items,
+# their texts and the task split are byte-identical; only the set of ratings changes.
+NATIVE_SNAPSHOT_ENV = "VERIBENCH_NATIVE_RATINGS_SNAPSHOT"
+TTJ_RATING_SNAPSHOTS = {
+    "12-14-2026": {
+        "rev": "2c6e19bad0899a16da818185c9b1f1cbb00bd5e8",
+        "rel": f"{TTJ_EXP09_REL}/ratings_12-14-2026/ratings_long_12-14-2026.csv",
+        "sha256": "3c68692330cfd881a0fb9aaeba783ddb884a66b7136bad426b452d0769aa3f4d",
+        "n_ratings": 318,
+    },
+}
+
 CERTJUDGE_REV = "f6047849853e65fd533a6e5df2416d6a9d9447d6"
 CERTJUDGE_SHAS = {
     "study_a_e63_proper_scores.json": "24dcaaebd280d1d2c6e356be2ebadee8c28d376721350758bed70e56e7ec1655",
@@ -516,6 +531,81 @@ def load_veribench_fsc_rv1(pool: str = "all5") -> JudgingSet:
     return _pack(name, "ordinal", [0, 1, 2, 3, 4, 5], bucket, notes)
 
 
+def _native_main_snapshot_ratings(snapshot: str, native_entries: list, canonical: dict):
+    """Per-item (rater_id, score) pairs from a dated rating snapshot (see NATIVE_SNAPSHOT_ENV).
+
+    Reads the per-rater long CSV pinned in TTJ_RATING_SNAPSHOTS (SHA-256 verified). Within an
+    item the ratings are ordered like the 11-26-2026 loader (manifest file order), so a snapshot
+    restricted to the old keys reproduces the old arrays exactly. The coordinator column A1 is
+    excluded as before. Returns (ratings_by_item, n_blank_or_na).
+    """
+    if snapshot not in TTJ_RATING_SNAPSHOTS:
+        raise RuntimeError(f"unknown {NATIVE_SNAPSHOT_ENV}={snapshot!r}; known: {sorted(TTJ_RATING_SNAPSHOTS)}")
+    spec = TTJ_RATING_SNAPSHOTS[snapshot]
+    text = _resolve_sibling_text(
+        "TTJ_ROOT", "trustworthy-theorem-judges", "brando90/trustworthy-theorem-judges",
+        spec["rev"], spec["rel"], expected_sha=spec["sha256"],
+    )
+    order = {e["rater_id"]: i for i, e in enumerate(native_entries)}
+    rows, seen, n_blank = [], set(), 0
+    for row in csv.DictReader(io.StringIO(text)):
+        rid, item = row["rater_id"].strip(), row["item_id"].strip()
+        if rid == "A1":
+            continue
+        s = row["final_score_0_5"].strip()
+        if s not in {"0", "1", "2", "3", "4", "5"}:
+            n_blank += 1
+            continue
+        if item not in canonical:
+            raise RuntimeError(f"snapshot item {item} is not one of the 100 pinned native_main items")
+        if canonical[item][0] != row["task_folder"].strip():
+            raise RuntimeError(f"snapshot task_folder disagrees with the pinned packet for {item}")
+        if (rid, item) in seen:
+            raise RuntimeError(f"Duplicate (rater_id, item_id) in snapshot: {(rid, item)}")
+        seen.add((rid, item))
+        rows.append((order.get(rid, len(order)), rid, item, int(s)))
+    rows.sort(key=lambda t: (t[2], t[0], t[1]))
+    by_item = defaultdict(list)
+    for _o, rid, item, score in rows:
+        by_item[item].append((rid, score))
+    if len(rows) != spec["n_ratings"]:
+        raise RuntimeError(f"snapshot {snapshot}: {len(rows)} ratings, expected {spec['n_ratings']}")
+    return by_item, n_blank
+
+
+def native_main_canonical_items():
+    """(item_id -> (task_folder, candidate_file), native_main manifest entries) from the pinned A1 sheet."""
+    manifest = json.loads(_resolve_sibling_text(
+        "TTJ_ROOT", "trustworthy-theorem-judges", "brando90/trustworthy-theorem-judges",
+        TTJ_REV, f"{TTJ_EXP09_REL}/ratings/RAW_MANIFEST.json", expected_sha=TTJ_MANIFEST_SHA,
+    ))
+    native_entries = [e for e in manifest["files"] if e.get("packet") == "native_main"]
+    a1_entry = next(e for e in native_entries if e["rater_id"] == "A1")
+    a1_csv = _resolve_sibling_text(
+        "TTJ_ROOT", "trustworthy-theorem-judges", "brando90/trustworthy-theorem-judges",
+        TTJ_REV, f"{TTJ_EXP09_REL}/{a1_entry['path']}", expected_sha=a1_entry["sha256"],
+    )
+    return {r["item_id"]: (r["task_folder"], r["candidate_file"]) for r in csv.DictReader(io.StringIO(a1_csv))}, native_entries
+
+
+def native_main_snapshot_records(snapshot: str) -> dict:
+    """item_id -> {task_folder, candidate_file, y: [scores], rater: [ids]} for a dated snapshot.
+
+    Used by the Exp 37 and 38 loaders so all experiments read the same pinned 12-14-2026 rows.
+    """
+    canonical, native_entries = native_main_canonical_items()
+    by_item, _ = _native_main_snapshot_ratings(snapshot, native_entries, canonical)
+    return {
+        item: {
+            "task_folder": canonical[item][0],
+            "candidate_file": canonical[item][1],
+            "y": [s for _r, s in pairs],
+            "rater": [r for r, _s in pairs],
+        }
+        for item, pairs in sorted(by_item.items())
+    }
+
+
 def load_veribench_fsc_native_main() -> JudgingSet:
     """Load live-synced VeriBench FSC native_main ratings from trustworthy-theorem-judges Exp 09."""
     manifest_raw = _resolve_sibling_text(
@@ -536,29 +626,33 @@ def load_veribench_fsc_native_main() -> JudgingSet:
     for row in csv.DictReader(io.StringIO(a1_csv)):
         canonical[row["item_id"]] = (row["task_folder"], row["candidate_file"])
 
-    ratings_by_item = defaultdict(list)
-    seen_keys = set()
-    n_blank_or_na = 0
-    for entry in native_entries:
-        rid = entry["rater_id"]
-        if rid == "A1":
-            # Exclude coordinator practice column from independent team ratings (A1 has 0 main ratings).
-            continue
-        csv_text = _resolve_sibling_text(
-            "TTJ_ROOT", "trustworthy-theorem-judges", "brando90/trustworthy-theorem-judges",
-            TTJ_REV, f"{TTJ_EXP09_REL}/{entry['path']}",
-            expected_sha=entry["sha256"],
-        )
-        for row in csv.DictReader(io.StringIO(csv_text)):
-            s = row["final_score_0_5"].strip()
-            if s not in {"0", "1", "2", "3", "4", "5"}:
-                n_blank_or_na += 1
+    snapshot = os.environ.get(NATIVE_SNAPSHOT_ENV, "").strip()
+    if snapshot:
+        ratings_by_item, n_blank_or_na = _native_main_snapshot_ratings(snapshot, native_entries, canonical)
+    else:
+        ratings_by_item = defaultdict(list)
+        seen_keys = set()
+        n_blank_or_na = 0
+        for entry in native_entries:
+            rid = entry["rater_id"]
+            if rid == "A1":
+                # Exclude coordinator practice column from independent team ratings (A1 has 0 main ratings).
                 continue
-            key = (rid, row["item_id"])
-            if key in seen_keys:
-                raise RuntimeError(f"Duplicate (rater_id, item_id) in native_main: {key}")
-            seen_keys.add(key)
-            ratings_by_item[row["item_id"]].append((rid, int(s)))
+            csv_text = _resolve_sibling_text(
+                "TTJ_ROOT", "trustworthy-theorem-judges", "brando90/trustworthy-theorem-judges",
+                TTJ_REV, f"{TTJ_EXP09_REL}/{entry['path']}",
+                expected_sha=entry["sha256"],
+            )
+            for row in csv.DictReader(io.StringIO(csv_text)):
+                s = row["final_score_0_5"].strip()
+                if s not in {"0", "1", "2", "3", "4", "5"}:
+                    n_blank_or_na += 1
+                    continue
+                key = (rid, row["item_id"])
+                if key in seen_keys:
+                    raise RuntimeError(f"Duplicate (rater_id, item_id) in native_main: {key}")
+                seen_keys.add(key)
+                ratings_by_item[row["item_id"]].append((rid, int(s)))
 
     task_cache = {}
     bucket = {}
@@ -598,8 +692,10 @@ def load_veribench_fsc_native_main() -> JudgingSet:
         )
     n_active = len({rid for v in bucket.values() for rid in v["rater"]})
     notes = (
-        f"VeriBench FSC native_main (native-heavy-11-11-2026) synced 11-26-2026 from "
-        f"trustworthy-theorem-judges@{TTJ_REV[:8]} Exp 09 (100 artifacts, 25 tasks, 0–5 scale, "
+        f"VeriBench FSC native_main (native-heavy-11-11-2026) "
+        + (f"ratings from the dated {snapshot} snapshot (trustworthy-theorem-judges@{TTJ_RATING_SNAPSHOTS[snapshot]['rev'][:8]}), packet pinned at "
+           if snapshot else "synced 11-26-2026 from ")
+        + f"trustworthy-theorem-judges@{TTJ_REV[:8]} Exp 09 (100 artifacts, 25 tasks, 0–5 scale, "
         f"{sum(len(v['y']) for v in bucket.values())} non-coordinator numeric ratings across {n_active} active raters; "
         f"{n_blank_or_na} blank/N/A rows excluded and never treated as 0; T30 HTTP 401 unverified). "
         "Split group is task_folder."

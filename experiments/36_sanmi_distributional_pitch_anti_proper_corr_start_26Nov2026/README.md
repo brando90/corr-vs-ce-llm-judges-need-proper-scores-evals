@@ -2,6 +2,8 @@
 
 **Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/36_sanmi_distributional_pitch_anti_proper_corr_start_26Nov2026/README.md>
 
+**Dated rating snapshots:** 12-14-2026 (318) -- post-hoc VeriBench `native_main` re-run, see [RESULTS_N318_12-14-2026.md](RESULTS_N318_12-14-2026.md).
+
 **TLDR:** Pearson correlation is affine-invariant and, for a judge sampled independently of the human given the prompt, strictly anti-proper relative to the true conditional distribution. Brier and ranked probability score (RPS) are strictly proper. Real multi-annotator heads are scored across SummEval, ChaosNLI, DICES, POPQUORN (Offensiveness & Politeness), and VeriBench FSC (`R_v1`, live-synced `native_main`, and pooled), alongside real LLM judge panels bridged from CertJudge (Experiments 63, 39, 67). Read `HOW_TO_READ_RESULTS.md` before quoting a number.
 
 **Status:** complete on this machine (11-26-2026) across all downloaded/local multi-annotator sets and CertJudge panels. No GPU (SNAP scripts ready). Cost $0 of new model calls. Raw downloads are cached under `data_cache/` and are not committed.

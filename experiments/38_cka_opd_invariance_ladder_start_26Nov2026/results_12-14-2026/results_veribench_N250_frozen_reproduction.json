@@ -1,0 +1,396 @@
+{
+  "label": "post-hoc re-run on a later snapshot, not preregistered",
+  "tag": "N250_frozen_reproduction",
+  "veribench_note": "VeriBench functional semantic correctness scores from trustworthy-theorem-judges experiment 09 native-main CSVs, column final_score_0_5, integer grades 0 through 5. Clone commit 460466dd10b735c5ff25f9e9cb21f0441fcf960b. No artifact in that clone is named R_v1; this is the live experiment 09 numeric collection, not a frozen file called R_v1. Scored rows kept: 250. rater_id is the roster id stored with rater_name. Split group is item_id. The same person can rate items that land in different splits.",
+  "dataset": {
+    "veribench_fsc_exp09": {
+      "summary": {
+        "name": "veribench_fsc_exp09",
+        "kind": "ordinal",
+        "n_items": 100,
+        "n_ratings": 250,
+        "ratings_per_item_min": 2,
+        "ratings_per_item_median": 2.0,
+        "ratings_per_item_max": 4,
+        "n_classes": 6,
+        "class_values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0
+        ],
+        "notes": "VeriBench functional semantic correctness scores from trustworthy-theorem-judges experiment 09 native-main CSVs, column final_score_0_5, integer grades 0 through 5. Clone commit 460466dd10b735c5ff25f9e9cb21f0441fcf960b. No artifact in that clone is named R_v1; this is the live experiment 09 numeric collection, not a frozen file called R_v1. Scored rows kept: 250. rater_id is the roster id stored with rater_name. Split group is item_id. The same person can rate items that land in different splits."
+      },
+      "n_train": 60,
+      "n_val": 20,
+      "n_test": 20,
+      "fit": {
+        "success": true,
+        "nit": 36,
+        "fun": 0.6991797118080953,
+        "convex_in_weights": true,
+        "optimizer": "L-BFGS-B",
+        "start": "zero",
+        "maxiter": 40,
+        "l2": 0.01,
+        "optimum_guaranteed": false,
+        "svd_components": 24,
+        "temperature": 1.0,
+        "validation_ce": 0.9248164179160641
+      },
+      "rbf_gamma_frozen_on_identity_logits": 1.158761718981552,
+      "transforms": {
+        "identity": {
+          "linear_cka": 0.40652448664922497,
+          "normalized_opd": 0.8983810984929604,
+          "cca_sq": 1.0027875887909992,
+          "pearson_expected_rating": 0.5532024890672891,
+          "rbf_cka": 0.40178786502779845,
+          "proper": {
+            "ce": {
+              "mean": 0.4626023879665816,
+              "lo": 0.29235652342588003,
+              "hi": 0.6506429445007641,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "brier": {
+              "mean": 0.22733388868721977,
+              "lo": 0.11344460668205489,
+              "hi": 0.3509804576216558,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "rps": {
+              "mean": 0.13858895000868623,
+              "lo": 0.07330426792740581,
+              "hi": 0.21122265810529814,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "sqrt_rps": {
+              "mean": 0.3722753685226653,
+              "lo": 0.27074760925768776,
+              "hi": 0.4595896249878978,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile of sqrt(mean RPS)"
+            }
+          }
+        },
+        "sign_flip": {
+          "linear_cka": 0.40652448664922497,
+          "normalized_opd": 0.8983810984929604,
+          "cca_sq": 1.0027875887909992,
+          "pearson_expected_rating": 0.07532224646792023,
+          "rbf_cka": 0.40178786502779845,
+          "proper": {
+            "ce": {
+              "mean": 17.183648426352143,
+              "lo": 16.889197888454188,
+              "hi": 17.464596518091668,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "brier": {
+              "mean": 1.9999880578634304,
+              "lo": 1.9999878583271293,
+              "hi": 1.9999882800535882,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "rps": {
+              "mean": 4.816642391011025,
+              "lo": 4.658309099548481,
+              "hi": 4.949975733713741,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "sqrt_rps": {
+              "mean": 2.1946850323021354,
+              "lo": 2.15831163170393,
+              "hi": 2.224854092679729,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile of sqrt(mean RPS)"
+            }
+          }
+        },
+        "reversal_permutation": {
+          "linear_cka": 0.4065244866492249,
+          "normalized_opd": 0.8983810984929606,
+          "cca_sq": 1.0027875887905897,
+          "pearson_expected_rating": -0.5532024890672895,
+          "rbf_cka": 0.4017878650277959,
+          "proper": {
+            "ce": {
+              "mean": 15.432727832185615,
+              "lo": 13.627404802947472,
+              "hi": 17.014148677689526,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "brier": {
+              "mean": 1.6270539037315281,
+              "lo": 1.5514840528003695,
+              "hi": 1.6932933519548365,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "rps": {
+              "mean": 4.10354755718614,
+              "lo": 3.821184431338028,
+              "hi": 4.346263724468054,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "sqrt_rps": {
+              "mean": 2.025721490527792,
+              "lo": 1.954785008976603,
+              "hi": 2.084769465221255,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile of sqrt(mean RPS)"
+            }
+          }
+        },
+        "cycle_permutation": {
+          "linear_cka": 0.40652448664922497,
+          "normalized_opd": 0.8983810984929604,
+          "cca_sq": 1.0027875887911102,
+          "pearson_expected_rating": 0.5532025005929859,
+          "rbf_cka": 0.40178786502780145,
+          "proper": {
+            "ce": {
+              "mean": 14.989045816270382,
+              "lo": 12.842680711218962,
+              "hi": 16.861831421473735,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "brier": {
+              "mean": 1.4558288840532656,
+              "lo": 1.2878704850331224,
+              "hi": 1.610926833892196,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "rps": {
+              "mean": 0.9248786079981425,
+              "lo": 0.8277664956742709,
+              "hi": 1.0115983482361097,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "sqrt_rps": {
+              "mean": 0.9617060923162245,
+              "lo": 0.9098167353589814,
+              "hi": 1.0057824538401787,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile of sqrt(mean RPS)"
+            }
+          }
+        },
+        "orthogonal": {
+          "linear_cka": 0.4065244866492253,
+          "normalized_opd": 0.89838109849296,
+          "cca_sq": 1.002787588807449,
+          "pearson_expected_rating": 0.644092791498907,
+          "rbf_cka": 0.4017878650277957,
+          "proper": {
+            "ce": {
+              "mean": 1.7110284921556391,
+              "lo": 0.6510513218478777,
+              "hi": 2.9204665769304725,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "brier": {
+              "mean": 0.29787165463702875,
+              "lo": 0.12091375038077107,
+              "hi": 0.4992960990567226,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "rps": {
+              "mean": 0.24754054308730344,
+              "lo": 0.13054710282260837,
+              "hi": 0.3848279234031276,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "sqrt_rps": {
+              "mean": 0.4975344642206241,
+              "lo": 0.36131302555302336,
+              "hi": 0.620344992726863,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile of sqrt(mean RPS)"
+            }
+          }
+        },
+        "shear": {
+          "linear_cka": 0.40318401720492036,
+          "normalized_opd": 0.9016034842523493,
+          "cca_sq": 1.0027875887793445,
+          "pearson_expected_rating": 0.6796137911219143,
+          "rbf_cka": 0.39999093222132587,
+          "proper": {
+            "ce": {
+              "mean": 0.41896558178688037,
+              "lo": 0.25288025803707215,
+              "hi": 0.6042148776432228,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "brier": {
+              "mean": 0.22051370437853435,
+              "lo": 0.10595284337702626,
+              "hi": 0.34773265754096877,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "rps": {
+              "mean": 0.1256339964942814,
+              "lo": 0.05733599721437389,
+              "hi": 0.20355948942800503,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile",
+              "unit": "test prompt"
+            },
+            "sqrt_rps": {
+              "mean": 0.35444886301733486,
+              "lo": 0.23944936207819184,
+              "hi": 0.45117559580233185,
+              "draws": 1000,
+              "level": 0.95,
+              "interval": "item-clustered percentile of sqrt(mean RPS)"
+            }
+          }
+        }
+      },
+      "collapse": {
+        "n_prompts_with_orthogonal_residual": 18,
+        "n_prompts": 20,
+        "linear_cka_uncollapsed": 0.010348840195402394,
+        "linear_cka_collapsed": 0.1825283451937374,
+        "normalized_opd_uncollapsed": 1.3403512603354673,
+        "normalized_opd_collapsed": 1.0702958829055378,
+        "pearson_uncollapsed": 0.10172924945856228,
+        "pearson_collapsed": 0.42723336151772767,
+        "proper_uncollapsed": {
+          "ce": {
+            "mean": 0.4626023879665816,
+            "lo": 0.29235652342588003,
+            "hi": 0.6506429445007641,
+            "draws": 1000,
+            "level": 0.95,
+            "interval": "item-clustered percentile",
+            "unit": "test prompt"
+          },
+          "brier": {
+            "mean": 0.22733388868721977,
+            "lo": 0.11344460668205489,
+            "hi": 0.3509804576216558,
+            "draws": 1000,
+            "level": 0.95,
+            "interval": "item-clustered percentile",
+            "unit": "test prompt"
+          },
+          "rps": {
+            "mean": 0.13858895000868623,
+            "lo": 0.07330426792740581,
+            "hi": 0.21122265810529814,
+            "draws": 1000,
+            "level": 0.95,
+            "interval": "item-clustered percentile",
+            "unit": "test prompt"
+          },
+          "sqrt_rps": {
+            "mean": 0.3722753685226653,
+            "lo": 0.27074760925768776,
+            "hi": 0.4595896249878978,
+            "draws": 1000,
+            "level": 0.95,
+            "interval": "item-clustered percentile of sqrt(mean RPS)"
+          }
+        },
+        "proper_pointmass": {
+          "ce": {
+            "mean": Infinity,
+            "lo": null,
+            "hi": null,
+            "draws": 1000,
+            "unit": "test prompt"
+          },
+          "brier": {
+            "mean": 0.4666666666666666,
+            "lo": 0.16666666666666666,
+            "hi": 0.7833333333333332,
+            "draws": 1000,
+            "level": 0.95,
+            "interval": "item-clustered percentile",
+            "unit": "test prompt"
+          },
+          "rps": {
+            "mean": 0.2333333333333333,
+            "lo": 0.08333333333333333,
+            "hi": 0.3916666666666666,
+            "draws": 1000,
+            "level": 0.95,
+            "interval": "item-clustered percentile",
+            "unit": "test prompt"
+          },
+          "sqrt_rps": {
+            "mean": 0.48304589153964794,
+            "lo": 0.28867513459481287,
+            "hi": 0.6258327785172862,
+            "draws": 1000,
+            "level": 0.95,
+            "interval": "item-clustered percentile of sqrt(mean RPS)"
+          }
+        }
+      },
+      "notes": "VeriBench functional semantic correctness scores from trustworthy-theorem-judges experiment 09 native-main CSVs, column final_score_0_5, integer grades 0 through 5. Clone commit 460466dd10b735c5ff25f9e9cb21f0441fcf960b. No artifact in that clone is named R_v1; this is the live experiment 09 numeric collection, not a frozen file called R_v1. Scored rows kept: 250. rater_id is the roster id stored with rater_name. Split group is item_id. The same person can rate items that land in different splits."
+    }
+  },
+  "seconds": 3.8397839069366455
+}

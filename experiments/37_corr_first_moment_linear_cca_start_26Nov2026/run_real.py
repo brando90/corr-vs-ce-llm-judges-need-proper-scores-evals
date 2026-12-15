@@ -71,8 +71,54 @@ def hash_features(texts: list[str], dim: int = HASH_DIM) -> np.ndarray:
     return x
 
 
+def _load_veribench_snapshot(snapshot: str):
+    """Dated loader switch (12-14-2026, post hoc, not preregistered).
+
+    Reads the native_main ratings from a pinned per-rater snapshot through Exp 36's loader instead
+    of the Exp 09 CSV folder. Feature text, item set and task groups are the same as the folder
+    loader would give for native_main rows: text is ``"<task_folder> <candidate_file>"``. The 11-26
+    run also included warm-up and setN rows (12 ratings, 6 extra items); the snapshot has native_main only.
+    """
+    records = data_io.native_main_snapshot_records(snapshot)
+    bucket = {}
+    for item, rec in records.items():
+        bucket[item] = {
+            "text": f"{rec['task_folder']} {rec['candidate_file']}".strip(),
+            "group": rec["task_folder"],
+            "y": list(rec["y"]),
+            "rater": list(rec["rater"]),
+        }
+    data = data_io._pack(
+        "veribench_fsc_exp09",
+        "ordinal",
+        [0, 1, 2, 3, 4, 5],
+        bucket,
+        f"VeriBench FSC final_score_0_5, native_main only, dated {snapshot} snapshot of Exp 09 "
+        "(trustworthy-theorem-judges 2c6e19ba). Post hoc re-run, not preregistered.",
+    )
+    ks = np.array([r.size for r in data.ratings])
+    status = {
+        "looked_at": f"dated snapshot {snapshot} via Exp 36 data_io.native_main_snapshot_records",
+        "r_v1_file_found": False,
+        "loaded": True,
+        "n_items": data.n_items,
+        "n_ratings": int(ks.sum()),
+        "ratings_per_item_min": int(ks.min()),
+        "ratings_per_item_median": float(np.median(ks)),
+        "ratings_per_item_max": int(ks.max()),
+        "n_raters": len({r for rs in data.rater_ids for r in rs}),
+        "items_with_at_least_3": int(np.sum(ks >= 3)),
+        "items_with_at_least_4": int(np.sum(ks >= 4)),
+        "snapshot": snapshot,
+    }
+    return data, status
+
+
 def load_veribench():
     """Numeric FSC scores from the public experiment 09 CSV export. Names are not returned."""
+    snapshot = os.environ.get(data_io.NATIVE_SNAPSHOT_ENV, "").strip()
+    if snapshot:
+        return _load_veribench_snapshot(snapshot)
     folder = Path(os.environ["VERIBENCH_FSC_DIR"]) if os.environ.get("VERIBENCH_FSC_DIR") else TTJ_RATINGS
     status = {
         "looked_at": str(folder),

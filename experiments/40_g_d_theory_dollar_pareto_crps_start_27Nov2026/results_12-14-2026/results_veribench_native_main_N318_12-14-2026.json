@@ -1,0 +1,1464 @@
+{
+  "label": "post-hoc re-run on a later snapshot, not preregistered",
+  "snapshot": "12-14-2026",
+  "bootstrap_B": 1000,
+  "datasets": {
+    "veribench_fsc_native_main": {
+      "split": "efdc8c3 human_ratings_new_11-26-2026.csv exp27_split, joined on task folder",
+      "n_items": 100,
+      "n_ratings": 318,
+      "n_train": 40,
+      "n_val": 20,
+      "n_test": 40,
+      "facet": "crossed_person",
+      "gstudy_train": {
+        "status": "ok",
+        "facet": "crossed_person",
+        "n_items": 40,
+        "n_raters": 7,
+        "n_cells": 129,
+        "n_raw": 129,
+        "n_duplicate_cells": 0,
+        "n_components": 1,
+        "df_c": 39,
+        "df_r": 6,
+        "df_res": 83,
+        "sigma_c2_raw": 0.867756981820515,
+        "sigma_r2_raw": 0.08149109491684967,
+        "sigma_res2": 0.23367744440899307,
+        "sigma_c2": 0.867756981820515,
+        "sigma_r2": 0.08149109491684967,
+        "kappa_c": 122.00000000000001,
+        "kappa_r": 88.99999999999996,
+        "truncated_at_zero": false,
+        "assumptions": "uncorrelated homoscedastic random effects; no normality used; one cell mean per item\u00d7rater",
+        "recommendation": {
+          "k": 2,
+          "Phi": 0.8463104167174268,
+          "E_rho2": 0.8813333008392564,
+          "target": 0.8,
+          "target_hit": true,
+          "reason": "smallest k with Phi >= target"
+        },
+        "ratings_per_item_median": 3.0,
+        "scope": "train split only",
+        "curve": [
+          {
+            "k": 1,
+            "E_rho2": 0.7878426179133236,
+            "Phi": 0.7335685690334781
+          },
+          {
+            "k": 2,
+            "E_rho2": 0.8813333008392564,
+            "Phi": 0.8463104167174268
+          },
+          {
+            "k": 3,
+            "E_rho2": 0.9176307030316978,
+            "Phi": 0.8920078552360995
+          },
+          {
+            "k": 4,
+            "E_rho2": 0.9369241488959948,
+            "Phi": 0.9167585353519159
+          },
+          {
+            "k": 5,
+            "E_rho2": 0.9488946159984165,
+            "Phi": 0.9322793958258712
+          },
+          {
+            "k": 6,
+            "E_rho2": 0.9570463192740502,
+            "Phi": 0.9429219363624554
+          },
+          {
+            "k": 7,
+            "E_rho2": 0.9629552438594959,
+            "Phi": 0.9506737386702212
+          },
+          {
+            "k": 8,
+            "E_rho2": 0.9674350432669462,
+            "Phi": 0.9565717521989273
+          }
+        ]
+      },
+      "gstudy_all": {
+        "status": "ok",
+        "facet": "crossed_person",
+        "n_items": 100,
+        "n_raters": 7,
+        "n_cells": 318,
+        "n_raw": 318,
+        "n_duplicate_cells": 0,
+        "n_components": 1,
+        "df_c": 99,
+        "df_r": 6,
+        "df_res": 212,
+        "sigma_c2_raw": 0.6171569173067523,
+        "sigma_r2_raw": 0.03096250503643874,
+        "sigma_res2": 0.15527602707365298,
+        "sigma_c2": 0.6171569173067523,
+        "sigma_r2": 0.03096250503643874,
+        "kappa_c": 311.0000000000001,
+        "kappa_r": 218.00000000000028,
+        "truncated_at_zero": false,
+        "assumptions": "uncorrelated homoscedastic random effects; no normality used; one cell mean per item\u00d7rater",
+        "recommendation": {
+          "k": 2,
+          "Phi": 0.8688971019494074,
+          "E_rho2": 0.8882576569138709,
+          "target": 0.8,
+          "target_hit": true,
+          "reason": "smallest k with Phi >= target"
+        },
+        "ratings_per_item_median": 3.0,
+        "scope": "all splits, in-sample",
+        "curve": [
+          {
+            "k": 1,
+            "E_rho2": 0.7989779848162676,
+            "Phi": 0.7681857269103582
+          },
+          {
+            "k": 2,
+            "E_rho2": 0.8882576569138709,
+            "Phi": 0.8688971019494074
+          },
+          {
+            "k": 3,
+            "E_rho2": 0.9226230091912737,
+            "Phi": 0.908603973309807
+          },
+          {
+            "k": 4,
+            "E_rho2": 0.9408225129250855,
+            "Phi": 0.9298501250208788
+          },
+          {
+            "k": 5,
+            "E_rho2": 0.9520909832967223,
+            "Phi": 0.9430815353813021
+          },
+          {
+            "k": 6,
+            "E_rho2": 0.9597544654158311,
+            "Phi": 0.952113676819137
+          },
+          {
+            "k": 7,
+            "E_rho2": 0.9653043496426585,
+            "Phi": 0.9586718583093368
+          },
+          {
+            "k": 8,
+            "E_rho2": 0.9695090680982847,
+            "Phi": 0.9636500917508493
+          }
+        ]
+      },
+      "allocation": {
+        "budgets": [
+          {
+            "B": 32,
+            "frontier_ce": 0.6025157720924279,
+            "frontier_sqrt_rps": 0.4895999538078026,
+            "oracle_ce": {
+              "k": 3,
+              "N": 10,
+              "ratings_used": 30,
+              "test": {
+                "ce": 0.6025157720924279,
+                "ce_ci": {
+                  "lo": 0.4000342656135364,
+                  "hi": 0.8614666463278183,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "rps": 0.23970811476860243,
+                "sqrt_rps": 0.4895999538078026,
+                "sqrt_rps_ci": {
+                  "lo": 0.3388922934859187,
+                  "hi": 0.6471787874694983,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "n_test_items": 40
+              },
+              "val_ce": 0.5519538571494051
+            },
+            "oracle_sqrt_rps": {
+              "k": 3,
+              "N": 10,
+              "ratings_used": 30,
+              "test": {
+                "ce": 0.6025157720924279,
+                "ce_ci": {
+                  "lo": 0.4000342656135364,
+                  "hi": 0.8614666463278183,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "rps": 0.23970811476860243,
+                "sqrt_rps": 0.4895999538078026,
+                "sqrt_rps_ci": {
+                  "lo": 0.3388922934859187,
+                  "hi": 0.6471787874694983,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "n_test_items": 40
+              },
+              "val_ce": 0.5519538571494051
+            },
+            "validation_chosen": {
+              "k": 3,
+              "N": 10,
+              "ratings_used": 30,
+              "test": {
+                "ce": 0.6025157720924279,
+                "ce_ci": {
+                  "lo": 0.4000342656135364,
+                  "hi": 0.8614666463278183,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "rps": 0.23970811476860243,
+                "sqrt_rps": 0.4895999538078026,
+                "sqrt_rps_ci": {
+                  "lo": 0.3388922934859187,
+                  "hi": 0.6471787874694983,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "n_test_items": 40
+              },
+              "val_ce": 0.5519538571494051
+            },
+            "dstudy": {
+              "k": 2,
+              "N": 16,
+              "ratings_used": 32,
+              "test": {
+                "ce": 0.9012736417729345,
+                "ce_ci": {
+                  "lo": 0.7942508984849038,
+                  "hi": 1.0657341140882577,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "rps": 0.39110312407408243,
+                "sqrt_rps": 0.6253823822862956,
+                "sqrt_rps_ci": {
+                  "lo": 0.5622126319457785,
+                  "hi": 0.7209696223097222,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "n_test_items": 40
+              },
+              "val_ce": 0.8583852430914053
+            },
+            "dstudy_minus_oracle_ce": {
+              "lo": 0.13724046633203513,
+              "hi": 0.4274028313925762,
+              "n_finite": 1000,
+              "level": 0.95,
+              "B": 1000,
+              "unit": "held-out prompt",
+              "point": 0.29875786968050655,
+              "definition": "held-out test cross-entropy of the D-study (N, k) minus held-out test cross-entropy of the test-oracle (N, k); positive means the D-study allocation is worse"
+            },
+            "same_k": false
+          },
+          {
+            "B": 64,
+            "frontier_ce": 0.6436589627087693,
+            "frontier_sqrt_rps": 0.508368975181576,
+            "oracle_ce": {
+              "k": 3,
+              "N": 21,
+              "ratings_used": 63,
+              "test": {
+                "ce": 0.6436589627087693,
+                "ce_ci": {
+                  "lo": 0.49268209726540646,
+                  "hi": 0.839097992286068,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "rps": 0.25843901492716576,
+                "sqrt_rps": 0.508368975181576,
+                "sqrt_rps_ci": {
+                  "lo": 0.3927934203608014,
+                  "hi": 0.6444822797059138,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "n_test_items": 40
+              },
+              "val_ce": 0.6032768902706892
+            },
+            "oracle_sqrt_rps": {
+              "k": 3,
+              "N": 21,
+              "ratings_used": 63,
+              "test": {
+                "ce": 0.6436589627087693,
+                "ce_ci": {
+                  "lo": 0.49268209726540646,
+                  "hi": 0.839097992286068,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "rps": 0.25843901492716576,
+                "sqrt_rps": 0.508368975181576,
+                "sqrt_rps_ci": {
+                  "lo": 0.3927934203608014,
+                  "hi": 0.6444822797059138,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "n_test_items": 40
+              },
+              "val_ce": 0.6032768902706892
+            },
+            "validation_chosen": {
+              "k": 3,
+              "N": 21,
+              "ratings_used": 63,
+              "test": {
+                "ce": 0.6436589627087693,
+                "ce_ci": {
+                  "lo": 0.49268209726540646,
+                  "hi": 0.839097992286068,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "rps": 0.25843901492716576,
+                "sqrt_rps": 0.508368975181576,
+                "sqrt_rps_ci": {
+                  "lo": 0.3927934203608014,
+                  "hi": 0.6444822797059138,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "n_test_items": 40
+              },
+              "val_ce": 0.6032768902706892
+            },
+            "dstudy": {
+              "k": 2,
+              "N": 32,
+              "ratings_used": 64,
+              "test": {
+                "ce": 0.8571380916691804,
+                "ce_ci": {
+                  "lo": 0.7462109319655917,
+                  "hi": 1.0078133867049346,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "rps": 0.36820717823556015,
+                "sqrt_rps": 0.6068007731006613,
+                "sqrt_rps_ci": {
+                  "lo": 0.5432730190439234,
+                  "hi": 0.7005657465222895,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "n_test_items": 40
+              },
+              "val_ce": 0.7982981056425686
+            },
+            "dstudy_minus_oracle_ce": {
+              "lo": 0.12721737723673318,
+              "hi": 0.28837749927552486,
+              "n_finite": 1000,
+              "level": 0.95,
+              "B": 1000,
+              "unit": "held-out prompt",
+              "point": 0.2134791289604111,
+              "definition": "held-out test cross-entropy of the D-study (N, k) minus held-out test cross-entropy of the test-oracle (N, k); positive means the D-study allocation is worse"
+            },
+            "same_k": false
+          },
+          {
+            "B": 128,
+            "frontier_ce": 0.6948604563677965,
+            "frontier_sqrt_rps": 0.5268714926346524,
+            "oracle_ce": {
+              "k": 4,
+              "N": 14,
+              "ratings_used": 56,
+              "test": {
+                "ce": 0.6948604563677965,
+                "ce_ci": {
+                  "lo": 0.55012294372863,
+                  "hi": 0.8768316012485705,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "rps": 0.28321165569415047,
+                "sqrt_rps": 0.5321763389085901,
+                "sqrt_rps_ci": {
+                  "lo": 0.4307402305164612,
+                  "hi": 0.6546780472903496,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "n_test_items": 40
+              },
+              "val_ce": 0.6447608759794796
+            },
+            "oracle_sqrt_rps": {
+              "k": 5,
+              "N": 4,
+              "ratings_used": 20,
+              "test": {
+                "ce": 1.4683512029906653,
+                "ce_ci": {
+                  "lo": 0.6054512901638902,
+                  "hi": 2.671755780908865,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "rps": 0.2775935697510666,
+                "sqrt_rps": 0.5268714926346524,
+                "sqrt_rps_ci": {
+                  "lo": 0.3278629746832228,
+                  "hi": 0.7167011953966216,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "n_test_items": 40
+              },
+              "val_ce": 1.5173578130205292
+            },
+            "validation_chosen": {
+              "k": 3,
+              "N": 31,
+              "ratings_used": 93,
+              "test": {
+                "ce": 0.7155645630840402,
+                "ce_ci": {
+                  "lo": 0.58374546124366,
+                  "hi": 0.8904259239684269,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "rps": 0.29865654186572876,
+                "sqrt_rps": 0.5464947775283208,
+                "sqrt_rps_ci": {
+                  "lo": 0.458197515787821,
+                  "hi": 0.6610990475815343,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "n_test_items": 40
+              },
+              "val_ce": 0.6320036869133643
+            },
+            "dstudy": {
+              "k": 2,
+              "N": 40,
+              "ratings_used": 80,
+              "test": {
+                "ce": 0.7426244681955978,
+                "ce_ci": {
+                  "lo": 0.6116499560241007,
+                  "hi": 0.9179308303730466,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "rps": 0.3060313317895861,
+                "sqrt_rps": 0.5532009867937566,
+                "sqrt_rps_ci": {
+                  "lo": 0.470470059891075,
+                  "hi": 0.6626338810040437,
+                  "n_finite": 1000,
+                  "level": 0.95,
+                  "B": 1000,
+                  "unit": "held-out prompt"
+                },
+                "n_test_items": 40
+              },
+              "val_ce": 0.6334453819157253
+            },
+            "dstudy_minus_oracle_ce": {
+              "lo": 0.0014812876536529796,
+              "hi": 0.08906472365043817,
+              "n_finite": 1000,
+              "level": 0.95,
+              "B": 1000,
+              "unit": "held-out prompt",
+              "point": 0.04776401182780132,
+              "definition": "held-out test cross-entropy of the D-study (N, k) minus held-out test cross-entropy of the test-oracle (N, k); positive means the D-study allocation is worse"
+            },
+            "same_k": false
+          }
+        ],
+        "cells": [
+          {
+            "k": 1,
+            "N": 32,
+            "ratings_used": 32,
+            "test": {
+              "ce": 0.9808900094337609,
+              "ce_ci": {
+                "lo": 0.8626481067674606,
+                "hi": 1.1468575803771812,
+                "n_finite": 1000,
+                "level": 0.95,
+                "B": 1000,
+                "unit": "held-out prompt"
+              },
+              "rps": 0.41698606881513384,
+              "sqrt_rps": 0.6457445848128607,
+              "sqrt_rps_ci": {
+                "lo": 0.580857296428238,
+                "hi": 0.7379662607357954,
+                "n_finite": 1000,
+                "level": 0.95,
+                "B": 1000,
+                "unit": "held-out prompt"
+              },
+              "n_test_items": 40
+            },
+            "val_ce": 0.9751495774643866
+          },
+          {
+            "k": 1,
+            "N": 40,
+            "ratings_used": 40,
+            "test": {
+              "ce": 0.8160723092751621,
+              "ce_ci": {
+                "lo": 0.6848267821782191,
+                "hi": 0.9977019282620956,
+                "n_finite": 1000,
+                "level": 0.95,
+                "B": 1000,
+                "unit": "held-out prompt"
+              },
+              "rps": 0.3341159725961999,
+              "sqrt_rps": 0.5780276572934896,
+              "sqrt_rps_ci": {
+                "lo": 0.5002585726472121,
+                "hi": 0.6872290018440309,
+                "n_finite": 1000,
+                "level": 0.95,
+                "B": 1000,
+                "unit": "held-out prompt"
+              },
+              "n_test_items": 40
+            },
+            "val_ce": 0.7562834629555175
+          },
+          {
+            "k": 2,
+            "N": 16,
+            "ratings_used": 32,
+            "test": {
+              "ce": 0.9012736417729345,
+              "ce_ci": {
+                "lo": 0.7942508984849038,
+                "hi": 1.0657341140882577,
+                "n_finite": 1000,
+                "level": 0.95,
+                "B": 1000,
+                "unit": "held-out prompt"
+              },
+              "rps": 0.39110312407408243,
+              "sqrt_rps": 0.6253823822862956,
+              "sqrt_rps_ci": {
+                "lo": 0.5622126319457785,
+                "hi": 0.7209696223097222,
+                "n_finite": 1000,
+                "level": 0.95,
+                "B": 1000,
+                "unit": "held-out prompt"
+              },
+              "n_test_items": 40
+            },
+            "val_ce": 0.8583852430914053
+          },
+          {
+            "k": 2,
+            "N": 32,
+            "ratings_used": 64,
+            "test": {
+              "ce": 0.8571380916691804,
+              "ce_ci": {
+                "lo": 0.7462109319655917,
+                "hi": 1.0078133867049346,
+                "n_finite": 1000,
+                "level": 0.95,
+                "B": 1000,
+                "unit": "held-out prompt"
+              },
+              "rps": 0.36820717823556015,
+              "sqrt_rps": 0.6068007731006613,
+              "sqrt_rps_ci": {
+                "lo": 0.5432730190439234,
+                "hi": 0.7005657465222895,
+                "n_finite": 1000,
+                "level": 0.95,
+                "B": 1000,
+                "unit": "held-out prompt"
+              },
+              "n_test_items": 40
+            },
+            "val_ce": 0.7982981056425686
+          },
+          {
+            "k": 2,
+            "N": 40,
+            "ratings_used": 80,
+            "test": {
+              "ce": 0.7426244681955978,
+              "ce_ci": {
+                "lo": 0.6116499560241007,
+                "hi": 0.9179308303730466,
+                "n_finite": 1000,
+                "level": 0.95,
+                "B": 1000,
+                "unit": "held-out prompt"
+              },
+              "rps": 0.3060313317895861,
+              "sqrt_rps": 0.5532009867937566,
+              "sqrt_rps_ci": {
+                "lo": 0.470470059891075,
+                "hi": 0.6626338810040437,
+                "n_finite": 1000,
+                "level": 0.95,
+                "B": 1000,
+                "unit": "held-out prompt"
+              },
+              "n_test_items": 40
+            },
+            "val_ce": 0.6334453819157253
+          },
+          {
+            "k": 3,
+            "N": 10,
+            "ratings_used": 30,
+            "test": {
+              "ce": 0.6025157720924279,
+              "ce_ci": {
+                "lo": 0.4000342656135364,
+                "hi": 0.8614666463278183,
+                "n_finite": 1000,
+                "level": 0.95,
+                "B": 1000,
+                "unit": "held-out prompt"
+              },
+              "rps": 0.23970811476860243,
+              "sqrt_rps": 0.4895999538078026,
+              "sqrt_rps_ci": {
+                "lo": 0.3388922934859187,
+                "hi": 0.6471787874694983,
+                "n_finite": 1000,
+                "level": 0.95,
+                "B": 1000,
+                "unit": "held-out prompt"
+              },
+              "n_test_items": 40
+            },
+            "val_ce": 0.5519538571494051
+          },
+          {
+            "k": 3,
+            "N": 21,
+            "ratings_used": 63,
+            "test": {
+              "ce": 0.6436589627087693,
+              "ce_ci": {
+                "lo": 0.49268209726540646,
+                "hi": 0.839097992286068,
+                "n_finite": 1000,
+                "level": 0.95,
+                "B": 1000,
+                "unit": "held-out prompt"
+              },
+              "rps": 0.25843901492716576,
+              "sqrt_rps": 0.508368975181576,
+              "sqrt_rps_ci": {
+                "lo": 0.3927934203608014,
+                "hi": 0.6444822797059138,
+                "n_finite": 1000,
+                "level": 0.95,
+                "B": 1000,
+                "unit": "held-out prompt"
+              },
+              "n_test_items": 40
+            },
+            "val_ce": 0.6032768902706892
+          },
+          {
+            "k": 3,
+            "N": 31,
+            "ratings_used": 93,
+            "test": {
+              "ce": 0.7155645630840402,
+              "ce_ci": {
+                "lo": 0.58374546124366,
+                "hi": 0.8904259239684269,
+                "n_finite": 1000,
+                "level": 0.95,
+                "B": 1000,
+                "unit": "held-out prompt"
+              },
+              "rps": 0.29865654186572876,
+              "sqrt_rps": 0.5464947775283208,
+              "sqrt_rps_ci": {
+                "lo": 0.458197515787821,
+                "hi": 0.6610990475815343,
+                "n_finite": 1000,
+                "level": 0.95,
+                "B": 1000,
+                "unit": "held-out prompt"
+              },
+              "n_test_items": 40
+            },
+            "val_ce": 0.6320036869133643
+          },
+          {
+            "k": 4,
+            "N": 8,
+            "ratings_used": 32,
+            "test": {
+              "ce": 1.0237670666678933,
+              "ce_ci": {
+                "lo": 0.5264122850197531,
+                "hi": 1.890829312652526,
+                "n_finite": 1000,
+                "level": 0.95,
+                "B": 1000,
+                "unit": "held-out prompt"
+              },
+              "rps": 0.2837980429144283,
+              "sqrt_rps": 0.5327269872218117,
+              "sqrt_rps_ci": {
+                "lo": 0.4093965102046707,
+                "hi": 0.6780210087521765,
+                "n_finite": 1000,
+                "level": 0.95,
+                "B": 1000,
+                "unit": "held-out prompt"
+              },
+              "n_test_items": 40
+            },
+            "val_ce": 0.6416224725243691
+          },
+          {
+            "k": 4,
+            "N": 14,
+            "ratings_used": 56,
+            "test": {
+              "ce": 0.6948604563677965,
+              "ce_ci": {
+                "lo": 0.55012294372863,
+                "hi": 0.8768316012485705,
+                "n_finite": 1000,
+                "level": 0.95,
+                "B": 1000,
+                "unit": "held-out prompt"
+              },
+              "rps": 0.28321165569415047,
+              "sqrt_rps": 0.5321763389085901,
+              "sqrt_rps_ci": {
+                "lo": 0.4307402305164612,
+                "hi": 0.6546780472903496,
+                "n_finite": 1000,
+                "level": 0.95,
+                "B": 1000,
+                "unit": "held-out prompt"
+              },
+              "n_test_items": 40
+            },
+            "val_ce": 0.6447608759794796
+          },
+          {
+            "k": 5,
+            "N": 4,
+            "ratings_used": 20,
+            "test": {
+              "ce": 1.4683512029906653,
+              "ce_ci": {
+                "lo": 0.6054512901638902,
+                "hi": 2.671755780908865,
+                "n_finite": 1000,
+                "level": 0.95,
+                "B": 1000,
+                "unit": "held-out prompt"
+              },
+              "rps": 0.2775935697510666,
+              "sqrt_rps": 0.5268714926346524,
+              "sqrt_rps_ci": {
+                "lo": 0.3278629746832228,
+                "hi": 0.7167011953966216,
+                "n_finite": 1000,
+                "level": 0.95,
+                "B": 1000,
+                "unit": "held-out prompt"
+              },
+              "n_test_items": 40
+            },
+            "val_ce": 1.5173578130205292
+          }
+        ],
+        "full_train": {
+          "ce": 0.7320673760072314,
+          "ce_ci": {
+            "lo": 0.5949882075798641,
+            "hi": 0.9162248885178688,
+            "n_finite": 1000,
+            "level": 0.95,
+            "B": 1000,
+            "unit": "held-out prompt"
+          },
+          "rps": 0.3023928185158257,
+          "sqrt_rps": 0.5499025536545777,
+          "sqrt_rps_ci": {
+            "lo": 0.4628518766260697,
+            "hi": 0.6623930730129538,
+            "n_finite": 1000,
+            "level": 0.95,
+            "B": 1000,
+            "unit": "held-out prompt"
+          },
+          "n_test_items": 40,
+          "n_train_items": 40,
+          "n_train_ratings": 129,
+          "label": "all train prompts, all ratings on those prompts"
+        },
+        "d_recommendation": {
+          "k": 2,
+          "Phi": 0.8463104167174268,
+          "E_rho2": 0.8813333008392564,
+          "target": 0.8,
+          "target_hit": true,
+          "reason": "smallest k with Phi >= target"
+        }
+      },
+      "dollars": {
+        "full_train_ce": 0.7320673760072314,
+        "full_train_sqrt_rps": 0.5499025536545777,
+        "ce_target": 0.7820673760072314,
+        "ce_tolerance_nats": 0.05,
+        "sqrt_rps_target": 0.5699025536545778,
+        "sqrt_rps_tolerance": 0.02,
+        "B_ce": 32,
+        "B_sqrt_rps": 32,
+        "crowd_usd_for_ce": {
+          "0.05": 1.6,
+          "0.10": 3.2,
+          "0.20": 6.4
+        },
+        "expert_usd_for_ce": {
+          "5.00": 160.0,
+          "10.00": 320.0,
+          "20.00": 640.0
+        },
+        "crowd_usd_for_sqrt_rps": {
+          "0.05": 1.6,
+          "0.10": 3.2,
+          "0.20": 6.4
+        },
+        "expert_usd_for_sqrt_rps": {
+          "5.00": 160.0,
+          "10.00": 320.0,
+          "20.00": 640.0
+        },
+        "researcher_gpu_anchor_usd": [
+          15000,
+          75000
+        ],
+        "anchor_note": "The $15k\u2013$75k band is a stated 1\u20133 researcher-month anchor, not a cost measured in this run."
+      }
+    }
+  },
+  "rebin": [
+    {
+      "dataset": "veribench_fsc_native_main",
+      "mode": "K2",
+      "K": 2,
+      "k_ratings": 1,
+      "n_train": 40,
+      "n_test": 40,
+      "ce": {
+        "ce": 0.24039473526546606,
+        "ce_ci": {
+          "lo": 0.14556973164439133,
+          "hi": 0.3738781818298985,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        },
+        "sqrt_rps": 0.24665202032159667,
+        "sqrt_rps_ci": {
+          "lo": 0.16048067889368486,
+          "hi": 0.3317443026180834,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        }
+      },
+      "mse": {
+        "ce": 0.38070104597539717,
+        "ce_ci": {
+          "lo": 0.2971511051096199,
+          "hi": 0.4808091952875553,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        },
+        "sqrt_rps": 0.33517866593503665,
+        "sqrt_rps_ci": {
+          "lo": 0.2836893666704952,
+          "hi": 0.3869581583179425,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        }
+      },
+      "mse_minus_ce": {
+        "lo": 0.04799930360392718,
+        "hi": 0.22376257358785173,
+        "n_finite": 1000,
+        "level": 0.95,
+        "B": 1000,
+        "unit": "held-out prompt",
+        "point": 0.1403063107099311,
+        "definition": "held-out test cross-entropy of the MSE-trained head minus held-out test cross-entropy of the CE-trained head; positive means the CE-trained head is better"
+      },
+      "ce_point_better": true
+    },
+    {
+      "dataset": "veribench_fsc_native_main",
+      "mode": "K2",
+      "K": 2,
+      "k_ratings": 2,
+      "n_train": 40,
+      "n_test": 40,
+      "ce": {
+        "ce": 0.25707668251079613,
+        "ce_ci": {
+          "lo": 0.17694197847909035,
+          "hi": 0.36674265617155355,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        },
+        "sqrt_rps": 0.25362950801639783,
+        "sqrt_rps_ci": {
+          "lo": 0.1787269382329472,
+          "hi": 0.32910255802034344,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        }
+      },
+      "mse": {
+        "ce": 0.3896421579063399,
+        "ce_ci": {
+          "lo": 0.29705239263286876,
+          "hi": 0.4878727255867616,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        },
+        "sqrt_rps": 0.3524013182140036,
+        "sqrt_rps_ci": {
+          "lo": 0.2942662750249483,
+          "hi": 0.4080601838935808,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        }
+      },
+      "mse_minus_ce": {
+        "lo": 0.019620235533730518,
+        "hi": 0.2330617625004168,
+        "n_finite": 1000,
+        "level": 0.95,
+        "B": 1000,
+        "unit": "held-out prompt",
+        "point": 0.13256547539554375,
+        "definition": "held-out test cross-entropy of the MSE-trained head minus held-out test cross-entropy of the CE-trained head; positive means the CE-trained head is better"
+      },
+      "ce_point_better": true
+    },
+    {
+      "dataset": "veribench_fsc_native_main",
+      "mode": "K2",
+      "K": 2,
+      "k_ratings": 4,
+      "n_train": 14,
+      "n_test": 40,
+      "ce": {
+        "ce": 0.23883634666702508,
+        "ce_ci": {
+          "lo": 0.13225636322944842,
+          "hi": 0.3799025712632702,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        },
+        "sqrt_rps": 0.2451388686082623,
+        "sqrt_rps_ci": {
+          "lo": 0.15334183874883353,
+          "hi": 0.3330382569399636,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        }
+      },
+      "mse": {
+        "ce": null,
+        "ce_ci": {
+          "lo": 0.07545760464272036,
+          "hi": 0.24251299104893181,
+          "n_finite": 42,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        },
+        "sqrt_rps": 0.24622011639278404,
+        "sqrt_rps_ci": {
+          "lo": 0.15085004146107656,
+          "hi": 0.33390694559244744,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        }
+      },
+      "mse_minus_ce": {
+        "lo": -0.037635865725843556,
+        "hi": -0.012851286864256012,
+        "n_finite": 42,
+        "level": 0.95,
+        "B": 1000,
+        "unit": "held-out prompt",
+        "point": null,
+        "definition": "held-out test cross-entropy of the MSE-trained head minus held-out test cross-entropy of the CE-trained head; positive means the CE-trained head is better"
+      },
+      "ce_point_better": true
+    },
+    {
+      "dataset": "veribench_fsc_native_main",
+      "mode": "K3",
+      "K": 3,
+      "k_ratings": 1,
+      "n_train": 40,
+      "n_test": 40,
+      "ce": {
+        "ce": 0.29068880192361635,
+        "ce_ci": {
+          "lo": 0.15347347676906503,
+          "hi": 0.498799116405227,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        },
+        "sqrt_rps": 0.29216804159384396,
+        "sqrt_rps_ci": {
+          "lo": 0.1634968523034447,
+          "hi": 0.4238573693571885,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        }
+      },
+      "mse": {
+        "ce": null,
+        "ce_ci": {
+          "lo": 0.2713109725114345,
+          "hi": 0.42495781554437523,
+          "n_finite": 44,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        },
+        "sqrt_rps": 0.37404224955470994,
+        "sqrt_rps_ci": {
+          "lo": 0.2946025185195644,
+          "hi": 0.4641557942941486,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        }
+      },
+      "mse_minus_ce": {
+        "lo": 0.1017647416727165,
+        "hi": 0.21573010727883318,
+        "n_finite": 44,
+        "level": 0.95,
+        "B": 1000,
+        "unit": "held-out prompt",
+        "point": null,
+        "definition": "held-out test cross-entropy of the MSE-trained head minus held-out test cross-entropy of the CE-trained head; positive means the CE-trained head is better"
+      },
+      "ce_point_better": true
+    },
+    {
+      "dataset": "veribench_fsc_native_main",
+      "mode": "K3",
+      "K": 3,
+      "k_ratings": 2,
+      "n_train": 40,
+      "n_test": 40,
+      "ce": {
+        "ce": 0.30777745725581457,
+        "ce_ci": {
+          "lo": 0.18518105599612786,
+          "hi": 0.4900639793386424,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        },
+        "sqrt_rps": 0.2986915477667466,
+        "sqrt_rps_ci": {
+          "lo": 0.18355436382453685,
+          "hi": 0.42089901729293644,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        }
+      },
+      "mse": {
+        "ce": null,
+        "ce_ci": {
+          "lo": 0.32849954408790105,
+          "hi": 0.5737716744178297,
+          "n_finite": 123,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        },
+        "sqrt_rps": 0.41160339547885894,
+        "sqrt_rps_ci": {
+          "lo": 0.3360745182851533,
+          "hi": 0.4913101441636342,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        }
+      },
+      "mse_minus_ce": {
+        "lo": 0.12377729730624538,
+        "hi": 0.34688491160422125,
+        "n_finite": 123,
+        "level": 0.95,
+        "B": 1000,
+        "unit": "held-out prompt",
+        "point": null,
+        "definition": "held-out test cross-entropy of the MSE-trained head minus held-out test cross-entropy of the CE-trained head; positive means the CE-trained head is better"
+      },
+      "ce_point_better": true
+    },
+    {
+      "dataset": "veribench_fsc_native_main",
+      "mode": "K3",
+      "K": 3,
+      "k_ratings": 4,
+      "n_train": 14,
+      "n_test": 40,
+      "ce": {
+        "ce": 0.27640918727644354,
+        "ce_ci": {
+          "lo": 0.14796570145780155,
+          "hi": 0.45430218434127956,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        },
+        "sqrt_rps": 0.28914082507903816,
+        "sqrt_rps_ci": {
+          "lo": 0.1598972886122262,
+          "hi": 0.41855243971827727,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        }
+      },
+      "mse": {
+        "ce": null,
+        "ce_ci": {
+          "lo": 0.10690972971118252,
+          "hi": 0.14524857045608444,
+          "n_finite": 11,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        },
+        "sqrt_rps": 0.2956133648250578,
+        "sqrt_rps_ci": {
+          "lo": 0.17646044827955773,
+          "hi": 0.41696351806500354,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        }
+      },
+      "mse_minus_ce": {
+        "lo": -0.032491271877301456,
+        "hi": 0.018703508899659653,
+        "n_finite": 11,
+        "level": 0.95,
+        "B": 1000,
+        "unit": "held-out prompt",
+        "point": null,
+        "definition": "held-out test cross-entropy of the MSE-trained head minus held-out test cross-entropy of the CE-trained head; positive means the CE-trained head is better"
+      },
+      "ce_point_better": true
+    },
+    {
+      "dataset": "veribench_fsc_native_main",
+      "mode": "native",
+      "K": 6,
+      "k_ratings": 1,
+      "n_train": 40,
+      "n_test": 40,
+      "ce": {
+        "ce": 0.8160723092751621,
+        "ce_ci": {
+          "lo": 0.6848267821782191,
+          "hi": 0.9977019282620956,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        },
+        "sqrt_rps": 0.5780276572934896,
+        "sqrt_rps_ci": {
+          "lo": 0.5002585726472121,
+          "hi": 0.6872290018440309,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        }
+      },
+      "mse": {
+        "ce": null,
+        "ce_ci": {
+          "lo": null,
+          "hi": null,
+          "n_finite": 0,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        },
+        "sqrt_rps": 0.8190414849340543,
+        "sqrt_rps_ci": {
+          "lo": 0.7272861061472431,
+          "hi": 0.9091670710537657,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        }
+      },
+      "mse_minus_ce": {
+        "lo": null,
+        "hi": null,
+        "n_finite": 0,
+        "level": 0.95,
+        "B": 1000,
+        "unit": "held-out prompt",
+        "point": null,
+        "definition": "held-out test cross-entropy of the MSE-trained head minus held-out test cross-entropy of the CE-trained head; positive means the CE-trained head is better"
+      },
+      "ce_point_better": true
+    },
+    {
+      "dataset": "veribench_fsc_native_main",
+      "mode": "native",
+      "K": 6,
+      "k_ratings": 2,
+      "n_train": 40,
+      "n_test": 40,
+      "ce": {
+        "ce": 0.7426244681955978,
+        "ce_ci": {
+          "lo": 0.6116499560241007,
+          "hi": 0.9179308303730466,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        },
+        "sqrt_rps": 0.5532009867937566,
+        "sqrt_rps_ci": {
+          "lo": 0.470470059891075,
+          "hi": 0.6626338810040437,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        }
+      },
+      "mse": {
+        "ce": null,
+        "ce_ci": {
+          "lo": null,
+          "hi": null,
+          "n_finite": 0,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        },
+        "sqrt_rps": 0.7820844427862234,
+        "sqrt_rps_ci": {
+          "lo": 0.6854653470250055,
+          "hi": 0.8779949804704723,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        }
+      },
+      "mse_minus_ce": {
+        "lo": null,
+        "hi": null,
+        "n_finite": 0,
+        "level": 0.95,
+        "B": 1000,
+        "unit": "held-out prompt",
+        "point": null,
+        "definition": "held-out test cross-entropy of the MSE-trained head minus held-out test cross-entropy of the CE-trained head; positive means the CE-trained head is better"
+      },
+      "ce_point_better": true
+    },
+    {
+      "dataset": "veribench_fsc_native_main",
+      "mode": "native",
+      "K": 6,
+      "k_ratings": 4,
+      "n_train": 14,
+      "n_test": 40,
+      "ce": {
+        "ce": 0.6948604563677965,
+        "ce_ci": {
+          "lo": 0.55012294372863,
+          "hi": 0.8768316012485705,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        },
+        "sqrt_rps": 0.5321763389085901,
+        "sqrt_rps_ci": {
+          "lo": 0.4307402305164612,
+          "hi": 0.6546780472903496,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        }
+      },
+      "mse": {
+        "ce": null,
+        "ce_ci": {
+          "lo": null,
+          "hi": null,
+          "n_finite": 0,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        },
+        "sqrt_rps": 0.6445785512080774,
+        "sqrt_rps_ci": {
+          "lo": 0.5299474529581832,
+          "hi": 0.7717390860724633,
+          "n_finite": 1000,
+          "level": 0.95,
+          "B": 1000,
+          "unit": "held-out prompt"
+        }
+      },
+      "mse_minus_ce": {
+        "lo": null,
+        "hi": null,
+        "n_finite": 0,
+        "level": 0.95,
+        "B": 1000,
+        "unit": "held-out prompt",
+        "point": null,
+        "definition": "held-out test cross-entropy of the MSE-trained head minus held-out test cross-entropy of the CE-trained head; positive means the CE-trained head is better"
+      },
+      "ce_point_better": true
+    }
+  ],
+  "seconds": 55.360326290130615
+}

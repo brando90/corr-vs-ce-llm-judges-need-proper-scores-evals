@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -61,7 +62,10 @@ TEMPS = (0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0)
 TOKEN = re.compile(r"[a-z0-9]+")
 VERIBENCH_COMMIT = "460466dd10b735c5ff25f9e9cb21f0441fcf960b"
 VERIBENCH_ROOT = Path(
-    "/tmp/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026"
+    os.environ.get(
+        "VERIBENCH_ROOT_EXP09",
+        "/tmp/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026",
+    )
 )
 
 
@@ -343,7 +347,46 @@ def prepare(data):
     }
 
 
+def _load_veribench_snapshot(snapshot: str):
+    """Dated loader switch (12-14-2026, post hoc, not preregistered).
+
+    Reads native_main ratings from a pinned per-rater snapshot through Exp 36's loader. Item set,
+    candidate text (read from the Exp 09 packet at VERIBENCH_ROOT, pinned at 460466dd) and the split
+    group (item_id) are as in the folder loader; rater ids carry no names.
+    """
+    from data_io import JudgingSet, native_main_snapshot_records
+
+    packet = VERIBENCH_ROOT / "rating_task_packet" / "main_rating_task"
+    records = native_main_snapshot_records(snapshot)
+    texts, groups, ratings, raters = [], [], [], []
+    n_scored = 0
+    n_packet_missing = 0
+    for item, rec in records.items():
+        lean = packet / rec["candidate_file"]
+        if lean.is_file():
+            text = lean.read_text(errors="replace")
+        else:
+            n_packet_missing += 1
+            text = f"{rec['task_folder']} {rec['candidate_file']}"
+        texts.append(text[:8000])
+        groups.append(item)
+        ratings.append(np.asarray(rec["y"], dtype=int))
+        raters.append(list(rec["rater"]))
+        n_scored += len(rec["y"])
+    notes = (
+        "VeriBench functional semantic correctness scores, native_main, column final_score_0_5, integer grades 0 through 5, "
+        f"dated {snapshot} snapshot of Exp 09 (trustworthy-theorem-judges 2c6e19ba), packet text pinned at {VERIBENCH_COMMIT[:8]}. "
+        f"Scored rows kept: {n_scored}. Packet files missing (fell back to task+candidate name): {n_packet_missing}. "
+        "Split group is item_id. Post hoc re-run on a later snapshot, not preregistered."
+    )
+    data = JudgingSet("veribench_fsc_exp09", "ordinal", [0, 1, 2, 3, 4, 5], texts, groups, ratings, raters, notes)
+    return data, notes
+
+
 def load_veribench():
+    snapshot = os.environ.get("VERIBENCH_NATIVE_RATINGS_SNAPSHOT", "").strip()
+    if snapshot:
+        return _load_veribench_snapshot(snapshot)
     ratings_dir = VERIBENCH_ROOT / "ratings"
     packet = VERIBENCH_ROOT / "rating_task_packet" / "main_rating_task"
     if not ratings_dir.is_dir():

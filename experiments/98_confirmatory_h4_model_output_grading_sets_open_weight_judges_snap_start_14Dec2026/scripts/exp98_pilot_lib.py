@@ -2,7 +2,7 @@
 """Exp 98 PILOT package, CPU-only library (no torch, no network, no model call in this file).
 
 Covers the pilot stage of PROTOCOL.md section 6 and the metric panel of section 9:
-  prompts (DRAFT wording, not frozen), item building from the pinned raw releases, label-token extraction from log-probabilities
+  prompts (wording frozen 15 Dec 2026 in the registration commit), item building from the pinned raw releases, label-token extraction from log-probabilities
   (the Exp 94 AMENDMENT_01 two-step whitespace path, written on plain arrays so it is testable without a model), a fake judge for the
   dry run, the elicitation gate, the metric panel (RPS, CE, TVD first; Spearman, Pearson second), group-bootstrap intervals, the frozen
   dominance gate (called from exp98_lib, not re-implemented) and the output schema.
@@ -18,7 +18,7 @@ from scipy.stats import rankdata
 import exp98_lib as L
 
 SCHEMA_VERSION = "exp98-pilot-results-v1"
-PROMPT_VERSION = "exp98-prompts-draft-v0-2026-12-15 (NOT FROZEN; wording must be frozen by Brando or the registering assistant before any forecast)"
+PROMPT_VERSION = "exp98-prompts-v1-frozen-2026-12-15"   # frozen in the registration commit (REGISTRATION.md); any wording change needs a new version and a new registration
 MASS_GATE = 0.5            # PROTOCOL section 5: median candidate-token mass at least 0.5 on every set
 TOKEN_CAP = 16384          # PROTOCOL section 4: complete input within 16,384 tokens, no truncation
 CI_DRAWS = 2000            # descriptive intervals use the same draw count as the gate, a different seed
@@ -38,7 +38,7 @@ def sha256_file(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-# ------------------------------------------------------------------------------------------------ prompts (DRAFT wording)
+# ------------------------------------------------------------------------------------------------ prompts (frozen wording, see REGISTRATION.md)
 HS2_INSTR = (
     "You are an expert evaluator grading how helpful an AI assistant response is for a user prompt.\n"
     "Use the HelpSteer2 integer helpfulness scale from 0 to 4:\n"

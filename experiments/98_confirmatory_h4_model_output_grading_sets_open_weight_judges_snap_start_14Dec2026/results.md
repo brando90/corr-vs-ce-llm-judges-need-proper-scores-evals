@@ -3,7 +3,7 @@
 **Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/98_confirmatory_h4_model_output_grading_sets_open_weight_judges_snap_start_14Dec2026/results.md>
 
 **Status:** NOT RUN (pilot package prepared; waiting for Brando's own words "go 98 run"). No model, GPU, SNAP connection or paid key has been used. No Google Doc exists for Exp 98 (Brando: only this file).
-**Last updated:** 12-15-2026 (prepared by ub9sc, Claude Code, claude-sonnet-5-5).
+**Last updated:** 12-15-2026 9:30 PM PST (AT-4162: registration, primary runner, token location; prepared by ub9sc, Claude Code, claude-sonnet-5-5). Still nothing run on a GPU.
 
 ## Phase table
 
@@ -13,12 +13,13 @@
 | Data fetched, hash-verified, 4,452-task manifest frozen (pilot 880 / analysis 3,572) | DONE | FREEZE_MANIFEST_12-15-2026.md, commit 22ecbea; re-verified 12-15: five raw hashes match, manifest rebuilds byte-identical, full-manifest sha ec05c846... |
 | Pilot package: runner, dry-run mode, label-token extraction, metric code, schema, cost estimate, checklist, launch file | DONE (CPU only, untested against any real model) | pilot/, scripts/run_exp98_pilot.py, scripts/exp98_pilot_lib.py, scripts/exp98_hf_judge.py |
 | Tests | DONE | tests/pytest_log_pilot_12-15-2026.txt (see counts in the commit message and corr_report) |
-| Freeze of prompt wording, model revisions (pins), registration commit | PENDING | pins are proposals, `frozen: false`; prompt wording is draft v0 |
-| Access to gated models (Llama-3.1-8B, gemma-3-12b, gemma-3-27b), 16k memory check | PENDING | needs Brando's Hugging Face token |
+| Freeze of prompt wording, model revisions (pins), registration commit | DONE 12-15 (AT-4162) | REGISTRATION.md and REGISTRATION.json; pins `frozen: true` (all seven re-checked against the Hub 12-15); prompt version `exp98-prompts-v1-frozen-2026-12-15`; the hash of the registering commit is recorded in REGISTRATION.md |
+| Access to gated models (Llama-3.1-8B, gemma-3-12b, gemma-3-27b), 16k memory check | PARTLY (token located, not validated) | 12-15 full key listing on skampere1 (37 names, same 37 in ~/keys and /dfs/scratch0/brando9/keys): `master_hf_token.txt` exists; `~/.cache/huggingface/token` exists (37 bytes) and `HF_TOKEN` is set in the host environment. Names and sizes only: no value read. Whether that account accepted the three licences is unchecked (the assistant may not read or send a token off the host); `launch_pilot.sh MODE=check` tests it on the host. Brando's 1Password not searched (no headless route) |
 | SNAP connection, empty-GPU check, per-device approval, 5-minute baseline | PENDING | needs the go |
 | Pilot forecasts, 7 judges x 880 tasks | PENDING (NOT RUN) | |
 | Pilot dominance gate (2,000 draws, seed 20261298, 90%) | PENDING (NOT RUN) | |
-| Primary run `run_exp98.py` (not yet written), confirmatory verdict | PENDING | needs a passed gate and a second word from Brando |
+| Primary runner `scripts/run_exp98.py` | DONE (CPU only) 12-15 (AT-4162) | selftest on synthetic data plus 20 new tests (`tests/test_run_exp98.py`); `pilot/LAUNCH_COMMANDS_PRIMARY.sh` guarded by the go note and a passed pilot |
+| Primary run and confirmatory verdict | PENDING (NOT RUN) | needs a passed pilot gate and a second word from Brando |
 
 ## What the dry run shows (SYNTHETIC, not a result)
 
@@ -41,7 +42,7 @@ Only `paper_latex_and_notes/TMLR_evals_proper_scores_vs_corr_14Dec2026/STATUS.md
 ## Open items for Brando
 
 1. "go 98 run": does it cover the pilot only (my default) or also the primary after a passed gate?
-2. Hugging Face token for the three gated models; freeze the draft prompt wording and the revision pins, then one registration commit.
+2. Hugging Face token: one exists on skampere1 (see phase table); say "go 98 run" and the check step tests it on the host and reports which of the three licences are missing. Prompt wording and pins are now frozen (registration).
 3. SNAP connection-rule text is inconsistent (REVIEW.md: one connection an hour; skill: 10-minute shared interval); confirm which applies.
 4. Whether the Codex secondary should run on a subset or with a higher token cap (the full set does not fit the protocol cap).
 5. The protocol's 1 to 3 wall-hours for the pilot is above my estimate; I kept 3 wall-hours as the stop rule.

@@ -1,0 +1,1411 @@
+{
+  "schema_version": "exp98-primary-results-v1",
+  "mode": "selftest-synthetic-stub",
+  "judges": [
+    "fake-judge-1",
+    "fake-judge-2",
+    "fake-judge-3",
+    "fake-judge-4",
+    "fake-judge-5",
+    "fake-judge-6",
+    "fake-judge-7"
+  ],
+  "metric_order": [
+    "rps",
+    "ce",
+    "tvd",
+    "spearman",
+    "pearson"
+  ],
+  "prompt_version": "exp98-prompts-v1-frozen-2026-12-15",
+  "prompt_template_sha256": "320683e52c6448c99109b357b4e897fb57741997013e891ef2b7e658c7e8c0b4",
+  "design": {
+    "n_labeled": 100,
+    "replicates": 40,
+    "splits_per_replicate": 10,
+    "seed": 20261299,
+    "floor": 1e-06,
+    "margin_points": 1.0,
+    "one_vote_per_labeled_task": true,
+    "ties": "uniform random within 1e-12",
+    "ci": "percentile 95% over replicate means",
+    "p": "two-sided, +1 floor tails"
+  },
+  "pilot": "SYNTHETIC: pilot pass assumed for the self-test",
+  "stub_note": "SYNTHETIC STUB: invented tasks and invented vote counts, produced by a seeded generator; fake judges; no real data, no model, no result.",
+  "scenario": "mixed",
+  "tasks_per_set": [
+    480,
+    480,
+    480
+  ],
+  "elicitation_gate": {
+    "passes": true,
+    "cells": {
+      "fake-judge-1|helpsteer2": {
+        "n": 480,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9,
+        "min_cand_mass": 0.8999999999999996,
+        "passes": true
+      },
+      "fake-judge-1|summeval_consistency": {
+        "n": 480,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.8999999999999999,
+        "min_cand_mass": 0.8999999999999996,
+        "passes": true
+      },
+      "fake-judge-1|mtbench_human": {
+        "n": 480,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.8999999999999999,
+        "min_cand_mass": 0.8999999999999997,
+        "passes": true
+      },
+      "fake-judge-2|helpsteer2": {
+        "n": 480,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.864,
+        "min_cand_mass": 0.8639999999999998,
+        "passes": true
+      },
+      "fake-judge-2|summeval_consistency": {
+        "n": 480,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.864,
+        "min_cand_mass": 0.8639999999999997,
+        "passes": true
+      },
+      "fake-judge-2|mtbench_human": {
+        "n": 480,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.8640000000000001,
+        "min_cand_mass": 0.8639999999999998,
+        "passes": true
+      },
+      "fake-judge-3|helpsteer2": {
+        "n": 480,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.8,
+        "min_cand_mass": 0.7999999999999997,
+        "passes": true
+      },
+      "fake-judge-3|summeval_consistency": {
+        "n": 480,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.8,
+        "min_cand_mass": 0.7999999999999997,
+        "passes": true
+      },
+      "fake-judge-3|mtbench_human": {
+        "n": 480,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.8,
+        "min_cand_mass": 0.7999999999999997,
+        "passes": true
+      },
+      "fake-judge-4|helpsteer2": {
+        "n": 480,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.8999999999999999,
+        "min_cand_mass": 0.8999999999999997,
+        "passes": true
+      },
+      "fake-judge-4|summeval_consistency": {
+        "n": 480,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9,
+        "min_cand_mass": 0.8999999999999997,
+        "passes": true
+      },
+      "fake-judge-4|mtbench_human": {
+        "n": 480,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.8999999999999999,
+        "min_cand_mass": 0.8999999999999997,
+        "passes": true
+      },
+      "fake-judge-5|helpsteer2": {
+        "n": 480,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.5949999999999999,
+        "min_cand_mass": 0.5949999999999996,
+        "passes": true
+      },
+      "fake-judge-5|summeval_consistency": {
+        "n": 480,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.5949999999999999,
+        "min_cand_mass": 0.5949999999999996,
+        "passes": true
+      },
+      "fake-judge-5|mtbench_human": {
+        "n": 480,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.5949999999999999,
+        "min_cand_mass": 0.5949999999999998,
+        "passes": true
+      },
+      "fake-judge-6|helpsteer2": {
+        "n": 480,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.95,
+        "min_cand_mass": 0.9499999999999996,
+        "passes": true
+      },
+      "fake-judge-6|summeval_consistency": {
+        "n": 480,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.95,
+        "min_cand_mass": 0.9499999999999995,
+        "passes": true
+      },
+      "fake-judge-6|mtbench_human": {
+        "n": 480,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.95,
+        "min_cand_mass": 0.9499999999999996,
+        "passes": true
+      },
+      "fake-judge-7|helpsteer2": {
+        "n": 480,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.8820000000000001,
+        "min_cand_mass": 0.8819999999999998,
+        "passes": true
+      },
+      "fake-judge-7|summeval_consistency": {
+        "n": 480,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.8820000000000001,
+        "min_cand_mass": 0.8819999999999998,
+        "passes": true
+      },
+      "fake-judge-7|mtbench_human": {
+        "n": 480,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.8820000000000001,
+        "min_cand_mass": 0.8819999999999999,
+        "passes": true
+      }
+    }
+  },
+  "selector_summary": {
+    "helpsteer2": {
+      "n_replicates": 40,
+      "n_used_min": 100,
+      "n_used_max": 100,
+      "tie_rate": {
+        "rps": 0.0,
+        "spearman": 0.0,
+        "pearson": 0.0
+      },
+      "undefined_rate": {
+        "rps": 0.0,
+        "spearman": 0.0,
+        "pearson": 0.0
+      },
+      "mean_regret": {
+        "rps": {
+          "rps": 1.5617555315446654,
+          "spearman": 7.904028304488395,
+          "pearson": 4.78244454754429
+        },
+        "ce": {
+          "rps": 0.09496666547576157,
+          "spearman": 0.3261851459295204,
+          "pearson": 0.40741066834394923
+        },
+        "tvd": {
+          "rps": 3.409797930535312,
+          "spearman": 7.460326509443552,
+          "pearson": 4.3941337025899285
+        }
+      },
+      "diff": {
+        "rps|spearman": {
+          "mean": 6.34227277294373,
+          "lo": 0.5695616549963955,
+          "hi": 14.364575345390929,
+          "p_up": 0.04878048780487805,
+          "p_dn": 0.975609756097561,
+          "p_two_sided": 0.0975609756097561,
+          "unit": "RPS skill points (100 x regret / pool-half base-rate test RPS)"
+        },
+        "rps|pearson": {
+          "mean": 3.220689015999625,
+          "lo": -0.3418316860541503,
+          "hi": 10.04773899539931,
+          "p_up": 0.07317073170731707,
+          "p_dn": 0.9512195121951219,
+          "p_two_sided": 0.14634146341463414,
+          "unit": "RPS skill points (100 x regret / pool-half base-rate test RPS)"
+        },
+        "ce|spearman": {
+          "mean": 0.23121848045375884,
+          "lo": 0.0784336023159818,
+          "hi": 0.47559153704857143,
+          "p_up": 0.04878048780487805,
+          "p_dn": 0.975609756097561,
+          "p_two_sided": 0.0975609756097561,
+          "unit": "nats"
+        },
+        "ce|pearson": {
+          "mean": 0.31244400286818763,
+          "lo": 0.097816487090972,
+          "hi": 0.5497793737085896,
+          "p_up": 0.024390243902439025,
+          "p_dn": 1.0,
+          "p_two_sided": 0.04878048780487805,
+          "unit": "nats"
+        },
+        "tvd|spearman": {
+          "mean": 4.0505285789082395,
+          "lo": 0.3451589898608749,
+          "hi": 10.256388434693191,
+          "p_up": 0.04878048780487805,
+          "p_dn": 0.975609756097561,
+          "p_two_sided": 0.0975609756097561,
+          "unit": "100 x TVD"
+        },
+        "tvd|pearson": {
+          "mean": 0.9843357720546162,
+          "lo": -2.521607070398712,
+          "hi": 4.984007464400157,
+          "p_up": 0.3902439024390244,
+          "p_dn": 0.6341463414634146,
+          "p_two_sided": 0.7804878048780488,
+          "unit": "100 x TVD"
+        }
+      }
+    },
+    "summeval_consistency": {
+      "n_replicates": 40,
+      "n_used_min": 100,
+      "n_used_max": 100,
+      "tie_rate": {
+        "rps": 0.0,
+        "spearman": 0.0025,
+        "pearson": 0.0
+      },
+      "undefined_rate": {
+        "rps": 0.0,
+        "spearman": 0.0,
+        "pearson": 0.0
+      },
+      "mean_regret": {
+        "rps": {
+          "rps": 1.527880696316446,
+          "spearman": 9.649915730763157,
+          "pearson": 4.217689046657333
+        },
+        "ce": {
+          "rps": 0.10005112972222582,
+          "spearman": 0.3100642542020509,
+          "pearson": 0.2730814880751372
+        },
+        "tvd": {
+          "rps": 2.614642352724072,
+          "spearman": 8.611267737318709,
+          "pearson": 4.240931121371856
+        }
+      },
+      "diff": {
+        "rps|spearman": {
+          "mean": 8.12203503444671,
+          "lo": 0.9239290104529637,
+          "hi": 19.96437548483216,
+          "p_up": 0.024390243902439025,
+          "p_dn": 1.0,
+          "p_two_sided": 0.04878048780487805,
+          "unit": "RPS skill points (100 x regret / pool-half base-rate test RPS)"
+        },
+        "rps|pearson": {
+          "mean": 2.689808350340887,
+          "lo": -0.351036010332882,
+          "hi": 9.264825386636767,
+          "p_up": 0.0975609756097561,
+          "p_dn": 0.926829268292683,
+          "p_two_sided": 0.1951219512195122,
+          "unit": "RPS skill points (100 x regret / pool-half base-rate test RPS)"
+        },
+        "ce|spearman": {
+          "mean": 0.21001312447982504,
+          "lo": 0.010868924491994702,
+          "hi": 0.45663414138417824,
+          "p_up": 0.024390243902439025,
+          "p_dn": 1.0,
+          "p_two_sided": 0.04878048780487805,
+          "unit": "nats"
+        },
+        "ce|pearson": {
+          "mean": 0.1730303583529114,
+          "lo": -0.008381206187716704,
+          "hi": 0.40183337894596244,
+          "p_up": 0.07317073170731707,
+          "p_dn": 0.9512195121951219,
+          "p_two_sided": 0.14634146341463414,
+          "unit": "nats"
+        },
+        "tvd|spearman": {
+          "mean": 5.996625384594639,
+          "lo": 1.0365149706057597,
+          "hi": 13.609064403610585,
+          "p_up": 0.024390243902439025,
+          "p_dn": 1.0,
+          "p_two_sided": 0.04878048780487805,
+          "unit": "100 x TVD"
+        },
+        "tvd|pearson": {
+          "mean": 1.6262887686477847,
+          "lo": -1.047053402528067,
+          "hi": 5.892409799566802,
+          "p_up": 0.24390243902439024,
+          "p_dn": 0.7804878048780488,
+          "p_two_sided": 0.4878048780487805,
+          "unit": "100 x TVD"
+        }
+      }
+    },
+    "mtbench_human": {
+      "n_replicates": 40,
+      "n_used_min": 100,
+      "n_used_max": 100,
+      "tie_rate": {
+        "rps": 0.0,
+        "spearman": 0.0025,
+        "pearson": 0.0
+      },
+      "undefined_rate": {
+        "rps": 0.0,
+        "spearman": 0.0,
+        "pearson": 0.0
+      },
+      "mean_regret": {
+        "rps": {
+          "rps": 2.091184849937698,
+          "spearman": 10.909802244139374,
+          "pearson": 5.302866954304543
+        },
+        "ce": {
+          "rps": 0.06869833909954706,
+          "spearman": 0.24058653988678075,
+          "pearson": 0.2272768399444502
+        },
+        "tvd": {
+          "rps": 1.4548447513836167,
+          "spearman": 4.817041562158314,
+          "pearson": 1.9054032199010695
+        }
+      },
+      "diff": {
+        "rps|spearman": {
+          "mean": 8.818617394201674,
+          "lo": 1.3153625316301938,
+          "hi": 18.800494757071558,
+          "p_up": 0.024390243902439025,
+          "p_dn": 1.0,
+          "p_two_sided": 0.04878048780487805,
+          "unit": "RPS skill points (100 x regret / pool-half base-rate test RPS)"
+        },
+        "rps|pearson": {
+          "mean": 3.2116821043668438,
+          "lo": -0.03122082845218678,
+          "hi": 10.526672635517498,
+          "p_up": 0.07317073170731707,
+          "p_dn": 0.9512195121951219,
+          "p_two_sided": 0.14634146341463414,
+          "unit": "RPS skill points (100 x regret / pool-half base-rate test RPS)"
+        },
+        "ce|spearman": {
+          "mean": 0.1718882007872337,
+          "lo": -0.0009337903776894289,
+          "hi": 0.35158435987013,
+          "p_up": 0.07317073170731707,
+          "p_dn": 0.9512195121951219,
+          "p_two_sided": 0.14634146341463414,
+          "unit": "nats"
+        },
+        "ce|pearson": {
+          "mean": 0.15857850084490313,
+          "lo": 0.026795795243550045,
+          "hi": 0.2782321913407625,
+          "p_up": 0.024390243902439025,
+          "p_dn": 1.0,
+          "p_two_sided": 0.04878048780487805,
+          "unit": "nats"
+        },
+        "tvd|spearman": {
+          "mean": 3.362196810774697,
+          "lo": 0.3333924668863575,
+          "hi": 7.42630326833509,
+          "p_up": 0.024390243902439025,
+          "p_dn": 1.0,
+          "p_two_sided": 0.04878048780487805,
+          "unit": "100 x TVD"
+        },
+        "tvd|pearson": {
+          "mean": 0.4505584685174527,
+          "lo": -1.233447382624952,
+          "hi": 2.772152005472858,
+          "p_up": 0.4634146341463415,
+          "p_dn": 0.5609756097560976,
+          "p_two_sided": 0.926829268292683,
+          "unit": "100 x TVD"
+        }
+      }
+    }
+  },
+  "decision": {
+    "verdict": "INCONCLUSIVE",
+    "holm_family": "six tests: 3 sets x 2 comparators, raw-RPS regret, alpha 0.05, two-sided with +1 floor",
+    "holm_adjusted_p": {
+      "helpsteer2|pearson": 0.4390243902439024,
+      "helpsteer2|spearman": 0.3902439024390244,
+      "mtbench_human|pearson": 0.4390243902439024,
+      "mtbench_human|spearman": 0.29268292682926833,
+      "summeval_consistency|pearson": 0.4390243902439024,
+      "summeval_consistency|spearman": 0.29268292682926833
+    },
+    "per_comparator": {
+      "spearman": "INCONCLUSIVE",
+      "pearson": "INCONCLUSIVE"
+    },
+    "cells": {
+      "helpsteer2|pearson": {
+        "mean": 3.220689015999625,
+        "lo": -0.3418316860541503,
+        "hi": 10.04773899539931,
+        "p": 0.14634146341463414
+      },
+      "helpsteer2|spearman": {
+        "mean": 6.34227277294373,
+        "lo": 0.5695616549963955,
+        "hi": 14.364575345390929,
+        "p": 0.0975609756097561
+      },
+      "mtbench_human|pearson": {
+        "mean": 3.2116821043668438,
+        "lo": -0.03122082845218678,
+        "hi": 10.526672635517498,
+        "p": 0.14634146341463414
+      },
+      "mtbench_human|spearman": {
+        "mean": 8.818617394201674,
+        "lo": 1.3153625316301938,
+        "hi": 18.800494757071558,
+        "p": 0.04878048780487805
+      },
+      "summeval_consistency|pearson": {
+        "mean": 2.689808350340887,
+        "lo": -0.351036010332882,
+        "hi": 9.264825386636767,
+        "p": 0.1951219512195122
+      },
+      "summeval_consistency|spearman": {
+        "mean": 8.12203503444671,
+        "lo": 0.9239290104529637,
+        "hi": 19.96437548483216,
+        "p": 0.04878048780487805
+      }
+    },
+    "pilot_gate": "SYNTHETIC: pilot pass assumed for the self-test"
+  },
+  "sets": {
+    "helpsteer2": {
+      "n_tasks": 480,
+      "n_groups": 120,
+      "K": 5,
+      "n_votes": 1950,
+      "judges": {
+        "fake-judge-1": {
+          "rps": 0.10584451799544024,
+          "ce": 1.3291836771903085,
+          "tvd": 0.32127652914166643,
+          "spearman": 0.9221130258977056,
+          "pearson": 0.9421293201120416,
+          "ci95": {
+            "rps": [
+              0.09896738265017775,
+              0.1142242888046601
+            ],
+            "ce": [
+              1.2510466001258658,
+              1.4197042014303818
+            ],
+            "tvd": [
+              0.3078258866468925,
+              0.3380597263433397
+            ],
+            "spearman": [
+              0.9105151381561636,
+              0.9315137284607193
+            ],
+            "pearson": [
+              0.9312604611633669,
+              0.9503243836314438
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": 45.70953571581726,
+          "mean_abs_error_expected_label_vs_human_mean": 0.34250896829231625,
+          "signed_bias_expected_label_minus_human_mean": -0.0021971685121582965
+        },
+        "fake-judge-2": {
+          "rps": 0.11024451873041073,
+          "ce": 1.1658946957502678,
+          "tvd": 0.3846290220734572,
+          "spearman": 0.9249194388804006,
+          "pearson": 0.9354104566092234,
+          "ci95": {
+            "rps": [
+              0.1065174085719799,
+              0.11403050940819434
+            ],
+            "ce": [
+              1.1431981245819545,
+              1.193594092250395
+            ],
+            "tvd": [
+              0.3731144532093486,
+              0.3969189625794049
+            ],
+            "spearman": [
+              0.9139881468920007,
+              0.9332955213327904
+            ],
+            "pearson": [
+              0.9252108824168062,
+              0.9449251713173934
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": 43.45265848422948,
+          "mean_abs_error_expected_label_vs_human_mean": 0.46636889389905317,
+          "signed_bias_expected_label_minus_human_mean": -0.018487646303787443
+        },
+        "fake-judge-3": {
+          "rps": 0.185063576485184,
+          "ce": 2.175635054253031,
+          "tvd": 0.6047276507462447,
+          "spearman": 0.9225356846702178,
+          "pearson": 0.9222593171701169,
+          "ci95": {
+            "rps": [
+              0.17672988736998207,
+              0.19412904850443582
+            ],
+            "ce": [
+              2.083848330615383,
+              2.2842367878915164
+            ],
+            "tvd": [
+              0.5818084002409756,
+              0.6281680786958511
+            ],
+            "spearman": [
+              0.9089735376518834,
+              0.9314614769583669
+            ],
+            "pearson": [
+              0.9117056670812033,
+              0.9317440768316535
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": 5.07597672744059,
+          "mean_abs_error_expected_label_vs_human_mean": 0.7239705149304828,
+          "signed_bias_expected_label_minus_human_mean": 0.6997507652577023
+        },
+        "fake-judge-4": {
+          "rps": 0.10983597887379681,
+          "ce": 1.233718271450563,
+          "tvd": 0.38034453407787827,
+          "spearman": 0.9114717876833368,
+          "pearson": 0.911353363892619,
+          "ci95": {
+            "rps": [
+              0.10473843534546458,
+              0.11476415864852588
+            ],
+            "ce": [
+              1.1847702564192655,
+              1.2881048464478575
+            ],
+            "tvd": [
+              0.3659986325338469,
+              0.3962153350249675
+            ],
+            "spearman": [
+              0.8977078016537945,
+              0.9223008967778261
+            ],
+            "pearson": [
+              0.8970535103117447,
+              0.9240527834712295
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": 43.662209426632735,
+          "mean_abs_error_expected_label_vs_human_mean": 0.40387086020487717,
+          "signed_bias_expected_label_minus_human_mean": -0.004858407772886655
+        },
+        "fake-judge-5": {
+          "rps": 0.11315903515730184,
+          "ce": 1.2043110366776018,
+          "tvd": 0.36870033638936933,
+          "spearman": 0.926995538336594,
+          "pearson": 0.9342102711277552,
+          "ci95": {
+            "rps": [
+              0.10769834888525782,
+              0.11958698703460671
+            ],
+            "ce": [
+              1.1601051231263215,
+              1.256016956077574
+            ],
+            "tvd": [
+              0.35297776345888865,
+              0.3837804792328582
+            ],
+            "spearman": [
+              0.9137363989808782,
+              0.934553964734713
+            ],
+            "pearson": [
+              0.9225734670400538,
+              0.943807308733469
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": 41.957725605545924,
+          "mean_abs_error_expected_label_vs_human_mean": 0.44081109579515343,
+          "signed_bias_expected_label_minus_human_mean": -0.35493723325806686
+        },
+        "fake-judge-6": {
+          "rps": 0.11244147843975849,
+          "ce": 1.9443403689304313,
+          "tvd": 0.34510294687095067,
+          "spearman": 0.9259335158633709,
+          "pearson": 0.9426168047075537,
+          "ci95": {
+            "rps": [
+              0.10513004813929154,
+              0.12096894400056392
+            ],
+            "ce": [
+              1.8199971669378927,
+              2.0873748238064387
+            ],
+            "tvd": [
+              0.3275118452422504,
+              0.36341049058210895
+            ],
+            "spearman": [
+              0.9117311082476797,
+              0.9360284439814899
+            ],
+            "pearson": [
+              0.9315681660511308,
+              0.9511967777445429
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": 42.325779502747686,
+          "mean_abs_error_expected_label_vs_human_mean": 0.34922521943056106,
+          "signed_bias_expected_label_minus_human_mean": -0.0057467014695525565
+        },
+        "fake-judge-7": {
+          "rps": 0.10872953678149319,
+          "ce": 1.1701069892461569,
+          "tvd": 0.3795296696731484,
+          "spearman": 0.9218136245010415,
+          "pearson": 0.9297328982005347,
+          "ci95": {
+            "rps": [
+              0.10510414660956999,
+              0.11349297374431054
+            ],
+            "ce": [
+              1.1419703611055052,
+              1.2004339192561424
+            ],
+            "tvd": [
+              0.36768049364316036,
+              0.3918438319958647
+            ],
+            "spearman": [
+              0.9085816526927525,
+              0.9318594610976949
+            ],
+            "pearson": [
+              0.9168726240450299,
+              0.9396960354732347
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": 44.22973296051394,
+          "mean_abs_error_expected_label_vs_human_mean": 0.4354089491104977,
+          "signed_bias_expected_label_minus_human_mean": 0.12500847941873203
+        }
+      },
+      "references": {
+        "uniform": {
+          "rps": 0.19516493055555553,
+          "ce": 1.6094379124340998,
+          "tvd": 0.5625
+        },
+        "pilot_pool_base_rate_in_sample": {
+          "rps": 0.1949596847088993,
+          "ce": 1.6067415962588152,
+          "tvd": 0.5608269314423077
+        }
+      },
+      "full_analysis_dominance_gate_descriptive": {
+        "status": "NON-DOMINANT",
+        "top_judge_index": 0,
+        "top_joint_share": 0.023,
+        "joint_share": [
+          0.023,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_share": {
+          "rps": [
+            0.8895,
+            0.0045,
+            0.0,
+            0.007,
+            0.0,
+            0.0,
+            0.099
+          ],
+          "spearman": [
+            0.0345,
+            0.119,
+            0.08,
+            0.0,
+            0.416,
+            0.309,
+            0.0415
+          ],
+          "pearson": [
+            0.272,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.728,
+            0.0
+          ]
+        },
+        "undefined_draws": 0,
+        "draws": 2000,
+        "threshold": 0.9,
+        "top_judge": "fake-judge-1"
+      }
+    },
+    "summeval_consistency": {
+      "n_tasks": 480,
+      "n_groups": 120,
+      "K": 5,
+      "n_votes": 1930,
+      "judges": {
+        "fake-judge-1": {
+          "rps": 0.09995449418656867,
+          "ce": 1.2601442965777097,
+          "tvd": 0.3154689688411673,
+          "spearman": 0.9255691540756984,
+          "pearson": 0.9483372795254946,
+          "ci95": {
+            "rps": [
+              0.09339992659454632,
+              0.10655114080327124
+            ],
+            "ce": [
+              1.1882720573501484,
+              1.3390161212393739
+            ],
+            "tvd": [
+              0.29529438790230916,
+              0.33466378162484445
+            ],
+            "spearman": [
+              0.9119601867855723,
+              0.93307433179411
+            ],
+            "pearson": [
+              0.9377711454145145,
+              0.9558909462116092
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": 49.264209883773745,
+          "mean_abs_error_expected_label_vs_human_mean": 0.34362080580793086,
+          "signed_bias_expected_label_minus_human_mean": 0.007677952282193539
+        },
+        "fake-judge-2": {
+          "rps": 0.1069943272945263,
+          "ce": 1.153967703711965,
+          "tvd": 0.39261857290828117,
+          "spearman": 0.9269445472831122,
+          "pearson": 0.9413007950475022,
+          "ci95": {
+            "rps": [
+              0.10425598463220957,
+              0.1105766632442721
+            ],
+            "ce": [
+              1.129970649205461,
+              1.17913432395182
+            ],
+            "tvd": [
+              0.3824845522630742,
+              0.40235573475395986
+            ],
+            "spearman": [
+              0.9149404283220277,
+              0.9343182331102086
+            ],
+            "pearson": [
+              0.9290505197579737,
+              0.950012495421695
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": 45.69086885568625,
+          "mean_abs_error_expected_label_vs_human_mean": 0.47749311436804914,
+          "signed_bias_expected_label_minus_human_mean": 0.01959279866286471
+        },
+        "fake-judge-3": {
+          "rps": 0.1795811903863573,
+          "ce": 2.1073023146402923,
+          "tvd": 0.5947629386425431,
+          "spearman": 0.9289849419118273,
+          "pearson": 0.9270427001592588,
+          "ci95": {
+            "rps": [
+              0.17153358712682523,
+              0.1886657691438355
+            ],
+            "ce": [
+              2.005055714320243,
+              2.215879182679341
+            ],
+            "tvd": [
+              0.5715231617257451,
+              0.6165437369956961
+            ],
+            "spearman": [
+              0.9175844270381903,
+              0.9376539062875963
+            ],
+            "pearson": [
+              0.9106621687353067,
+              0.9388644891192145
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": 8.846584053960393,
+          "mean_abs_error_expected_label_vs_human_mean": 0.7176699590615032,
+          "signed_bias_expected_label_minus_human_mean": 0.7002197484093728
+        },
+        "fake-judge-4": {
+          "rps": 0.10710407634838127,
+          "ce": 1.2238277830536177,
+          "tvd": 0.38098633390981035,
+          "spearman": 0.9100888678872809,
+          "pearson": 0.910251322717925,
+          "ci95": {
+            "rps": [
+              0.1021922754154404,
+              0.11271382861508839
+            ],
+            "ce": [
+              1.176974904084311,
+              1.2786453037228442
+            ],
+            "tvd": [
+              0.36633901163057614,
+              0.39499537983170974
+            ],
+            "spearman": [
+              0.8924391032682601,
+              0.922419398224944
+            ],
+            "pearson": [
+              0.8886019439817905,
+              0.9240761161305231
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": 45.63516145596246,
+          "mean_abs_error_expected_label_vs_human_mean": 0.4123751650744621,
+          "signed_bias_expected_label_minus_human_mean": 0.0310408262553794
+        },
+        "fake-judge-5": {
+          "rps": 0.10528910378040224,
+          "ce": 1.1438339087065519,
+          "tvd": 0.36465590457213287,
+          "spearman": 0.9334217957774296,
+          "pearson": 0.9450852923825457,
+          "ci95": {
+            "rps": [
+              0.1007259712017752,
+              0.11010846371399206
+            ],
+            "ce": [
+              1.1036214204788197,
+              1.1853063273020423
+            ],
+            "tvd": [
+              0.3504463216359741,
+              0.37761325457723566
+            ],
+            "spearman": [
+              0.9226026396037295,
+              0.941767743811726
+            ],
+            "pearson": [
+              0.9355015306965194,
+              0.9533341017893969
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": 46.556421355530496,
+          "mean_abs_error_expected_label_vs_human_mean": 0.422815400429563,
+          "signed_bias_expected_label_minus_human_mean": -0.3168690563098976
+        },
+        "fake-judge-6": {
+          "rps": 0.10647327210532245,
+          "ce": 1.8628416258721352,
+          "tvd": 0.3371311320626525,
+          "spearman": 0.9261628122680978,
+          "pearson": 0.9478429057216037,
+          "ci95": {
+            "rps": [
+              0.09939305117212106,
+              0.1137517793691526
+            ],
+            "ce": [
+              1.7382400570010998,
+              1.99889697147198
+            ],
+            "tvd": [
+              0.31599776681516006,
+              0.3593629291270524
+            ],
+            "spearman": [
+              0.9135890122194256,
+              0.9340724081979588
+            ],
+            "pearson": [
+              0.9374999265449686,
+              0.9554527608593685
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": 45.955350677474804,
+          "mean_abs_error_expected_label_vs_human_mean": 0.3551760300208887,
+          "signed_bias_expected_label_minus_human_mean": 0.012418184509805525
+        },
+        "fake-judge-7": {
+          "rps": 0.10645718680767757,
+          "ce": 1.1595623962434425,
+          "tvd": 0.3893761551246419,
+          "spearman": 0.9241593923265077,
+          "pearson": 0.9335673053447998,
+          "ci95": {
+            "rps": [
+              0.10299623638592495,
+              0.11029505322421745
+            ],
+            "ce": [
+              1.1316998816015589,
+              1.1896336723628063
+            ],
+            "tvd": [
+              0.37906999056113855,
+              0.39933139713108695
+            ],
+            "spearman": [
+              0.9138648259405894,
+              0.9304317942721486
+            ],
+            "pearson": [
+              0.9220655750243438,
+              0.9433222351553804
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": 45.96351539574894,
+          "mean_abs_error_expected_label_vs_human_mean": 0.4501964649678983,
+          "signed_bias_expected_label_minus_human_mean": 0.15940806955093118
+        }
+      },
+      "references": {
+        "uniform": {
+          "rps": 0.1970920138888889,
+          "ce": 1.6094379124340998,
+          "tvd": 0.5791666666666667
+        },
+        "pilot_pool_base_rate_in_sample": {
+          "rps": 0.19700983064931388,
+          "ce": 1.6083487477103848,
+          "tvd": 0.5777990137467616
+        }
+      },
+      "full_analysis_dominance_gate_descriptive": {
+        "status": "NON-DOMINANT",
+        "top_judge_index": 0,
+        "top_joint_share": 0.0235,
+        "joint_share": [
+          0.0235,
+          0.0005,
+          0.0,
+          0.0,
+          0.003,
+          0.0,
+          0.0
+        ],
+        "best_share": {
+          "rps": [
+            0.9845,
+            0.0025,
+            0.0,
+            0.0,
+            0.0065,
+            0.0,
+            0.0065
+          ],
+          "spearman": [
+            0.024,
+            0.0385,
+            0.128,
+            0.0005,
+            0.7745,
+            0.0245,
+            0.01
+          ],
+          "pearson": [
+            0.7145,
+            0.0005,
+            0.0,
+            0.0,
+            0.0695,
+            0.2155,
+            0.0
+          ]
+        },
+        "undefined_draws": 0,
+        "draws": 2000,
+        "threshold": 0.9,
+        "top_judge": "fake-judge-1"
+      }
+    },
+    "mtbench_human": {
+      "n_tasks": 480,
+      "n_groups": 120,
+      "K": 3,
+      "n_votes": 1924,
+      "judges": {
+        "fake-judge-1": {
+          "rps": 0.16234004248551942,
+          "ce": 1.0323798951839958,
+          "tvd": 0.2771195637957972,
+          "spearman": 0.8178576712123451,
+          "pearson": 0.8501121449063173,
+          "ci95": {
+            "rps": [
+              0.14969202331224082,
+              0.1731697628979989
+            ],
+            "ce": [
+              0.9576479317496857,
+              1.091406311724657
+            ],
+            "tvd": [
+              0.2595851583701292,
+              0.29284675364062096
+            ],
+            "spearman": [
+              0.7874447316068101,
+              0.8454980409171426
+            ],
+            "pearson": [
+              0.8267439995784428,
+              0.8756337677904099
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": 25.456177140378887,
+          "mean_abs_error_expected_label_vs_human_mean": 0.3059389088827389,
+          "signed_bias_expected_label_minus_human_mean": 0.0012420363769985177
+        },
+        "fake-judge-2": {
+          "rps": 0.15836921947443952,
+          "ce": 0.8898679045539608,
+          "tvd": 0.2913256050435571,
+          "spearman": 0.7940671782042177,
+          "pearson": 0.8167418063713305,
+          "ci95": {
+            "rps": [
+              0.153043308520635,
+              0.1632237421454366
+            ],
+            "ce": [
+              0.8712509240384511,
+              0.9075214040187971
+            ],
+            "tvd": [
+              0.27810168954312237,
+              0.30497164670783516
+            ],
+            "spearman": [
+              0.7645353797188439,
+              0.8199129648136225
+            ],
+            "pearson": [
+              0.7907385301851507,
+              0.8452913634628818
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": 27.279512422376552,
+          "mean_abs_error_expected_label_vs_human_mean": 0.33821089871317994,
+          "signed_bias_expected_label_minus_human_mean": -0.01989620528703951
+        },
+        "fake-judge-3": {
+          "rps": 0.27607906257498865,
+          "ce": 1.6395035260122484,
+          "tvd": 0.510781135898536,
+          "spearman": 0.7942603329829686,
+          "pearson": 0.7743320965793784,
+          "ci95": {
+            "rps": [
+              0.2612710253321689,
+              0.2892619540567573
+            ],
+            "ce": [
+              1.5586263489843613,
+              1.7203198879037276
+            ],
+            "tvd": [
+              0.4892285697489719,
+              0.5316780143288632
+            ],
+            "spearman": [
+              0.7622298846660345,
+              0.823024588462525
+            ],
+            "pearson": [
+              0.7353385677776832,
+              0.8144530771163399
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": -26.770871934913544,
+          "mean_abs_error_expected_label_vs_human_mean": 0.5553069296849086,
+          "signed_bias_expected_label_minus_human_mean": 0.5380967515326456
+        },
+        "fake-judge-4": {
+          "rps": 0.1779288471030283,
+          "ce": 1.0076810845839403,
+          "tvd": 0.32715009127924594,
+          "spearman": 0.6850130665257699,
+          "pearson": 0.6750802625203977,
+          "ci95": {
+            "rps": [
+              0.16877427975965137,
+              0.18590476991935645
+            ],
+            "ce": [
+              0.9667484160673245,
+              1.048510270797694
+            ],
+            "tvd": [
+              0.309710963023151,
+              0.3429607898774041
+            ],
+            "spearman": [
+              0.642668269029694,
+              0.7239833855897867
+            ],
+            "pearson": [
+              0.633552356067616,
+              0.717464640973791
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": 18.298059696221635,
+          "mean_abs_error_expected_label_vs_human_mean": 0.3647615747842618,
+          "signed_bias_expected_label_minus_human_mean": -0.006420846141769022
+        },
+        "fake-judge-5": {
+          "rps": 0.1709332872794209,
+          "ce": 0.9505510903397829,
+          "tvd": 0.3105227432559287,
+          "spearman": 0.8060585943687403,
+          "pearson": 0.8238833259580578,
+          "ci95": {
+            "rps": [
+              0.16312928546821712,
+              0.17919895447602197
+            ],
+            "ce": [
+              0.9144111012804802,
+              0.9890672340459129
+            ],
+            "tvd": [
+              0.294186313901539,
+              0.326398432102862
+            ],
+            "spearman": [
+              0.7749683950518611,
+              0.8324784892480903
+            ],
+            "pearson": [
+              0.7982449064717605,
+              0.8537041537792766
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": 21.510303356570493,
+          "mean_abs_error_expected_label_vs_human_mean": 0.35312201357442113,
+          "signed_bias_expected_label_minus_human_mean": -0.25497192605836977
+        },
+        "fake-judge-6": {
+          "rps": 0.17712155470955576,
+          "ce": 1.5623084487170933,
+          "tvd": 0.3070686225982374,
+          "spearman": 0.783229526145924,
+          "pearson": 0.8423013404335347,
+          "ci95": {
+            "rps": [
+              0.16333660330639554,
+              0.1888910413878791
+            ],
+            "ce": [
+              1.4432656502511756,
+              1.6599805221306716
+            ],
+            "tvd": [
+              0.2882519217366389,
+              0.323385322248268
+            ],
+            "spearman": [
+              0.7518861257833682,
+              0.808933602667819
+            ],
+            "pearson": [
+              0.8184825442004048,
+              0.8690073640431967
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": 18.66875481403464,
+          "mean_abs_error_expected_label_vs_human_mean": 0.3332351296677364,
+          "signed_bias_expected_label_minus_human_mean": 0.005109058309711911
+        },
+        "fake-judge-7": {
+          "rps": 0.16195146292003398,
+          "ce": 0.9067239559728378,
+          "tvd": 0.3019327695256626,
+          "spearman": 0.7920384278429939,
+          "pearson": 0.7989593290214931,
+          "ci95": {
+            "rps": [
+              0.15603018002935337,
+              0.16699116766736302
+            ],
+            "ce": [
+              0.8866457065837857,
+              0.9252932474240281
+            ],
+            "tvd": [
+              0.2889253378040333,
+              0.3144676646627629
+            ],
+            "spearman": [
+              0.7632423830963168,
+              0.8152845974571796
+            ],
+            "pearson": [
+              0.7735073820851032,
+              0.825428925508743
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": 25.634606355087264,
+          "mean_abs_error_expected_label_vs_human_mean": 0.3357256690028454,
+          "signed_bias_expected_label_minus_human_mean": 0.06370773045619754
+        }
+      },
+      "references": {
+        "uniform": {
+          "rps": 0.21833912037037037,
+          "ce": 1.0986122886681098,
+          "tvd": 0.4034375
+        },
+        "pilot_pool_base_rate_in_sample": {
+          "rps": 0.2177779945512504,
+          "ce": 1.0960857499752845,
+          "tvd": 0.40347070618358744
+        }
+      },
+      "full_analysis_dominance_gate_descriptive": {
+        "status": "NON-DOMINANT",
+        "top_judge_index": 0,
+        "top_joint_share": 0.114,
+        "joint_share": [
+          0.114,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "best_share": {
+          "rps": [
+            0.127,
+            0.8535,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0195
+          ],
+          "spearman": [
+            0.843,
+            0.0035,
+            0.0135,
+            0.0,
+            0.124,
+            0.0,
+            0.016
+          ],
+          "pearson": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "undefined_draws": 0,
+        "draws": 2000,
+        "threshold": 0.9,
+        "top_judge": "fake-judge-1"
+      }
+    }
+  }
+}

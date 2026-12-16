@@ -395,7 +395,7 @@ def test_committed_cost_estimate_matches_the_script(tmp_path, monkeypatch):
     assert (tmp_path / "e.json").read_text() == (EXP98 / "pilot/pilot_cost_estimate.json").read_text()
 
 
-def test_pins_file_matches_the_protocol_pool_and_is_not_frozen_yet():
+def test_pins_file_matches_the_protocol_pool_and_is_frozen():
     pins = json.loads((EXP98 / "pilot/model_pins.json").read_text())
     ids = [j["model_id"] for j in pins["judges"]]
     protocol = (EXP98 / "PROTOCOL.md").read_text()
@@ -403,7 +403,7 @@ def test_pins_file_matches_the_protocol_pool_and_is_not_frozen_yet():
     assert set(ids) == set(re.findall(r"`((?:meta-llama|google|Qwen|microsoft|mistralai)/[A-Za-z0-9.\-]+)`", sec5)) and len(ids) == 7
     src = next(EXP98.parent.glob("94_*/scripts/run_exp94.py")).read_text()
     assert all(f'"{i}"' in src for i in ids)                                   # equals the Exp 94 JUDGES list
-    assert pins["frozen"] is False and all(re.fullmatch(r"[0-9a-f]{40}", j["revision"]) for j in pins["judges"])
+    assert pins["frozen"] is True and all(re.fullmatch(r"[0-9a-f]{40}", j["revision"]) for j in pins["judges"])
 
 
 def test_token_stats_cover_all_tasks_and_the_16k_cap():

@@ -1,0 +1,37 @@
+{
+ "registered_on": "2026-12-15",
+ "registered_by": "ub9sc (Claude Code, claude-sonnet-5-5), at Brando Miranda's instruction of 12-15-2026 17:42/17:44 PST: make progress on everything missing in the priority projects",
+ "status": "REGISTERED BEFORE ANY MODEL OUTPUT: no forecast, no GPU, no SNAP model run exists at this commit",
+ "prompt_version": "exp98-prompts-v1-frozen-2026-12-15",
+ "prompt_template_sha256": "320683e52c6448c99109b357b4e897fb57741997013e891ef2b7e658c7e8c0b4",
+ "pins_sha256": "cbedc66beaf6f9b449974e9d89f3ba2220b94c10a83f6bc80716e4472148f463",
+ "protocol_sha256": "7e856d2c7163379bf98370e7a8d2adee2bdc00d9485000cdb3fa1c2aea0f3998",
+ "task_manifest_sha256": "33eab069c1f3b374ec218013acd48339998fc18a4afa20cf07eb7c57e215c514",
+ "data_manifest_sha256": "e6850eecd6c19fdd7de0f2726beb26c6419cd23f521a5d05e68867aabc6d4e3a",
+ "code_sha256": {
+  "exp98_lib.py": "624f17df3ea12871130a7ea6d154731e53eebf67475dc70638338bd53414609c",
+  "exp98_pilot_lib.py": "e801b17a40b46ef53904b6c49a926291d0ae971d8ed39d6e147354fcd08971d0",
+  "exp98_hf_judge.py": "64920521577f979926802e297473e9a1e44d01090c719178306b05ff005c01a9",
+  "run_exp98_pilot.py": "7ed30eaaacf8142b09157cd89b51610ffb42836706fd02fa1ed82e96c3cdef6d",
+  "run_exp98.py": "950807b8f9f597de91f92ee3e2ec5fbc2c56b013746b2645c24763e277b86233"
+ },
+ "primary_seed": 20261299,
+ "pilot_gate_seed": 20261298,
+ "pilot_gate_draws": 2000,
+ "pilot_gate_threshold": 0.9,
+ "n_labeled": 100,
+ "replicates": 1000,
+ "splits_per_replicate": 50,
+ "floor": 1e-06,
+ "margin_points": 1.0,
+ "holm": "one family of six (3 sets x 2 comparators), alpha 0.05",
+ "judges": [
+  "meta-llama/Llama-3.1-8B-Instruct@0e9e39f249a16976918f6564b8830bc894c89659",
+  "google/gemma-3-12b-it@96b6f1eccf38110c56df3a15bffe176da04bfd80",
+  "Qwen/Qwen2.5-7B-Instruct@a09a35458c702b33eeacc393d103063234e8bc28",
+  "Qwen/Qwen2.5-1.5B-Instruct@989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "microsoft/Phi-3.5-mini-instruct@2fe192450127e6a83f7441aef6e3ca586c338b77",
+  "mistralai/Mistral-7B-Instruct-v0.3@c170c708c41dac9275d15a8fff4eca08d52bab71",
+  "google/gemma-3-27b-it@005ad3404e59d6023443cb575daa05336842228a"
+ ]
+}

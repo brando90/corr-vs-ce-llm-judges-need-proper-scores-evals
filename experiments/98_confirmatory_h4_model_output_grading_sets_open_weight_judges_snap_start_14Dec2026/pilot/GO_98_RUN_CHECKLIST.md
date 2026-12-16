@@ -11,8 +11,8 @@ Judge forecasts: one empty Stanford Network Analysis Project (SNAP) skampere GPU
 ## 3. Before the first forecast (in this order)
 1. Brando says "go 98 run". The operator then creates `pilot/GO_98_RUN.txt` quoting his words and the time. The runner refuses real models without it (exit 3). This package never creates it.
 2. SNAP rules: connection health check; shared connection cooldown; `nvidia-smi` first, empty GPUs only, `CUDA_VISIBLE_DEVICES` set; per-device allocation approval; 1-device baseline of at most 5 minutes (Qwen2.5-1.5B, `--limit 20`). Note: REVIEW.md says one connection an hour while the skill says a 10-minute shared interval; confirm which applies.
-3. Hugging Face (HF) token from Brando for the three gated models (Llama-3.1-8B, gemma-3-12b, gemma-3-27b). Pins in `model_pins.json` are `frozen: false` and are not verified against the Exp 94 weights.
-4. Freeze the draft prompt wording (`PROMPT_VERSION` in `exp98_pilot_lib.py` says NOT FROZEN) and the pins, then ONE registration commit (protocol, manifest, code, prompts, pins) on main. Pass its hash as `--registration-commit`.
+3. Hugging Face (HF) token for the three gated models (Llama-3.1-8B, gemma-3-12b, gemma-3-27b): a token file exists on skampere1 (`~/keys/master_hf_token.txt`, `~/.cache/huggingface/token`, `HF_TOKEN` in the environment; 12-15, names only). The check step tests it on the host and names any licence still to accept. Pins in `model_pins.json` are `frozen: true` (12-15) and are not verified against the Exp 94 weights.
+4. DONE 12-15: prompt wording and pins are frozen in the registration commit (`REGISTRATION.md`); pass its hash as `--registration-commit` (and `REG_COMMIT`/`CODE_COMMIT` for `launch_pilot.sh`).
 5. Tokenizer preflight (no weights): every label has a candidate token, longest prompt under the 16,384-token cap (my count: 4,641 on three open tokenizers).
 
 ## 4. Expected outputs (under the pilot output folder)

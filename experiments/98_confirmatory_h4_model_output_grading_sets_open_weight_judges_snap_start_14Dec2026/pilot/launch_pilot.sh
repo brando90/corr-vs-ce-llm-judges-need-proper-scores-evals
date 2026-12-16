@@ -32,7 +32,7 @@ umask 077
 
 MODE="${MODE:-check}"
 REPO_URL="${REPO_URL:-https://github.com/brando90/judges-dont-need-psychometrics-or-corr}"
-CODE_COMMIT="${CODE_COMMIT:-21edce22c673d769ba1bf0d76b095583b28f3951}"   # package commit; the registration commit replaces it after the freeze
+CODE_COMMIT="${CODE_COMMIT:-82de36696d3ee2a998145ce018542406b6f2a11e}"   # the REGISTRATION commit (REGISTRATION.md), 15 Dec 2026
 REG_COMMIT="${REG_COMMIT:-$CODE_COMMIT}"
 WORK="${WORK:-/lfs/skampere2/0/brando9/exp98_pilot}"
 STAMP="$(date +%Y%m%d-%H%M%S)"

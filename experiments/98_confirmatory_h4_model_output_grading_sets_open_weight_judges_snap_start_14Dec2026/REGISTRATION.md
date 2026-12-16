@@ -2,7 +2,7 @@
 
 **Status:** REGISTERED BEFORE ANY MODEL OUTPUT. No forecast, GPU job or SNAP model run exists. Prepared by ub9sc (Claude Code, claude-sonnet-5-5) for Brando Miranda, on his 12-15-2026 5:42 PM and 5:44 PM voice notes ("make progress on whatever is missing in my priority projects"; "go run the experiment so that when I'm back we have some update"). This commit freezes the wording and pins; it is NOT the go for the pilot. A real model run starts only on Brando's own words "go 98 run" (see `pilot/GO_98_RUN_CHECKLIST.md`).
 
-The machine-readable record is `REGISTRATION.json` (hashes of the prompt template, pins, protocol, manifests and code). `tests/test_run_exp98.py::test_registration_is_frozen` fails if the prompt wording or the pins change after this commit. The registration commit hash is the commit that adds this file; it is the value of `REG_COMMIT` and `CODE_COMMIT` for every run (a later commit that only records the hash, docs or ledger rows does not replace it).
+The machine-readable record is `REGISTRATION.json` (hashes of the prompt template, pins, protocol, manifests and code). `tests/test_run_exp98.py::test_registration_is_frozen` fails if the prompt wording or the pins change after this commit. **Registration commit: `82de36696d3ee2a998145ce018542406b6f2a11e`** (the commit that adds this file); it is the value of `REG_COMMIT` and `CODE_COMMIT` for every run (a later commit that only records the hash, docs or ledger rows does not replace it).
 
 ## What is frozen
 

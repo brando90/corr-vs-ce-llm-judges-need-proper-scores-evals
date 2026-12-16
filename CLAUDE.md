@@ -4,6 +4,10 @@
 
 **TLDR:** Shared agent policy lives in agents-config. Read it first, then the project facts below. `AGENTS.md` and `CLAUDE.md` are identical.
 
+## READ THE GOAL FIRST (Brando, 12-16-2026)
+
+Before launching any experiment, read the **MAIN GOAL** block at the top of `README.md` (goal: an argument, theory and evidence for using proper scores at evaluation time, not correlation, to choose LLM judges; training is not the goal). Write one line in that experiment's `README.md` saying how it tests that goal. If it does not, do not launch it; tell Brando. `README.md`, `AGENTS.md` and `CLAUDE.md` must keep this goal in sync.
+
 ## Notebook and screenshot sources — 11-21-2026
 
 When Brando sends research images for an experiment, save the supplied image bytes and a dated transcription in both the canonical GitHub experiment folder and the project Google Drive folder. Verify the copies against the attachments. Keep private correspondence in restricted Drive storage and use a recoverable encrypted archive for those bytes in a public repository. Distinguish uncertain handwriting and overlapping screenshots in the transcription.

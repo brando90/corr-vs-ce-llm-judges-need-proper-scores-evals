@@ -1,0 +1,103 @@
+{
+  "joins": {
+    "helpsteer2": {
+      "duplicate_disagreement_rows_conflicting": 0,
+      "duplicate_disagreement_rows_identical": 0,
+      "joined": 1038,
+      "missing": 0,
+      "validation_rows": 1038
+    },
+    "mtbench": {
+      "conversation_hash_conflicts": 0,
+      "questions": 80,
+      "singleton_tasks": 853,
+      "tasks": 1814,
+      "tasks_with_ge2_votes": 961,
+      "vote_rows": 3355,
+      "votes_by_task_max": 7
+    },
+    "summeval": {
+      "annotation_rows": 1600,
+      "articles": 100,
+      "missing_article": 0,
+      "systems": 16
+    }
+  },
+  "per_set": {
+    "helpsteer2": {
+      "analysis_groups": 416,
+      "analysis_tasks": 832,
+      "groups": 519,
+      "pilot_groups": 103,
+      "pilot_tasks": 206,
+      "tasks": 1038,
+      "vote_histogram": [
+        347,
+        316,
+        592,
+        850,
+        1505
+      ],
+      "votes": 3610,
+      "votes_per_task": {
+        "2": 50,
+        "3": 692,
+        "4": 46,
+        "5": 250
+      }
+    },
+    "mtbench_human": {
+      "analysis_groups": 64,
+      "analysis_tasks": 1460,
+      "groups": 80,
+      "pilot_groups": 16,
+      "pilot_tasks": 354,
+      "tasks": 1814,
+      "vote_histogram": [
+        1313,
+        780,
+        1262
+      ],
+      "votes": 3355,
+      "votes_per_task": {
+        "1": 853,
+        "2": 561,
+        "3": 271,
+        "4": 92,
+        "5": 25,
+        "6": 10,
+        "7": 2
+      }
+    },
+    "summeval_consistency": {
+      "analysis_groups": 80,
+      "analysis_tasks": 1280,
+      "groups": 100,
+      "pilot_groups": 20,
+      "pilot_tasks": 320,
+      "tasks": 1600,
+      "vote_histogram": [
+        141,
+        206,
+        163,
+        122,
+        4168
+      ],
+      "votes": 4800,
+      "votes_per_task": {
+        "3": 1600
+      }
+    }
+  },
+  "pins_verified": {
+    "hs2/disagreements.jsonl.gz": "53435e0e2926620bf08ce91f278d7368ee6903f416a47764fe8839f3b71b3ab4",
+    "hs2/validation.jsonl.gz": "610eeb5289494d613c4c0f70aade2df8df0b499f3a24e76d232f74e6909d010a",
+    "mtb/human.parquet": "4877bc46a40929f4082c3c79593700fb897b1d6c7f4c473032694a01322f5769",
+    "sum/cnndm_3.0.0_test.parquet": "04e322d2634a96dba76bf9a6294fbbe48e0b36abeae43f13d86ba2c3bebffe4e",
+    "sum/model_annotations.aligned.jsonl": "f0d4166e0cdeb439b387c4449634b067b7e9f721b9ef4c2b722f6b7550d3d6ab"
+  },
+  "task_manifest_full_with_summeval_counts_sha256": "ec05c846323a1f65e986423df58eb74b701c5085001f507701c668c126f1b4b3",
+  "task_manifest_sha256": "33eab069c1f3b374ec218013acd48339998fc18a4afa20cf07eb7c57e215c514",
+  "total_forecasts_if_run": 31164,
+  "total_tasks": 4452
+}

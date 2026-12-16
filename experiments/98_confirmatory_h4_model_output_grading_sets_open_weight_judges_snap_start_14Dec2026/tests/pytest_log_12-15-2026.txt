@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /tmp/claude-1001/venv/bin/python
+rootdir: /var/lib/agent/scratch/AT-4152/corr/experiments/98_confirmatory_h4_model_output_grading_sets_open_weight_judges_snap_start_14Dec2026
+collecting ... collected 34 items
+
+tests/test_exp98_lib.py::test_split_is_deterministic_disjoint_and_sized PASSED [  2%]
+tests/test_exp98_lib.py::test_planned_group_counts[519-103] PASSED       [  5%]
+tests/test_exp98_lib.py::test_planned_group_counts[100-20] PASSED        [  8%]
+tests/test_exp98_lib.py::test_planned_group_counts[80-16] PASSED         [ 11%]
+tests/test_exp98_lib.py::test_split_depends_on_set_name PASSED           [ 14%]
+tests/test_exp98_lib.py::test_committed_manifest_matches_plan_and_groups_are_disjoint PASSED [ 17%]
+tests/test_exp98_lib.py::test_mtb_task_id_is_symmetric_in_models PASSED  [ 20%]
+tests/test_exp98_lib.py::test_mtb_orientation_uses_sha256_even_odd PASSED [ 23%]
+tests/test_exp98_lib.py::test_mtb_both_orientations_occur_and_roughly_balanced PASSED [ 26%]
+tests/test_exp98_lib.py::test_mtb_vote_remap_is_invariant_to_how_the_vote_was_recorded PASSED [ 29%]
+tests/test_exp98_lib.py::test_mtb_reflection_invariance_of_metrics PASSED [ 32%]
+tests/test_exp98_lib.py::test_one_hot_correct_forecast_has_zero_risk_after_flooring PASSED [ 35%]
+tests/test_exp98_lib.py::test_uniform_forecast_ce_is_log_k_and_correlations_undefined PASSED [ 38%]
+tests/test_exp98_lib.py::test_rps_hand_value_and_linearity_in_human_histogram PASSED [ 41%]
+tests/test_exp98_lib.py::test_tvd_range_and_nan_propagates PASSED        [ 44%]
+tests/test_exp98_lib.py::test_pick_max_ties_and_all_undefined PASSED     [ 47%]
+tests/test_exp98_lib.py::test_copy_the_label_forecast_reproduces_label_exactly PASSED [ 50%]
+tests/test_exp98_lib.py::test_gate_flags_a_clearly_dominant_judge PASSED [ 52%]
+tests/test_exp98_lib.py::test_gate_is_non_dominant_when_correlation_and_rps_winners_differ PASSED [ 55%]
+tests/test_exp98_lib.py::test_gate_is_deterministic_and_uses_the_group_bootstrap PASSED [ 58%]
+tests/test_exp98_lib.py::test_gate_readiness_failure_when_every_correlation_is_undefined PASSED [ 61%]
+tests/test_exp98_lib.py::test_input_gate_rejects_wrong_dimension_nan_unnormalized_and_bad_counts PASSED [ 64%]
+tests/test_exp98_lib.py::test_gate_selection_is_invariant_to_task_id_shuffling PASSED [ 67%]
+tests/test_exp98_lib.py::test_holm_matches_hand_example PASSED           [ 70%]
+tests/test_exp98_lib.py::test_bootstrap_p_floor PASSED                   [ 73%]
+tests/test_exp98_lib.py::test_verdict_confirmed_refuted_inconclusive_fixtures PASSED [ 76%]
+tests/test_exp98_lib.py::test_verdict_refuted_wins_over_confirmed_when_both_hold PASSED [ 79%]
+tests/test_exp98_lib.py::test_verdict_absence_clause_needs_all_three_sets_for_one_comparator PASSED [ 82%]
+tests/test_wrapper_smoke.py::test_overrides_apply_and_n_used_equals_requested PASSED [ 85%]
+tests/test_wrapper_smoke.py::test_serial_run_is_deterministic PASSED     [ 88%]
+tests/test_wrapper_smoke.py::test_multiprocessing_equals_serial_under_fork PASSED [ 91%]
+tests/test_wrapper_smoke.py::test_fresh_import_has_exp94_defaults_so_workers_need_the_initializer PASSED [ 94%]
+tests/test_wrapper_smoke.py::test_groups_never_straddle_labeled_pool_and_test_half PASSED [ 97%]
+tests/test_wrapper_smoke.py::test_runner_hash_is_recorded_and_readable PASSED [100%]
+
+======================== 34 passed in 152.58s (0:02:32) ========================
+
+real	2m33.414s
+user	6m33.191s
+sys	0m4.621s

@@ -1,0 +1,317 @@
+{
+ "label": "ESTIMATE, not a measurement",
+ "assumptions": {
+  "peak_bf16_dense_tflops": [
+   989,
+   989,
+   989
+  ],
+  "mfu": [
+   0.45,
+   0.3,
+   0.15
+  ],
+  "padding_factor": [
+   1.1,
+   1.3,
+   1.8
+  ],
+  "attention_and_other_flop_factor": [
+   1.05,
+   1.1,
+   1.2
+  ],
+  "template_overhead_tokens": [
+   40,
+   60,
+   100
+  ],
+  "weights_read_gb_per_s": [
+   2.5,
+   1.0,
+   0.3
+  ],
+  "per_judge_fixed_overhead_s": [
+   45,
+   90,
+   180
+  ],
+  "cold_download_mb_per_s": [
+   500,
+   200,
+   50
+  ]
+ },
+ "forward_passes": 2,
+ "baseline_slice_gpu_hours": [
+  0.05,
+  0.08,
+  0.15
+ ],
+ "scenarios": {
+  "optimistic": {
+   "pilot_prompt_tokens_incl_template": 889809,
+   "per_judge": [
+    {
+     "model": "meta-llama/Llama-3.1-8B-Instruct",
+     "params_b": 8.03,
+     "weights_gb": 16.1,
+     "compute_min": 1.236255746161668,
+     "load_min": 0.10707014997333333,
+     "overhead_min": 0.75,
+     "cold_download_min": 0.5353507498666666,
+     "total_warm_min": 2.0933258961350014
+    },
+    {
+     "model": "google/gemma-3-12b-it",
+     "params_b": 12.19,
+     "weights_gb": 24.4,
+     "compute_min": 1.8762341779095228,
+     "load_min": 0.1624976672,
+     "overhead_min": 0.75,
+     "cold_download_min": 0.8124883359999999,
+     "total_warm_min": 2.788731845109523
+    },
+    {
+     "model": "Qwen/Qwen2.5-7B-Instruct",
+     "params_b": 7.62,
+     "weights_gb": 15.2,
+     "compute_min": 1.17242134256448,
+     "load_min": 0.10154155349333333,
+     "overhead_min": 0.75,
+     "cold_download_min": 0.5077077674666667,
+     "total_warm_min": 2.0239628960578133
+    },
+    {
+     "model": "Qwen/Qwen2.5-1.5B-Instruct",
+     "params_b": 1.54,
+     "weights_gb": 3.1,
+     "compute_min": 0.2376542455860036,
+     "load_min": 0.020582857386666667,
+     "overhead_min": 0.75,
+     "cold_download_min": 0.10291428693333333,
+     "total_warm_min": 1.0082371029726702
+    },
+    {
+     "model": "microsoft/Phi-3.5-mini-instruct",
+     "params_b": 3.82,
+     "weights_gb": 7.6,
+     "compute_min": 0.5882537823881333,
+     "load_min": 0.05094772736,
+     "overhead_min": 0.75,
+     "cold_download_min": 0.25473863680000003,
+     "total_warm_min": 1.3892015097481334
+    },
+    {
+     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+     "params_b": 7.25,
+     "weights_gb": 14.5,
+     "compute_min": 1.1158305424629569,
+     "load_min": 0.09664031402666667,
+     "overhead_min": 0.75,
+     "cold_download_min": 0.48320157013333337,
+     "total_warm_min": 1.9624708564896236
+    },
+    {
+     "model": "google/gemma-3-27b-it",
+     "params_b": 27.43,
+     "weights_gb": 54.9,
+     "compute_min": 4.2232088461866555,
+     "load_min": 0.36576542186666666,
+     "overhead_min": 0.75,
+     "cold_download_min": 1.8288271093333333,
+     "total_warm_min": 5.338974268053322
+    }
+   ],
+   "gpu_hours_warm_cache": 0.3267484062427681,
+   "gpu_hours_if_every_judge_downloaded_cold": 0.4021688805183236,
+   "wall_hours_one_gpu_warm": 0.3267484062427681,
+   "wall_hours_two_gpus_warm": 0.18837420312138403
+  },
+  "central": {
+   "pilot_prompt_tokens_incl_template": 907409,
+   "per_judge": [
+    {
+     "model": "meta-llama/Llama-3.1-8B-Instruct",
+     "params_b": 8.03,
+     "weights_gb": 16.1,
+     "compute_min": 2.341315418281419,
+     "load_min": 0.2676753749333333,
+     "overhead_min": 1.5,
+     "cold_download_min": 1.3383768746666667,
+     "total_warm_min": 4.108990793214753
+    },
+    {
+     "model": "google/gemma-3-12b-it",
+     "params_b": 12.19,
+     "weights_gb": 24.4,
+     "compute_min": 3.55335538191437,
+     "load_min": 0.40624416799999996,
+     "overhead_min": 1.5,
+     "cold_download_min": 2.03122084,
+     "total_warm_min": 5.459599549914371
+    },
+    {
+     "model": "Qwen/Qwen2.5-7B-Instruct",
+     "params_b": 7.62,
+     "weights_gb": 15.2,
+     "compute_min": 2.220420956255315,
+     "load_min": 0.25385388373333334,
+     "overhead_min": 1.5,
+     "cold_download_min": 1.2692694186666666,
+     "total_warm_min": 3.9742748399886483
+    },
+    {
+     "model": "Qwen/Qwen2.5-1.5B-Instruct",
+     "params_b": 1.54,
+     "weights_gb": 3.1,
+     "compute_min": 0.4500877355985081,
+     "load_min": 0.05145714346666667,
+     "overhead_min": 1.5,
+     "cold_download_min": 0.25728571733333333,
+     "total_warm_min": 2.001544879065175
+    },
+    {
+     "model": "microsoft/Phi-3.5-mini-instruct",
+     "params_b": 3.82,
+     "weights_gb": 7.6,
+     "compute_min": 1.1140798777630823,
+     "load_min": 0.12736931840000001,
+     "overhead_min": 1.5,
+     "cold_download_min": 0.6368465919999999,
+     "total_warm_min": 2.741449196163082
+    },
+    {
+     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+     "params_b": 7.25,
+     "weights_gb": 14.5,
+     "compute_min": 2.113244982981213,
+     "load_min": 0.24160078506666668,
+     "overhead_min": 1.5,
+     "cold_download_min": 1.2080039253333332,
+     "total_warm_min": 3.85484576804788
+    },
+    {
+     "model": "google/gemma-3-27b-it",
+     "params_b": 27.43,
+     "weights_gb": 54.9,
+     "compute_min": 7.9982350067121475,
+     "load_min": 0.9144135546666666,
+     "overhead_min": 1.5,
+     "cold_download_min": 4.572067773333333,
+     "total_warm_min": 10.412648561378813
+    }
+   ],
+   "gpu_hours_warm_cache": 0.6225558931295453,
+   "gpu_hours_if_every_judge_downloaded_cold": 0.8111070788184341,
+   "wall_hours_one_gpu_warm": 0.6225558931295453,
+   "wall_hours_two_gpus_warm": 0.3512779465647727
+  },
+  "pessimistic": {
+   "pilot_prompt_tokens_incl_template": 942609,
+   "per_judge": [
+    {
+     "model": "meta-llama/Llama-3.1-8B-Instruct",
+     "params_b": 8.03,
+     "weights_gb": 16.1,
+     "compute_min": 7.34744149226891,
+     "load_min": 0.8922512497777777,
+     "overhead_min": 3.0,
+     "cold_download_min": 5.353507498666667,
+     "total_warm_min": 11.239692742046687
+    },
+    {
+     "model": "google/gemma-3-12b-it",
+     "params_b": 12.19,
+     "weights_gb": 24.4,
+     "compute_min": 11.151026711735675,
+     "load_min": 1.3541472266666665,
+     "overhead_min": 3.0,
+     "cold_download_min": 8.12488336,
+     "total_warm_min": 15.505173938402342
+    },
+    {
+     "model": "Qwen/Qwen2.5-7B-Instruct",
+     "params_b": 7.62,
+     "weights_gb": 15.2,
+     "compute_min": 6.968054341122853,
+     "load_min": 0.8461796124444445,
+     "overhead_min": 3.0,
+     "cold_download_min": 5.077077674666667,
+     "total_warm_min": 10.814233953567298
+    },
+    {
+     "model": "Qwen/Qwen2.5-1.5B-Instruct",
+     "params_b": 1.54,
+     "weights_gb": 3.1,
+     "compute_min": 1.412450999927745,
+     "load_min": 0.17152381155555557,
+     "overhead_min": 3.0,
+     "cold_download_min": 1.0291428693333333,
+     "total_warm_min": 4.5839748114833005
+    },
+    {
+     "model": "microsoft/Phi-3.5-mini-instruct",
+     "params_b": 3.82,
+     "weights_gb": 7.6,
+     "compute_min": 3.4961699972858833,
+     "load_min": 0.4245643946666667,
+     "overhead_min": 3.0,
+     "cold_download_min": 2.5473863679999997,
+     "total_warm_min": 6.92073439195255
+    },
+    {
+     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+     "params_b": 7.25,
+     "weights_gb": 14.5,
+     "compute_min": 6.631718114547085,
+     "load_min": 0.8053359502222223,
+     "overhead_min": 3.0,
+     "cold_download_min": 4.832015701333333,
+     "total_warm_min": 10.437054064769308
+    },
+    {
+     "model": "google/gemma-3-27b-it",
+     "params_b": 27.43,
+     "weights_gb": 54.9,
+     "compute_min": 25.099806414109974,
+     "load_min": 3.0480451822222223,
+     "overhead_min": 3.0,
+     "cold_download_min": 18.288271093333332,
+     "total_warm_min": 31.147851596332195
+    }
+   ],
+   "gpu_hours_warm_cache": 1.6608119249758946,
+   "gpu_hours_if_every_judge_downloaded_cold": 2.41501666773145,
+   "wall_hours_one_gpu_warm": 1.6608119249758946,
+   "wall_hours_two_gpus_warm": 0.9054059624879474
+  }
+ },
+ "secondary": {
+  "pilot": {
+   "tasks": 880,
+   "min_calls": 30,
+   "max_calls_if_every_call_retried_once": 60,
+   "input_tokens": 866609,
+   "output_tokens": 41400,
+   "total_tokens": 908009,
+   "total_tokens_if_every_call_retried_once": 1816018
+  },
+  "full_4452": {
+   "tasks": 4452,
+   "min_calls": 150,
+   "max_calls_if_every_call_retried_once": 300,
+   "input_tokens": 4091556,
+   "output_tokens": 208560,
+   "total_tokens": 4300116,
+   "total_tokens_if_every_call_retried_once": 8600232
+  },
+  "caps": {
+   "calls": 200,
+   "tokens": 2000000,
+   "per_call_timeout_s": 120
+  }
+ },
+ "token_stats_file": "pilot/token_stats.json",
+ "protocol_cap_gpu_hours_whole_experiment": 48
+}

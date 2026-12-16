@@ -1,0 +1,163 @@
+{
+ "note": "Aggregate token counts of the DRAFT judge prompts (user message only, no chat-template tokens) over the frozen 4,452-task manifest, computed 2026-12-15 on CPU with the tokenizers of Qwen2.5, Phi-3.5-mini and Mistral-7B-v0.3 (tokenizer files only, no model weights). Llama-3.1 and Gemma-3 tokenizers are gated (HTTP 401 without a token) and were not counted; the preflight counts them exactly. No text is stored.",
+ "prompt_version": "exp98-prompts-draft-v0-2026-12-15 (NOT FROZEN)",
+ "tokenizers": [
+  "Qwen/Qwen2.5-7B-Instruct",
+  "microsoft/Phi-3.5-mini-instruct",
+  "mistralai/Mistral-7B-Instruct-v0.3"
+ ],
+ "sets": {
+  "pilot/helpsteer2": {
+   "n_tasks": 206,
+   "chars_mean": 2862.7,
+   "chars_max": 6642,
+   "tokens": {
+    "Qwen/Qwen2.5-7B-Instruct": {
+     "mean": 611.5,
+     "p99": 1227.3,
+     "max": 1463,
+     "sum": 125977
+    },
+    "microsoft/Phi-3.5-mini-instruct": {
+     "mean": 728.2,
+     "p99": 1586.9,
+     "max": 1795,
+     "sum": 150001
+    },
+    "mistralai/Mistral-7B-Instruct-v0.3": {
+     "mean": 703.2,
+     "p99": 1420.8,
+     "max": 1729,
+     "sum": 144867
+    }
+   }
+  },
+  "pilot/summeval_consistency": {
+   "n_tasks": 320,
+   "chars_mean": 2983.2,
+   "chars_max": 3998,
+   "tokens": {
+    "Qwen/Qwen2.5-7B-Instruct": {
+     "mean": 662.6,
+     "p99": 926.6,
+     "max": 934,
+     "sum": 212035
+    },
+    "microsoft/Phi-3.5-mini-instruct": {
+     "mean": 755.8,
+     "p99": 1049.0,
+     "max": 1062,
+     "sum": 241840
+    },
+    "mistralai/Mistral-7B-Instruct-v0.3": {
+     "mean": 736.4,
+     "p99": 1025.0,
+     "max": 1032,
+     "sum": 235649
+    }
+   }
+  },
+  "pilot/mtbench_human": {
+   "n_tasks": 354,
+   "chars_mean": 5291.6,
+   "chars_max": 12182,
+   "tokens": {
+    "Qwen/Qwen2.5-7B-Instruct": {
+     "mean": 1227.9,
+     "p99": 2603.4,
+     "max": 2671,
+     "sum": 434686
+    },
+    "microsoft/Phi-3.5-mini-instruct": {
+     "mean": 1461.4,
+     "p99": 3055.0,
+     "max": 3095,
+     "sum": 517324
+    },
+    "mistralai/Mistral-7B-Instruct-v0.3": {
+     "mean": 1416.5,
+     "p99": 2979.9,
+     "max": 3013,
+     "sum": 501432
+    }
+   }
+  },
+  "analysis/helpsteer2": {
+   "n_tasks": 832,
+   "chars_mean": 2948.5,
+   "chars_max": 8894,
+   "tokens": {
+    "Qwen/Qwen2.5-7B-Instruct": {
+     "mean": 638.3,
+     "p99": 1535.7,
+     "max": 1968,
+     "sum": 531038
+    },
+    "microsoft/Phi-3.5-mini-instruct": {
+     "mean": 753.3,
+     "p99": 1814.3,
+     "max": 2503,
+     "sum": 626773
+    },
+    "mistralai/Mistral-7B-Instruct-v0.3": {
+     "mean": 732.0,
+     "p99": 1749.0,
+     "max": 2350,
+     "sum": 609029
+    }
+   }
+  },
+  "analysis/summeval_consistency": {
+   "n_tasks": 1280,
+   "chars_mean": 2950.2,
+   "chars_max": 4221,
+   "tokens": {
+    "Qwen/Qwen2.5-7B-Instruct": {
+     "mean": 656.5,
+     "p99": 890.4,
+     "max": 958,
+     "sum": 840343
+    },
+    "microsoft/Phi-3.5-mini-instruct": {
+     "mean": 758.5,
+     "p99": 1033.4,
+     "max": 1093,
+     "sum": 970891
+    },
+    "mistralai/Mistral-7B-Instruct-v0.3": {
+     "mean": 734.3,
+     "p99": 1004.4,
+     "max": 1057,
+     "sum": 939949
+    }
+   }
+  },
+  "analysis/mtbench_human": {
+   "n_tasks": 1460,
+   "chars_mean": 4744.1,
+   "chars_max": 14834,
+   "tokens": {
+    "Qwen/Qwen2.5-7B-Instruct": {
+     "mean": 1068.0,
+     "p99": 2438.0,
+     "max": 3742,
+     "sum": 1559343
+    },
+    "microsoft/Phi-3.5-mini-instruct": {
+     "mean": 1260.3,
+     "p99": 2848.0,
+     "max": 4609,
+     "sum": 1840033
+    },
+    "mistralai/Mistral-7B-Instruct-v0.3": {
+     "mean": 1228.2,
+     "p99": 2821.0,
+     "max": 4641,
+     "sum": 1793137
+    }
+   }
+  }
+ },
+ "longest_prompt_tokens_any_task_any_counted_tokenizer": 4641,
+ "context_cap_tokens": 16384
+}

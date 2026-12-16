@@ -1,6 +1,6 @@
 # Exp 98 PROTOCOL (DRAFT v0, reviewed 14 Dec 2026, NOT frozen): confirmatory H4 on model-output grading sets
 
-**Freeze update, 15 Dec 2026:** the data manifest and the four review calls are frozen in `FREEZE_MANIFEST_12-15-2026.md` (files in `manifest/`, tests in `tests/`). Data fetched and hash-verified, no model run, no paid service. The body below is unchanged draft v0 except where that note lists corrections (MT-Bench votes are three labels; SummEval articles come from the CNN/DailyMail Hub release). A run (pilot or primary) still needs Brando's separate go and the pre-run list in section 7 of that note.
+**Freeze update, 15 Dec 2026:** the data manifest and the four review calls are frozen in `FREEZE_MANIFEST_12-15-2026.md` (files in `manifest/`, tests in `tests/`). Data fetched and hash-verified, no model run, no paid service. The body below is unchanged draft v0 except where that note lists corrections (MT-Bench votes are three labels; SummEval articles come from the CNN/DailyMail Hub release). Freeze commit: 22ecbea. A run (pilot or primary) still needs Brando's separate go and the pre-run list in section 7 of that note.
 
 **Status as of 14 Dec 2026 4:45 PM PST:** draft v0 committed to main before any run. Nothing has been run, fetched or registered. It is frozen only when the blockers in REVIEW.md are cleared and a dated freeze note is added here. Harness and model for the draft: Pi, gpt-6.1-sol (via ub9sc); review: Claude Code, claude-sonnet-5-5 (REVIEW.md).
 

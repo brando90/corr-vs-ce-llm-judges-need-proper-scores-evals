@@ -82,4 +82,4 @@ n = 100 feasibility (`manifest/n100_feasibility.json`, 50,000 simulated splits p
 
 ## 8. Commit pointers
 
-Protocol draft v0: 76ae6ea. Review: d9779ae. Paper draft v2.1 (base for this work): b6eb234. The commit that adds this note is recorded in the status line of PROTOCOL.md.
+Protocol draft v0: 76ae6ea. Review: d9779ae. Paper draft v2.1 (base for this work): b6eb234. This note and the manifest were committed in 22ecbea (main).

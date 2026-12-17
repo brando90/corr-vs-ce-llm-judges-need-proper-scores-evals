@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/98_confirmatory_h4_model_output_grading_sets_open_weight_judges_snap_start_14Dec2026/results.md>
 
-**Status (12-16-2026, 19:20 PST).** Pilot recovery. Zero real forecasts so far. The primary analysis stays closed.
+**Status (12-16-2026, 19:31 PST).** The first three registered judges each completed all 880 tasks. The [forecast audit](pilot/forecast_progress_12-16-2026.json) verified 2,640 of 6,160 rows, including each task ID, label probability vector, token count, model revision and prompt hash. Scoring waits for all seven judges.
 
 The first judge failed during cuDNN loading. A later startup hook wrote to the pin check and aborted before inference. The [recovery](CKPT_recovery.md) isolates the installed libraries and keeps the registered code and prompts fixed.
 
@@ -17,7 +17,7 @@ The first judge failed during cuDNN loading. A later startup hook wrote to the p
 | Freeze of prompt wording, model revisions (pins), registration commit | DONE 12-15 (AT-4162) | REGISTRATION.md and REGISTRATION.json; pins `frozen: true` (all seven re-checked against the Hub 12-15); prompt version `exp98-prompts-v1-frozen-2026-12-15`; registration commit 82de366 |
 | Model access and tokenizer checks | Passed for seven judges at the 18:13 PST launch | Recheck at each launch. This does not establish GPU memory feasibility. |
 | SNAP connection and empty device | Checked on skampere2 | No successful baseline yet. |
-| Pilot forecasts, 7 judges x 880 tasks | Recovering | 0 of 6,160 as of 19:20 PST. See the recovery log. |
+| Pilot forecasts, 7 judges x 880 tasks | In progress | 3 complete judges at 19:31 PST. Each covered 206 HelpSteer2, 320 SummEval and 354 MT-Bench items. |
 | Pilot dominance gate (2,000 draws, seed 20261298, 90%) | PENDING (NOT RUN) | |
 | Primary runner `scripts/run_exp98.py` | DONE (CPU only) 12-15 (AT-4162) | selftest on synthetic data plus 20 new tests (`tests/test_run_exp98.py`); `pilot/LAUNCH_COMMANDS_PRIMARY.sh` guarded by the go note and a passed pilot |
 | Primary run and confirmatory verdict | PENDING (NOT RUN) | needs a passed pilot gate and a second word from Brando |
@@ -40,12 +40,6 @@ Result: no statement in v2.1 is contradicted by the frozen Exp 98 manifest, and 
 5. Wording gap, not a contradiction: the paper's methods say next-token probabilities use "the bare digit and its leading-space variant"; Exp 94 AMENDMENT_01 (reused here) reaches the leading-space variant through a most-likely whitespace-only token for SentencePiece-style tokenizers, and PROTOCOL section 5 of Exp 98 says "sum unique single-token bare/leading-space digit variants". The code implements the AMENDMENT_01 two-step rule. Brando may want the protocol sentence and the paper sentence aligned; I changed neither.
 Only `paper_latex_and_notes/TMLR_evals_proper_scores_vs_corr_14Dec2026/STATUS.md` got a one-line pointer to Exp 98.
 
-## Open items for Brando
+## Remaining work
 
-1. "go 98 run": does it cover the pilot only (my default) or also the primary after a passed gate?
-2. Hugging Face token: one exists on skampere1 (see phase table); say "go 98 run" and the check step tests it on the host and reports which of the three licences are missing. Prompt wording and pins are now frozen (registration).
-3. SNAP connection-rule text is inconsistent (REVIEW.md: one connection an hour; skill: 10-minute shared interval); confirm which applies.
-4. Whether the Codex secondary should run on a subset or with a higher token cap (the full set does not fit the protocol cap).
-5. The protocol's 1 to 3 wall-hours for the pilot is above my estimate; I kept 3 wall-hours as the stop rule.
-
-**TLDR-end:** [corr vs ce: Exp 98 results ledger] NOT RUN; pilot package (runner, dry run, cost estimate 0.6 GPU-hours, checklist, launch file) is ready on main and the paper v2.1 has no statement contradicted by the manifest; one word "go 98 run" plus the Hugging Face token, frozen prompts/pins and SNAP approvals starts the pilot.
+Finish the pilot and run the frozen dominance test on CPU. The pilot is the only authorized launch here. The confirmatory run and optional secondary have not started.

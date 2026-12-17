@@ -2,8 +2,9 @@
 
 **Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/98_confirmatory_h4_model_output_grading_sets_open_weight_judges_snap_start_14Dec2026/results.md>
 
-**Status:** NOT RUN (pilot package prepared; waiting for Brando's own words "go 98 run"). No model, GPU, SNAP connection or paid key has been used. No Google Doc exists for Exp 98 (Brando: only this file).
-**Last updated:** 12-15-2026 9:30 PM PST (AT-4162: registration, primary runner, token location; prepared by ub9sc, Claude Code, claude-sonnet-5-5). Still nothing run on a GPU.
+**Status (12-16-2026, 19:20 PST).** Pilot recovery. Zero real forecasts so far. The primary analysis stays closed.
+
+The first judge failed during cuDNN loading. A later startup hook wrote to the pin check and aborted before inference. The [recovery](CKPT_recovery.md) isolates the installed libraries and keeps the registered code and prompts fixed.
 
 ## Phase table
 
@@ -11,12 +12,12 @@
 |---|---|---|
 | Protocol draft v0 and review | DONE | PROTOCOL.md, REVIEW.md |
 | Data fetched, hash-verified, 4,452-task manifest frozen (pilot 880 / analysis 3,572) | DONE | FREEZE_MANIFEST_12-15-2026.md, commit 22ecbea; re-verified 12-15: five raw hashes match, manifest rebuilds byte-identical, full-manifest sha ec05c846... |
-| Pilot package: runner, dry-run mode, label-token extraction, metric code, schema, cost estimate, checklist, launch file | DONE (CPU only, untested against any real model) | pilot/, scripts/run_exp98_pilot.py, scripts/exp98_pilot_lib.py, scripts/exp98_hf_judge.py |
+| Pilot package: runner, dry-run mode, label-token extraction, metric code, schema, cost estimate, checklist, launch file | Prepared | pilot/, scripts/run_exp98_pilot.py, scripts/exp98_pilot_lib.py, scripts/exp98_hf_judge.py |
 | Tests | DONE | tests/pytest_log_pilot_12-15-2026.txt (see counts in the commit message and corr_report) |
 | Freeze of prompt wording, model revisions (pins), registration commit | DONE 12-15 (AT-4162) | REGISTRATION.md and REGISTRATION.json; pins `frozen: true` (all seven re-checked against the Hub 12-15); prompt version `exp98-prompts-v1-frozen-2026-12-15`; registration commit 82de366 |
-| Access to gated models (Llama-3.1-8B, gemma-3-12b, gemma-3-27b), 16k memory check | PARTLY (token located, not validated) | 12-15 full key listing on skampere1 (37 names, same 37 in ~/keys and /dfs/scratch0/brando9/keys): `master_hf_token.txt` exists; `~/.cache/huggingface/token` exists (37 bytes) and `HF_TOKEN` is set in the host environment. Names and sizes only: no value read. Whether that account accepted the three licences is unchecked (the assistant may not read or send a token off the host); `launch_pilot.sh MODE=check` tests it on the host. Brando's 1Password not searched (no headless route) |
-| SNAP connection, empty-GPU check, per-device approval, 5-minute baseline | PENDING | needs the go |
-| Pilot forecasts, 7 judges x 880 tasks | PENDING (NOT RUN) | |
+| Model access and tokenizer checks | Passed for seven judges at the 18:13 PST launch | Recheck at each launch. This does not establish GPU memory feasibility. |
+| SNAP connection and empty device | Checked on skampere2 | No successful baseline yet. |
+| Pilot forecasts, 7 judges x 880 tasks | Recovering | 0 of 6,160 as of 19:20 PST. See the recovery log. |
 | Pilot dominance gate (2,000 draws, seed 20261298, 90%) | PENDING (NOT RUN) | |
 | Primary runner `scripts/run_exp98.py` | DONE (CPU only) 12-15 (AT-4162) | selftest on synthetic data plus 20 new tests (`tests/test_run_exp98.py`); `pilot/LAUNCH_COMMANDS_PRIMARY.sh` guarded by the go note and a passed pilot |
 | Primary run and confirmatory verdict | PENDING (NOT RUN) | needs a passed pilot gate and a second word from Brando |

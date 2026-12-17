@@ -1,0 +1,1144 @@
+{
+  "schema_version": "exp98-pilot-results-v1",
+  "mode": "real-pilot",
+  "judges": [
+    "meta-llama/Llama-3.1-8B-Instruct",
+    "google/gemma-3-12b-it",
+    "Qwen/Qwen2.5-7B-Instruct",
+    "Qwen/Qwen2.5-1.5B-Instruct",
+    "microsoft/Phi-3.5-mini-instruct",
+    "mistralai/Mistral-7B-Instruct-v0.3",
+    "google/gemma-3-27b-it"
+  ],
+  "prompt_version": "exp98-prompts-v1-frozen-2026-12-15",
+  "prompt_template_sha256": "320683e52c6448c99109b357b4e897fb57741997013e891ef2b7e658c7e8c0b4",
+  "metric_order": [
+    "rps",
+    "ce",
+    "tvd",
+    "spearman",
+    "pearson"
+  ],
+  "gate": {
+    "draws": 2000,
+    "seed": 20261298,
+    "threshold": 0.9,
+    "rule": "one judge best on RPS, Spearman and Pearson in >= threshold of joint group-bootstrap draws"
+  },
+  "ci": {
+    "kind": "percentile 95% group bootstrap",
+    "resampling_unit": "source group (HelpSteer2 prompt, SummEval article, MT-Bench question)",
+    "draws": 2000,
+    "seed": 20261299
+  },
+  "data": "PILOT split only (in-sample for the pilot pool's base rate); not held-out test data, no verdict",
+  "sets": {
+    "helpsteer2": {
+      "n_tasks": 206,
+      "n_groups": 103,
+      "K": 5,
+      "n_votes": 710,
+      "human_vote_histogram": [
+        48,
+        64,
+        126,
+        176,
+        296
+      ],
+      "judges": {
+        "meta-llama/Llama-3.1-8B-Instruct": {
+          "rps": 0.1842818028816527,
+          "ce": 2.6801107883788946,
+          "tvd": 0.533165439262072,
+          "spearman": 0.32104609544650875,
+          "pearson": 0.38759734588767225,
+          "ci95": {
+            "rps": [
+              0.1601783041469394,
+              0.2109661781808909
+            ],
+            "ce": [
+              2.3155344637267103,
+              3.089533992049173
+            ],
+            "tvd": [
+              0.493275464422834,
+              0.573644693803054
+            ],
+            "spearman": [
+              0.18947348803693023,
+              0.4473583050400995
+            ],
+            "pearson": [
+              0.19777045087322512,
+              0.572113035032972
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": -11.76996287786154,
+          "mean_abs_error_expected_label_vs_human_mean": 0.7159785967100106,
+          "signed_bias_expected_label_minus_human_mean": 0.2762613145513847
+        },
+        "google/gemma-3-12b-it": {
+          "rps": 0.20848871700444602,
+          "ce": 6.353061346071483,
+          "tvd": 0.6255454491160123,
+          "spearman": 0.3426479008577106,
+          "pearson": 0.524299777467536,
+          "ci95": {
+            "rps": [
+              0.18689618745353304,
+              0.23084836675033807
+            ],
+            "ce": [
+              5.8161807174929665,
+              6.905193545010536
+            ],
+            "tvd": [
+              0.5832282107097377,
+              0.667894516200286
+            ],
+            "spearman": [
+              0.20798109606274984,
+              0.47501146908236835
+            ],
+            "pearson": [
+              0.3795759792298995,
+              0.6467889817753637
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": -26.451856860794585,
+          "mean_abs_error_expected_label_vs_human_mean": 0.698087004845547,
+          "signed_bias_expected_label_minus_human_mean": 0.113250846730975
+        },
+        "Qwen/Qwen2.5-7B-Instruct": {
+          "rps": 0.2171741477628056,
+          "ce": 5.070581245330615,
+          "tvd": 0.5404218104329956,
+          "spearman": 0.4435257261784328,
+          "pearson": 0.511402230168487,
+          "ci95": {
+            "rps": [
+              0.188779622017195,
+              0.24696640708941572
+            ],
+            "ce": [
+              4.534785471766904,
+              5.614402854861259
+            ],
+            "tvd": [
+              0.4912899435444983,
+              0.5902454873616972
+            ],
+            "spearman": [
+              0.3310236551318418,
+              0.5561657270094704
+            ],
+            "pearson": [
+              0.37222576177387273,
+              0.6451346305728523
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": -31.719714339177973,
+          "mean_abs_error_expected_label_vs_human_mean": 0.8261144700390366,
+          "signed_bias_expected_label_minus_human_mean": 0.3602818349909765
+        },
+        "Qwen/Qwen2.5-1.5B-Instruct": {
+          "rps": 0.25523776126986314,
+          "ce": 4.525514220684831,
+          "tvd": 0.553960841758995,
+          "spearman": 0.23346550708152983,
+          "pearson": 0.3310096223995007,
+          "ci95": {
+            "rps": [
+              0.22459318176808843,
+              0.29017633647348867
+            ],
+            "ce": [
+              4.0359684726005085,
+              5.041215687255255
+            ],
+            "tvd": [
+              0.513368245835276,
+              0.5990364002894316
+            ],
+            "spearman": [
+              0.08840786670412618,
+              0.3767839666058329
+            ],
+            "pearson": [
+              0.07632728570631597,
+              0.5261573272951081
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": -54.805925794431,
+          "mean_abs_error_expected_label_vs_human_mean": 1.0410188726509504,
+          "signed_bias_expected_label_minus_human_mean": 1.0019353924208072
+        },
+        "microsoft/Phi-3.5-mini-instruct": {
+          "rps": 0.25365017967792786,
+          "ce": 6.165061073069122,
+          "tvd": 0.577907137960951,
+          "spearman": 0.30410466549262893,
+          "pearson": 0.29442051506325095,
+          "ci95": {
+            "rps": [
+              0.224005826656056,
+              0.285593407863846
+            ],
+            "ce": [
+              5.6204879902367075,
+              6.700908481265243
+            ],
+            "tvd": [
+              0.5359121904339624,
+              0.6184738338706585
+            ],
+            "spearman": [
+              0.17610434183024468,
+              0.43797748439960604
+            ],
+            "pearson": [
+              0.11296163026243655,
+              0.5114014076931237
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": -53.8430312881832,
+          "mean_abs_error_expected_label_vs_human_mean": 1.0108593905387335,
+          "signed_bias_expected_label_minus_human_mean": 0.9039237036377095
+        },
+        "mistralai/Mistral-7B-Instruct-v0.3": {
+          "rps": 0.2439583333510306,
+          "ce": 5.477640691034645,
+          "tvd": 0.563658210916758,
+          "spearman": 0.17444488529502333,
+          "pearson": 0.27199563269951804,
+          "ci95": {
+            "rps": [
+              0.2123665730639479,
+              0.28124326328110705
+            ],
+            "ce": [
+              4.914297519094798,
+              6.0927446636613
+            ],
+            "tvd": [
+              0.5208392174313967,
+              0.6073614091063353
+            ],
+            "spearman": [
+              0.024862746434201548,
+              0.32223299580249515
+            ],
+            "pearson": [
+              0.08326180275436815,
+              0.4721476811014873
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": -47.964766113672596,
+          "mean_abs_error_expected_label_vs_human_mean": 0.9689108733174802,
+          "signed_bias_expected_label_minus_human_mean": 0.7947579762131914
+        },
+        "google/gemma-3-27b-it": {
+          "rps": 0.21064983441847768,
+          "ce": 7.6323521675540285,
+          "tvd": 0.6588744269469362,
+          "spearman": 0.3995313682185221,
+          "pearson": 0.5648218328435058,
+          "ci95": {
+            "rps": [
+              0.19015666415245588,
+              0.23213826328274628
+            ],
+            "ce": [
+              7.02141948711163,
+              8.194692462042807
+            ],
+            "tvd": [
+              0.6138873495201523,
+              0.701477668119948
+            ],
+            "spearman": [
+              0.26566694455380496,
+              0.5238386027863952
+            ],
+            "pearson": [
+              0.41089246625765236,
+              0.7039622634482081
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": -27.76261033381191,
+          "mean_abs_error_expected_label_vs_human_mean": 0.6689418690852259,
+          "signed_bias_expected_label_minus_human_mean": -0.13657988004919316
+        }
+      },
+      "references": {
+        "uniform": {
+          "rps": 0.2145671521035599,
+          "ce": 1.6094379124340994,
+          "tvd": 0.5815533980582525
+        },
+        "pilot_pool_base_rate_in_sample": {
+          "rps": 0.16487596321654832,
+          "ce": 1.4118492027646001,
+          "tvd": 0.4895998836546789
+        }
+      },
+      "dominance_gate": {
+        "status": "NON-DOMINANT",
+        "top_judge_index": 6,
+        "top_joint_share": 0.0105,
+        "joint_share": [
+          0.0005,
+          0.001,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0105
+        ],
+        "best_share": {
+          "rps": [
+            0.972,
+            0.006,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.022
+          ],
+          "spearman": [
+            0.0085,
+            0.0225,
+            0.745,
+            0.001,
+            0.0,
+            0.0,
+            0.223
+          ],
+          "pearson": [
+            0.0015,
+            0.182,
+            0.154,
+            0.002,
+            0.0,
+            0.0,
+            0.6605
+          ]
+        },
+        "undefined_draws": 0,
+        "draws": 2000,
+        "threshold": 0.9,
+        "top_judge": "google/gemma-3-27b-it"
+      },
+      "median_cand_mass": {
+        "meta-llama/Llama-3.1-8B-Instruct": 0.9999992424736309,
+        "google/gemma-3-12b-it": 1.0000000009352394,
+        "Qwen/Qwen2.5-7B-Instruct": 1.0000000027552685,
+        "Qwen/Qwen2.5-1.5B-Instruct": 0.9999995757565053,
+        "microsoft/Phi-3.5-mini-instruct": 0.9999999787768168,
+        "mistralai/Mistral-7B-Instruct-v0.3": 0.999972174234594,
+        "google/gemma-3-27b-it": 1.0000000006552456
+      }
+    },
+    "summeval_consistency": {
+      "n_tasks": 320,
+      "n_groups": 20,
+      "K": 5,
+      "n_votes": 960,
+      "human_vote_histogram": [
+        18,
+        38,
+        37,
+        25,
+        842
+      ],
+      "judges": {
+        "meta-llama/Llama-3.1-8B-Instruct": {
+          "rps": 0.20528245479389523,
+          "ce": 2.321420411417712,
+          "tvd": 0.7119133163744106,
+          "spearman": 0.45795666863654366,
+          "pearson": 0.5320076977266215,
+          "ci95": {
+            "rps": [
+              0.17390517314523227,
+              0.235868813501066
+            ],
+            "ce": [
+              1.986092918677709,
+              2.650905248856228
+            ],
+            "tvd": [
+              0.6522090294615,
+              0.7685613144899862
+            ],
+            "spearman": [
+              0.3810064002276571,
+              0.5342809024826158
+            ],
+            "pearson": [
+              0.45585028620314105,
+              0.6075266117625119
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": -205.67613667878413,
+          "mean_abs_error_expected_label_vs_human_mean": 1.1439672075931733,
+          "signed_bias_expected_label_minus_human_mean": -1.0705313255229307
+        },
+        "google/gemma-3-12b-it": {
+          "rps": 0.04575334598861301,
+          "ce": 1.2051297390205877,
+          "tvd": 0.13310720674596005,
+          "spearman": 0.5122952503591129,
+          "pearson": 0.8047166195744588,
+          "ci95": {
+            "rps": [
+              0.03420731324780037,
+              0.058429110512527895
+            ],
+            "ce": [
+              0.9191986978697383,
+              1.5105557467665793
+            ],
+            "tvd": [
+              0.10474497051130295,
+              0.1622932697084721
+            ],
+            "spearman": [
+              0.41990068318630075,
+              0.5909022292367214
+            ],
+            "pearson": [
+              0.7069084555860107,
+              0.8854939429035155
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": 31.870913878301486,
+          "mean_abs_error_expected_label_vs_human_mean": 0.1861007509632659,
+          "signed_bias_expected_label_minus_human_mean": 0.00679117872451909
+        },
+        "Qwen/Qwen2.5-7B-Instruct": {
+          "rps": 0.1277127063107732,
+          "ce": 2.6209213179882664,
+          "tvd": 0.48386098439839087,
+          "spearman": 0.5028482945596613,
+          "pearson": 0.6036750838871967,
+          "ci95": {
+            "rps": [
+              0.09837228386132936,
+              0.1588253503702889
+            ],
+            "ce": [
+              1.9823227340134753,
+              3.308491354105981
+            ],
+            "tvd": [
+              0.3863048407327634,
+              0.5821502739190074
+            ],
+            "spearman": [
+              0.418411658442046,
+              0.5795227222708581
+            ],
+            "pearson": [
+              0.5284478091676441,
+              0.6811967296802324
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": -90.17079033405182,
+          "mean_abs_error_expected_label_vs_human_mean": 0.6127619483056806,
+          "signed_bias_expected_label_minus_human_mean": -0.46113982104063533
+        },
+        "Qwen/Qwen2.5-1.5B-Instruct": {
+          "rps": 0.25497299212735597,
+          "ce": 2.5189010693682996,
+          "tvd": 0.7614499243716251,
+          "spearman": 0.3086984548905606,
+          "pearson": 0.28185568565120633,
+          "ci95": {
+            "rps": [
+              0.21825261370368348,
+              0.29018112026538767
+            ],
+            "ce": [
+              2.1379684238645242,
+              2.914176786336934
+            ],
+            "tvd": [
+              0.701972513123033,
+              0.8143513576934027
+            ],
+            "spearman": [
+              0.21706930043837436,
+              0.40121965785179514
+            ],
+            "pearson": [
+              0.19281410515827896,
+              0.36846408979770573
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": -279.6679032758624,
+          "mean_abs_error_expected_label_vs_human_mean": 1.3935932929363501,
+          "signed_bias_expected_label_minus_human_mean": -1.2542167574939689
+        },
+        "microsoft/Phi-3.5-mini-instruct": {
+          "rps": 0.058494975818926154,
+          "ce": 1.1692803617207341,
+          "tvd": 0.16940856485777306,
+          "spearman": 0.4101628474898331,
+          "pearson": 0.6413418270546659,
+          "ci95": {
+            "rps": [
+              0.04442622763542342,
+              0.07173406959107585
+            ],
+            "ce": [
+              0.8615084411067785,
+              1.5128734662315337
+            ],
+            "tvd": [
+              0.11907332902643104,
+              0.22473963049742604
+            ],
+            "spearman": [
+              0.3269608081123844,
+              0.4965422595010868
+            ],
+            "pearson": [
+              0.48047158912875493,
+              0.7511122074075073
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": 12.897971522211261,
+          "mean_abs_error_expected_label_vs_human_mean": 0.2612016110232386,
+          "signed_bias_expected_label_minus_human_mean": 0.09381296067102349
+        },
+        "mistralai/Mistral-7B-Instruct-v0.3": {
+          "rps": 0.08329025454715515,
+          "ce": 1.43427896240971,
+          "tvd": 0.19971721620542532,
+          "spearman": 0.3542892007864392,
+          "pearson": 0.5298922355522075,
+          "ci95": {
+            "rps": [
+              0.049719907534685484,
+              0.1252070209645409
+            ],
+            "ce": [
+              0.9520682910854942,
+              2.0059791237158073
+            ],
+            "tvd": [
+              0.12378053007797463,
+              0.2881272626838603
+            ],
+            "spearman": [
+              0.2814465203258449,
+              0.43183311572044275
+            ],
+            "pearson": [
+              0.3651573613024563,
+              0.7018283525566086
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": -24.023474185988025,
+          "mean_abs_error_expected_label_vs_human_mean": 0.38452110700398523,
+          "signed_bias_expected_label_minus_human_mean": -0.10289348115232264
+        },
+        "google/gemma-3-27b-it": {
+          "rps": 0.04365464364776639,
+          "ce": 1.4050178472268247,
+          "tvd": 0.12157780217301584,
+          "spearman": 0.5180374089813309,
+          "pearson": 0.8163861320560394,
+          "ci95": {
+            "rps": [
+              0.03344755007793496,
+              0.05416290369132717
+            ],
+            "ce": [
+              1.0934100125878896,
+              1.717910321353295
+            ],
+            "tvd": [
+              0.09451245129072901,
+              0.14870627427518257
+            ],
+            "spearman": [
+              0.41787529780489063,
+              0.6008886663549967
+            ],
+            "pearson": [
+              0.7224008961464559,
+              0.8959879670345776
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": 34.99598963907612,
+          "mean_abs_error_expected_label_vs_human_mean": 0.17712646004463983,
+          "signed_bias_expected_label_minus_human_mean": 0.04658982134380673
+        }
+      },
+      "references": {
+        "uniform": {
+          "rps": 0.28244791666666663,
+          "ce": 1.6094379124341,
+          "tvd": 0.766875
+        },
+        "pilot_pool_base_rate_in_sample": {
+          "rps": 0.06715684679357672,
+          "ce": 0.5379149552575532,
+          "tvd": 0.21450774726562502
+        }
+      },
+      "dominance_gate": {
+        "status": "NON-DOMINANT",
+        "top_judge_index": 6,
+        "top_joint_share": 0.3165,
+        "joint_share": [
+          0.0,
+          0.0445,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.3165
+        ],
+        "best_share": {
+          "rps": [
+            0.0,
+            0.26,
+            0.0,
+            0.0,
+            0.0065,
+            0.0005,
+            0.733
+          ],
+          "spearman": [
+            0.013,
+            0.2325,
+            0.253,
+            0.0,
+            0.0005,
+            0.0,
+            0.501
+          ],
+          "pearson": [
+            0.0,
+            0.319,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.681
+          ]
+        },
+        "undefined_draws": 0,
+        "draws": 2000,
+        "threshold": 0.9,
+        "top_judge": "google/gemma-3-27b-it"
+      },
+      "median_cand_mass": {
+        "meta-llama/Llama-3.1-8B-Instruct": 0.9999982742727418,
+        "google/gemma-3-12b-it": 1.0000000122600268,
+        "Qwen/Qwen2.5-7B-Instruct": 0.9999999925909004,
+        "Qwen/Qwen2.5-1.5B-Instruct": 0.999997330715938,
+        "microsoft/Phi-3.5-mini-instruct": 0.9999999682957588,
+        "mistralai/Mistral-7B-Instruct-v0.3": 0.999954755013827,
+        "google/gemma-3-27b-it": 1.0000000127061743
+      }
+    },
+    "mtbench_human": {
+      "n_tasks": 354,
+      "n_groups": 16,
+      "K": 3,
+      "n_votes": 670,
+      "human_vote_histogram": [
+        240,
+        218,
+        212
+      ],
+      "judges": {
+        "meta-llama/Llama-3.1-8B-Instruct": {
+          "rps": 0.2608897710448532,
+          "ce": 1.497787471069701,
+          "tvd": 0.6140236399652006,
+          "spearman": 0.12836005413702187,
+          "pearson": 0.16380548554744925,
+          "ci95": {
+            "rps": [
+              0.22068908467183723,
+              0.29260674017848187
+            ],
+            "ce": [
+              1.2770517899592102,
+              1.6894164263855236
+            ],
+            "tvd": [
+              0.5486979366520547,
+              0.6638998494524815
+            ],
+            "spearman": [
+              -0.03959112880944606,
+              0.2859363997964522
+            ],
+            "pearson": [
+              0.0022772320795213514,
+              0.3062657674641745
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": -17.19272571732311,
+          "mean_abs_error_expected_label_vs_human_mean": 0.6315068384782689,
+          "signed_bias_expected_label_minus_human_mean": 0.17183740046266904
+        },
+        "google/gemma-3-12b-it": {
+          "rps": 0.2740094564801909,
+          "ce": 2.725330891508429,
+          "tvd": 0.4441232184390289,
+          "spearman": 0.5561762899349639,
+          "pearson": 0.5243439123174541,
+          "ci95": {
+            "rps": [
+              0.2312343864336947,
+              0.3255999834388018
+            ],
+            "ce": [
+              2.310003010903681,
+              3.2365964591794114
+            ],
+            "tvd": [
+              0.3721591668748273,
+              0.5390991822758442
+            ],
+            "spearman": [
+              0.4150944527185756,
+              0.65807024599657
+            ],
+            "pearson": [
+              0.3885400858467467,
+              0.6342054951784941
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": -23.086140742999795,
+          "mean_abs_error_expected_label_vs_human_mean": 0.5666658360464947,
+          "signed_bias_expected_label_minus_human_mean": -0.000573261182587353
+        },
+        "Qwen/Qwen2.5-7B-Instruct": {
+          "rps": 0.26672145470367703,
+          "ce": 1.9853192614909871,
+          "tvd": 0.5063912113147943,
+          "spearman": 0.42016308698349003,
+          "pearson": 0.4104278328594983,
+          "ci95": {
+            "rps": [
+              0.22356987784245744,
+              0.30813072034767025
+            ],
+            "ce": [
+              1.6408037487174147,
+              2.4059659630055945
+            ],
+            "tvd": [
+              0.42861151636945083,
+              0.58784440381387
+            ],
+            "spearman": [
+              0.2903645790961267,
+              0.5405880043442461
+            ],
+            "pearson": [
+              0.2803826564397738,
+              0.5373635242818902
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": -19.812341276651544,
+          "mean_abs_error_expected_label_vs_human_mean": 0.615220666409324,
+          "signed_bias_expected_label_minus_human_mean": 0.1034767284548306
+        },
+        "Qwen/Qwen2.5-1.5B-Instruct": {
+          "rps": 0.28206727570092405,
+          "ce": 1.3780508607182267,
+          "tvd": 0.6099955827130893,
+          "spearman": 0.04743274568801938,
+          "pearson": 0.036532950303085225,
+          "ci95": {
+            "rps": [
+              0.25811103445161226,
+              0.3063453671093897
+            ],
+            "ce": [
+              1.2467809804593688,
+              1.5156999841672987
+            ],
+            "tvd": [
+              0.5765079626620234,
+              0.6466446824000072
+            ],
+            "spearman": [
+              -0.07066031559562234,
+              0.15291884641147072
+            ],
+            "pearson": [
+              -0.07710075669338531,
+              0.1503241132576879
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": -26.705745275723313,
+          "mean_abs_error_expected_label_vs_human_mean": 0.7345883058361292,
+          "signed_bias_expected_label_minus_human_mean": 0.40616476485280784
+        },
+        "microsoft/Phi-3.5-mini-instruct": {
+          "rps": 0.4547046134981125,
+          "ce": 5.475103900022705,
+          "tvd": 0.6521940139861004,
+          "spearman": 0.32528313086799077,
+          "pearson": 0.19759514931023325,
+          "ci95": {
+            "rps": [
+              0.42768116819701685,
+              0.48196973681646216
+            ],
+            "ce": [
+              4.748143182116519,
+              6.264373112826729
+            ],
+            "tvd": [
+              0.6061227820241835,
+              0.7078946731967034
+            ],
+            "spearman": [
+              0.20014355723838523,
+              0.45207050930875076
+            ],
+            "pearson": [
+              0.11055371181909354,
+              0.2877892072692024
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": -104.25512598163232,
+          "mean_abs_error_expected_label_vs_human_mean": 0.9482099346126948,
+          "signed_bias_expected_label_minus_human_mean": 0.8958155020829057
+        },
+        "mistralai/Mistral-7B-Instruct-v0.3": {
+          "rps": 0.28668245542957815,
+          "ce": 1.9099403113250324,
+          "tvd": 0.5254021876685415,
+          "spearman": 0.2948554683041037,
+          "pearson": 0.32593892233252975,
+          "ci95": {
+            "rps": [
+              0.22761021295068398,
+              0.3471758993082498
+            ],
+            "ce": [
+              1.4568559290896592,
+              2.420202279020085
+            ],
+            "tvd": [
+              0.4563389970425303,
+              0.5957869450433503
+            ],
+            "spearman": [
+              0.10969975734583345,
+              0.4675898635771983
+            ],
+            "pearson": [
+              0.15309748108228596,
+              0.4816387843858228
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": -28.778902417569707,
+          "mean_abs_error_expected_label_vs_human_mean": 0.6764758541471096,
+          "signed_bias_expected_label_minus_human_mean": 0.3767634564666504
+        },
+        "google/gemma-3-27b-it": {
+          "rps": 0.31695282970219324,
+          "ce": 4.618716428709183,
+          "tvd": 0.4993303602914134,
+          "spearman": 0.4742130230980091,
+          "pearson": 0.41890854503728364,
+          "ci95": {
+            "rps": [
+              0.26743542476783577,
+              0.37332801494348006
+            ],
+            "ce": [
+              3.877155237321269,
+              5.612202146207132
+            ],
+            "tvd": [
+              0.4222835455302318,
+              0.5952235351998328
+            ],
+            "spearman": [
+              0.31664528929644364,
+              0.5881729171384106
+            ],
+            "pearson": [
+              0.2732666511083102,
+              0.5397113419796439
+            ]
+          },
+          "rps_skill_points_vs_pilot_base_rate_in_sample": -42.37647527481063,
+          "mean_abs_error_expected_label_vs_human_mean": 0.6482080376323359,
+          "signed_bias_expected_label_minus_human_mean": 0.15890485079725458
+        }
+      },
+      "references": {
+        "uniform": {
+          "rps": 0.22312460765850597,
+          "ce": 1.0986122886681096,
+          "tvd": 0.5833333333333334
+        },
+        "pilot_pool_base_rate_in_sample": {
+          "rps": 0.22261601088973496,
+          "ce": 1.0970640543935744,
+          "tvd": 0.5829735514068077
+        }
+      },
+      "dominance_gate": {
+        "status": "NON-DOMINANT",
+        "top_judge_index": 1,
+        "top_joint_share": 0.191,
+        "joint_share": [
+          0.0,
+          0.191,
+          0.0085,
+          0.0,
+          0.0,
+          0.0,
+          0.0025
+        ],
+        "best_share": {
+          "rps": [
+            0.438,
+            0.2015,
+            0.2555,
+            0.009,
+            0.0,
+            0.0935,
+            0.0025
+          ],
+          "spearman": [
+            0.0,
+            0.9105,
+            0.018,
+            0.0,
+            0.0,
+            0.0,
+            0.0715
+          ],
+          "pearson": [
+            0.0,
+            0.944,
+            0.028,
+            0.0,
+            0.0,
+            0.0005,
+            0.0275
+          ]
+        },
+        "undefined_draws": 0,
+        "draws": 2000,
+        "threshold": 0.9,
+        "top_judge": "google/gemma-3-12b-it"
+      },
+      "median_cand_mass": {
+        "meta-llama/Llama-3.1-8B-Instruct": 0.9999972416696121,
+        "google/gemma-3-12b-it": 0.9999999538314501,
+        "Qwen/Qwen2.5-7B-Instruct": 0.9999999912866154,
+        "Qwen/Qwen2.5-1.5B-Instruct": 0.9997853258785613,
+        "microsoft/Phi-3.5-mini-instruct": 0.9999999545499024,
+        "mistralai/Mistral-7B-Instruct-v0.3": 0.9993754605518118,
+        "google/gemma-3-27b-it": 1.0000000066776775
+      }
+    }
+  },
+  "inputs_sha256": "1865fdc3137c9760d8ece60d05a0ec4d289834f01eae7ae91cd4f871d2e4c71c",
+  "human_counts_sha256": "a0223415a9b381b60e09ea3bb29f79b4840c905459e2c2f0cbb1e6c2b942c631",
+  "code_sha256": {
+    "exp98_lib.py": "624f17df3ea12871130a7ea6d154731e53eebf67475dc70638338bd53414609c",
+    "exp98_pilot_lib.py": "e801b17a40b46ef53904b6c49a926291d0ae971d8ed39d6e147354fcd08971d0",
+    "run_exp98_pilot.py": "7ed30eaaacf8142b09157cd89b51610ffb42836706fd02fa1ed82e96c3cdef6d"
+  },
+  "frozen_manifest_sha256": "33eab069c1f3b374ec218013acd48339998fc18a4afa20cf07eb7c57e215c514",
+  "python": "3.12.3",
+  "elicitation_gate": {
+    "passes": true,
+    "cells": {
+      "meta-llama/Llama-3.1-8B-Instruct|helpsteer2": {
+        "n": 206,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999992424736309,
+        "min_cand_mass": 0.9999688572828956,
+        "passes": true
+      },
+      "meta-llama/Llama-3.1-8B-Instruct|summeval_consistency": {
+        "n": 320,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999982742727418,
+        "min_cand_mass": 0.9997342896621357,
+        "passes": true
+      },
+      "meta-llama/Llama-3.1-8B-Instruct|mtbench_human": {
+        "n": 354,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999972416696121,
+        "min_cand_mass": 0.999897966709675,
+        "passes": true
+      },
+      "google/gemma-3-12b-it|helpsteer2": {
+        "n": 206,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 1.0000000009352394,
+        "min_cand_mass": 0.999999870681576,
+        "passes": true
+      },
+      "google/gemma-3-12b-it|summeval_consistency": {
+        "n": 320,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 1.0000000122600268,
+        "min_cand_mass": 0.9999998650750603,
+        "passes": true
+      },
+      "google/gemma-3-12b-it|mtbench_human": {
+        "n": 354,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999999538314501,
+        "min_cand_mass": 0.9999987864826101,
+        "passes": true
+      },
+      "Qwen/Qwen2.5-7B-Instruct|helpsteer2": {
+        "n": 206,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 1.0000000027552685,
+        "min_cand_mass": 0.9999998751320903,
+        "passes": true
+      },
+      "Qwen/Qwen2.5-7B-Instruct|summeval_consistency": {
+        "n": 320,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999999925909004,
+        "min_cand_mass": 0.9999998290976058,
+        "passes": true
+      },
+      "Qwen/Qwen2.5-7B-Instruct|mtbench_human": {
+        "n": 354,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999999912866154,
+        "min_cand_mass": 0.9999998932215008,
+        "passes": true
+      },
+      "Qwen/Qwen2.5-1.5B-Instruct|helpsteer2": {
+        "n": 206,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999995757565053,
+        "min_cand_mass": 0.9992454294760633,
+        "passes": true
+      },
+      "Qwen/Qwen2.5-1.5B-Instruct|summeval_consistency": {
+        "n": 320,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.999997330715938,
+        "min_cand_mass": 0.9999783826731576,
+        "passes": true
+      },
+      "Qwen/Qwen2.5-1.5B-Instruct|mtbench_human": {
+        "n": 354,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9997853258785613,
+        "min_cand_mass": 0.9988208251102884,
+        "passes": true
+      },
+      "microsoft/Phi-3.5-mini-instruct|helpsteer2": {
+        "n": 206,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999999787768168,
+        "min_cand_mass": 0.9999606655437709,
+        "passes": true
+      },
+      "microsoft/Phi-3.5-mini-instruct|summeval_consistency": {
+        "n": 320,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999999682957588,
+        "min_cand_mass": 0.9979726760103915,
+        "passes": true
+      },
+      "microsoft/Phi-3.5-mini-instruct|mtbench_human": {
+        "n": 354,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999999545499024,
+        "min_cand_mass": 0.9995556497170188,
+        "passes": true
+      },
+      "mistralai/Mistral-7B-Instruct-v0.3|helpsteer2": {
+        "n": 206,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.999972174234594,
+        "min_cand_mass": 0.9967389657075498,
+        "passes": true
+      },
+      "mistralai/Mistral-7B-Instruct-v0.3|summeval_consistency": {
+        "n": 320,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.999954755013827,
+        "min_cand_mass": 0.9997997076187339,
+        "passes": true
+      },
+      "mistralai/Mistral-7B-Instruct-v0.3|mtbench_human": {
+        "n": 354,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9993754605518118,
+        "min_cand_mass": 0.9806797814980408,
+        "passes": true
+      },
+      "google/gemma-3-27b-it|helpsteer2": {
+        "n": 206,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 1.0000000006552456,
+        "min_cand_mass": 0.9999998574019129,
+        "passes": true
+      },
+      "google/gemma-3-27b-it|summeval_consistency": {
+        "n": 320,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 1.0000000127061743,
+        "min_cand_mass": 0.999999893791496,
+        "passes": true
+      },
+      "google/gemma-3-27b-it|mtbench_human": {
+        "n": 354,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 1.0000000066776775,
+        "min_cand_mass": 0.9999999071204897,
+        "passes": true
+      }
+    },
+    "rule": "finite normalized probabilities, correct support, all tasks covered, median candidate-token mass >= 0.5 per judge and set"
+  },
+  "decision": {
+    "status": "PILOT_PASSED_non_dominant_on_all_three_sets",
+    "reason": "primary may proceed only on Brando's go; the confirmatory scores stay unopened until then",
+    "stop": false
+  }
+}

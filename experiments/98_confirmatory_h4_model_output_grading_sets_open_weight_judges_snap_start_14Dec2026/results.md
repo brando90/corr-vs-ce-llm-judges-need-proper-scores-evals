@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/98_confirmatory_h4_model_output_grading_sets_open_weight_judges_snap_start_14Dec2026/results.md>
 
-**Status (12-16-2026, 19:31 PST).** The first three registered judges each completed all 880 tasks. The [forecast audit](pilot/forecast_progress_12-16-2026.json) verified 2,640 of 6,160 rows, including each task ID, label probability vector, token count, model revision and prompt hash. Scoring waits for all seven judges.
+**Status (12-16-2026, 19:44 PST).** All seven registered judges completed the pilot forecasts. The [audit](pilot/forecast_progress_12-16-2026.json) checked all **6,160 rows** against the frozen inputs and model pins. Each judge covered all 880 unique tasks. All 21 judge and dataset combinations met the 0.5 median candidate-token mass requirement. The lowest median was 0.999375. The comparison against human ratings remains pending.
 
 The first judge failed during cuDNN loading. A later startup hook wrote to the pin check and aborted before inference. The [recovery](CKPT_recovery.md) isolates the installed libraries and keeps the registered code and prompts fixed.
 
@@ -16,8 +16,8 @@ The first judge failed during cuDNN loading. A later startup hook wrote to the p
 | Tests | DONE | tests/pytest_log_pilot_12-15-2026.txt (see counts in the commit message and corr_report) |
 | Freeze of prompt wording, model revisions (pins), registration commit | DONE 12-15 (AT-4162) | REGISTRATION.md and REGISTRATION.json; pins `frozen: true` (all seven re-checked against the Hub 12-15); prompt version `exp98-prompts-v1-frozen-2026-12-15`; registration commit 82de366 |
 | Model access and tokenizer checks | Passed for seven judges at the 18:13 PST launch | Recheck at each launch. This does not establish GPU memory feasibility. |
-| SNAP connection and empty device | Checked on skampere2 | No successful baseline yet. |
-| Pilot forecasts, 7 judges x 880 tasks | In progress | 3 complete judges at 19:31 PST. Each covered 206 HelpSteer2, 320 SummEval and 354 MT-Bench items. |
+| SNAP connection and empty device | Passed | One H200 on skampere2. The recovery ran for 21 min 26 s, exited 0 and released the GPU. |
+| Pilot forecasts, 7 judges x 880 tasks | Complete | [Model predictions](pilot/forecasts_12-16-2026/) cover 206 HelpSteer2, 320 SummEval and 354 MT-Bench items per judge. |
 | Pilot dominance gate (2,000 draws, seed 20261298, 90%) | PENDING (NOT RUN) | |
 | Primary runner `scripts/run_exp98.py` | DONE (CPU only) 12-15 (AT-4162) | selftest on synthetic data plus 20 new tests (`tests/test_run_exp98.py`); `pilot/LAUNCH_COMMANDS_PRIMARY.sh` guarded by the go note and a passed pilot |
 | Primary run and confirmatory verdict | PENDING (NOT RUN) | needs a passed pilot gate and a second word from Brando |
@@ -42,4 +42,4 @@ Only `paper_latex_and_notes/TMLR_evals_proper_scores_vs_corr_14Dec2026/STATUS.md
 
 ## Remaining work
 
-Finish the pilot and run the frozen dominance test on CPU. The pilot is the only authorized launch here. The confirmatory run and optional secondary have not started.
+Run the frozen pilot dominance test on CPU with the original private rating counts. The pilot is the only authorized launch here. The confirmatory run and optional secondary have not started.

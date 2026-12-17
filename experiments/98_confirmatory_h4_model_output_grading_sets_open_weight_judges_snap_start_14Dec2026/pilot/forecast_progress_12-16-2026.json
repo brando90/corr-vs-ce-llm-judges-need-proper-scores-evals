@@ -11,7 +11,12 @@
       "rows": 880,
       "sha256": "7c787b849eb35164937082e66b946a3a9c6ee7d60276e74a9e7fee2f2c6cb543",
       "status_sha256": "844a15e06923f2b537a87b0a6966d9633658e98bf59d50c7aa015a6b4b9c3e69",
-      "stopped": 0
+      "stopped": 0,
+      "median_candidate_mass": {
+        "helpsteer2": 0.9999995757565053,
+        "mtbench_human": 0.9997853258785613,
+        "summeval_consistency": 0.999997330715938
+      }
     },
     "Qwen/Qwen2.5-7B-Instruct": {
       "by_set": {
@@ -22,7 +27,60 @@
       "rows": 880,
       "sha256": "3334e28009f05fb474bb1b4b5796d6d748e416bc96d817d2108dc0a48636e334",
       "status_sha256": "ae6f6f11de1cff08025d28bc21ffbbc061d22059bd2c7b52d9e68aa340556e0e",
-      "stopped": 0
+      "stopped": 0,
+      "median_candidate_mass": {
+        "helpsteer2": 1.0000000027552685,
+        "mtbench_human": 0.9999999912866154,
+        "summeval_consistency": 0.9999999925909004
+      }
+    },
+    "google/gemma-3-12b-it": {
+      "by_set": {
+        "helpsteer2": 206,
+        "mtbench_human": 354,
+        "summeval_consistency": 320
+      },
+      "rows": 880,
+      "sha256": "3eb2386472187e44e294421762f055569e0379b9d2da08f3886289970395c112",
+      "status_sha256": "c762396333182b99354ac49b3efa305b9f3f4b53cc7af8064cf08988b11fe0f8",
+      "stopped": 0,
+      "median_candidate_mass": {
+        "helpsteer2": 1.0000000009352394,
+        "mtbench_human": 0.9999999538314501,
+        "summeval_consistency": 1.0000000122600268
+      }
+    },
+    "google/gemma-3-27b-it": {
+      "by_set": {
+        "helpsteer2": 206,
+        "mtbench_human": 354,
+        "summeval_consistency": 320
+      },
+      "rows": 880,
+      "sha256": "98f9d85e9a7b27dd7fa62dda9e22231ebb096353ae52cb9e1402bd644f8e951a",
+      "status_sha256": "88ddc43bc0c5a9691e61dd3b882f2cf34f793ea1535fd708080a813c53b76654",
+      "stopped": 0,
+      "median_candidate_mass": {
+        "helpsteer2": 1.0000000006552456,
+        "mtbench_human": 1.0000000066776775,
+        "summeval_consistency": 1.0000000127061743
+      }
+    },
+    "meta-llama/Llama-3.1-8B-Instruct": {
+      "by_set": {
+        "helpsteer2": 206,
+        "mtbench_human": 354,
+        "summeval_consistency": 320
+      },
+      "rows": 880,
+      "sha256": "1bf74c6ea7eb39daeb6d1b7e1d7d6354539ad258f5d3708dda182ac9fbcc1f71",
+      "status_sha256": "db4c44660b4f2da98d0814d0d47f38e0d9fb70f51a4ebb9af3531b0225cad68b",
+      "stopped": 0,
+      "median_candidate_mass": {
+        "helpsteer2": 0.9999992424736309,
+        "mtbench_human": 0.9999972416696121,
+        "summeval_consistency": 0.9999982742727418
+      }
     },
     "microsoft/Phi-3.5-mini-instruct": {
       "by_set": {
@@ -33,11 +91,39 @@
       "rows": 880,
       "sha256": "b786f061aba494255bb99b4e30d6b92a7d6121319e08b06536028778b63497a7",
       "status_sha256": "e93c83f3356979e4cef21ab8a2e368449a4053ac2643576008377e6f78c496fb",
-      "stopped": 0
+      "stopped": 0,
+      "median_candidate_mass": {
+        "helpsteer2": 0.9999999787768168,
+        "mtbench_human": 0.9999999545499024,
+        "summeval_consistency": 0.9999999682957588
+      }
+    },
+    "mistralai/Mistral-7B-Instruct-v0.3": {
+      "by_set": {
+        "helpsteer2": 206,
+        "mtbench_human": 354,
+        "summeval_consistency": 320
+      },
+      "rows": 880,
+      "sha256": "6f3216e968261cc719b7a6140400f04d579ba60078170feb00c39b6ac3e33aff",
+      "status_sha256": "b56a06f30a50736f14b5ff80f417d5070830ed74e42fbcf59b7e788dae9334c4",
+      "stopped": 0,
+      "median_candidate_mass": {
+        "helpsteer2": 0.999972174234594,
+        "mtbench_human": 0.9993754605518118,
+        "summeval_consistency": 0.999954755013827
+      }
     }
   },
   "pins_sha256": "cbedc66beaf6f9b449974e9d89f3ba2220b94c10a83f6bc80716e4472148f463",
-  "registered_completed": 3,
-  "rows": 2640,
-  "observed": "2026-12-16T19:31:02-08:00"
+  "registered_completed": 7,
+  "rows": 6160,
+  "observed": "2026-12-16T19:44:36-08:00",
+  "run": {
+    "exit": 0,
+    "started": "2026-12-16T19:23:02-08:00",
+    "ended": "2026-12-16T19:44:28-08:00",
+    "elapsed_seconds": 1286,
+    "registration": "82de36696d3ee2a998145ce018542406b6f2a11e"
+  }
 }

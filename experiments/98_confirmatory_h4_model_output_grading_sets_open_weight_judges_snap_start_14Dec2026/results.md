@@ -2,6 +2,31 @@
 
 **Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/98_confirmatory_h4_model_output_grading_sets_open_weight_judges_snap_start_14Dec2026/results.md>
 
+## Primary forecasts started 12-17-2026
+
+The registered primary started at 15:09:38 Pacific on one idle SNAP H200
+(skampere2, GPU 2). The first judge, Qwen2.5-1.5B-Instruct, produced 184 rows
+by 15:09:55 and 1,322 distinct rows by 15:10:43. All 1,322 matched the analysis
+input IDs and dataset names, had the prescribed number of probabilities and
+summed to one within 0.000001. This is a progress check on 25,004 scheduled
+forecasts. The primary selection result requires all seven judges and CPU scoring.
+
+The owner authorized this primary directly on 12-17 after the pilot passed.
+The [launcher](pilot/launch_primary.sh) ran against the clean registered checkout
+at `82de36696d3ee2a998145ce018542406b6f2a11e` with a ten-hour limit, no paid API
+and no secondary run. The pilot status and cuDNN checks passed. The two candidate
+devices were idle. The launcher selects one free device for each judge. It uses
+the persistent session `vb98-primary-1217` under the pilot workspace on skampere2.
+Check its status and output before any recovery. The frozen analysis input SHA-256
+is `fa78ca8aaef6900a6d3077d16185e184955484b1604c72a8af9f6bbf4c74b1fc`.
+Human counts stayed on the CPU host.
+
+All 96 tests passed twice in Python 3.12.15. On Python 3.11.6 the pilot cost
+estimate test alone failed on last-digit differences in floating-point sums.
+The pinned scripts and cost fixture remain unchanged.
+
+## Pilot history
+
 **Status (12-16-2026, 20:35 PST).** All seven registered judges completed the pilot forecasts. The [audit](pilot/forecast_progress_12-16-2026.json) checked all **6,160 rows** against the frozen inputs and model pins. Each judge covered all 880 unique tasks. All 21 judge and dataset combinations met the 0.5 median candidate-token mass requirement. The lowest median was 0.999375. The frozen CPU pilot analysis ran 12-16 (see Pilot results below): decision PILOT_PASSED_non_dominant_on_all_three_sets. The primary run has not started.
 
 The first judge failed during cuDNN loading. A later startup hook wrote to the pin check and aborted before inference. The [recovery](CKPT_recovery.md) isolates the installed libraries and keeps the registered code and prompts fixed.
@@ -20,7 +45,7 @@ The first judge failed during cuDNN loading. A later startup hook wrote to the p
 | Pilot forecasts, 7 judges x 880 tasks | Complete | [Model predictions](pilot/forecasts_12-16-2026/) cover 206 HelpSteer2, 320 SummEval and 354 MT-Bench items per judge. |
 | Pilot dominance gate (2,000 draws, seed 20261298, 90%) | DONE 12-16: non-dominant on all three sets | [pilot/results/PILOT_TABLE.md](pilot/results/PILOT_TABLE.md), [pilot/results/pilot_results.json](pilot/results/pilot_results.json) |
 | Primary runner `scripts/run_exp98.py` | DONE (CPU only) 12-15 (AT-4162) | selftest on synthetic data plus 20 new tests (`tests/test_run_exp98.py`); `pilot/LAUNCH_COMMANDS_PRIMARY.sh` guarded by the go note and a passed pilot |
-| Primary run and confirmatory verdict | PENDING (NOT RUN) | needs a passed pilot gate and a second word from Brando |
+| Primary run and confirmatory verdict | RUNNING (12-17) | pilot passed, direct approval recorded, first forecasts verified |
 
 ## What the dry run shows (SYNTHETIC, not a result)
 
@@ -60,7 +85,7 @@ On MT-Bench, the in-sample pooled base rate had RPS 0.222616 and the uniform ref
 
 ## Remaining work
 
-Primary run: needs Brando's second word. The confirmatory run and optional secondary have not started.
+At pilot completion the primary still awaited separate authorization. See the 12-17 update above.
 
 
 ## CPU reproducibility check, 12-16-2026 21:19 PST

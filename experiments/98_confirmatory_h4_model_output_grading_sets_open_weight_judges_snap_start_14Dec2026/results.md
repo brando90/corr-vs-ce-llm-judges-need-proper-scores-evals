@@ -2,6 +2,20 @@
 
 **Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/98_confirmatory_h4_model_output_grading_sets_open_weight_judges_snap_start_14Dec2026/results.md>
 
+## CPU handoff, 12-17-2026
+
+At 15:18:54 Pacific, 8,402 of 25,004 forecasts passed row checks. The Mac
+independently validated all 3,572 rows and the pinned model revision for
+each of Qwen2.5-1.5B-Instruct and Phi-3.5-mini-instruct. Qwen2.5-7B-Instruct
+had 1,258 rows. These are forecasts. No primary score is available yet.
+
+The [CPU wrapper](primary_cpu/README.md) waits for complete inputs before
+running the registered analysis. The Mac session `vb98-cpu-1217` checks
+the SNAP terminal receipt and downloads the forecasts. The wrapper then
+checks the 14 file hashes, seven revisions and 21 judge-by-dataset cells
+before reading any human counts. Three wrapper tests and the original
+96 tests passed on Python 3.12.15. The registration remains unchanged.
+
 ## Primary forecasts started 12-17-2026
 
 The registered primary started at 15:09:38 Pacific on one idle SNAP H200
@@ -27,7 +41,7 @@ The pinned scripts and cost fixture remain unchanged.
 
 ## Pilot history
 
-**Status (12-16-2026, 20:35 PST).** All seven registered judges completed the pilot forecasts. The [audit](pilot/forecast_progress_12-16-2026.json) checked all **6,160 rows** against the frozen inputs and model pins. Each judge covered all 880 unique tasks. All 21 judge and dataset combinations met the 0.5 median candidate-token mass requirement. The lowest median was 0.999375. The frozen CPU pilot analysis ran 12-16 (see Pilot results below): decision PILOT_PASSED_non_dominant_on_all_three_sets. The primary run has not started.
+**Status (12-16-2026, 20:35 PST).** All seven registered judges completed the pilot forecasts. The [audit](pilot/forecast_progress_12-16-2026.json) checked all **6,160 rows** against the frozen inputs and model pins. Each judge covered all 880 unique tasks. All 21 judge and dataset combinations met the 0.5 median candidate-token mass requirement. The lowest median was 0.999375. The frozen CPU pilot analysis ran 12-16 (see Pilot results below): decision PILOT_PASSED_non_dominant_on_all_three_sets. The primary started on 12-17 after this pilot.
 
 The first judge failed during cuDNN loading. A later startup hook wrote to the pin check and aborted before inference. The [recovery](CKPT_recovery.md) isolates the installed libraries and keeps the registered code and prompts fixed.
 

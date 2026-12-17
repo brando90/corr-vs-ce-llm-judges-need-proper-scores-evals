@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/98_confirmatory_h4_model_output_grading_sets_open_weight_judges_snap_start_14Dec2026/results.md>
 
-**Status (12-16-2026, 19:44 PST).** All seven registered judges completed the pilot forecasts. The [audit](pilot/forecast_progress_12-16-2026.json) checked all **6,160 rows** against the frozen inputs and model pins. Each judge covered all 880 unique tasks. All 21 judge and dataset combinations met the 0.5 median candidate-token mass requirement. The lowest median was 0.999375. The frozen CPU pilot analysis ran 12-16 (see Pilot results below): decision PILOT_PASSED_non_dominant_on_all_three_sets. The primary run has not started.
+**Status (12-16-2026, 20:35 PST).** All seven registered judges completed the pilot forecasts. The [audit](pilot/forecast_progress_12-16-2026.json) checked all **6,160 rows** against the frozen inputs and model pins. Each judge covered all 880 unique tasks. All 21 judge and dataset combinations met the 0.5 median candidate-token mass requirement. The lowest median was 0.999375. The frozen CPU pilot analysis ran 12-16 (see Pilot results below): decision PILOT_PASSED_non_dominant_on_all_three_sets. The primary run has not started.
 
 The first judge failed during cuDNN loading. A later startup hook wrote to the pin check and aborted before inference. The [recovery](CKPT_recovery.md) isolates the installed libraries and keeps the registered code and prompts fixed.
 
@@ -42,11 +42,11 @@ Only `paper_latex_and_notes/TMLR_evals_proper_scores_vs_corr_14Dec2026/STATUS.md
 
 ## Pilot results (12-16-2026, CPU analysis, pilot split only, no verdict)
 
-Harness: launcher `pilot/launch_pilot.sh` plus runner `scripts/run_exp98_pilot.py` (registration commit 82de366); analysis `run_exp98_pilot.py analyze` on CPU with the private human counts, on corr main 186ffca forecasts (6,160 of 6,160, all 21 probability-mass checks passed, forecast file hashes matched the snapshot). Judges (7, open-weight, one forward pass, no tools): Llama-3.1-8B-Instruct, gemma-3-12b-it, Qwen2.5-7B-Instruct, Qwen2.5-1.5B-Instruct, Phi-3.5-mini-instruct, Mistral-7B-Instruct-v0.3, gemma-3-27b-it. Full tables with 95% group-bootstrap intervals, RPS, CE, TVD first and Spearman, Pearson second: [PILOT_TABLE.md](pilot/results/PILOT_TABLE.md). Raw: [pilot_results.json](pilot/results/pilot_results.json).
+The seven open-weight judges used the registered [runner](scripts/run_exp98_pilot.py) at 82de366. Each batch used two forward passes. The [extractor](scripts/exp98_pilot_lib.py) evaluated label tokens directly and after the most likely whitespace token. Every forecast recorded a whitespace token and positive mass along that path. No judge used tools.
 
-Decision: **PILOT_PASSED_non_dominant_on_all_three_sets.** No single judge is best on RPS, Spearman and Pearson together in 90% of bootstrap draws on any set (top joint share: HelpSteer2 0.011, SummEval consistency 0.317, MT-Bench human 0.191). The primary run needs Brando's second word.
+The CPU analysis joined the [6,160 forecasts](pilot/forecasts_12-16-2026/) to the private vote counts. See the [model results and 95% group-bootstrap intervals](pilot/results/PILOT_TABLE.md) and [machine-readable results](pilot/results/pilot_results.json).
 
-Best judge per set by each metric (point estimates):
+**Pilot passed.** The test asks how often a single judge leads on ranked probability score (RPS), Spearman and Pearson in the same group-bootstrap draw. The highest share was 21/2,000 (1.05%) on HelpSteer2, 633/2,000 (31.65%) on SummEval and 382/2,000 (19.10%) on MT-Bench. All fell below 90%. These are pilot selection checks. The confirmatory analysis remains unopened.
 
 | Set | Best by RPS | Best by CE | Best by TVD | Best by Spearman | Best by Pearson |
 |---|---|---|---|---|---|
@@ -54,7 +54,9 @@ Best judge per set by each metric (point estimates):
 | SummEval consistency (320) | gemma-3-27b (0.044) | Phi-3.5-mini (1.169) | gemma-3-27b (0.122) | gemma-3-27b (0.518) | gemma-3-27b (0.816) |
 | MT-Bench human (354) | Llama-3.1-8B (0.261) | Qwen2.5-1.5B (1.378) | gemma-3-12b (0.444) | gemma-3-12b (0.556) | gemma-3-12b (0.524) |
 
-Contrast worth noting (pilot, in-sample, not a claim): on HelpSteer2 the best judge by the proper scores (Llama-3.1-8B, RPS 0.184) is not the best by either correlation (Qwen2.5-7B by Spearman, gemma-3-27b by Pearson); gemma-3-27b has the best Pearson (0.565) but the worst CE (7.632). Several judges are worse than the uniform reference on RPS (HelpSteer2, MT-Bench), and the MT-Bench pool base rate equals the uniform reference.
+On the HelpSteer2 pilot, Llama-3.1-8B led the judges on RPS (0.184), cross-entropy (2.680 nats) and total variation distance (0.533). Qwen2.5-7B led on Spearman (0.444). Gemma-3-27B had the highest Pearson correlation (0.565) and the highest cross-entropy (7.632 nats).
+
+On MT-Bench, the in-sample pooled base rate had RPS 0.222616 and the uniform reference had RPS 0.223125. Both round to 0.223. Their cross-entropies were 1.097064 and 1.098612 nats, respectively.
 
 ## Remaining work
 

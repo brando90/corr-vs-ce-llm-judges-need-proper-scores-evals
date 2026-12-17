@@ -15,6 +15,9 @@ if pgrep -u "$(id -u)" -f '(^|[ /])(launch_pilot[.]sh|run_exp98_pilot[.]py|run98
     exit 75
 fi
 unset PYTHONPATH PYTHONHOME TORCH_CUDNN_SDPA_ENABLED HF_TOKEN
+# This SNAP venv obtains typing_extensions from the shared Python directory.
+# Do not inherit the failed launcher's sitecustomize hook or an empty path entry.
+export PYTHONPATH=/dfs/scratch0/brando9/lib/python3.12/site-packages
 export PYTHONNOUSERSITE=1
 export MODE=pilot CODE_COMMIT=82de36696d3ee2a998145ce018542406b6f2a11e
 export REG_COMMIT="$CODE_COMMIT" GO_NOTE_FILE="$WORK/go_note.txt"

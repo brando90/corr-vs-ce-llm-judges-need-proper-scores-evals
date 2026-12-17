@@ -61,3 +61,12 @@ On MT-Bench, the in-sample pooled base rate had RPS 0.222616 and the uniform ref
 ## Remaining work
 
 Primary run: needs Brando's second word. The confirmatory run and optional secondary have not started.
+
+
+## CPU reproducibility check, 12-16-2026 21:19 PST
+
+An independent Linux CPU replay matched all 70 point estimates from seven judges and five metrics on HelpSteer2 and MT-Bench within 1e-12. It used the published forecasts, the pilot rows of the frozen manifest and the original scoring functions. The [portable check](tests/test_published_pilot.py) also verifies hashes, forecast coverage, probability distributions and the reported gate for all three sets. It does not regenerate the bootstrap intervals. The distributed manifest omits SummEval vote counts, so the independent score replay excludes SummEval.
+
+On the Mac, 21 of the 206 computed HelpSteer2 human means differed from Linux by at most 4.45e-16. That affected ties and shifted the seven Spearman correlations by up to 0.00464. The other 63 point estimates matched. Using the [Linux replay means](pilot/results/helpsteer2_mean_replay.json) for those ranks alone reproduced all seven correlations on the Mac. The check first verifies every local mean against this vector within 1e-15. The registered scorer and results remain unchanged.
+
+Run `python3 -IB -m pytest -q tests/test_published_pilot.py` from this experiment directory. The combined pilot package and publication tests passed all 42 checks with Python 3.12.3, NumPy 1.26.4 and SciPy 1.11.4. Use Python 3.12 to reproduce the archived cost estimate byte for byte. Python 3.11 differed in the final decimal place on four cost fields.

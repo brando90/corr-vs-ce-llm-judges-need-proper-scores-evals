@@ -2,6 +2,20 @@
 
 **Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/98_confirmatory_h4_model_output_grading_sets_open_weight_judges_snap_start_14Dec2026/results.md>
 
+## Forecasting complete, 12-17-2026
+
+SNAP finished at 15:58:28 Pacific. The [validation receipt](primary_cpu/results_12-17-2026/validation.json)
+covers 25,004 forecasts. All seven judges covered the same 3,572 unique tasks.
+Each judge had 832 HelpSteer2, 1,280 SummEval consistency and 1,460 MT-Bench
+tasks. All 21 elicitation checks passed. The smallest median candidate mass
+was 0.99956 against the registered 0.50 minimum. All 14 downloaded files
+matched the SNAP checksum manifest, including the ten files checked earlier.
+The manifest SHA-256 was `0f57b38a3f64c4a67fbd02b13b3b13c564bb24e485f22f7dac5ee6df1db04680`.
+
+The CPU analysis started on the Mac after that check. At 16:00 Pacific the
+log showed 100 of 3,000 source-group bootstrap replicates. Human counts,
+task content and per-task forecasts stay outside this repository.
+
 ## CPU handoff, 12-17-2026
 
 At 15:18:54 Pacific, 8,402 of 25,004 forecasts passed row checks. The Mac

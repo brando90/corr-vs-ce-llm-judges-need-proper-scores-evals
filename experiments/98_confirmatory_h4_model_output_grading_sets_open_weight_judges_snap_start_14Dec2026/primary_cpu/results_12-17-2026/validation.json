@@ -1,0 +1,214 @@
+{
+  "status": "PRIMARY FORECASTS COMPLETE (7 x 3572 = 25004) Thu Dec 17 03:58:28 PM PST 2026",
+  "sha256": {
+    "google__gemma-3-12b-it.jsonl": "ba2b6f36d8e367786f8155dc609b0e4dfd13473a829a62b5fd83873e18c3f529",
+    "google__gemma-3-27b-it.jsonl": "73dc8307b898bd9a8e11957929ac07bae56cb0aa3e722358ada021c4e4278a2e",
+    "meta-llama__Llama-3.1-8B-Instruct.jsonl": "0d0be3e22673f8a6101ee605355251957ce1b1f4b7955d59f65e5d6f189b45a4",
+    "microsoft__Phi-3.5-mini-instruct.jsonl": "49e0aac64c8976ed13ed9586f3fddfb30bfd4da3ea82cc4768d5ccc6852ec639",
+    "mistralai__Mistral-7B-Instruct-v0.3.jsonl": "d0e5045bedcf2e3fa0f8d26785d6716c969fa30d40bc812a0565f822f59823e0",
+    "Qwen__Qwen2.5-1.5B-Instruct.jsonl": "32628b6a954741aa8885edd3cab2f3007f905d85ccbe9e3241e82042eb849e92",
+    "Qwen__Qwen2.5-7B-Instruct.jsonl": "b2908970ed8f43ad61a2c9def9cf6d5b70f18c6e843f7764c51a14b56e2e14d2",
+    "forecast_status_google__gemma-3-12b-it.json": "3d91bf3d0f1d3c0d612d8e7bd171b8f28e2d14a15843653aaf4897f8101e6ce0",
+    "forecast_status_google__gemma-3-27b-it.json": "cbd11191c0b43757a6e53d474900510209a1631b48f7aac46a9ca4c65fa9f9cd",
+    "forecast_status_meta-llama__Llama-3.1-8B-Instruct.json": "bdbc959b4d248637df0fe1727237a46df55966a2e630861c219ffe4fdc9f329f",
+    "forecast_status_microsoft__Phi-3.5-mini-instruct.json": "7728f4c09e6ef8c51b8e705af4aff8e318b296b8d6b00ba9029946af1789315e",
+    "forecast_status_mistralai__Mistral-7B-Instruct-v0.3.json": "a3b9e8eee2631687dacfe89e86513150e8ba4277e64f9fbb35bb737ce7ee2627",
+    "forecast_status_Qwen__Qwen2.5-1.5B-Instruct.json": "6ab2a2ca8951d53cce70f74721f3ade59700862893b99ad26394d26b5f45c6ee",
+    "forecast_status_Qwen__Qwen2.5-7B-Instruct.json": "8fc66d3f4e1c8fcf3c5f1460f97730492927852d614b27cbff7555183834b7a0"
+  },
+  "elicitation_gate": {
+    "passes": true,
+    "cells": {
+      "meta-llama/Llama-3.1-8B-Instruct|helpsteer2": {
+        "n": 832,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999991258222836,
+        "min_cand_mass": 0.9997967428644565,
+        "passes": true
+      },
+      "meta-llama/Llama-3.1-8B-Instruct|summeval_consistency": {
+        "n": 1280,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999983639462914,
+        "min_cand_mass": 0.9995981995608619,
+        "passes": true
+      },
+      "meta-llama/Llama-3.1-8B-Instruct|mtbench_human": {
+        "n": 1460,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999968354322215,
+        "min_cand_mass": 0.999934085353026,
+        "passes": true
+      },
+      "google/gemma-3-12b-it|helpsteer2": {
+        "n": 832,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 1.0000000023153368,
+        "min_cand_mass": 0.9999996268515003,
+        "passes": true
+      },
+      "google/gemma-3-12b-it|summeval_consistency": {
+        "n": 1280,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 1.0000000117580816,
+        "min_cand_mass": 0.9999998641840205,
+        "passes": true
+      },
+      "google/gemma-3-12b-it|mtbench_human": {
+        "n": 1460,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999999644692994,
+        "min_cand_mass": 0.9999898432183121,
+        "passes": true
+      },
+      "Qwen/Qwen2.5-7B-Instruct|helpsteer2": {
+        "n": 832,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 1.0000000000109392,
+        "min_cand_mass": 0.9999998642877952,
+        "passes": true
+      },
+      "Qwen/Qwen2.5-7B-Instruct|summeval_consistency": {
+        "n": 1280,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999999939656589,
+        "min_cand_mass": 0.9999998782180831,
+        "passes": true
+      },
+      "Qwen/Qwen2.5-7B-Instruct|mtbench_human": {
+        "n": 1460,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.999999995859612,
+        "min_cand_mass": 0.9999997668845658,
+        "passes": true
+      },
+      "Qwen/Qwen2.5-1.5B-Instruct|helpsteer2": {
+        "n": 832,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999994736957956,
+        "min_cand_mass": 0.9996949047682593,
+        "passes": true
+      },
+      "Qwen/Qwen2.5-1.5B-Instruct|summeval_consistency": {
+        "n": 1280,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999971389139708,
+        "min_cand_mass": 0.9999621822528876,
+        "passes": true
+      },
+      "Qwen/Qwen2.5-1.5B-Instruct|mtbench_human": {
+        "n": 1460,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9997855464070893,
+        "min_cand_mass": 0.9949864511908485,
+        "passes": true
+      },
+      "microsoft/Phi-3.5-mini-instruct|helpsteer2": {
+        "n": 832,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999999836869393,
+        "min_cand_mass": 0.9988305555341656,
+        "passes": true
+      },
+      "microsoft/Phi-3.5-mini-instruct|summeval_consistency": {
+        "n": 1280,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999999807066138,
+        "min_cand_mass": 0.999941711208478,
+        "passes": true
+      },
+      "microsoft/Phi-3.5-mini-instruct|mtbench_human": {
+        "n": 1460,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999999686326433,
+        "min_cand_mass": 0.9984982115217169,
+        "passes": true
+      },
+      "mistralai/Mistral-7B-Instruct-v0.3|helpsteer2": {
+        "n": 832,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999689529160393,
+        "min_cand_mass": 0.9929140064972395,
+        "passes": true
+      },
+      "mistralai/Mistral-7B-Instruct-v0.3|summeval_consistency": {
+        "n": 1280,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999527273804629,
+        "min_cand_mass": 0.9997571072055128,
+        "passes": true
+      },
+      "mistralai/Mistral-7B-Instruct-v0.3|mtbench_human": {
+        "n": 1460,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9995595329761934,
+        "min_cand_mass": 0.9799881066598068,
+        "passes": true
+      },
+      "google/gemma-3-27b-it|helpsteer2": {
+        "n": 832,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 1.0000000051560023,
+        "min_cand_mass": 0.9999998777017576,
+        "passes": true
+      },
+      "google/gemma-3-27b-it|summeval_consistency": {
+        "n": 1280,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 1.0000000084705634,
+        "min_cand_mass": 0.9999998934795685,
+        "passes": true
+      },
+      "google/gemma-3-27b-it|mtbench_human": {
+        "n": 1460,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999999995474737,
+        "min_cand_mass": 0.9999994370004514,
+        "passes": true
+      }
+    }
+  },
+  "registration_commit": "82de36696d3ee2a998145ce018542406b6f2a11e",
+  "input_sha256": "fa78ca8aaef6900a6d3077d16185e184955484b1604c72a8af9f6bbf4c74b1fc",
+  "pilot_sha256": "da3917c299acf7c4817799575d52785f8732ca5499560cdcedf306722f017088",
+  "prompt_sha256": "320683e52c6448c99109b357b4e897fb57741997013e891ef2b7e658c7e8c0b4",
+  "judges": {
+    "meta-llama/Llama-3.1-8B-Instruct": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "google/gemma-3-12b-it": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+    "Qwen/Qwen2.5-7B-Instruct": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "Qwen/Qwen2.5-1.5B-Instruct": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "microsoft/Phi-3.5-mini-instruct": "2fe192450127e6a83f7441aef6e3ca586c338b77",
+    "mistralai/Mistral-7B-Instruct-v0.3": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "google/gemma-3-27b-it": "005ad3404e59d6023443cb575daa05336842228a"
+  },
+  "files": {
+    "scripts/run_exp98.py": "950807b8f9f597de91f92ee3e2ec5fbc2c56b013746b2645c24763e277b86233",
+    "scripts/run_exp98_pilot.py": "7ed30eaaacf8142b09157cd89b51610ffb42836706fd02fa1ed82e96c3cdef6d",
+    "scripts/exp98_lib.py": "624f17df3ea12871130a7ea6d154731e53eebf67475dc70638338bd53414609c",
+    "scripts/exp98_pilot_lib.py": "e801b17a40b46ef53904b6c49a926291d0ae971d8ed39d6e147354fcd08971d0",
+    "pilot/model_pins.json": "cbedc66beaf6f9b449974e9d89f3ba2220b94c10a83f6bc80716e4472148f463",
+    "manifest/task_manifest.jsonl.gz": "33eab069c1f3b374ec218013acd48339998fc18a4afa20cf07eb7c57e215c514"
+  },
+  "rows": 25004
+}

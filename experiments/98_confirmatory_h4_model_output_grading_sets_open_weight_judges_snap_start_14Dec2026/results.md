@@ -2,6 +2,38 @@
 
 **Doc link:** <https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/98_confirmatory_h4_model_output_grading_sets_open_weight_judges_snap_start_14Dec2026/results.md>
 
+## Primary analysis complete, 12-17-2026 at 16:27 Pacific
+
+**The registered verdict is inconclusive.** Selecting by ranked probability
+score (RPS) reduced estimated held-out RPS regret in all six comparisons.
+Three passed the six-test Holm correction at 0.05. Confirmation required all
+six. Neither condition for refutation held.
+
+On HelpSteer2, selecting by RPS saved 21.80 skill points against Spearman
+and 18.69 against Pearson (both adjusted p = 0.012). On SummEval consistency
+the gains were 32.43 against Spearman (p = 0.016) and 5.33 against Pearson
+(p = 0.743). On MT-Bench the gains were 2.53 and 1.74 (both p = 0.743).
+All p-values here include the correction. On MT-Bench the secondary outcomes
+disagreed. RPS selection reduced cross-entropy regret but increased total
+variation distance regret against both correlation selectors.
+
+[All estimates and 95% intervals](primary_cpu/results_12-17-2026/README.md)
+cover the seven fixed judges. Each selection used one rating on each of
+100 distinct tasks. We resampled source groups, with 1,000 replicates and
+50 splits per replicate on each dataset. The analysis splits contain
+3,572 tasks and 9,425 ratings across 416 HelpSteer2 prompts, 80 SummEval
+articles and 64 MT-Bench questions. Repeated splits reuse those sources.
+
+The SNAP run and local CPU analysis cost $0. All 25,004 forecasts passed
+validation. CPU scoring exited 0. A second implementation reproduced all
+105 point estimates to within 1.8 × 10⁻¹⁵. We independently checked the
+six Holm adjustments and decision from the saved summaries. We did not
+rerun the bootstrap. The [completion hashes](primary_cpu/results_12-17-2026/completed.json)
+bind the [original table](primary_cpu/results_12-17-2026/PRIMARY_TABLE.md),
+[analysis](primary_cpu/results_12-17-2026/primary_results.json) and validation.
+This working result awaits independent review. The earlier entries below
+record progress during the run.
+
 ## Forecasting complete, 12-17-2026
 
 SNAP finished at 15:58:28 Pacific. The [validation receipt](primary_cpu/results_12-17-2026/validation.json)

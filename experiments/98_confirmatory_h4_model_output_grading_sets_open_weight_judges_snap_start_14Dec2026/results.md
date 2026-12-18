@@ -34,6 +34,22 @@ bind the [original table](primary_cpu/results_12-17-2026/PRIMARY_TABLE.md),
 This working result awaits independent review. The earlier entries below
 record progress during the run.
 
+### Reading and rebuilding the report
+
+The [dated Google Doc](https://docs.google.com/document/d/1hgCIUd455SJhVS0P1UAGySB28wM3PZMop59uH2TA_IQ/edit?usp=drivesdk)
+summarizes the decision. Page 8 of the [working report](primary_cpu/results_12-17-2026/mega_tech_report.pdf)
+gives the full comparison. The report includes the previous three sections.
+The canonical version remains unchanged pending review.
+
+To reproduce the working report, use a scratch copy of this repository
+at `11445892788cdda0f675c5d8a18713e6facd60f4`. Copy the
+[report wrapper](primary_cpu/results_12-17-2026/mega_tech_report.tex)
+into `paper_latex_and_notes/mega_tech_report/` and the
+[Experiment 98 section](primary_cpu/results_12-17-2026/98_primary.tex)
+into that folder’s `results/` directory. Run the
+[report builder](https://github.com/brando90/agents-config/blob/a39a4c7324db8b49c9e838f9e38575472cddfc99/skills/mega-tech-report/scripts/build_mega_report.py)
+from the scratch repository root. The build date can differ.
+
 ## Forecasting complete, 12-17-2026
 
 SNAP finished at 15:58:28 Pacific. The [validation receipt](primary_cpu/results_12-17-2026/validation.json)

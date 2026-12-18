@@ -1,0 +1,57 @@
+%% title: Does ranked probability score select a better judge?
+%% result-date: 12-17-2026
+%% result-time: 16:28
+%% experiment: 98_confirmatory_h4_model_output_grading_sets_open_weight_judges_snap_start_14Dec2026
+%% headline: RPS selection lowered estimated regret in six comparisons. Three passed the adjusted test. The registered verdict is inconclusive.
+
+\subsection*{What the comparison shows}
+\textbf{Working result, pending independent review.}
+Selecting by RPS reduced estimated regret against both correlations on HelpSteer2 and against Spearman on SummEval consistency after adjustment.
+The other three intervals included zero. All six comparisons had positive point estimates.
+Confirmation required all six adjusted tests to favor RPS.
+Neither refutation criterion held, so the registered verdict is \textbf{inconclusive}.
+On MT-Bench, RPS selection reduced cross-entropy regret but increased total variation distance regret against both alternatives.
+
+\subsection*{How much regret did RPS selection save?}
+We selected one of seven judges using 100 distinct tasks and one human rating per task.
+On held-out source groups, regret is the chosen judge's loss above the lowest loss in the pool.
+We subtract the regret of selecting by ranked probability score (RPS) from the regret of selecting by correlation.
+Positive differences favor RPS selection.
+The primary unit is 100 times the RPS difference divided by the test RPS of a base-rate forecast estimated on the selection side.
+
+\begin{center}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+Dataset & Selector & RPS skill points & CE (nats) & TVD $\times 100$ & Holm $p$ \\
+\midrule
+HelpSteer2 & Spearman & $21.802\,[16.507, 26.846]$ & $3.421\,[2.849, 4.009]$ & $7.124\,[4.838, 9.445]$ & 0.0120 \\
+HelpSteer2 & Pearson & $18.688\,[14.157, 23.682]$ & $2.878\,[2.154, 3.570]$ & $5.817\,[3.629, 8.198]$ & 0.0120 \\
+SummEval & Spearman & $32.426\,[12.523, 55.817]$ & $0.354\,[0.152, 0.580]$ & $12.060\,[5.088, 19.372]$ & 0.0160 \\
+SummEval & Pearson & $5.326\,[-1.957, 16.676]$ & $0.075\,[-0.008, 0.190]$ & $2.187\,[-0.341, 6.095]$ & 0.7433 \\
+MT-Bench & Spearman & $2.531\,[-2.345, 8.382]$ & $0.649\,[0.291, 1.043]$ & $-4.104\,[-6.701, -2.079]$ & 0.7433 \\
+MT-Bench & Pearson & $1.737\,[-1.982, 6.155]$ & $0.595\,[0.297, 0.939]$ & $-3.821\,[-6.332, -1.927]$ & 0.7433 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+The brackets give pointwise 95\% intervals across 1,000 source-group bootstrap replicates per dataset.
+Each replicate averages 50 splits with disjoint source groups (seed 20261299).
+The final column adjusts the six two-sided RPS tests with Holm's method.
+Only these six tests determine the primary decision.
+Cross-entropy (CE) and total variation distance (TVD) are secondary outcomes for the same selections.
+
+\subsection*{Scope and checks}
+The analysis used 832 HelpSteer2 tasks, 1,280 SummEval consistency tasks and 1,460 MT-Bench tasks.
+The panel contained Llama 3.1 8B Instruct, Gemma 3 12B and 27B IT, Qwen2.5 1.5B and 7B Instruct, Phi 3.5 Mini Instruct and Mistral 7B Instruct v0.3.
+All 25,004 forecasts and all 21 probability checks passed validation.
+Separate checks reproduced the 105 point estimates and the primary decision.
+Resampling preserves dependence within sources.
+The result covers judge selection with this panel and rating budget.
+
+\href{https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/98_confirmatory_h4_model_output_grading_sets_open_weight_judges_snap_start_14Dec2026/REGISTRATION.md}{Registration} $\cdot$
+\href{https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/98_confirmatory_h4_model_output_grading_sets_open_weight_judges_snap_start_14Dec2026/results.md}{Results ledger} $\cdot$
+\href{https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/98_confirmatory_h4_model_output_grading_sets_open_weight_judges_snap_start_14Dec2026/primary_cpu/results_12-17-2026/README.md}{Scores, intervals and hashes} $\cdot$
+\href{https://docs.google.com/document/d/1hgCIUd455SJhVS0P1UAGySB28wM3PZMop59uH2TA_IQ/edit?usp=drivesdk}{Dated summary}

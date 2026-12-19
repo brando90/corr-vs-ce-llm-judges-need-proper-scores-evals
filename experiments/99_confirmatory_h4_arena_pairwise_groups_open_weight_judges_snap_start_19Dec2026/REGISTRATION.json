@@ -1,0 +1,57 @@
+{
+ "registered_on": "2026-12-19",
+ "registered_by": "ub9sc (ultimate brando9 scalable coworker, Claude Code, claude-sonnet-5-5), at Brando Miranda's instruction of 12-19-2026 13:23 PST: 'sure do them, make progress, go!'",
+ "status": "REGISTERED BEFORE ANY MODEL OUTPUT: no forecast, no GPU run and no human-vote analysis of Exp 99 exists at this commit",
+ "prompt_version": "exp99-prompts-v1-frozen-2026-12-19",
+ "prompt_template_sha256": "a88dc17f9e6c469c495b6381c3f2056b917d0503625081af79ebc8c12eb88317",
+ "pins_sha256": "cbedc66beaf6f9b449974e9d89f3ba2220b94c10a83f6bc80716e4472148f463",
+ "protocol_sha256": "170e9e5cfee16081ee3050b978e3ab1b1481b9f7f4ec0e0778a75534e41ba0b0",
+ "task_manifest_sha256": "a39457479a83c8f85ef63f2e5710a354f9c77e0508b3a676f965e8a1a3dbcc57",
+ "full_manifest_sha256": "557f4a2100a4a17fbb8d97a712fb86a853d1b1ac7de8192a8b0f97b8f9567041",
+ "release": "lmarena-ai/arena-human-preference-140k",
+ "release_revision": "6322995ab34d7c2693e3f47dd13fa5caa0789a74",
+ "code_sha256": {
+  "exp99_lib.py": "dfc8c9159481de1a3b7040d4f321502f2899ed63df8dc6025deff94fbeb3b172",
+  "exp99_pilot_lib.py": "9b28dfd533f78202de54d8934957e18b3363620d25b0b1ccf4f16fc33dd1e65a",
+  "exp99_hf_judge.py": "a3ca7e05d528bbca14f1b38acf7852e7d98756ee6e5c5ebb6e109940c60dbbd5",
+  "run_exp99_pilot.py": "5a3fdafe496b17fde0321d144a18fce8e04cf03b0f6fdd8e31383c65e6b395e5",
+  "run_exp99.py": "e5f1a2f30ee5a374b8ebede91f9abe43e1d90dc9219698b95160cd70b275a455",
+  "build_manifest99.py": "8902496dcebb32eec54551c57f06830203828a37db02c46b5737f2345eb22845",
+  "preflight_tokens99.py": "fd82c2f12645e4f9dab19b464d6bea2c2fad911e0acc51f28d304e1f3ba7e708"
+ },
+ "items": {
+  "pilot_inputs_sha256": "e8eafa4014427b64f621bd5f78b4c40c0b4162f4660c38570d6e007d48201f5e",
+  "analysis_inputs_sha256": "dfd4029dd0b3a30fa6a63b85c00cfeb2daeda95c2554ab2ddf2170e60284c2a2",
+  "pilot_human_counts_sha256": "f2ab1d7be22aed2865b8c13dadab421c8df0dcfd8d10d815c867008c67f14239",
+  "analysis_human_counts_sha256": "5f77f3fdbbc454332137fd709df3e6e4462ee0ffecb41523a5e019147c116d3c"
+ },
+ "primary_seed": 20261399,
+ "pilot_gate_seed": 20261398,
+ "pilot_gate_draws": 2000,
+ "pilot_gate_threshold": 0.9,
+ "n_labeled": 100,
+ "replicates": 1000,
+ "splits_per_replicate": 50,
+ "floor": 1e-06,
+ "margin_points": 1.0,
+ "sets": [
+  "arena_s1",
+  "arena_s2",
+  "arena_s3"
+ ],
+ "groups_per_set": 2000,
+ "pilot_per_set": 400,
+ "analysis_per_set": 1600,
+ "holm": "one family of six (3 strata x 2 comparators), alpha 0.05",
+ "gpu_hour_cap": 6.0,
+ "token_cap": 16384,
+ "judges": [
+  "meta-llama/Llama-3.1-8B-Instruct@0e9e39f249a16976918f6564b8830bc894c89659",
+  "google/gemma-3-12b-it@96b6f1eccf38110c56df3a15bffe176da04bfd80",
+  "Qwen/Qwen2.5-7B-Instruct@a09a35458c702b33eeacc393d103063234e8bc28",
+  "Qwen/Qwen2.5-1.5B-Instruct@989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "microsoft/Phi-3.5-mini-instruct@2fe192450127e6a83f7441aef6e3ca586c338b77",
+  "mistralai/Mistral-7B-Instruct-v0.3@c170c708c41dac9275d15a8fff4eca08d52bab71",
+  "google/gemma-3-27b-it@005ad3404e59d6023443cb575daa05336842228a"
+ ]
+}

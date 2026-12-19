@@ -26,4 +26,4 @@ Machine-readable record: `REGISTRATION.json` (hashes of prompt template, pins, p
 ## QA of this registration
 A second, different strong model (Claude Opus 5.5, Claude Code harness) reviewed the pre-QA registration (aaba759) before the freeze; findings, fixes and declined items are in `REVIEW_REGISTRATION.md`.
 
-Freeze commit: `<filled in by the commit that records it>`
+Freeze commit: `c4b901a040d4c38fc5fbe281ff4d085d71adb3d7`

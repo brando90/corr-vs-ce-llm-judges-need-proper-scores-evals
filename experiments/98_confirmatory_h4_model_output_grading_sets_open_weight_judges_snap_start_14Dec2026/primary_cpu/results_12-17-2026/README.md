@@ -1,6 +1,6 @@
 # Experiment 98 primary analysis, 12-17-2026
 
-The registered decision is **INCONCLUSIVE**. This working report awaits independent review.
+The registered decision is **INCONCLUSIVE**. The independent review of 12-18-2026 returned PASS-WITH-FIXES (see ../../REVIEW_PRIMARY.md); the verdict is unchanged. Point estimates favored RPS in all six comparisons, but three intervals include zero.
 
 ## Selecting a judge
 
@@ -43,7 +43,7 @@ The intervals cover the middle 95% of 1,000 source-group bootstrap means, each a
 
 ## Absolute scores
 
-Each task receives equal weight. The intervals are pointwise 95% source-group bootstrap intervals. Lower values are better for RPS, cross-entropy (CE) and total variation distance (TVD). Spearman and Pearson compare expected ratings. No hypothesis test applies to these descriptive estimates.
+Each task receives equal weight. The intervals are pointwise 95% source-group bootstrap intervals. Lower values are better for RPS, cross-entropy (CE) and total variation distance (TVD). Spearman and Pearson compare expected ratings. No hypothesis test applies to these descriptive estimates. The `pilot_pool_base_rate_in_sample` reference in the original table is the pooled human label distribution of the same tasks being scored (in-sample, so optimistic); the name is inherited from the pilot code. On HelpSteer2 and MT-Bench every judge is at or below the base rate.
 
 ### HelpSteer2
 

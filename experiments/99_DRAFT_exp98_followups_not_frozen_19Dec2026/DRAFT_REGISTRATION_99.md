@@ -2,7 +2,7 @@
 
 Project "corr vs ce". Follow-up to Exp 98 (INCONCLUSIVE; 3 of 6 tests pass Holm 0.05). This file is a planning draft. It changes nothing in Exp 98, whose verdict stays INCONCLUSIVE (REVIEW_PRIMARY finding 9).
 Written by claude-opus-5-5 (Claude Code harness, Stanford Claude plan) via the plan-rr router on skampere1, 12-19-2026; figures checked by ub9sc against exp98 REVIEW_PRIMARY, REGISTRATION and PROTOCOL.
-Sources read: `ctx.md` only (exp98 REVIEW_PRIMARY, REGISTRATION, PROTOCOL). No web page was fetched, so **every size, vote count and licence below comes from memory and is UNVERIFIED**.
+Sources read: `ctx.md` only (exp98 REVIEW_PRIMARY, REGISTRATION, PROTOCOL). The dataset sizes and licences marked **VERIFIED** below were re-read from each source page on Sat 12-19-2026 at about 9:26 AM PST (links in the table). **Everything still marked UNVERIFIED comes from memory** (for example per-stratum or per-item vote counts, label vocabularies, field names, group counts after filtering).
 Precondition: run REVIEW_PRIMARY next experiment 1 (CPU sample-size plan) first. It decides whether this run is worth doing and sets the group count. Every "N groups" below is a placeholder until then.
 
 ## 1. Candidate datasets
@@ -11,9 +11,9 @@ Precondition: run REVIEW_PRIMARY next experiment 1 (CPU sample-size plan) first.
 
 | | 2A `lmsys/chatbot_arena_conversations` (Hugging Face, gated) | 2B `lmarena-ai/arena-human-preference-100k` (or the later 140k release) |
 |---|---|---|
-| Size in groups | about 33k conversations, 20 models, collected Apr-Jun 2023 (UNVERIFIED). Group = conversation, deduplicated by normalized first-turn prompt hash. | about 100k battles, 2024 (UNVERIFIED). Same grouping. |
+| Size in groups | VERIFIED ([dataset card](https://huggingface.co/datasets/lmsys/chatbot_arena_conversations)): 33,000 cleaned conversations with pairwise human preferences, 20 models, votes from 13,383 users, collected April to June 2023. Group = conversation, deduplicated by normalized first-turn prompt hash. | VERIFIED ([dataset card](https://huggingface.co/datasets/lmarena-ai/arena-human-preference-100k)): 106,134 rows (about 100k battles; collection year UNVERIFIED). Same grouping. |
 | Human votes per item | 1 per conversation (UNVERIFIED). Labels: model_a, model_b, tie, tie (bothbad). | 1 per battle (UNVERIFIED); same label set (UNVERIFIED). |
-| Licence | UNVERIFIED. I recall prompts under CC BY 4.0 and model outputs under CC BY-NC 4.0, with gated terms of use. Must be checked. | UNVERIFIED. |
+| Licence | VERIFIED (same card): user prompts CC-BY-4.0, model outputs CC-BY-NC-4.0. Users should also follow each model's terms of use. Whether the gated terms allow our use and storing derived forecasts is UNVERIFIED. | VERIFIED (same card): user prompts CC-BY-4.0; model outputs are governed by the terms of use of the respective model providers. |
 | Fit to frozen encoding | Pairwise with ties, so it maps to the three labels (left 0, tie 1, right 2) using the SHA-256 orientation rule in PROTOCOL section 4. Proposed mapping: both tie labels go to label 1. `MTB_INSTR` could be reused verbatim if its wording does not depend on MT-Bench (turn number, category, reference answer). This is unchecked because I did not read `exp98_pilot_lib.py`. Seven pins and the pilot gate carry over. n = 100 is feasible because there are thousands of groups. | Same fit. Newer model pairs are closer in quality, so ties are more frequent. Overlap of its prompts with the judges' pretraining data, or with 2A, is UNVERIFIED. |
 
 Backup if multiple votes per item turn out to matter more than group count: the AlpacaFarm human cross-annotations (`tatsu-lab/alpaca_eval`, about 650 instructions with about 4 votes each; whether ties are allowed and the licence are both UNVERIFIED).
@@ -22,9 +22,9 @@ Backup if multiple votes per item turn out to matter more than group count: the 
 
 | | 3A XSumFaith (`google-research-datasets/xsum_hallucination_annotations`, GitHub) | 3B FRANK (`artidoro/frank`, GitHub) |
 |---|---|---|
-| Size in groups | 500 XSum articles x 5 systems, about 2,500 summaries (UNVERIFIED). Group = article, 5 times SummEval's 100. | about 2,250 summaries from CNN/DM and XSum articles (UNVERIFIED); group count UNVERIFIED. |
-| Human votes per item | 3 annotators per summary (UNVERIFIED), annotating hallucination spans. | 3 annotators per summary sentence (UNVERIFIED), annotating error categories. |
-| Licence | UNVERIFIED (I recall CC BY 4.0). Rights to the underlying BBC article text are a separate question, also UNVERIFIED. | UNVERIFIED. |
+| Size in groups | VERIFIED ([repo](https://github.com/google-research-datasets/xsum_hallucination_annotations)): 500 x 5 document-system pairs (500 articles x 5 systems, so 2,500 summaries). Group = article, 5 times SummEval's 100. | VERIFIED ([repo](https://github.com/artidoro/frank)): 2,250 annotated model outputs from 9 models on 2 datasets (CNN/DM and XSum). Validation split: 671 summaries from 149 articles; test split: 1,575 summaries from 350 articles. Total article count UNVERIFIED. |
+| Human votes per item | VERIFIED (same repo): 3 crowdsourced judgements for each of the 500 x 5 document-system pairs; raters annotate unsupported spans. | 3 annotators per summary sentence (UNVERIFIED), annotating error categories. |
+| Licence | VERIFIED (same repo): CC BY 4.0. Rights to the underlying BBC article text are a separate question, UNVERIFIED. | VERIFIED (same repo): MIT license. Rights to the underlying CNN/DM and XSum article text are UNVERIFIED. |
 | Fit to frozen encoding | **Partial.** The ratings are not 1-5 Likert, so frozen `SUM_INSTR` (5 labels) cannot be reused. A new label set (for example 2 labels: faithful or not, one per rater) and a new prompt would need registering. The seven pins, pilot gate and n = 100 carry over. | **Partial.** A summary-level label has to be derived from sentence-level labels (for example the number of erroneous sentences, binned). The derivation must be frozen before outputs. A new prompt is needed. |
 
 Both 3A and 3B were generated by 2019-2020-era summarizers, not modern chat LLMs (the same caveat as SummEval in PROTOCOL section 3). The review expects a small effect here, because Pearson already picks the RPS-best judge in 87% of draws.
@@ -79,9 +79,9 @@ Why 2A: it is the only option that may keep the frozen three-label `MTB_INSTR` e
 9. Splitting into strata lowers per-test power. A true +1 effect may end INCONCLUSIVE again. Say so in advance.
 
 ## 3. Facts a person must verify before launch
-1. Licence and terms of `lmsys/chatbot_arena_conversations`: the dataset card's licence field, any separate licence for outputs, and whether research use and storing derived forecasts are allowed. Record the URL and date.
-2. Same for `lmarena-ai/arena-human-preference-100k` / `-140k` (fallback 2B).
-3. Exact row count, number of unique first-turn prompts after the frozen normalization, and the count left after the single-turn, English and moderation filters.
+1. Terms of `lmsys/chatbot_arena_conversations`: the licence is VERIFIED (prompts CC-BY-4.0, outputs CC-BY-NC-4.0, 12-19-2026). Still to check: the gated terms of use, and whether research use and storing derived forecasts are allowed.
+2. Same terms check for `lmarena-ai/arena-human-preference-100k` / `-140k` (fallback 2B): the licence is VERIFIED for the 100k release (prompts CC-BY-4.0, outputs under each provider's terms, 12-19-2026), so check each provider's terms. The 140k release was not opened.
+3. Row count is VERIFIED from the cards (33,000 and 106,134). Still to check: the number of unique first-turn prompts after the frozen normalization, and the count left after the single-turn, English and moderation filters.
 4. Votes per conversation: confirm it is 1, or count multiplicity (rows sharing a conversation_id or prompt).
 5. The winner label vocabulary (exact strings for tie and tie (bothbad)) and the names of the language and moderation fields.
 6. The download link and a pinned Hub revision hash for the chosen release; record its sha256.
@@ -89,5 +89,5 @@ Why 2A: it is the only option that may keep the frozen three-label `MTB_INSTR` e
 8. Whether the SNAP Hugging Face token can access the gated dataset and the three gated judges (Llama-3.1-8B, gemma-3-12b, gemma-3-27b).
 9. Token lengths: the share of filtered conversations over 16,384 tokens for each judge's tokenizer.
 10. That next experiment 1 has run and produced a group count for a +1-point effect; replace the N = 1,000 placeholder.
-11. For 3A and 3B (if pursued later): annotators per summary, label format, group count, licence (including article-text rights) and the download URL.
+11. For 3A and 3B (if pursued later): sizes and the 3A/3B licences are VERIFIED above (12-19-2026). Still to check: the 3B annotators per sentence, label format, total 3B article count, article-text rights and the download URL.
 12. The backup AlpacaFarm cross-annotations: votes per item, whether ties are allowed, and the licence.

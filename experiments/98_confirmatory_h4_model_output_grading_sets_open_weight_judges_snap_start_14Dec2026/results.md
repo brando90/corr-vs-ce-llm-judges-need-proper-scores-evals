@@ -5,17 +5,42 @@
 ## Primary analysis complete, 12-17-2026 at 16:27 Pacific
 
 **The registered verdict is inconclusive.** Selecting by ranked probability
-score (RPS) reduced estimated held-out RPS regret in all six comparisons.
-Three passed the six-test Holm correction at 0.05. Confirmation required all
-six. Neither condition for refutation held.
+score (RPS) gave a lower point estimate of held-out RPS regret in all six
+comparisons, but three of the six 95% intervals include zero (SummEval
+Pearson, MT-Bench Spearman, MT-Bench Pearson). Three passed the six-test Holm
+correction at 0.05. Confirmation required all six. Neither condition for
+refutation held.
 
 On HelpSteer2, selecting by RPS saved 21.80 skill points against Spearman
 and 18.69 against Pearson (both adjusted p = 0.012). On SummEval consistency
 the gains were 32.43 against Spearman (p = 0.016) and 5.33 against Pearson
 (p = 0.743). On MT-Bench the gains were 2.53 and 1.74 (both p = 0.743).
 All p-values here include the correction. On MT-Bench the secondary outcomes
-disagreed. RPS selection reduced cross-entropy regret but increased total
-variation distance regret against both correlation selectors.
+disagreed, and the disagreement is significant, not noise. RPS selection
+reduced cross-entropy (CE) regret (+0.649 and +0.595 nats, both Holm p = 0.012)
+but increased total variation distance (TVD) regret against both correlation
+selectors (-4.10 and -3.82, both Holm p = 0.012). Across all three sets CE
+favors RPS selection in 5 of 6 tests, and TVD favors it in 4 of 6 and favors
+correlation, significantly, in the 2 MT-Bench tests. The secondary outcomes
+cannot rescue the primary verdict (PROTOCOL.md:132).
+
+**Why the two criteria disagree on MT-Bench.** These shares come from the
+stored 2,000-draw descriptive dominance gate in `primary_results.json`
+(`full_analysis_dominance_gate_descriptive`), not from the 1,000-replicate
+selection bootstrap. RPS picks Qwen2.5-7B-Instruct in 83.5% of draws (RPS
+0.241, TVD 0.450). Spearman and Pearson pick gemma-3-12b-it in 81.3% and 73.0%
+(RPS 0.251, TVD 0.377). So the criteria rank the same two judges in opposite
+orders on RPS and TVD. The shares were read back from the stored file and
+agree with the independent review; we did not rerun the bootstrap, because the
+human vote counts are not in the repository.
+
+**Below-base-rate judges (PROTOCOL.md:155).** On HelpSteer2 every judge's RPS
+(best 0.197, Llama-3.1-8B-Instruct) is worse than the in-sample pooled base
+rate (0.175), and only Llama beats the uniform reference (0.219). On MT-Bench
+the best judge (0.241) only ties the uniform reference (0.242) and the base
+rate (0.239). On those two sets, the RPS gain means choosing the least-bad
+judge, not a useful one. Only SummEval has judges above the base rate
+(gemma-3-12b-it, gemma-3-27b-it, Phi-3.5-mini and Mistral-7B).
 
 [All estimates and 95% intervals](primary_cpu/results_12-17-2026/README.md)
 cover the seven fixed judges. Each selection used one rating on each of
@@ -31,8 +56,10 @@ six Holm adjustments and decision from the saved summaries. We did not
 rerun the bootstrap. The [completion hashes](primary_cpu/results_12-17-2026/completed.json)
 bind the [original table](primary_cpu/results_12-17-2026/PRIMARY_TABLE.md),
 [analysis](primary_cpu/results_12-17-2026/primary_results.json) and validation.
-This working result awaits independent review. The earlier entries below
-record progress during the run.
+The independent review of 12-18-2026 returned PASS-WITH-FIXES
+([REVIEW_PRIMARY.md](REVIEW_PRIMARY.md)): every number matches the stored
+results, and the fixes above are wording and status only. The verdict stays
+INCONCLUSIVE. The earlier entries below record progress during the run.
 
 ### Reading and rebuilding the report
 
@@ -121,7 +148,7 @@ The first judge failed during cuDNN loading. A later startup hook wrote to the p
 | Pilot forecasts, 7 judges x 880 tasks | Complete | [Model predictions](pilot/forecasts_12-16-2026/) cover 206 HelpSteer2, 320 SummEval and 354 MT-Bench items per judge. |
 | Pilot dominance gate (2,000 draws, seed 20261298, 90%) | DONE 12-16: non-dominant on all three sets | [pilot/results/PILOT_TABLE.md](pilot/results/PILOT_TABLE.md), [pilot/results/pilot_results.json](pilot/results/pilot_results.json) |
 | Primary runner `scripts/run_exp98.py` | DONE (CPU only) 12-15 (AT-4162) | selftest on synthetic data plus 20 new tests (`tests/test_run_exp98.py`); `pilot/LAUNCH_COMMANDS_PRIMARY.sh` guarded by the go note and a passed pilot |
-| Primary run and confirmatory verdict | RUNNING (12-17) | pilot passed, direct approval recorded, first forecasts verified |
+| Primary run and confirmatory verdict | DONE 12-17, INCONCLUSIVE (3 of 6 comparisons pass Holm 0.05) | see the primary analysis section at the top; independent review 12-18: PASS-WITH-FIXES, [REVIEW_PRIMARY.md](REVIEW_PRIMARY.md) |
 
 ## What the dry run shows (SYNTHETIC, not a result)
 
@@ -161,7 +188,7 @@ On MT-Bench, the in-sample pooled base rate had RPS 0.222616 and the uniform ref
 
 ## Remaining work
 
-At pilot completion the primary still awaited separate authorization. See the 12-17 update above.
+The primary is complete and its verdict is INCONCLUSIVE (see the top of this file). Any follow-up is a new registered study with its own verdict. The independent review proposes three: a CPU-only sample-size plan, more MT-Bench-type groups, and a second summary-consistency set (see [REVIEW_PRIMARY.md](REVIEW_PRIMARY.md)). None is registered or run.
 
 
 ## CPU reproducibility check, 12-16-2026 21:19 PST

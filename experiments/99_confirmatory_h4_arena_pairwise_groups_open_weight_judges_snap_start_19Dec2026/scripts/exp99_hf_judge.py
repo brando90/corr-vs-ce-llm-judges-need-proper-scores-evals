@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exp 99 Hugging Face judge backend (GPU host only). NOT RUN, NOT TESTED against a real model: written to be exercised first by the 20-task preflight
-that follows Brando's 'go 99 run'. Importing this module needs torch and transformers; nothing else in the pilot package does.
+that follows Brando's go ('sure do them, make progress, go!', Dec 19) and the registration commit. Importing this module needs torch and transformers; nothing else in the pilot package does.
 
 Same interface as exp99_pilot_lib.FakeBackend (cand_ids, ws_ids, render, n_tokens, logprobs, max_tokens), so the extraction, the token cap, the resume logic
 and the analysis are the code the dry run already exercised. The label-token scan is the Exp 94 AMENDMENT_01 logic (run_judges.py, scan_vocab): every single
@@ -81,6 +81,11 @@ class HFBackend:
         with torch.no_grad():
             out = self.model(input_ids=ids.to(self.device), attention_mask=am.to(self.device), logits_to_keep=1)
         return torch.log_softmax(out.logits[:, -1, :].float(), -1).cpu().numpy()
+
+    def free_cache(self):
+        import gc
+        gc.collect()
+        self.torch.cuda.empty_cache()
 
     def free(self):
         del self.model

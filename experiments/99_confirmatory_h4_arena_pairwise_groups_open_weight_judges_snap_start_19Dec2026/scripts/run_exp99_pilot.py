@@ -4,12 +4,13 @@
 Subcommands (all CPU except `forecast` with a real model and `preflight`):
   dry-run      whole pipeline on a 20-task synthetic stub with fake judges (no data, no model, no network). Safe anywhere.
   build-items  join the pinned raw releases to the frozen manifest, hash-check every text, write judge inputs (no human labels) and human counts separately.
-  preflight    GPU host, after 'go 99 run': tokenizer-only checks per judge (label tokens, exact prompt lengths against the 16,384-token cap). No weights.
+  preflight    GPU host, after the go and a frozen registration commit: tokenizer-only checks per judge (label tokens, exact prompt lengths against the 16,384-token cap). No weights.
   forecast     one judge over the pilot inputs. A real model needs the go note, a pinned revision and a registration commit; a 'fake:' judge needs none.
   analyze      elicitation gate, metric panel, frozen dominance gate, decision, tables.
   status       prints whether the go note exists.
 
-A real model run starts only on Brando's own words 'go 99 run' (the note scripts/../pilot/GO_99_RUN.txt must quote them). This file never creates that note.
+A real model run starts only on Brando's own go ('sure do them, make progress, go!', Dec 19 13:23): the note pilot/GO_99_RUN.txt must quote it and name the registration commit.
+This file never creates that note. Every real forecast also re-checks the registration hashes (require_frozen_registration).
 """
 from __future__ import annotations
 import argparse, gzip, json, os, platform, re, subprocess, sys, time
@@ -31,14 +32,68 @@ class GoRefused(RuntimeError):
     pass
 
 
-def require_go(path=None):
+def require_go(path=None, registration_commit=None):
     p = Path(path or GO_NOTE)   # looked up at call time so a test can point GO_NOTE elsewhere
     if not p.exists():
         raise GoRefused(f"no go note at {p}: a real model run starts only on Brando's own go ('sure do them, make progress, go!', Dec 19 13:23)")
     t = p.read_text()
     if not re.search(r"sure do them, make progress, go!", t, re.I):
         raise GoRefused(f"{p} does not quote Brando's go ('sure do them, make progress, go!')")
+    if registration_commit is not None:
+        if not re.fullmatch(r"[0-9a-f]{40}", registration_commit or ""):
+            raise GoRefused("a real run needs the full 40-character registration commit hash")
+        if registration_commit not in t:
+            raise GoRefused(f"{p} does not name the registration commit {registration_commit}")
     return t
+
+
+REGISTRATION = EXP / "REGISTRATION.json"
+REGISTERED_CODE = ("exp99_lib.py", "exp99_pilot_lib.py", "exp99_hf_judge.py", "run_exp99_pilot.py", "run_exp99.py", "build_manifest99.py", "preflight_tokens99.py")
+
+
+def load_registration():
+    return json.loads(REGISTRATION.read_text())
+
+
+def registration_problems():
+    """Python twin of the launcher's check: every registered hash must match the files in this checkout. Returns a list of problems (empty = frozen)."""
+    reg = load_registration(); bad = []
+    if reg.get("prompt_template_sha256") != PL.prompt_template_hash():
+        bad.append("prompt template hash")
+    for key, path in (("pins_sha256", PINS), ("protocol_sha256", EXP / "PROTOCOL.md"), ("task_manifest_sha256", EXP / "manifest" / "task_manifest.jsonl.gz")):
+        if reg.get(key) != PL.sha256_file(path):
+            bad.append(key)
+    for fn, h in reg.get("code_sha256", {}).items():
+        if PL.sha256_file(HERE / fn) != h:
+            bad.append(f"code {fn}")
+    for fn in REGISTERED_CODE:
+        if fn not in reg.get("code_sha256", {}):
+            bad.append(f"code {fn} not registered")
+    return bad
+
+
+def require_frozen_registration(registration_commit):
+    if not re.fullmatch(r"[0-9a-f]{40}", registration_commit or ""):
+        raise GoRefused("--registration-commit must be the full 40-character commit hash of the frozen registration")
+    bad = registration_problems()
+    if bad:
+        raise GoRefused("this checkout differs from the registration: " + ", ".join(bad))
+    return load_registration()
+
+
+def require_registered_full_manifest(path):
+    reg = load_registration(); h = PL.sha256_file(path)
+    if reg["full_manifest_sha256"] != h:
+        raise GoRefused(f"{path} (sha256 {h}) is not the registered full manifest ({reg['full_manifest_sha256']})")
+    return h
+
+
+def require_registered_input(path, key):
+    """key in REGISTRATION.json 'items': the input or human-count file must be byte-identical to the registered one."""
+    reg = load_registration(); h = PL.sha256_file(path)
+    if reg["items"][key] != h:
+        raise GoRefused(f"{path} (sha256 {h}) is not the registered {key} ({reg['items'][key]})")
+    return h
 
 
 def repo_root():
@@ -76,6 +131,7 @@ def cmd_dry_run(a):
 def cmd_build_items(a):
     if in_git_worktree(a.out):
         sys.exit(f"refusing to write raw text inside a git work tree: {a.out}")
+    require_registered_full_manifest(a.full_manifest)
     inputs, human, rep = PL.build_items(a.full_manifest, split="pilot")
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     PL.write_jsonl_gz(out / "items_inputs_pilot.jsonl.gz", inputs)
@@ -91,7 +147,7 @@ def _by_set(inputs):
 
 
 def cmd_preflight(a):
-    require_go()
+    require_go(registration_commit=a.registration_commit); require_frozen_registration(a.registration_commit)
     import exp99_hf_judge as HF
     inputs = PL.read_jsonl_gz(a.inputs)
     pins = load_pins()
@@ -105,6 +161,9 @@ def cmd_preflight(a):
 
 
 def cmd_forecast(a):
+    if not a.judge.startswith("fake:"):
+        require_go(registration_commit=a.registration_commit); require_frozen_registration(a.registration_commit)
+        require_registered_input(a.inputs, "pilot_inputs_sha256")
     inputs = PL.read_jsonl_gz(a.inputs)
     if any(i["split"] != "pilot" for i in inputs):
         sys.exit("the pilot package scores pilot-split inputs only")
@@ -122,12 +181,9 @@ def cmd_forecast(a):
         backend = PL.FakeBackend(a.judge.split(":", 1)[1])
         revision, hw = "fake", "cpu"
     else:
-        require_go()
         pins = {j["model_id"]: j for j in load_pins()["judges"]}
         if a.judge not in pins or not pins[a.judge].get("revision"):
             sys.exit(f"no pinned revision for {a.judge}")
-        if not a.registration_commit:
-            sys.exit("--registration-commit is required: register protocol, code, prompts and pins BEFORE any forecast")
         import exp99_hf_judge as HF
         backend = HF.HFBackend(a.judge, pins[a.judge]["revision"], device_map=a.device_map)
         revision = pins[a.judge]["revision"]
@@ -176,7 +232,12 @@ def cmd_analyze(a):
     human = {r["id"]: r["counts"] for r in PL.read_jsonl_gz(a.human)}
     names = a.judges.split(",") if a.judges else [j["model_id"] for j in load_pins()["judges"]]
     recs = load_forecasts(a.forecasts, names)
-    meta = dict(inputs_sha256=PL.sha256_file(a.inputs), human_counts_sha256=PL.sha256_file(a.human),
+    if a.mode == "real-pilot":      # the registered analysis: refuse anything but the registered inputs, judges and checkout
+        require_frozen_registration(a.registration_commit)
+        require_registered_input(a.inputs, "pilot_inputs_sha256"); require_registered_input(a.human, "pilot_human_counts_sha256")
+        if names != [j["model_id"] for j in load_pins()["judges"]]:
+            raise GoRefused("a real-pilot analysis needs all seven pinned judges in the pinned order")
+    meta = dict(registration_commit=a.registration_commit, inputs_sha256=PL.sha256_file(a.inputs), human_counts_sha256=PL.sha256_file(a.human),
                 code_sha256={f: PL.sha256_file(HERE / f) for f in ("exp99_lib.py", "exp99_pilot_lib.py", "run_exp99_pilot.py")},
                 frozen_manifest_sha256=PL.sha256_file(EXP / "manifest" / "task_manifest.jsonl.gz"), python=platform.python_version())
     res = PL.analyze_pilot(inputs, human, recs, names, mode=a.mode, extra_meta=meta)
@@ -195,13 +256,14 @@ def main(argv=None):
     p.add_argument("--tasks-per-set", default="7,7,6"); p.add_argument("--seed", type=int, default=2026)
     p.add_argument("--gate-draws", type=int, default=L.GATE_DRAWS); p.add_argument("--ci-draws", type=int, default=PL.CI_DRAWS); p.set_defaults(f=cmd_dry_run)
     p = sp.add_parser("build-items"); p.add_argument("--full-manifest", required=True); p.add_argument("--out", required=True); p.set_defaults(f=cmd_build_items)
-    p = sp.add_parser("preflight"); p.add_argument("--inputs", required=True); p.add_argument("--out", required=True); p.set_defaults(f=cmd_preflight)
+    p = sp.add_parser("preflight"); p.add_argument("--inputs", required=True); p.add_argument("--out", required=True); p.add_argument("--registration-commit", default=""); p.set_defaults(f=cmd_preflight)
     p = sp.add_parser("forecast"); p.add_argument("--inputs", required=True); p.add_argument("--out", required=True); p.add_argument("--judge", required=True)
     p.add_argument("--registration-commit", default=""); p.add_argument("--device-map", default="cuda:0"); p.add_argument("--limit", type=int, default=0)
     p.add_argument("--deadline-hours", type=float, default=PILOT_DEADLINE_HOURS)
     p.add_argument("--batch", type=int, default=0); p.set_defaults(f=cmd_forecast)
     p = sp.add_parser("analyze"); p.add_argument("--inputs", required=True); p.add_argument("--human", required=True); p.add_argument("--forecasts", required=True)
-    p.add_argument("--out", required=True); p.add_argument("--judges", default=""); p.add_argument("--mode", default="real-pilot"); p.set_defaults(f=cmd_analyze)
+    p.add_argument("--out", required=True); p.add_argument("--judges", default=""); p.add_argument("--mode", default="real-pilot", choices=("real-pilot", "exploratory"))
+    p.add_argument("--registration-commit", default=""); p.set_defaults(f=cmd_analyze)
     a = ap.parse_args(argv)
     try:
         a.f(a)

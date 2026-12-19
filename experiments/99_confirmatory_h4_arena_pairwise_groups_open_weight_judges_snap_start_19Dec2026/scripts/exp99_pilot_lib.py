@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Exp 99 PILOT package, CPU-only library (no torch, no network, no model call in this file).
 
-Covers the pilot stage of PROTOCOL.md section 6 and the metric panel of section 9:
-  prompts (wording frozen 15 Dec 2026 in the registration commit), item building from the pinned raw releases, label-token extraction from log-probabilities
+Covers the pilot stage of PROTOCOL.md section 4 and the metric panel of section 6:
+  prompts (wording frozen 19 Dec 2026 in the registration commit; the template hash covers the rendered message), item building from the pinned raw releases, label-token extraction from log-probabilities
   (the Exp 94 AMENDMENT_01 two-step whitespace path, written on plain arrays so it is testable without a model), a fake judge for the
   dry run, the elicitation gate, the metric panel (RPS, CE, TVD first; Spearman, Pearson second), group-bootstrap intervals, the frozen
   dominance gate (called from exp99_lib, not re-implemented) and the output schema.
@@ -60,8 +60,12 @@ def render_user_message(item):
     raise ValueError(f"unknown set {s}")
 
 
+_DUMMY_ITEM = dict(set=L.SETS[0], fields=dict(conv_left=[["user", "U"], ["assistant", "L"]], conv_right=[["user", "U"], ["assistant", "R"]]))
+
+
 def prompt_template_hash():
-    return sha256_text(json.dumps([PROMPT_VERSION, MTB_INSTR, SET_LABELS], sort_keys=True))
+    """Hash of the version, the instruction, the labels and the whole rendered wrapper (tags, conversation format, answer suffix) on a fixed dummy item."""
+    return sha256_text(json.dumps([PROMPT_VERSION, MTB_INSTR, SET_LABELS, render_user_message(_DUMMY_ITEM)], sort_keys=True))
 
 
 # ------------------------------------------------------------------------------------------------ items from the pinned raw releases
@@ -205,10 +209,11 @@ def forecast_items(backend, inputs, batch=16, deadline_s=None, clock=None, exist
     t0 = clock(); records = []; status = dict(stopped=None, n_done=0)
     done_ids = set(existing_ids)
     todo = [it for it in inputs if it["id"] not in done_ids]
-    for s0 in range(0, len(todo), batch):
+    s0 = 0; bs = batch; status["batch_halvings"] = 0
+    while s0 < len(todo):
         if deadline_s is not None and clock() - t0 > deadline_s:
             status["stopped"] = "deadline"; break
-        bt = todo[s0:s0 + batch]
+        bt = todo[s0:s0 + bs]
         for it in bt:
             assert_judge_input_clean(it)
         texts = [backend.render(it) for it in bt]
@@ -216,11 +221,21 @@ def forecast_items(backend, inputs, batch=16, deadline_s=None, clock=None, exist
         if max(ntok) > backend.max_tokens:
             status["stopped"] = "token_cap"; status["offending_id"] = bt[int(np.argmax(ntok))]["id"]; status["max_tokens_seen"] = int(max(ntok)); break
         labels_list = [it["labels"] for it in bt]
-        lp = backend.logprobs(texts, labels_list)
-        cands0 = [backend.cand_ids(it["labels"]) for it in bt]
-        ws = backend.ws_ids()
-        wbest = [int(np.asarray(sorted(ws))[np.argmax(lp[i][np.asarray(sorted(ws))])]) if len(ws) else None for i in range(len(bt))]
-        lp2 = backend.logprobs(texts, labels_list, append_ids=wbest) if len(ws) else None
+        try:
+            lp = backend.logprobs(texts, labels_list)
+            cands0 = [backend.cand_ids(it["labels"]) for it in bt]
+            ws = backend.ws_ids()
+            wbest = [int(np.asarray(sorted(ws))[np.argmax(lp[i][np.asarray(sorted(ws))])]) if len(ws) else None for i in range(len(bt))]
+            lp2 = backend.logprobs(texts, labels_list, append_ids=wbest) if len(ws) else None
+        except Exception as e:   # registered rule (PROTOCOL section 5): on out-of-memory halve the batch, log it, redo the same items; forecasts change only by float noise
+            if type(e).__name__ != "OutOfMemoryError" or bs == 1:
+                raise
+            bs = max(1, bs // 2); status["batch_halvings"] += 1
+            if hasattr(backend, "free_cache"):
+                backend.free_cache()
+            if log:
+                log(f"{backend.name}: out of memory, batch halved to {bs}")
+            continue
         for i, it in enumerate(bt):
             ex = extract_label_probs(cands0[i], ws, lp[i], (lambda w, i=i: lp2[i]))
             ex.update(id=it["id"], set=it["set"], n_tokens=int(ntok[i]), judge=backend.name)
@@ -228,6 +243,7 @@ def forecast_items(backend, inputs, batch=16, deadline_s=None, clock=None, exist
         if sink:
             sink(records[-len(bt):])  # incremental write so a stop or crash keeps finished batches
         status["n_done"] += len(bt)
+        s0 += len(bt)
         if log:
             log(f"{backend.name} {status['n_done']}/{len(todo)}")
     return records, status
@@ -336,35 +352,37 @@ def analyze_pilot(inputs, human, records_by_judge, judge_names, mode, gate_draws
     if not ok:
         res["decision"] = dict(status="INCONCLUSIVE_readiness_failure", reason="elicitation gate failed for at least one judge-set cell; no labels were scored", stop=True)
         return res
-    statuses = []
-    for s in L.SETS:
-        items = inputs_by_set[s]
-        K = SET_K[s]
-        by = {j: {r["id"]: r for r in records_by_judge[j]} for j in judge_names}
-        P = np.stack([np.stack([np.asarray(by[j][i["id"]]["p_raw"], float) for j in judge_names]) for i in items])
-        P = L.floor_probs(P)  # floor applied exactly once, here
+    by = {j: {r["id"]: r for r in records_by_judge[j]} for j in judge_names}
+
+    def stack(items):
+        P = L.floor_probs(np.stack([np.stack([np.asarray(by[j][i["id"]]["p_raw"], float) for j in judge_names]) for i in items]))  # floor applied exactly once, here
         C = np.array([human[i["id"]] for i in items], float)
         groups = np.array([i["group_id"] for i in items])
         L.check_forecasts(P, C, groups)
+        return P, C, groups
+
+    def block(items, K):
+        P, C, groups = stack(items)
         rows, ref = metric_panel(P, C, groups, draws=ci_draws)
         gate = L.dominance_gate(P, C, groups, draws=gate_draws)
-        if gate["status"] == "readiness_failure":
-            statuses.append("readiness_failure")
-        else:
-            statuses.append(gate["status"])
         gate_out = dict(gate)
         if "top_judge_index" in gate:
             gate_out["top_judge"] = judge_names[gate["top_judge_index"]]
-        res["sets"][s] = dict(n_tasks=len(items), n_groups=int(len(np.unique(groups))), K=K, n_votes=int(C.sum()), human_vote_histogram=C.sum(0).astype(int).tolist(),
-                              judges={j: rows[k] for k, j in enumerate(judge_names)}, references=ref, dominance_gate=gate_out,
-                              median_cand_mass={j: egate[f"{j}|{s}"]["median_cand_mass"] for j in judge_names})
-    if "readiness_failure" in statuses:
-        res["decision"] = dict(status="INCONCLUSIVE_readiness_failure", reason="every correlation undefined on a set", stop=True)
-    elif "DOMINATED" in statuses:
-        dom = [s for s, st in zip(L.SETS, statuses) if st == "DOMINATED"]
-        res["decision"] = dict(status="INCONCLUSIVE_dominant_pool", reason=f"pool dominated on {dom}; report pilot diagnostics and stop, no pool pruning", stop=True)
+        return gate["status"], dict(n_tasks=len(items), n_groups=int(len(np.unique(groups))), K=K, n_votes=int(C.sum()), human_vote_histogram=C.sum(0).astype(int).tolist(),
+                                    judges={j: rows[k] for k, j in enumerate(judge_names)}, references=ref, dominance_gate=gate_out)
+
+    for s in L.SETS:   # the three random thirds: descriptive only, they do not decide the pilot
+        _, res["sets"][s] = block(inputs_by_set[s], SET_K[s])
+        res["sets"][s]["median_cand_mass"] = {j: egate[f"{j}|{s}"]["median_cand_mass"] for j in judge_names}
+    pooled_items = sorted(inputs, key=lambda i: i["id"])
+    status, res["pooled"] = block(pooled_items, SET_K[L.SETS[0]])   # the ONE pilot gate that decides (PROTOCOL section 4)
+    res["pooled"]["set"] = L.PRIMARY_SET
+    if status == "readiness_failure":
+        res["decision"] = dict(status="INCONCLUSIVE_readiness_failure", reason="every correlation undefined on the pooled pilot", stop=True)
+    elif status == "DOMINATED":
+        res["decision"] = dict(status="INCONCLUSIVE_dominant_pool", reason="pool dominated on the pooled pilot; report pilot diagnostics and stop, no pool pruning", stop=True)
     else:
-        res["decision"] = dict(status="PILOT_PASSED_non_dominant_on_all_three_sets", reason="primary may proceed only on Brando's go; the confirmatory scores stay unopened until then", stop=False)
+        res["decision"] = dict(status="PILOT_PASSED_non_dominant_pooled", reason="primary may proceed under the registered go; the confirmatory scores stay unopened until then", stop=False)
     return res
 
 
@@ -376,12 +394,13 @@ def validate_results_schema(r):
         assert k in r, f"missing key {k}"
     assert r["schema_version"] == SCHEMA_VERSION
     assert tuple(r["metric_order"]) == METRIC_ORDER, "metric order must be RPS, CE, TVD, Spearman, Pearson"
-    assert r["decision"]["status"] in ("PILOT_PASSED_non_dominant_on_all_three_sets", "INCONCLUSIVE_dominant_pool", "INCONCLUSIVE_readiness_failure")
+    assert r["decision"]["status"] in ("PILOT_PASSED_non_dominant_pooled", "INCONCLUSIVE_dominant_pool", "INCONCLUSIVE_readiness_failure")
     if r["decision"]["status"] == "INCONCLUSIVE_readiness_failure" and "sets" in r and not r["sets"]:
         return
-    assert set(r["sets"]) == set(L.SETS), "all three sets required"
-    for s, d in r["sets"].items():
-        assert d["K"] == SET_K[s] and d["n_tasks"] > 0 and d["n_groups"] > 0
+    assert set(r["sets"]) == set(L.SETS), "all three thirds required"
+    assert "pooled" in r
+    for s, d in list(r["sets"].items()) + [(L.PRIMARY_SET, r["pooled"])]:
+        assert d["K"] == SET_K[L.SETS[0]] and d["n_tasks"] > 0 and d["n_groups"] > 0
         assert set(d["judges"]) == set(r["judges"])
         assert all(k in d["references"]["uniform"] for k in ("rps", "ce", "tvd"))
         for j, row in d["judges"].items():
@@ -407,13 +426,14 @@ def results_table_md(r):
     """Markdown tables. Columns: RPS, CE, TVD first, then Spearman, Pearson (the project's reporting order)."""
     lines = [f"# Exp 99 pilot results ({r['mode']})", "",
              "Data: PILOT split only. Lower is better for ranked probability score (RPS), cross-entropy (CE, nats) and total variation distance (TVD); higher is better for Spearman and Pearson (judge expected label vs human mean label). Intervals: percentile 95% group bootstrap, 2,000 draws, resampling unit = source group. Base-rate rows are in-sample for the pilot pool.", ""]
-    for s, d in r.get("sets", {}).items():
+    blocks = ([(L.PRIMARY_SET + " (pooled thirds; this gate decides)", r["pooled"])] if "pooled" in r else []) + list(r.get("sets", {}).items())
+    for s, d in blocks:
         lines += [f"## {s}: {d['n_tasks']} tasks, {d['n_groups']} source groups, {d['n_votes']} votes", "",
                   "| Judge | RPS [95% CI] | CE [95% CI] | TVD [95% CI] | Spearman | Pearson | RPS skill vs base rate (points) | median label-token mass |", "|---|---|---|---|---|---|---|---|"]
         for j, row in d["judges"].items():
             c = row["ci95"]
             cell = lambda k: f"{_fmt(row[k])} [{_fmt(c[k][0])}, {_fmt(c[k][1])}]"
-            lines.append(f"| {j} | {cell('rps')} | {cell('ce')} | {cell('tvd')} | {_fmt(row['spearman'])} | {_fmt(row['pearson'])} | {row['rps_skill_points_vs_pilot_base_rate_in_sample']:.1f} | {d['median_cand_mass'][j]:.2f} |")
+            lines.append(f"| {j} | {cell('rps')} | {cell('ce')} | {cell('tvd')} | {_fmt(row['spearman'])} | {_fmt(row['pearson'])} | {row['rps_skill_points_vs_pilot_base_rate_in_sample']:.1f} | {d.get('median_cand_mass', {}).get(j, float('nan')):.2f} |")
         for name, ref in d["references"].items():
             lines.append(f"| reference: {name} | {_fmt(ref['rps'])} | {_fmt(ref['ce'])} | {_fmt(ref['tvd'])} | n/a | n/a | n/a | n/a |")
         g = d["dominance_gate"]

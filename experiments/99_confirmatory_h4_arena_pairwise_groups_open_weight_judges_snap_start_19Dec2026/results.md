@@ -12,3 +12,7 @@ Repo: https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals
 - One human vote per battle; winners model_a / model_b / tie / both_bad (both_bad and tie both labelled "tie"). 135,634 rows, 43,949 after filters, 41,041 distinct prompts; 6,000 sampled = 3 strata x 2,000 (400 pilot + 1,600 analysis each).
 - `MTB_INSTR` contains no MT-Bench-specific wording: reused byte for byte. Tokenizer-only preflight: all 7 judges pass, longest prompt 8,884 tokens (cap 16,384).
 - 11 CPU tests pass. Commit aaba759 (candidate, nothing frozen, no model output): https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/commit/aaba759
+
+## Stage 3 (12-19-2026): independent review of the registration, fixes (before any model output)
+- What it tests: whether the Exp 99 design and code would let a result be trusted. A second model (Claude Opus 5.5) reviewed the pre-QA registration (aaba759) and found 10 major issues. No forecast, GPU run or human-vote analysis exists yet.
+- Biggest changes: one pooled confirmatory set (4,800 groups) with a Holm family of two instead of three thirds with six tests; power stated as unknown and plausibly low (an INCONCLUSIVE result is likely enough to be normal); real runs locked to the registered settings and hashes; cap ledger and throughput stop rule; vote-hash leak removed. Details: `REVIEW_REGISTRATION.md`, `PROTOCOL.md`.

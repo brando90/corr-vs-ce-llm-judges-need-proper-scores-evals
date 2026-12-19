@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Exp 99 forecasts on the SNAP GPU host (skampere2), meant for ssh_launch. STAGE=pilot (1,200 items x 7 judges) or STAGE=primary (4,800 items x 7 judges).
 # Resumable (rerun the same command). Never prints a token, never touches another user's processes, never calls a paid API, never reads human vote counts.
-# Required env: STAGE, REG_COMMIT (full hash of the registration commit, checked out detached), GO_NOTE_FILE (file quoting Brando's go "sure do them, make progress, go!").
-# STAGE=primary also needs PILOT_RESULTS (pilot_results.json with decision PILOT_PASSED_non_dominant_on_all_three_sets, real-pilot).
-# Cap: 6 GPU-hours of measured wall time (process start to exit, model load included) summed over both stages in $WORK/gpu_ledger.tsv; no overage.
+# Required env: STAGE, REG_COMMIT (full 40-character hash of the registration commit, an ancestor of origin/main, checked out detached),
+#   GO_NOTE_FILE (file quoting Brando's go "sure do them, make progress, go!" AND naming REG_COMMIT).
+# STAGE=primary also needs PILOT_RESULTS (pilot_results.json: status PILOT_PASSED_non_dominant_pooled, real-pilot, registered inputs and judges) and a throughput projection that fits the remaining cap.
+# Cap: 6 GPU-hours of measured wall time (process start to exit, model load included) summed over both stages in $WORK/gpu_ledger.tsv (START and END rows;
+# a run with no END row is charged up to its last written forecast plus 60 s); each judge run is wrapped in `timeout` at the remaining cap; no overage.
 set -uo pipefail
 set +x
 umask 077
@@ -32,6 +34,8 @@ fail() { echo "FAIL[$1]: $2" >&2; echo "FAILED $1 $2 $(date)" > "$WORK/STATUS_$S
 exec 9>"$WORK/.launch.lock"; flock -n 9 || fail 75 "another Exp 99 launcher owns $WORK"
 [ -n "${GO_NOTE_FILE:-}" ] && [ -s "$GO_NOTE_FILE" ] || fail 10 "GO_NOTE_FILE missing"
 grep -qi 'sure do them, make progress, go!' "$GO_NOTE_FILE" || fail 10 "go note does not quote Brando's go"
+[[ "$REG_COMMIT" =~ ^[0-9a-f]{40}$ ]] || fail 10 "REG_COMMIT must be the full 40-character hash"
+grep -q "$REG_COMMIT" "$GO_NOTE_FILE" || fail 10 "go note does not name the registration commit $REG_COMMIT"
 printf '%s  %s\n' "$EXPECT" "$INPUTS" | sha256sum -c - || fail 11 "inputs sha256 mismatch"
 
 SRC="$WORK/repo_${REG_COMMIT:0:8}"
@@ -39,6 +43,8 @@ if [ ! -d "$SRC/.git" ]; then git clone -q "$REPO_URL" "$SRC" || fail 20 "git cl
 ( cd "$SRC" && git fetch -q origin 2>/dev/null; git checkout -q --detach "$REG_COMMIT" ) || fail 20 "cannot check out $REG_COMMIT"
 [ "$(git -C "$SRC" rev-parse HEAD)" = "$REG_COMMIT" ] || fail 20 "HEAD is not $REG_COMMIT (give the full hash)"
 [ -z "$(git -C "$SRC" status --porcelain --untracked-files=no)" ] || fail 20 "checkout has local edits"
+git -C "$SRC" merge-base --is-ancestor "$REG_COMMIT" origin/main || fail 20 "$REG_COMMIT is not on origin/main: freeze means pushed to main"
+git -C "$SRC" show "origin/main:$EXPDIR/REGISTRATION.md" | grep -q "^Freeze commit: \`$REG_COMMIT\`" || fail 20 "origin/main REGISTRATION.md does not record $REG_COMMIT as the freeze commit"
 EXP="$SRC/$EXPDIR"; [ -d "$EXP" ] || fail 20 "experiment folder missing"
 
 unset PYTHONPATH PYTHONHOME TORCH_CUDNN_SDPA_ENABLED HF_TOKEN
@@ -63,27 +69,39 @@ if graphs != {lib}:
 print("Runtime engine and graph loaded from the same wheel.")
 PYEOF
 
-# registration gate: every registered hash must match the checkout (prompt, pins, protocol, manifest, code), before any model loads
-( cd "$EXP" && "$PY" -I - <<'PYEOF' ) || fail 21 "registration hashes do not match the checkout"
-import json, sys
+# registration gate: every registered hash must match the checkout (prompt, pins, protocol, manifest, all code, this launcher), before any model loads
+( cd "$EXP" && "$PY" -I - "$0" <<'PYEOF' ) || fail 21 "registration hashes do not match the checkout"
+import json, sys, hashlib
 sys.path.insert(0, "scripts")
 import exp99_pilot_lib as PL
+import run_exp99_pilot as RP
+bad = RP.registration_problems()
+assert not bad, bad
 reg = json.load(open("REGISTRATION.json"))
-assert reg["prompt_template_sha256"] == PL.prompt_template_hash(), "prompt"
-assert reg["pins_sha256"] == PL.sha256_file("pilot/model_pins.json"), "pins"
-assert reg["protocol_sha256"] == PL.sha256_file("PROTOCOL.md"), "protocol"
-assert reg["task_manifest_sha256"] == PL.sha256_file("manifest/task_manifest.jsonl.gz"), "manifest"
-for f, h in reg["code_sha256"].items():
-    assert PL.sha256_file("scripts/" + f) == h, f
+assert reg["launcher_sha256"] == PL.sha256_file("pilot/launch99.sh"), "launcher in the checkout"
+if sys.argv[1] and __import__("os").path.isfile(sys.argv[1]):
+    assert hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest() == reg["launcher_sha256"], "the running launcher is not the registered one"
 print("registration hashes match")
 PYEOF
+pipsha() {   # hash of the sorted list of installed distributions as the runtime sees them (same env as the forecasts)
+  "$PY" - <<'PYEOF'
+import importlib.metadata as m, hashlib
+print(hashlib.sha256("\n".join(sorted(f"{d.metadata['Name']}=={d.version}" for d in m.distributions())).encode()).hexdigest())
+PYEOF
+}
+PIP_NOW=$(cd "$WORK" && pipsha)
+if [ "$STAGE" = "pilot" ]; then
+  [ -s "$WORK/pip_versions_sha256.txt" ] || echo "$PIP_NOW" > "$WORK/pip_versions_sha256.txt"
+fi
+[ "$(cat "$WORK/pip_versions_sha256.txt" 2>/dev/null)" = "$PIP_NOW" ] || fail 22 "library versions differ from the pilot's (pip_versions_sha256.txt)"
 if [ "$STAGE" = "primary" ]; then
   [ -n "${PILOT_RESULTS:-}" ] && [ -s "$PILOT_RESULTS" ] || fail 12 "PILOT_RESULTS missing"
-  "$PY" -I - "$PILOT_RESULTS" <<'PYEOF' || fail 12 "pilot result is not PILOT_PASSED real-pilot"
-import json, sys
-r = json.load(open(sys.argv[1]))
-assert r["decision"]["status"] == "PILOT_PASSED_non_dominant_on_all_three_sets" and r["mode"] == "real-pilot", r.get("decision")
-print("pilot gate:", r["decision"]["status"])
+  ( cd "$EXP/scripts" && "$PY" -I - "$PILOT_RESULTS" <<'PYEOF' ) || fail 12 "pilot result is not a registered PILOT_PASSED real pilot"
+import sys
+import run_exp99 as R
+ok, note = R.load_pilot_status(sys.argv[1])
+print(note)
+assert ok
 PYEOF
 fi
 NOTE="$EXP/pilot/GO_99_RUN.txt"; cp "$GO_NOTE_FILE" "$NOTE"; trap 'rm -f "$NOTE"' EXIT
@@ -98,11 +116,37 @@ pick_gpu() {   # an empty GPU of the pool (memory.used <= IDLE_MIB and no comput
   done
   return 1
 }
-used_seconds() { awk -F'\t' '{s+=$4} END{print s+0}' "$LEDGER" 2>/dev/null || echo 0; }
+used_seconds() {   # END rows count their elapsed seconds; a START with no END is charged to its judge file's last write plus 60 s
+  "$PY" -I - "$LEDGER" "$WORK" <<'PYEOF'
+import sys, os, datetime
+ledger, work = sys.argv[1:3]
+rows = [l.rstrip("\n").split("\t") for l in open(ledger)] if os.path.exists(ledger) else []
+ends = {(r[1], r[2], r[3]) for r in rows if r[0] == "END"}
+tot = sum(int(r[5]) for r in rows if r[0] == "END")
+for r in rows:
+    if r[0] == "START" and (r[1], r[2], r[3]) not in ends:
+        f = os.path.join(work, "out_pilot" if r[1] == "pilot" else "out_primary", r[2].replace("/", "__") + ".jsonl")
+        t0 = datetime.datetime.fromisoformat(r[3]).timestamp()
+        last = os.path.getmtime(f) if os.path.exists(f) else t0
+        tot += int(max(last - t0, 0) + 60)
+print(tot)
+PYEOF
+}
+if [ "$STAGE" = "primary" ]; then   # throughput projection: the primary runs only if it can finish inside the remaining cap
+  proj=$("$PY" -I - "$WORK/out_pilot" <<'PYEOF'
+import glob, json, sys
+t = sum(json.load(open(f))["elapsed_s"] for f in glob.glob(sys.argv[1] + "/forecast_status_*.json"))
+print(int(t * 4800 / 1200 * 1.10))   # pilot seconds scaled by items, plus a 10% margin (loads scale too: conservative)
+PYEOF
+  ) || fail 16 "no pilot throughput record"
+  rem=$(( CAP_SECONDS - $(used_seconds) ))
+  echo "throughput projection: primary needs about ${proj} s, remaining cap ${rem} s"
+  [ "$proj" -le "$rem" ] || fail 16 "projected primary time ${proj} s exceeds the remaining cap ${rem} s: the primary is not run, verdict INCONCLUSIVE"
+fi
 
 cd "$EXP" || fail 20 "cannot cd"
-WAIT_START=$(date +%s)
 for j in "${JUDGES[@]}"; do
+  WAIT_START=$(date +%s)
   f="$OUT/$(echo "$j" | sed 's#/#__#g').jsonl"
   have=$( [ -f "$f" ] && wc -l < "$f" || echo 0 )
   if [ "$have" -eq "$NEED" ]; then echo "== $j already complete ($have)"; continue; fi
@@ -112,15 +156,16 @@ for j in "${JUDGES[@]}"; do
     echo "no empty GPU at $(date); polling again in 120 s"; sleep 120
   done
   used=$(used_seconds); left=$(( CAP_SECONDS - used ))
-  [ "$left" -gt 600 ] || fail 15 "6 GPU-hour cap reached (used ${used} s): the verdict is INCONCLUSIVE, no overage"
-  hours=$("$PY" -I -c "print(round(($left-300)/3600.0, 3))")   # 300 s reserved for model load, which the in-process clock does not count
-  echo "== judge $j on GPU $g $(date) (have $have of $NEED; used ${used} s of $CAP_SECONDS; clock budget ${hours} h)"
-  t0=$(date +%s)
-  CUDA_VISIBLE_DEVICES="$g" "$PY" scripts/$SCRIPT forecast --inputs "$INPUTS" --out "$OUT" --judge "$j" --registration-commit "$REG_COMMIT" \
+  [ "$left" -gt 900 ] || fail 15 "6 GPU-hour cap reached (used ${used} s): the verdict is INCONCLUSIVE, no overage"
+  hours=$("$PY" -I -c "print(round(($left-600)/3600.0, 3))")   # 600 s reserved for model load, which the in-process clock does not count; the hard timeout below is the full remainder
+  echo "== judge $j on GPU $g $(date) (have $have of $NEED; used ${used} s of $CAP_SECONDS; clock budget ${hours} h; hard timeout ${left} s)"
+  t0=$(date +%s); tstart=$(date -Is)
+  printf 'START\t%s\t%s\t%s\n' "$STAGE" "$j" "$tstart" >> "$LEDGER"
+  CUDA_VISIBLE_DEVICES="$g" timeout -k 30 "$left" "$PY" scripts/$SCRIPT forecast --inputs "$INPUTS" --out "$OUT" --judge "$j" --registration-commit "$REG_COMMIT" \
       $( [ "$STAGE" = primary ] && echo "--pilot-results $PILOT_RESULTS" ) --device-map cuda:0 --deadline-hours "$hours"
   rc=$?
-  printf '%s\t%s\t%s\t%s\n' "$STAGE" "$j" "$(date -Is)" "$(( $(date +%s) - t0 ))" >> "$LEDGER"
-  [ "$rc" -eq 0 ] || fail 62 "judge $j exited $rc (4 = clock cap); partial forecasts kept, resumable, no judge replaced"
+  printf 'END\t%s\t%s\t%s\t%s\t%s\n' "$STAGE" "$j" "$tstart" "$(date -Is)" "$(( $(date +%s) - t0 ))" >> "$LEDGER"
+  [ "$rc" -eq 0 ] || fail 62 "judge $j exited $rc (4 = clock cap, 124 = hard timeout); partial forecasts kept, resumable, no judge replaced"
   n=$(wc -l < "$f"); [ "$n" -eq "$NEED" ] || fail 63 "judge $j has $n forecasts, expected $NEED"
   echo "== judge $j complete ($n) $(date)"
 done

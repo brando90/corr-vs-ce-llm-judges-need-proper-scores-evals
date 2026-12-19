@@ -8,8 +8,9 @@ EXP = HERE.parent
 sys.path.insert(0, str(HERE))
 import exp99_lib as L
 import exp99_pilot_lib as PL
+import run_exp99_pilot as RP
 
-CODE = ("exp99_lib.py", "exp99_pilot_lib.py", "exp99_hf_judge.py", "run_exp99_pilot.py", "run_exp99.py", "build_manifest99.py", "preflight_tokens99.py")
+CODE = RP.REGISTERED_CODE
 # Private-input hashes recorded on the CPU/GPU host when the items were built (items_report*.json, sha256sum of the human counts).
 ITEMS = dict(pilot_inputs_sha256="e8eafa4014427b64f621bd5f78b4c40c0b4162f4660c38570d6e007d48201f5e",
              analysis_inputs_sha256="dfd4029dd0b3a30fa6a63b85c00cfeb2daeda95c2554ab2ddf2170e60284c2a2",
@@ -28,11 +29,15 @@ reg = dict(
     full_manifest_sha256=summ["full_manifest_sha256"],
     release=summ["release"], release_revision=summ["revision"],
     code_sha256={f: PL.sha256_file(HERE / f) for f in CODE},
-    items=ITEMS,
+    items=ITEMS, launcher_sha256=PL.sha256_file(EXP / "pilot" / "launch99.sh"), tests_sha256=PL.sha256_file(EXP / "tests" / "test_exp99.py"),
+    write_registration_json_sha256=PL.sha256_file(HERE / "write_registration_json.py"),
+    exp98_protocol_sha256=PL.sha256_file(next(EXP.parent.glob("98_*/PROTOCOL.md"))),
+    manifest_summary_sha256=PL.sha256_file(EXP / "manifest" / "manifest_summary.json"), token_stats_sha256=PL.sha256_file(EXP / "pilot" / "token_stats.json"),
+    confirmatory_set="arena", descriptive_thirds_seed=20261400,
     primary_seed=20261399, pilot_gate_seed=L.GATE_SEED, pilot_gate_draws=L.GATE_DRAWS, pilot_gate_threshold=L.GATE_THRESHOLD,
     n_labeled=100, replicates=1000, splits_per_replicate=50, floor=L.EPS_FLOOR, margin_points=L.MARGIN_POINTS,
-    sets=list(L.SETS), groups_per_set=2000, pilot_per_set=400, analysis_per_set=1600,
-    holm="one family of six (3 strata x 2 comparators), alpha 0.05",
+    sets=list(L.SETS), groups_per_set=2000, pilot_per_set=400, analysis_per_set=1600, pilot_gate="pooled pilot (1,200 groups), one gate",
+    holm="one family of two (pooled set arena x {spearman, pearson}), raw-RPS regret, alpha 0.05; CE and TVD each their own descriptive family of two",
     gpu_hour_cap=6.0, token_cap=16384,
     judges=[f"{j['model_id']}@{j['revision']}" for j in pins["judges"]],
 )

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Exp 99 pure helper functions (no model calls, no network): split, MT-Bench orientation, metrics, dominance gate, Holm, verdict.
+"""Exp 99 pure helper functions (no model calls, no network): split, Arena orientation and vote remap, metrics, dominance gate, Holm, verdict.
 
-Frozen settings follow PROTOCOL.md (draft v0) and FREEZE_MANIFEST_12-15-2026.md.
+Frozen settings follow PROTOCOL.md (Exp 99, 12-19-2026) and REGISTRATION.json. Three random thirds (SETS) are descriptive; the pooled set PRIMARY_SET is the one confirmatory set.
 Metric order everywhere: RPS (ranked probability score), CE (cross-entropy), TVD (total variation distance); then Spearman, Pearson.
 """
 from __future__ import annotations
@@ -18,7 +18,8 @@ GATE_DRAWS = 2000
 GATE_THRESHOLD = 0.90
 MARGIN_POINTS = 1.0
 EPS_FLOOR = 1e-6
-SETS = ("arena_s1", "arena_s2", "arena_s3")   # three disjoint strata of Arena battles; each plays the role of one Exp 98 set
+SETS = ("arena_s1", "arena_s2", "arena_s3")   # three disjoint random thirds of the sample: judged and reported separately, pooled for the verdict
+PRIMARY_SET = "arena"                          # the ONE confirmatory set: the union of the three thirds (PROTOCOL section 4)
 SAMPLE_TAG = "exp99-sample"
 STRATA = 3
 N_GROUPS_TOTAL = 6000
@@ -205,23 +206,22 @@ def bootstrap_p(diffs):
 
 
 def verdict(cells, alpha=0.05, margin=MARGIN_POINTS, readiness_ok=True, pilot_ok=True):
-    """cells: {(set, comparator): dict(mean=points, lo=points, hi=points, p=two-sided p)} for 3 sets x 2 comparators.
+    """cells: {(set, comparator): dict(mean=points, lo=points, hi=points, p=two-sided p)}: ONE pooled set ('arena') x 2 comparators (Spearman, Pearson).
 
-    Positive mean favors RPS selection. One Holm family over all six. REFUTED applies before CONFIRMED.
+    Positive mean favors RPS selection. One Holm family of two. REFUTED applies before CONFIRMED.
     """
     if not readiness_ok or not pilot_ok:
         return "INCONCLUSIVE"
     keys = sorted(cells)
-    if len(keys) != 6:
+    if len(keys) != 2:
         return "INCONCLUSIVE"
     adj = dict(zip(keys, holm([cells[k]["p"] for k in keys])))
     sig = {k: adj[k] < alpha for k in keys}
     positive_sig = [k for k in keys if sig[k] and cells[k]["mean"] > 0]
     negative_sig = [k for k in keys if sig[k] and cells[k]["mean"] < 0]
-    comparators = sorted({k[1] for k in keys})
-    absent = any(all(cells[(s, c)]["hi"] < margin for s in sorted({k[0] for k in keys})) for c in comparators)
+    absent = any(cells[k]["hi"] < margin for k in keys)
     if negative_sig or absent:
         return "REFUTED"
-    if len(positive_sig) == 6:
+    if len(positive_sig) == 2:
         return "CONFIRMED"
     return "INCONCLUSIVE"

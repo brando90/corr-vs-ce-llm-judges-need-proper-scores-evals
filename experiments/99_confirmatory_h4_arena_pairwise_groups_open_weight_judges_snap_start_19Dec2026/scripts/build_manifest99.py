@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Exp 99 manifest builder: pinned Arena release -> frozen filters -> dedup -> hash sample -> 3 strata -> pilot/analysis split.
+"""Exp 99 manifest builder: pinned Arena release -> frozen filters -> dedup -> hash sample -> 3 random thirds -> pilot/analysis split.
 
 Reads lmarena-ai/arena-human-preference-140k (pinned revision) from a local snapshot directory and writes
   FULL manifest  (outside Git: texts and votes)   <out>/full_manifest.jsonl.gz
-  COMMITTED manifest (no votes, no text)           <out>/task_manifest.jsonl.gz and <out>/manifest_summary.json
+  COMMITTED manifest (no votes, no vote hashes, no text; raw winner counts per stratum appear only in manifest_summary.json)           <out>/task_manifest.jsonl.gz and <out>/manifest_summary.json
 Filters (registered in REGISTRATION.md, metadata only, applied before any judge output exists):
   evaluation_order == 1; both conversations exactly [user, assistant] (single turn); language == 'en'; text parts only; non-empty prompt and both replies;
   model_a != model_b; winner in {model_a, model_b, tie, both_bad};
@@ -109,7 +109,7 @@ def main():
         h = lambda c: sha(json.dumps(c, ensure_ascii=False))
         split = "pilot" if g in pilot_ids[s] else "analysis"
         base = dict(task_id=tid, set=s, group_id=g, split=split, left_output_conv_sha256=h(conv_left), right_output_conv_sha256=h(conv_right))
-        committed.append(dict(base, counts_sha256=sha(json.dumps(counts)), release_row_id=row["id"], release=RELEASE, release_revision=a.revision))
+        committed.append(dict(base, release_row_id=row["id"], release=RELEASE, release_revision=a.revision))   # no vote information of any kind (not even a hash of it)
         full.append(dict(base, counts=counts, conv_left=conv_left, conv_right=conv_right, left_model=left, right_model=right, raw_winner=row["winner"], tokens=row["tokens"]))
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     cd = Path(a.commit_dir); cd.mkdir(parents=True, exist_ok=True)

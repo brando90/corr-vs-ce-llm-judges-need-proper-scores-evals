@@ -1,4 +1,4 @@
-\section{Overnight Reviewer-2 Stress Tests (Exps~98, 101--108)}
+\section{Overnight Reviewer-2 Stress Tests (Exps~98--108)}
 \label{app:stress}
 
 \subsection{Validation budget and 9-metric sweep (Exp~105, leak-free)}
@@ -112,18 +112,18 @@ Experiment & Metric / Analysis (unit) & vs Spearman [95\% CI] & vs Pearson [95\%
 \midrule
 Exp~99 Arena 140k ($N{=}4{,}800$) & Primary RPS (sp, $p_{\text{Holm}}{=}0.004$) & \textbf{+34.67} [+29.03, +40.82] & \textbf{+32.82} [+26.84, +39.16] \\
 Exp~99 Arena 140k ($N{=}4{,}800$) & Secondary CE (nats) & +2.47 [+2.04, +2.94] & +2.39 [+1.94, +2.86] \\
-Exp~99 Arena 140k ($N{=}4{,}800$) & Secondary TVD ($100{\times}\TVD$) & $-$9.16 [$-$10.91, $-$7.39] & $-$8.14 [$-$10.05, $-$6.26] \\
+Exp~99 Arena 140k ($N{=}4{,}800$) & Secondary TVD ($100{\times}\TVD$, $p_{\text{Holm}}{=}0.004$) & $-$9.16 [$-$10.91, $-$7.39] & $-$8.14 [$-$10.05, $-$6.26] \\
 Exp~99 no \texttt{both\_bad} ($N{=}4{,}260$) & Secondary RPS (sp, $p_{\text{Holm}}{=}0.004$) & +28.09 [+22.22, +34.04] & +27.10 [+21.09, +33.00] \\
 \midrule
 Exp~100 XSumFaith ($N{=}1{,}494$) & Primary RPS (sp, $p_{\text{Holm}}{=}0.004$) & \textbf{+53.04} [+25.71, +93.18] & \textbf{+30.76} [+14.51, +54.40] \\
 Exp~100 XSumFaith ($N{=}1{,}494$) & Secondary CE (nats) & +0.64 [+0.33, +0.99] & +0.42 [+0.22, +0.66] \\
 Exp~100 XSumFaith ($N{=}1{,}494$) & Secondary TVD ($100{\times}\TVD$) & +4.02 [+1.14, +7.52] & +1.86 [+0.22, +4.01] \\
-Exp~100 XSumFaith ($N{=}1{,}494$) & Recalibrated RPS (sp, $p{=}0.002$) & +18.80 [+7.48, +33.23] & +15.97 [+6.40, +28.76] \\
-Exp~100 XSumFaith ($N{=}1{,}494$) & Held-out AUC ($100{\times}$regret) & $-$2.68 [$-$5.30, $-$0.45] & $-$2.86 [$-$5.22, $-$0.75] \\
-Exp~100 XSumFaith ($N{=}1{,}494$) & Held-out Spearman ($100{\times}$regret) & $-$3.69 [$-$6.60, $-$1.29] & $-$3.77 [$-$6.28, $-$1.58] \\
+Exp~100 XSumFaith ($N{=}1{,}494$) & Recalibrated RPS (sp, desc.\ unadj.\ $p{=}0.002$) & +18.80 [+7.48, +33.22] & +15.97 [+6.40, +28.76] \\
+Exp~100 XSumFaith ($N{=}1{,}494$) & Held-out AUC (desc., $100{\times}$regret) & $-$2.68 [$-$5.30, $-$0.45] & $-$2.86 [$-$5.22, $-$0.75] \\
+Exp~100 XSumFaith ($N{=}1{,}494$) & Held-out Spearman (desc., $100{\times}$regret) & $-$3.69 [$-$6.60, $-$1.29] & $-$3.77 [$-$6.28, $-$1.58] \\
 Exp~100 unanimous ($N{=}1{,}399$) & Secondary RPS (sp, $p_{\text{Holm}}{=}0.004$) & +68.68 [+28.64, +119.67] & +36.53 [+16.65, +68.25] \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Base-rate qualifiers and 18-set sensitivity.} In Exp~99, all 7 judges fall below the uniform base rate (RPS $0.234$; best judge Qwen2.5-1.5B $0.280$, Spearman $-0.018$, picked 61\% by $\nRPS$; gemma-3-12b RPS $0.378$, CE $3.45$, Spearman $0.253$, picked 46\%/36\% by Spearman/Pearson). In Exp~100, human labels are 89.4\% non-factual (base-rate RPS $0.094$; best judge Qwen2.5-1.5B $0.105$, picked 62\% by $\nRPS$; 6/7 judges beat uniform $0.250$). In the descriptive 18-set sensitivity pooling Exp~101's 16 sets with Exps~99--100 (\texttt{run\_exp101\_18set\_sensitivity.py}), DL random effects reaches $+13.13$ $[8.48,17.78]$~sp vs Spearman (HKSJ $[4.08,22.18]$, $p{=}0.0071$, PI $[-7.33,33.60]$, 16/18 positive, 0/18 CIs $<0$) and $+9.17$ $[5.99,12.35]$~sp vs Pearson (HKSJ $[1.46,16.88]$, $p{=}0.0226$, PI $[-4.66,23.00]$, 17/18 positive, 0/18 CIs $<0$); across 14 analytic families, DL is $+16.66$ (HKSJ $p{=}0.0096$) and $+12.05$ (HKSJ $p{=}0.0283$); across all 5 LLM-output sets (Exps~98--100), 5/5 are positive with DL $+25.49$ (HKSJ $[3.82,47.15]$, $p{=}0.0309$) vs Spearman and $+17.07$ (HKSJ $[-1.41,35.56]$, $p{=}0.0624$) vs Pearson.
+\paragraph{Base-rate qualifiers and 18-set sensitivity.} In Exp~99, all 7 judges trail both the uniform reference (RPS $0.234$) and the empirical in-sample base rate ($0.232$; best judge Qwen2.5-1.5B $0.280$, Spearman $-0.018$, picked 61\% by $\nRPS$; gemma-3-12b RPS $0.378$, CE $3.45$, Spearman $0.253$, picked 46\%/36\% by Spearman/Pearson; single-vote TVD is biased under sparse labels). Exp~100 samples hallucination-flagged summaries from four older summarization systems; 89.4\% of human votes are non-factual (in-sample base-rate RPS $0.094$; best judge Qwen2.5-1.5B $0.105$, picked 62\% by $\nRPS$; 6/7 judges beat uniform $0.250$). Recalibration reruns selection after per-judge intercept fitting, whereas AUC/Spearman evaluate the original primary selections (both descriptive secondaries outside the confirmatory Holm family). In the descriptive 18-set sensitivity pooling Exp~101's 16 sets with Exps~99--100 (\texttt{run\_exp101\_18set\_sensitivity.py}; SEs for Exps~99--100 approximated as $(\text{hi}-\text{lo})/(2\times 1.96)$, using truncated HKSJ with $q\ge 1$ and conservative within-family SE $\sqrt{\text{mean}(\text{SE}^2)}$), DL random effects reaches $+13.13$ $[8.48,17.78]$~sp vs Spearman (HKSJ $[4.08,22.18]$, $p{=}0.0071$, PI $[-7.33,33.60]$, 16/18 positive, 0/18 CIs $<0$) and $+9.17$ $[5.99,12.35]$~sp vs Pearson (HKSJ $[1.46,16.88]$, $p{=}0.0226$, PI $[-4.66,23.00]$, 17/18 positive, 0/18 CIs $<0$); across 14 analytic families, DL is $+16.66$ (HKSJ $p{=}0.0096$) and $+12.05$ (HKSJ $p{=}0.0283$); across all 5 model-output sets (Exps~98--100), 5/5 are positive with DL $+25.49$ (HKSJ $[3.82,47.15]$, $p{=}0.0309$) vs Spearman and $+17.07$ (HKSJ $[-1.41,35.56]$, $p{=}0.0624$) vs Pearson.

@@ -16,7 +16,7 @@ The advantage depends strongly on the judge pool, and we state the caveats raise
 \paragraph{Contributions.}
 \begin{enumerate}
 \item A formal separation of what correlation can and cannot identify about a probabilistic judge, with the core identities, a Hoeffding wrong-pick bound, a pairwise worst-case regret bound $w/(2\sqrt{eN})$, and the conditional averaged bound $f_{\max}w^2/(4N)$ (Exp~108) machine-checked in Lean~4 \citep{demoura2021lean4,mathlib2020} with zero \texttt{sorry} (\cref{sec:theory}).
-\item Three preregistered confirmatory selection experiments on unused human-text and LLM-output benchmarks (Exps~94, 99, 100) with symmetric decision rules and explicit base-rate qualifiers, plus a frontier-judge extension (Exp~96) and 16/18-set meta-analysis (\cref{sec:results}).
+\item Six preregistered tests with prespecified rules: three CONFIRMED (Exps~94, 99, 100; Exps~99--100 asymmetric: both pass to confirm, either refutes) and three INCONCLUSIVE (Exps~92, 96, 98), plus a 16/18-set meta-analysis (\cref{sec:results}).
 \item An honest map of candidate conditions for the advantage, descriptive: miscalibrated pools (well or weakly correlated), low-agreement items (H2 measures where the calibration cost is paid, not a selection advantage; it concentrates on low-agreement items in 7 of 9 sets), and labels without a natural order (Cram\'er's $V$ and 4-class checks; Exp~97 is post hoc, on 2 sets of one family).
 \end{enumerate}
 \Cref{tab:status} lists every analysis and whether it was preregistered.
@@ -25,7 +25,8 @@ The advantage depends strongly on the judge pool, and we state the caveats raise
 \centering
 \caption{Status of each analysis. \prereg: analysis plan committed before the outcome was computed. \posthoc: anything else, including reruns and sensitivity checks on seen data.}
 \label{tab:status}
-\small
+\scriptsize
+\setlength{\tabcolsep}{3pt}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lllp{6.0cm}@{}}
 \toprule
@@ -40,8 +41,8 @@ Exp. & Data & Status & Outcome \\
 97 & DynaSent, Exp~94 data & \posthoc, descriptive & Cram\'er's $V$ and 4-class Brier checks \\
 98 & 3 LLM-output sets, 7 OW & \prereg & H4 INCONCLUSIVE (6/6 positive, 3/6 Holm pass) \\
 99 & Arena 140k (4{,}800), 7 OW & \prereg & H4 CONFIRMED (+34.67/+32.82~sp); all judges $<$ base rate \\
-100 & XSumFaith (1{,}494), 7 OW & \prereg & H4 CONFIRMED (+53.04/+30.76~sp); recal +18.80/+15.97~sp \\
-101--107 & Exps~93/94/98 (+99/100) & \posthoc & Meta-analysis (16/18 sets) \& 6 leak-free stress tests \\
+100 & XSumFaith flagged (1{,}494), 7 OW & \prereg & H4 CONFIRMED (+53.04/+30.76~sp); $<$ base rate; recal +18.80/+15.97, AUC favors corr. \\
+101--107 & Exps~93/94/98 (101b: +99/100) & \posthoc & Meta-analysis (16/18 sets) \& 6 leak-free stress tests \\
 \bottomrule
 \end{tabular}}
 \end{table}

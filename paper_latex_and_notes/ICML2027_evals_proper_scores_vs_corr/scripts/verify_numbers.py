@@ -53,6 +53,8 @@ for comp in ("spearman", "pearson"):
     for sk in ("recal_rps", "disc_auc", "disc_spearman"):
         sd = e100["selector_summary"]["xsumfaith"]["secondary"][sk]["diff"][comp]
         check_in(f"{abs(sd['mean']):.2f}", f"Exp100 {sk} {comp}")
+        check_in(f"{abs(sd['lo']):.2f}", f"Exp100 {sk} {comp} lo")
+        check_in(f"{abs(sd['hi']):.2f}", f"Exp100 {sk} {comp} hi")
 e100_sec = json.loads(Path(sorted(glob.glob(str(REPO / "experiments/100_*/secondary_unanimous/primary_results.json")))[0]).read_text())
 for comp in ("spearman", "pearson"):
     d = e100_sec["selector_summary"]["xsumfaith"]["diff"][f"rps|{comp}"]
@@ -64,6 +66,7 @@ check_in(f"{e101['subgroups']['spearman']['all_16']['mu_re']:.2f}", "Exp101 all1
 check_in(f"{e101['subgroups']['pearson']['all_16']['mu_re']:.2f}", "Exp101 all16 Pe DL")
 check_in(f"{e101['subgroups']['spearman']['all_16']['p_hksj']:.4f}".lstrip("0"), "Exp101 all16 Sp HKSJ p")
 check_in(f"{e101['subgroups']['pearson']['all_16']['p_hksj']:.4f}".lstrip("0"), "Exp101 all16 Pe HKSJ p")
+check_in(f"{e101['subgroups']['spearman']['frontier_exp93_9']['p_hksj']:.4f}".lstrip("0"), "Exp101 frontier9 Sp HKSJ p")
 
 e101b = json.loads((REPO / "experiments/101_lodo_and_random_effects_meta_analysis_sixteen_sets_start_20Dec2026/results/meta_analysis_18sets_sensitivity.json").read_text())
 for comp in ("spearman", "pearson"):
@@ -72,6 +75,11 @@ for comp in ("spearman", "pearson"):
     check_in(f"{s18['ci_hksj'][0]:.2f}", f"Exp101b all18 {comp} HKSJ lo")
     check_in(f"{s18['ci_hksj'][1]:.2f}", f"Exp101b all18 {comp} HKSJ hi")
     check_in(f"{s18['p_hksj']:.4f}".lstrip("0"), f"Exp101b all18 {comp} HKSJ p")
+    check_in(f"{s18['pi95'][0]:.2f}", f"Exp101b all18 {comp} PI lo")
+    check_in(f"{s18['pi95'][1]:.2f}", f"Exp101b all18 {comp} PI hi")
+    fc14 = e101b["family_clustered_14"][comp]
+    check_in(f"{fc14['mu_re']:.2f}", f"Exp101b fam14 {comp} DL")
+    check_in(f"{fc14['p_hksj']:.4f}".lstrip("0"), f"Exp101b fam14 {comp} HKSJ p")
 
 # Exp 102
 with open(REPO / "experiments/102_downstream_decisions_and_leaderboard_ranking_start_20Dec2026/results/downstream_exp94.csv") as f:
@@ -82,8 +90,9 @@ for key in [("humicroedit", "mean_err", "spearman"), ("humicroedit", "pass_err",
 # Exp 103
 with open(REPO / "experiments/103_recalibration_under_distribution_shift_start_20Dec2026/results/shift_recal_exp103.csv") as f:
     r103 = {r["shift"]: r for r in csv.DictReader(f)}
-check_in("43.70", "Exp103 sbic:low->high raw reversal")
-check_in("9.59", "Exp103 sbic:low->high recal Spearman")
+s103 = r103["agreement|sbic_offensive:low->high"]
+check_in(f"{abs(float(s103['raw_sp_minus_pr_mean'])):.2f}", "Exp103 sbic:low->high raw reversal")
+check_in(f"{abs(float(s103['recal_sp_minus_pr_mean'])):.2f}", "Exp103 sbic:low->high recal Spearman")
 
 # Exp 104
 with open(REPO / "experiments/104_finite_rater_noise_and_debiased_proper_scores_start_20Dec2026/results/finite_rater_exp104.csv") as f:

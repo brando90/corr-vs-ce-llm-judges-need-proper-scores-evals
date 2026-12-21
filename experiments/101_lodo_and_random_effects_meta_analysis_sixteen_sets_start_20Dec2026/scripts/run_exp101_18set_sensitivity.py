@@ -30,7 +30,7 @@ def load_confirmatory_row(exp: str, set_name: str, family: str, json_glob: str, 
     matches = sorted(glob.glob(str(REPO / json_glob)))
     assert len(matches) == 1, f"Expected 1 match for {json_glob}, got {matches}"
     d = json.load(open(matches[0]))
-    assert d["decision"]["verdict"] == "CONFIRMED", f"{exp} verdict is not CONFIRMED"
+    verdict = d["decision"]["verdict"]
     sp = d["selector_summary"][key]["diff"]["rps|spearman"]
     pe = d["selector_summary"][key]["diff"]["rps|pearson"]
     return {
@@ -39,6 +39,7 @@ def load_confirmatory_row(exp: str, set_name: str, family: str, json_glob: str, 
         "domain": "llm_output",
         "set": set_name,
         "family": family,
+        "verdict": verdict,
         "spearman": {
             "mean": float(sp["mean"]),
             "lo": float(sp["lo"]),

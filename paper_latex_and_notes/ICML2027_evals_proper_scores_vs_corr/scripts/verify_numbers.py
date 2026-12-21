@@ -127,14 +127,83 @@ checks += 1
 if "sorryAx" in ax108 or "averaged_regret_le" not in ax108:
     errors.append("Exp108 axiom log invalid")
 
-# PDF compliance checks
+# Exp 110 Lean + numerical closure
+e110_lean = json.loads((REPO / "experiments/110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026/results/lean_check_report.json").read_text())
+e110_num = json.loads((REPO / "experiments/110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026/results/numerical_check_report.json").read_text())
+checks += 2
+if e110_lean.get("outcome") != "passed" or e110_lean.get("problems"):
+    errors.append("Exp110 lean_check_report did not pass")
+if e110_num.get("outcome") != "passed" or not e110_num.get("exact_witnesses", {}).get("all_exact_match"):
+    errors.append("Exp110 numerical_check_report did not pass")
+core_axioms = {"propext", "Classical.choice", "Quot.sound"}
+for decl in (
+    "TheoryClosure110.label_noise_cov_eq",
+    "TheoryClosure110.label_noise_corr_scale",
+    "TheoryClosure110.pearson_pos_affine_inv",
+    "TheoryClosure110.deployed_sq_risk_unbounded",
+    "TheoryClosure110.simplex_rho_one_neg_skill_witness",
+    "TheoryClosure110.toy_best_mono_orders",
+    "TheoryClosure110.averaged_regret_Ici_le",
+):
+    checks += 1
+    if decl not in e110_lean.get("axioms", {}) or not set(e110_lean["axioms"][decl]).issubset(core_axioms):
+        errors.append(f"Exp110 axiom check failed for {decl}")
+
+# Exp 111 multi-frontier & above-base-rate CodeSpec-A/B + Exp 101c 20-set sensitivity
+e111 = json.loads((REPO / "experiments/111_multi_frontier_above_base_rate_codespec_human_ratings_selection_start_21Dec2026/results/exp111_results.json").read_text())
+def check_signed_in(val: float, label: str):
+    global checks
+    checks += 1
+    s_pos = f"+{val:.2f}"
+    s_neg_tex = f"$-${abs(val):.2f}"
+    s_neg_ascii = f"-{abs(val):.2f}"
+    ok = (s_pos in TEX) if val >= 0 else (s_neg_tex in TEX or s_neg_ascii in TEX)
+    if not ok:
+        errors.append(f"MISSING SIGNED {label}: {val:+.2f}")
+
+for key in (
+    "S45__All11__m28",
+    "S45__All11__m22",
+    "A__All11__m12",
+    "B20__All11__m10",
+    "S45__Frontier4__m28",
+    "A__Frontier4__m12",
+    "B20__Frontier4__m10",
+    "S45__AboveBase__m28",
+    "A__AboveBase__m12",
+):
+    c = e111["within_pool"][key]
+    check_signed_in(c["vs_spearman_nrps_sp"]["mean"], f"Exp111 {key} Sp mean")
+    check_signed_in(c["vs_pearson_nrps_sp"]["mean"], f"Exp111 {key} Pe mean")
+for tk in ("A_to_B20__All11", "B20_to_A__All11"):
+    c = e111["cross_pool_transfer"][tk]
+    check_signed_in(c["vs_spearman_nrps_sp"]["mean"], f"Exp111 {tk} Sp mean")
+    check_signed_in(c["vs_pearson_nrps_sp"]["mean"], f"Exp111 {tk} Pe mean")
+    check_signed_in(c["vs_spearman_ce_nats"]["mean"], f"Exp111 {tk} Sp CE")
+    check_signed_in(c["vs_spearman_tvd_x100"]["mean"], f"Exp111 {tk} Sp TVD")
+
+e101c = json.loads((REPO / "experiments/101_lodo_and_random_effects_meta_analysis_sixteen_sets_start_20Dec2026/results/meta_analysis_20sets_codespec_sensitivity.json").read_text())
+for comp in ("spearman", "pearson"):
+    s20 = e101c["all11_20sets"]["subgroups"][comp]["all_20"]
+    check_signed_in(s20["mu_re"], f"Exp101c all20 {comp} DL")
+    check_in(f"{s20['p_hksj']:.4f}".lstrip("0"), f"Exp101c all20 {comp} HKSJ p")
+
+# PDF + TeX anonymization & compliance checks
 pdf = PAPER / "main.pdf"
 txt = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)
 pages = [p for p in txt.split("\x0c") if p.strip()]
-for bad in ["Brando", "Miranda", "Stanford", "brando90", "Sanmi", "Koyejo", "2606.19544", "YawwpIWqTi", "Seoul"]:
-    checks += 1
+all_tex_bib = TEX + "\n" + (PAPER / "refs.bib").read_text()
+FORBIDDEN_BLIND = [
+    "Brando", "Miranda", "Stanford", "brando90", "Sanmi", "Koyejo",
+    "VeriBench", "cert-judge", "trustworthy-theorem-judges",
+    "correlation-is-not-trust", "2606.19544", "bh388th6008", "YawwpIWqTi", "Seoul",
+]
+for bad in FORBIDDEN_BLIND:
+    checks += 2
     if bad.lower() in txt.lower():
         errors.append(f"FORBIDDEN/DEANONYMIZING/STALE STRING IN PDF: {bad!r}")
+    if bad.lower() in all_tex_bib.lower():
+        errors.append(f"FORBIDDEN/DEANONYMIZING/STALE STRING IN TEX/BIB: {bad!r}")
 
 impact_page = next((i for i, p in enumerate(pages, 1) if "Impact Statement" in p), None)
 ai_page = next((i for i, p in enumerate(pages, 1) if "AI Disclosure Statement" in p), None)

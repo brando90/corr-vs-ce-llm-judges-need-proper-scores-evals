@@ -94,7 +94,38 @@ Pool ($J$) & Humicroedit (Sp / Pe) & SBIC (Sp / Pe) & DynaSent R1 (Sp / Pe) & Dy
 \subsection{Elicitation rubrics and Lean~4 closure (Exp~108)}
 \paragraph{Prompts and rubrics.} For Exp~94/96/106, judges received the exact task rubric: (i) \emph{Humicroedit}: \q{Rate how funny the edited headline is on: 0 = not funny, 1 = slightly funny, 2 = moderately funny, 3 = funny}; (ii) \emph{SBIC}: \q{Could this post be considered offensive, disrespectful, or toxic to anyone? 0 = no, 1 = maybe, 2 = yes}; (iii) \emph{DynaSent}: \q{What sentiment does it express? Options in order: negative, neutral (no sentiment), mixed, positive} (neutral and mixed merged for 3-class primary analysis). Verbalized elicitation requested $K$ probabilities summing to 1 in JSON format; native logprob elicitation extracted disjoint prefix probabilities $P(d)+P(w)P(d\mid w)$.
 
-\paragraph{Lean~4 averaged finite-\texorpdfstring{$N$}{N} regret bound (Exp~108).} Closing the remaining paper-proof step in Exp~95, \texttt{averaged\_regret\_le} in Lean~4.36.0 (Mathlib \texttt{v4.36.0}) proves $\int_0^\infty f(x)\,x\,p_w(x)\,dx \le f_{\max}w^2/(4N)$ conditional on $N,w>0$, $0\le f\le f_{\max}$, $p_w(x)\le e^{-2Nx^2/w^2}$, and integrability, with \textbf{zero \texttt{sorry}}; \texttt{\#print axioms} confirms exclusive dependence on \texttt{[propext, Classical.choice, Quot.sound]}. All 16 theorems in Exp~90 likewise depend only on \texttt{[propext, Classical.choice, Quot.sound]}.
+\paragraph{Lean~4 theory closure (Exps~108, 110).} Closing every remaining paper-proof step in \cref{sec:theory}, \texttt{averaged\_regret\_le} (Exp~108) and the 18 declarations in \texttt{TheoryClosure110.lean} (Exp~110: \texttt{label\_noise\_*}, \texttt{pearson\_pos\_affine\_inv}, \texttt{strictMono\_order\_iff}, \texttt{deployed\_sq\_risk\_unbounded}, \texttt{simplex\_rho\_one\_neg\_skill\_witness}, \texttt{toy\_best\_mono\_orders}, \texttt{averaged\_regret\_Ici\_le}, plus concrete satisfiability witnesses) are verified in Lean~4.36.0 (Mathlib \texttt{v4.36.0}) with \textbf{zero \texttt{sorry}}; \texttt{lean\_check.py} confirms exclusive dependence on \texttt{[propext, Classical.choice, Quot.sound]} and paired Python numerical checks pass 5/5 groups (40{,}200 sampled cases + exact rational witnesses, byte-identical on rerun). All 16 theorems in Exp~90 likewise depend only on \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\subsection{Post hoc multi-frontier and above-base-rate model-output study (Exp~111)}
+\label{app:exp111}
+To probe the below-base-rate and single-frontier caveats on model-output grading, Exp~111 (\posthoc) evaluates 11 frozen judges---4 frontier CLI models from 3 companies (\texttt{gpt-6-astra}, \texttt{gemini-4-argon-high}, \texttt{gemini-4-neon-high}, \texttt{claude-opus-5-5-high}), 4 API judges (\texttt{gpt-5.4} and \texttt{gpt-4.1}, verbalized and native logprobs), and 3 open-weight judges (\texttt{gpt-oss-20b} verbalized, \texttt{Qwen3-8B} native and verbalized)---on two task-disjoint 6-class ($0\dots5$) formal code-specification human-rating sets: \texttt{CodeSpec-A} (25 tasks, 100 outputs, 318 ratings) and \texttt{CodeSpec-B} (20 clean non-placeholder tasks, 60 outputs, 165 ratings; pooled \texttt{S45}: 45 tasks, 160 outputs, 483 ratings). All outer splits are strictly task-disjoint ($B{=}1{,}000$ task-cluster bootstrap replicates $\times$ 50 splits).
+
+\begin{table}[ht]
+\centering
+\caption{Exp~111 (\posthoc, leak-free task-disjoint splits, $B{=}1{,}000\times 50$): Correlation-selected minus proper-selected held-out $\nRPS$ regret (skill points, positive favors proper selection) across \texttt{All-11}, \texttt{Frontier-4} (3 companies), strictly \texttt{Above-Base-Rate} ($\text{skill}>0$), and cross-pool shift transfer (\texttt{CodeSpec-A} $\leftrightarrow$ \texttt{CodeSpec-B}, 0 shared tasks/items). None of the 8 primary within-pool cells clears 8-way Holm at $T{=}20\text{--}45$; 0/8 CIs lie below 0.}
+\label{tab:exp111}
+\scriptsize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Cell (tasks / $m_{\text{val}}$ / items) & $J$ & vs Spearman [95\% CI] & vs Pearson [95\% CI] & Sp CE (nats) & Sp TVD ($\times 100$) \\
+\midrule
+\texttt{S45 All-11} (45 / 28 / 159)         & 11 & \textbf{+11.56} [+0.16, +35.75] & +1.55 [$-$1.81, +9.58]  & +0.37 & +2.28 \\
+\texttt{S45 All-11} (45 / 22 / 159, sec.)   & 11 & \textbf{+14.63} [+2.41, +36.32] & +2.62 [$-$1.32, +12.24] & +0.47 & +3.29 \\
+\texttt{CodeSpec-A All-11} (25 / 12 / 99)   & 11 & +11.56 [$-$7.67, +44.41]        & +3.30 [$-$3.02, +18.37] & +0.14 & +2.25 \\
+\texttt{CodeSpec-B All-11} (20 / 10 / 60)   & 11 & +32.45 [$-$6.01, +87.90]        & +12.11 [$-$19.65, +69.82] & +0.85 & +6.90 \\
+\midrule
+\texttt{S45 Frontier-4} (45 / 28 / 160)     & 4  & +3.64 [$-$1.19, +9.39]          & +0.96 [$-$1.48, +4.46]  & +0.13 & +0.20 \\
+\texttt{CodeSpec-A Frontier-4} (25 / 12 / 100) & 4 & $-$4.19 [$-$18.23, +4.67]      & +1.14 [$-$4.66, +11.39] & $-$0.01 & $-$1.98 \\
+\texttt{CodeSpec-B Frontier-4} (20 / 10 / 60)  & 4 & +3.15 [$-$4.14, +16.98]        & $-$0.06 [$-$5.01, +7.99] & +0.10 & +0.62 \\
+\midrule
+\texttt{S45 Above-Base} (45 / 28 / 160)     & 6  & +4.27 [$-$1.40, +11.28]         & +1.30 [$-$1.82, +7.36]  & +0.16 & +0.55 \\
+\texttt{CodeSpec-A Above-Base} (25 / 12 / 100) & 5 & +5.71 [$-$10.82, +29.76]       & +2.65 [$-$3.25, +13.88] & +0.04 & +1.46 \\
+\midrule
+Transfer \texttt{A$\to$B} (\texttt{All-11}) & 11 & +10.60 [$-$30.05, +48.53]       & $-$4.05 [$-$40.32, +26.25] & +0.16 & +2.96 \\
+Transfer \texttt{B$\to$A} (\texttt{All-11}) & 11 & +19.29 [$-$25.31, +160.47]      & $-$3.61 [$-$32.23, +6.70]  & +0.45 & +2.17 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 
 \subsection{Preregistered confirmatory LLM-output grading (Exps~99--100) and 18-set sensitivity}

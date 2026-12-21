@@ -38,4 +38,4 @@
 
 ## Leak-Free Audit Update (12-20-2026, post-Mega-QA Round 1)
 - Fixed bootstrap-before-split item overlap by enforcing outer item-clustered multinomial weights over unique item IDs with strictly disjoint validation/test original items (`assert len(np.intersect1d(vi, ti)) == 0`).
-- Leak-free results (`results/downstream_exp94.csv`): **0/40 Holm reversals**, **18/40 Holm-significant wins** for proper selection (all 10/10 on Humicroedit; 8/10 on SBIC; 11/40 small non-significant negative point estimates on DynaSent R1/R2). Note: validation uses empirical item histograms.
+- Leak-free results (`results/downstream_exp94.csv`): **0/40 Holm reversals**, **18/40 Holm-significant wins** for proper selection (all 10/10 on Humicroedit; 8/10 on SBIC; 12/40 small non-significant negative point estimates on DynaSent R1/R2; Holm-corrected over 4 datasets per metric-comparator family). Note: validation uses empirical item histograms.

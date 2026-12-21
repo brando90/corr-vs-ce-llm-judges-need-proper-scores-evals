@@ -42,7 +42,7 @@ Let two judges have true risk gap $\Delta\ge0$, and let the per-item loss gaps $
 \label{prop:regret}
 Under \cref{prop:hoeffding}, for $N>0$, $w>0$ and $\Delta\ge0$, the expected regret of the pairwise choice satisfies
 \[\Delta\cdot P(\text{wrong})\;\le\;\frac{w}{2\sqrt{eN}}\]
-for every $\Delta$ [L, \texttt{mul\_exp\_neg\_sq\_le}, \texttt{pairwise\_regret\_le}; the link to \cref{prop:hoeffding} enters as a hypothesis]. If the gap $\Delta$ is itself random with density at most $f_{\max}$ on $[0,\infty)$, then $\E[\Delta\,P(\text{wrong})]\le f_{\max}w^2/(4N)$ [P, using the Lean-checked integral \texttt{integral\_mul\_exp\_neg\_sq}; N: in simulation with $w=2$ and $\Delta\sim U[0,0.5]$, mean regret is 0.0297, 0.0081, 0.0021 and 0.0004 at $N=16,64,256,1024$ against bounds 0.125, 0.031, 0.0078 and 0.0020].
+for every $\Delta$ [L, \texttt{mul\_exp\_neg\_sq\_le}, \texttt{pairwise\_regret\_le}; the link to \cref{prop:hoeffding} enters as a hypothesis]. If the gap $\Delta$ is itself random with density at most $f_{\max}$ on $[0,\infty)$, then $\E[\Delta\,P(\text{wrong})]\le f_{\max}w^2/(4N)$ [P, using the Lean-checked integral \texttt{averaged\_regret\_le}; N: in simulation with $w=2$ and $\Delta\sim U[0,0.5]$, mean regret is 0.0297, 0.0081, 0.0021 and 0.0004 at $N=16,64,256,1024$ against bounds 0.125, 0.031, 0.0078 and 0.0020].
 \end{proposition}
 
 The worst case over gaps decays as $N^{-1/2}$ and the average over a bounded gap density as $N^{-1}$. These bounds hold for the raw proper ruler because its empirical risk is an unbiased average of bounded per-item terms. Correlation estimated from $N$ single ratings converges instead to the ranking of \cref{prop:pearson}, which can differ from the as-is ranking at every $N$.

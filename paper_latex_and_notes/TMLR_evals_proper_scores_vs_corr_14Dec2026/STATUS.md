@@ -21,3 +21,5 @@ OPEN
 - External validity: no task grades LLM outputs; a preregistered H4 on at least 3 LLM-output grading sets without a dominant judge is the mind-changing experiment (not run). Update 15 Dec 2026: that experiment is Exp 98 (experiments/98_*; data manifest frozen in 22ecbea, pilot package prepared, nothing run, awaiting Brando's "go 98 run"). v2.1 states no Exp 98 result and no Exp 98 design detail, so the frozen manifest contradicts nothing in the paper text; the check is in the Exp 98 pilot folder's results.md.
 - Prompts and rubrics are not reproduced in the paper (they are in the experiment folders).
 - Venue formatting is the TMLR preprint style, not a submission.
+
+- **Moved (12-20-2026):** Active submission drafting moved to  for ICML 2027.

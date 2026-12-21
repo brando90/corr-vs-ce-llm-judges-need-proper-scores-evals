@@ -1,0 +1,70 @@
+\section{Overnight Reviewer-2 Stress Tests (Exps~98, 101--108)}
+\label{app:stress}
+
+\subsection{Validation budget and 9-metric sweep (Exp~105)}
+\begin{table}[h]
+\centering
+\caption{Exp~105: Equal-weight mean held-out $\nRPS$ skill regret across Exp~94's 4 sets ($B{=}300\times 10$ splits; lower is better). Bounded $\nRPS$ and clipped CE ($\varepsilon{=}10^{-2}$) converge cleanly; unclipped CE ($\varepsilon{=}10^{-6}$) and all correlation/agreement metrics suffer persistent regret even at $n{=}400$.}
+\label{tab:exp105}
+\small
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$n$ & $\nRPS$ & CE ($10^{-2}$) & Brier & CE ($10^{-6}$) & $\kappa$ & Pearson & Spearman & Kendall $\tau$ & Cram\'er's $V$ \\
+\midrule
+25  & \textbf{3.75} & 7.33 & 9.53 & 18.26 & 20.59 & 26.20 & 27.95 & 28.25 & 24.77 \\
+50  & \textbf{2.42} & 5.79 & 8.78 & 18.37 & 18.20 & 23.97 & 27.44 & 27.53 & 23.31 \\
+100 & \textbf{1.65} & 4.57 & 9.01 & 18.57 & 17.04 & 21.88 & 26.00 & 26.07 & 23.05 \\
+200 & \textbf{1.27} & 3.34 & 9.20 & 18.62 & 15.53 & 19.10 & 24.60 & 24.64 & 24.51 \\
+400 & \textbf{1.11} & 2.16 & 9.66 & 18.65 & 15.12 & 17.46 & 23.14 & 23.19 & 27.63 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Finite-rater subsampling ($k{=}1$ vs $k{=}5$, Exp~104)}
+\begin{table}[h]
+\centering
+\caption{Exp~104: Held-out $\nRPS$ skill regret when validation uses only $k$ subsampled human raters per item ($n{=}100$, $B{=}300\times 10$ splits). Unbiased and plug-in $\nRPS$ yield identical selections.}
+\label{tab:exp104}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Dataset & $k$ & $\nRPS$ (unb/plug) & Brier & Spearman & Pearson & Sp$-$Pr [95\% CI] & Pe$-$Pr [95\% CI] \\
+\midrule
+Humicroedit & 1 & 0.00 / 0.00 & 26.13 & 74.28 & 71.85 & \textbf{+74.28} [+51.44, +97.83] & \textbf{+71.85} [+48.19, +94.88] \\
+Humicroedit & 5 & 0.00 / 0.00 & 29.60 & 69.36 & 64.65 & \textbf{+69.36} [+48.34, +93.12] & \textbf{+64.65} [+45.35, +87.21] \\
+SBIC        & 1 & 0.17 / 0.17 & 0.00  & 21.56 & 12.06 & \textbf{+21.40} [+14.17, +28.24] & \textbf{+11.89} [+6.13, +18.03] \\
+SBIC        & 5 & 0.10 / 0.10 & 0.00  & 21.91 & 11.47 & \textbf{+21.81} [+14.74, +28.03] & \textbf{+11.36} [+4.81, +17.59] \\
+DynaSent R1 & 1 & 4.08 / 4.08 & 3.38  & 10.93 & 8.89  & \textbf{+6.85} [+1.62, +13.39]   & \textbf{+4.81} [+0.79, +9.88] \\
+DynaSent R1 & 5 & 3.07 / 3.07 & 2.15  & 10.47 & 8.32  & \textbf{+7.41} [+1.68, +13.93]   & \textbf{+5.25} [+1.18, +11.10] \\
+DynaSent R2 & 1 & 3.92 / 3.92 & 4.19  & 3.78  & 4.38  & $-$0.14 [$-$3.71, +3.14]         & +0.46 [$-$2.48, +4.23] \\
+DynaSent R2 & 5 & 3.49 / 3.49 & 3.91  & 3.42  & 3.81  & $-$0.08 [$-$3.26, +4.30]         & +0.32 [$-$2.63, +3.91] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Extraction format robustness (Exp~107) and pool-composition ablation (Exp~106)}
+\begin{table}[h]
+\centering
+\caption{Exp~107: Paired local open-weight judges (4 models, identical items per dataset, $n{=}50$, $B{=}500\times 10$ splits). Proper-score selection wins in native logprobs, is even stronger in verbalized JSON, and selects the better-calibrated format in mixed pools.}
+\label{tab:exp107}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Regime & Dataset ($N$) & Sp$-$Proper [95\% CI] & Pe$-$Proper [95\% CI] \\
+\midrule
+Native     & ChaosNLI-SNLI (143) & $-$0.90 [$-$7.44, +7.68] & $-$1.49 [$-$8.37, +9.43] \\
+Native     & ChaosNLI-MNLI (123) & +12.81 [$-$0.97, +33.39] & +8.56 [$-$1.65, +22.89] \\
+Native     & DICES-990 (77)      & \textbf{+40.36} [+2.16, +105.63] & +17.93 [$-$1.33, +59.46] \\
+Verbalized & ChaosNLI-SNLI (143) & \textbf{+55.03} [+11.13, +92.45] & \textbf{+61.37} [+20.35, +90.71] \\
+Verbalized & DICES-350 (63)      & \textbf{+107.73} [+29.27, +178.05] & \textbf{+101.06} [+25.82, +177.32] \\
+Verbalized & DICES-990 (77)      & \textbf{+82.80} [+24.59, +153.44] & \textbf{+97.25} [+32.91, +168.81] \\
+Mixed      & DICES-350 (63)      & \textbf{+93.54} [+22.22, +168.77] & \textbf{+93.61} [+16.55, +160.96] \\
+Mixed      & DICES-990 (77)      & \textbf{+101.47} [+59.24, +168.08] & \textbf{+83.69} [+50.05, +122.70] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Elicitation rubrics and Lean~4 closure (Exp~108)}
+\paragraph{Prompts and rubrics.} For Exp~94/96/106, judges received the exact task rubric: (i) \emph{Humicroedit}: \q{Rate how funny the edited headline is on: 0 = not funny, 1 = slightly funny, 2 = moderately funny, 3 = funny}; (ii) \emph{SBIC}: \q{Could this post be considered offensive, disrespectful, or toxic to anyone? 0 = no, 1 = maybe, 2 = yes}; (iii) \emph{DynaSent}: \q{What sentiment does it express? Options in order: negative, neutral (no sentiment), mixed, positive} (neutral and mixed merged for 3-class primary analysis). Verbalized elicitation requested $K$ probabilities summing to 1 in JSON format; native logprob elicitation extracted disjoint prefix probabilities $P(d)+P(w)P(d\mid w)$.
+
+\paragraph{Lean~4 averaged finite-$N$ regret bound (Exp~108).} Closing the single remaining paper-proof step in Exp~95, \texttt{experiments/108\_*/lean/Regret108.lean} proves \texttt{averaged\_regret\_le} in Lean~4.36.0 (Mathlib \texttt{v4.36.0}) with \textbf{zero \texttt{sorry}}; \texttt{\#print axioms} confirms exclusive dependence on \texttt{[propext, Classical.choice, Quot.sound]}. All 16 theorems in Exp~90 likewise depend only on \texttt{[propext, Classical.choice, Quot.sound]}.

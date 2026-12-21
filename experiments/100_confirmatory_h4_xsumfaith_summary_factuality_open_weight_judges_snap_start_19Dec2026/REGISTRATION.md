@@ -47,4 +47,4 @@ An independent review of the candidate `d7e513d` (Claude Opus 5.5, `claude-opus-
 - **F2:** `registration_problems` now also checks the manifest summary, token stats, writer, launcher, tests and the planning files (JSON and script) hashes; **F3:** see the open facts above (no hashes of the CSV or parquet exist in the repository; capture added for the pilot record and the builder). **L1:** identical-summary tasks disclosed; `eb4f70f` cited as the pre-Exp-99-result design commit.
 - **Not verified here:** the HF backend, the launcher end to end, the manifest builder and the GPU run (no GPU, no private data, no network in this session); the launcher changes were checked with `bash -n`, the environment-override refusal, the untracked-file command on a scratch repository and the unit tests.
 
-Freeze commit: PENDING
+Freeze commit: `26ab07b1ec57e612648ab6e6f79d2f9027eac5e9`

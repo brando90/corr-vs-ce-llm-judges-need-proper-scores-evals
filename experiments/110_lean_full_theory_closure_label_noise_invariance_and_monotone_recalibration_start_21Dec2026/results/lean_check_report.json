@@ -1,0 +1,123 @@
+{
+  "project": "/Users/brandomiranda/corr-vs-ce-llm-judges-need-proper-scores-evals/experiments/110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026/lean",
+  "file": "TheoryClosure110.lean",
+  "declarations": [
+    "TheoryClosure110.label_noise_cov_eq",
+    "TheoryClosure110.label_noise_var_decomp",
+    "TheoryClosure110.label_noise_corr_scale",
+    "TheoryClosure110.label_noise_corr_orders_iff",
+    "TheoryClosure110.label_noise_witness",
+    "TheoryClosure110.pearson_pos_affine_inv",
+    "TheoryClosure110.strictMono_order_iff",
+    "TheoryClosure110.deployed_sq_risk_unbounded",
+    "TheoryClosure110.simplex_rho_one_neg_skill_witness",
+    "TheoryClosure110.gAff_strictMono",
+    "TheoryClosure110.gMono_strictMono",
+    "TheoryClosure110.toy_mono_recal_aff_zero",
+    "TheoryClosure110.toy_mono_recal_mono_zero",
+    "TheoryClosure110.toy_any_recal_cal_ge",
+    "TheoryClosure110.toy_id_recal_cal_eq",
+    "TheoryClosure110.toy_best_mono_orders",
+    "TheoryClosure110.averaged_regret_Ici_le",
+    "TheoryClosure110.averaged_regret_Ici_witness"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean TheoryClosure110.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "exit_code": 0,
+  "output_tail": ".label_noise_corr_orders_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TheoryClosure110.label_noise_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TheoryClosure110.pearson_pos_affine_inv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TheoryClosure110.strictMono_order_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TheoryClosure110.deployed_sq_risk_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TheoryClosure110.simplex_rho_one_neg_skill_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TheoryClosure110.gAff_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TheoryClosure110.gMono_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TheoryClosure110.toy_mono_recal_aff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TheoryClosure110.toy_mono_recal_mono_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TheoryClosure110.toy_any_recal_cal_ge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TheoryClosure110.toy_id_recal_cal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TheoryClosure110.toy_best_mono_orders' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TheoryClosure110.averaged_regret_Ici_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TheoryClosure110.averaged_regret_Ici_witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "axioms": {
+    "TheoryClosure110.label_noise_cov_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TheoryClosure110.label_noise_var_decomp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TheoryClosure110.label_noise_corr_scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TheoryClosure110.label_noise_corr_orders_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TheoryClosure110.label_noise_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TheoryClosure110.pearson_pos_affine_inv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TheoryClosure110.strictMono_order_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TheoryClosure110.deployed_sq_risk_unbounded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TheoryClosure110.simplex_rho_one_neg_skill_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TheoryClosure110.gAff_strictMono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TheoryClosure110.gMono_strictMono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TheoryClosure110.toy_mono_recal_aff_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TheoryClosure110.toy_mono_recal_mono_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TheoryClosure110.toy_any_recal_cal_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TheoryClosure110.toy_id_recal_cal_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TheoryClosure110.toy_best_mono_orders": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TheoryClosure110.averaged_regret_Ici_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TheoryClosure110.averaged_regret_Ici_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

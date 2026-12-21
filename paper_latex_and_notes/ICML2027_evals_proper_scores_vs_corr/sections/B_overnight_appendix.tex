@@ -102,7 +102,7 @@ To probe the below-base-rate and single-frontier caveats on model-output grading
 
 \begin{table}[ht]
 \centering
-\caption{Exp~111 (\posthoc, leak-free task-disjoint splits, $B{=}1{,}000\times 50$): Correlation-selected minus proper-selected held-out $\nRPS$ regret (skill points, positive favors proper selection) across \texttt{All-11}, \texttt{Frontier-4} (3 companies), strictly \texttt{Above-Base-Rate} ($\text{skill}>0$), and cross-pool shift transfer (\texttt{CodeSpec-A} $\leftrightarrow$ \texttt{CodeSpec-B}, 0 shared tasks/items). None of the 8 primary within-pool cells clears 8-way Holm at $T{=}20\text{--}45$; 0/8 CIs lie below 0.}
+\caption{Exp~111 (\posthoc, task-disjoint outer splits, $B{=}1{,}000\times 50$; skill points use the test-split base-rate denominator matching Exp~106, whereas Exp~94 uses the selection-pool base rate): Correlation-selected minus proper-selected held-out $\nRPS$ regret (positive favors proper selection) across \texttt{All-11}, \texttt{Frontier-4} (3 companies), \emph{oracle-conditioned} \texttt{Above-Base} (sub-pool filtered on full-set $\text{skill}>0$), and cross-pool shift transfer (\texttt{CodeSpec-A} $\leftrightarrow$ \texttt{CodeSpec-B}, 0 shared tasks/items). None of the 8 primary within-pool cells clears 8-way Holm at $T{=}20\text{--}45$; 0/8 CIs lie below 0.}
 \label{tab:exp111}
 \scriptsize
 \begin{tabular}{@{}lrrrrr@{}}
@@ -118,8 +118,8 @@ Cell (tasks / $m_{\text{val}}$ / items) & $J$ & vs Spearman [95\% CI] & vs Pears
 \texttt{CodeSpec-A Frontier-4} (25 / 12 / 100) & 4 & $-$4.19 [$-$18.23, +4.67]      & +1.14 [$-$4.66, +11.39] & $-$0.01 & $-$1.98 \\
 \texttt{CodeSpec-B Frontier-4} (20 / 10 / 60)  & 4 & +3.15 [$-$4.14, +16.98]        & $-$0.06 [$-$5.01, +7.99] & +0.10 & +0.62 \\
 \midrule
-\texttt{S45 Above-Base} (45 / 28 / 160)     & 6  & +4.27 [$-$1.40, +11.28]         & +1.30 [$-$1.82, +7.36]  & +0.16 & +0.55 \\
-\texttt{CodeSpec-A Above-Base} (25 / 12 / 100) & 5 & +5.71 [$-$10.82, +29.76]       & +2.65 [$-$3.25, +13.88] & +0.04 & +1.46 \\
+\texttt{S45 Above-Base} (oracle, 45 / 28 / 160) & 6 & +4.27 [$-$1.40, +11.28] & +1.30 [$-$1.82, +7.36] & +0.16 & +0.55 \\
+\texttt{CodeSpec-A Above-Base} (oracle, 25 / 12 / 100) & 5 & +5.71 [$-$10.82, +29.76] & +2.65 [$-$3.25, +13.88] & +0.04 & +1.46 \\
 \midrule
 Transfer \texttt{A$\to$B} (\texttt{All-11}) & 11 & +10.60 [$-$30.05, +48.53]       & $-$4.05 [$-$40.32, +26.25] & +0.16 & +2.96 \\
 Transfer \texttt{B$\to$A} (\texttt{All-11}) & 11 & +19.29 [$-$25.31, +160.47]      & $-$3.61 [$-$32.23, +6.70]  & +0.45 & +2.17 \\
@@ -137,6 +137,7 @@ Transfer \texttt{B$\to$A} (\texttt{All-11}) & 11 & +19.29 [$-$25.31, +160.47]   
 \caption{Exps~99 and~100 (preregistered confirmatory LLM-output grading, $n{=}100$, 1{,}000 group-bootstrap replicates $\times$ 50 splits). Positive favors proper ($\nRPS$) selection; bold indicates Holm-significant primary confirmatory tests ($p_{\text{Holm}}{=}0.004$).}
 \label{tab:exp99_100}
 \small
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}llrr@{}}
 \toprule
 Experiment & Metric / Analysis (unit) & vs Spearman [95\% CI] & vs Pearson [95\% CI] \\
@@ -154,7 +155,7 @@ Exp~100 XSumFaith ($N{=}1{,}494$) & Held-out AUC (desc., $100{\times}$regret) & 
 Exp~100 XSumFaith ($N{=}1{,}494$) & Held-out Spearman (desc., $100{\times}$regret) & $-$3.69 [$-$6.60, $-$1.29] & $-$3.77 [$-$6.28, $-$1.58] \\
 Exp~100 unanimous ($N{=}1{,}399$) & Secondary RPS (sp, $p_{\text{Holm}}{=}0.004$) & +68.68 [+28.64, +119.67] & +36.53 [+16.65, +68.25] \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \paragraph{Base-rate qualifiers and 18-set sensitivity.} In Exp~99, all 7 judges trail both the uniform reference (RPS $0.234$) and the empirical in-sample base rate ($0.232$; best judge Qwen2.5-1.5B $0.280$, Spearman $-0.018$, picked 61\% by $\nRPS$; gemma-3-12b RPS $0.378$, CE $3.45$, Spearman $0.253$, picked 46\%/36\% by Spearman/Pearson; single-vote TVD is biased under sparse labels). Exp~100 samples hallucination-flagged summaries from four older summarization systems; 89.4\% of human votes are non-factual (in-sample base-rate RPS $0.094$; best judge Qwen2.5-1.5B $0.105$, picked 62\% by $\nRPS$; 6/7 judges beat uniform $0.250$). Recalibration reruns selection after per-judge intercept fitting, whereas AUC/Spearman evaluate the original primary selections (both descriptive secondaries outside the confirmatory Holm family). In the descriptive 18-set sensitivity pooling Exp~101's 16 sets with Exps~99--100 (\texttt{run\_exp101\_18set\_sensitivity.py}; SEs for Exps~99--100 approximated as $(\text{hi}-\text{lo})/(2\times 1.96)$, using truncated HKSJ with $q\ge 1$ and conservative within-family SE $\sqrt{\text{mean}(\text{SE}^2)}$), DL random effects reaches $+13.13$ $[8.48,17.78]$~sp vs Spearman (HKSJ $[4.08,22.18]$, $p{=}0.0071$, PI $[-7.33,33.60]$, 16/18 positive, 0/18 CIs $<0$) and $+9.17$ $[5.99,12.35]$~sp vs Pearson (HKSJ $[1.46,16.88]$, $p{=}0.0226$, PI $[-4.66,23.00]$, 17/18 positive, 0/18 CIs $<0$); across 14 analytic families, DL is $+16.66$ (HKSJ $p{=}0.0096$) and $+12.05$ (HKSJ $p{=}0.0283$); across all 5 model-output sets (Exps~98--100), 5/5 are positive with DL $+25.49$ (HKSJ $[3.82,47.15]$, $p{=}0.0309$) vs Spearman and $+17.07$ (HKSJ $[-1.41,35.56]$, $p{=}0.0624$) vs Pearson.

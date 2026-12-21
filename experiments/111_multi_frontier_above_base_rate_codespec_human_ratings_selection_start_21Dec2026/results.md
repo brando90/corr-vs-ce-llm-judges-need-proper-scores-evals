@@ -46,7 +46,7 @@ Positive values favor proper-score (`nRPS`) selection over correlation. Two-side
 - **Validation task budget curve (`S45__All11`):** `m_val = 6` (`+17.70` `[+6.79, +29.11]`, `p = 0.0040`), `m_val = 12` (`+18.35` `[+7.18, +33.40]`, `p = 0.0020`), `m_val = 22` (`+14.63` `[+2.41, +36.32]`, `p = 0.0060`), `m_val = 28` (`+11.56` `[+0.16, +35.75]`).
 - **Uniform `1/6` imputation (`160/160` items):** `S45__All11_Imputed__m28` = `+12.13` `[+0.54, +36.70]` (`p = 0.0320`), matching common-valid `+11.56`.
 - **Single-rater validation (`k = 1`):** `S45__All11__m28__k1` = `+14.47` `[-0.61, +46.08]` (Sp), `+2.26` `[-2.28, +13.30]` (Pe).
-- **Leak-free train-filtered `val_skill > 0`:** `S45__All11_TrainPos__m28` = `+5.95` `[-1.03, +17.60]` (Sp), `+1.33` `[-1.81, +7.28]` (Pe).
+- **Leak-free train-filtered `val_skill > 0` (protocol-compliant empty-set fallback to validation-best `nRPS`):** `S45__All11_TrainPos__m28` = `+5.95` `[-1.03, +17.60]` (Sp), `+1.33` `[-1.81, +7.28]` (Pe); `A__All11_TrainPos__m12` = `+5.86` `[-9.62, +27.04]` (Sp), `+2.70` `[-3.37, +14.15]` (Pe); `B20__All11_TrainPos__m10` = `+0.73` `[-4.21, +7.43]` (Sp), `-0.99` `[-7.12, +3.72]` (Pe). *(Note: the primary `Above-Base` rows in Table 2 are oracle-conditioned on full-set `skill > 0`.)*
 - **Cross-pool shift transfer (`0` shared tasks/items, disjoint rater cohorts):**
   - `A -> B20` (`All-11`): Raw Sp `+10.60` `[-30.05, +48.53]`, Raw Pe `-4.05` `[-40.32, +26.25]`; source-recalibrated H3 Sp `+18.50`, Pe `+2.87`.
   - `B20 -> A` (`All-11`): Raw Sp `+19.29` `[-25.31, +160.47]`, Raw Pe `-3.61` `[-32.23, +6.70]`; H3 Sp `+38.21`, Pe `-27.59`.

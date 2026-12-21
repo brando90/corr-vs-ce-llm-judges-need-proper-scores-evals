@@ -293,8 +293,7 @@ def _within_worker(args):
             br_v = np.mean(H_val_full[vi], axis=0, keepdims=True)
             bv = float(np.mean(nrps_item(np.repeat(br_v, len(vi), axis=0), H_val_full[vi])))
             pos_c = [j for j in range(J) if val_r[j] < bv]
-            if len(pos_c) >= 1:
-                cand = pos_c
+            cand = pos_c if len(pos_c) >= 1 else [int(np.argmin(val_r))]
 
         j_pr = cand[int(np.argmin(val_r[cand]))]
         sp_all = spearman_batch(eq[cand][:, vi], eh_val[vi])
@@ -572,7 +571,7 @@ def main() -> int:
 
     # Summary CSV
     with open(OUT_DIR / "exp111_summary.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow([
             "cell", "primary", "n_tasks", "m_val", "n_items", "n_judges",
             "sp_mean", "sp_lo", "sp_hi", "sp_p", "sp_p_holm",

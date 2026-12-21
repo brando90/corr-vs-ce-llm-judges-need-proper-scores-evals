@@ -2,11 +2,14 @@
 \label{sec:theory}
 \paragraph{Setting.} Items $x_1,\dots,x_M$ have $K$ rating categories and an unknown human rating distribution $p^*_i=p^*(\cdot\mid x_i)\in\Delta^{K-1}$. A judge $j$ outputs a forecast $q_{ij}\in\Delta^{K-1}$. For ordinal labels we score with the normalized ranked probability score \citep{epstein1969scoring},
 \begin{equation}
-\nRPS(q,y)=\frac{1}{K-1}\sum_{k=1}^{K-1}\Big(F_k(q)-\mathbf 1[y\le k]\Big)^2,\qquad F_k(q)=\sum_{l\le k}q_l,
+\begin{aligned}
+\nRPS(q,y)&=\frac{1}{K-1}\sum_{k=1}^{K-1}\Big(F_k(q)-\mathbf 1[y\le k]\Big)^2,\\
+F_k(q)&=\sum_{l\le k}q_l,
+\end{aligned}
 \end{equation}
 and for unordered labels with the Brier score \citep{brier1950verification}. Both are strictly proper \citep{gneiting2007strictly}. The deployed risk of judge $j$ is $R(q_j)=\frac1M\sum_i \E_{y\sim p^*_i}\nRPS(q_{ij},y)$, and its \emph{skill} is $1-R(q_j)/R(b)$, where $b$ is the pooled human base rate used as a constant forecast for every item. Skill below 0 means the judge, deployed as is, forecasts human ratings worse than ignoring the item. Because $\E_{y\sim p^*}S(q,y)$ is linear in $p^*$ for any scoring rule $S$, one rating per item gives an unbiased estimate of $R(q_j)$; multiple ratings per item reduce variance but are not needed for consistency.
 
-\paragraph{Lean status.} Details and theorem names are in \cref{app:details,app:lean} (\cref{tab:lean}). All \cref{sec:theory} claims are Lean~4.36.0 checked [L] (0 \texttt{sorry}, core axioms only; Exps~90, 95, 108, 110); [N] marks numerical checks.
+\paragraph{Lean status.} Details and theorem names are in \cref{app:details,app:lean} (\cref{tab:lean}). All numbered propositions and remarks in \cref{sec:theory} are Lean~4.36.0 checked [L] (0 \texttt{sorry}, core axioms only; Exps~90, 95, 108, 110); [N] marks numerical checks.
 
 \subsection{What correlation identifies}
 For a binary event with probability $p$ and forecast $q$, $\E_{Y\sim\mathrm{Bern}(p)}(q-Y)^2=p(1-p)+(q-p)^2$, so the Brier gap between two judges equals the gap in their squared distance to $p^*$ [L, \texttt{ebrier\_decomp}, \texttt{ebrier\_gap}]; this is the elementary binary case of the decomposition of a proper score into uncertainty plus divergence \citep{gneiting2007strictly}, related to Murphy's sample partition of the Brier score \citep{murphy1973vector}. Correlation sees a different quantity.
@@ -22,12 +25,12 @@ with equality at the least-squares $(a,\beta)$ [L, \texttt{affRisk\_*}]. Larger 
 
 \begin{remark}[No correlation threshold certifies a forecaster; L]
 \label{rem:invariance}
-Pearson correlation is invariant to $q\mapsto a+\beta q$ ($\beta>0$) [L, \texttt{pearson\_pos\_affine\_inv}], and Spearman to any strictly increasing map [L, \texttt{strictMono\_order\_iff}]. Deployed proper risk is not: $(a,\beta)$ can make squared error arbitrarily large at fixed $\rho$ [L, \texttt{deployed\_sq\_risk\_unbounded}], and a bounded $[0,1]^2$ witness achieves $\rho=1$ with Brier skill $-3/5<0$ [L, \texttt{simplex\_rho\_one\_neg\_skill\_witness}]. Thus no $\rho$ (or rank correlation) bounds deployed proper risk or certifies positive skill; on $K$-class simplices, correlation of $\E_q[y]$ is blind to level, spread, and shape.
+Pearson is invariant to $q\mapsto a+\beta q$ ($\beta>0$) [L, \texttt{pearson\_pos\_affine\_inv}], and strictly increasing maps preserve all strict pairwise orders [L, \texttt{strictMono\_order\_iff}], leaving tie-free rank correlations unchanged. Deployed proper risk is not: for unconstrained scalars, $(a,\beta)$ makes squared error arbitrarily large at fixed $\rho$ [L, \texttt{deployed\_sq\_risk\_unbounded}], and on $[0,1]^2$ a witness achieves $\rho=1$ with Brier skill $-3/5<0$ [L, \texttt{simplex\_rho\_one\_neg\_skill\_witness}]. Thus no $\rho$ (or rank correlation) bounds deployed proper risk or certifies positive skill; on $K$-class simplices, correlation of $\E_q[y]$ is blind to level, spread, and shape.
 \end{remark}
 
 \begin{proposition}[Three rulers, three orders; L]
 \label{prop:toy}
-An exact-rational three-judge witness gives raw Brier order (Cal, Aff, Mono), Pearson order (Aff, Cal, Mono), and best-monotone-recalibrated \emph{excess} risk (squared distance to $p^*$) putting Aff and Mono at 0 ahead of Cal, which has excess $\ge 1/100$ under \emph{every} recalibrator [L, \texttt{toy\_*}, \texttt{toy\_best\_mono\_orders}].
+An exact-rational three-judge witness gives raw Brier order (Cal, Aff, Mono), Pearson order (Aff, Cal, Mono), and best-monotone-recalibrated \emph{excess} risk (squared distance to $p^*$) putting Aff and Mono at 0 ahead of Cal, which has excess $\ge 1/100$ under \emph{every rational} recalibrator [L, \texttt{toy\_*}, \texttt{toy\_best\_mono\_orders}].
 \end{proposition}
 
 Prop.~\ref{prop:pearson} (Pearson; no corresponding result is claimed for Spearman, which is also tested in H3) and the toy example are scalar squared-error statements; the experiments use $K$-category forecasts, the $\nRPS$ and a log-linear recalibrator, for which we claim no ordering theorem. Each ruler is consistent for a different deployment target: the raw proper score for deploying the judge as is, correlation for deploying it after an affine recalibration fitted on labels, and recalibrated proper scores for deploying after a flexible recalibration. This frames the empirical hypotheses below: H4 concerns the as-is target, H3 the recalibrated target.
@@ -42,7 +45,7 @@ Let two judges have true risk gap $\Delta\ge0$, and let the per-item loss gaps $
 \label{prop:regret}
 Under \cref{prop:hoeffding}, for $N>0$, $w>0$ and $\Delta\ge0$, the expected regret of the pairwise choice satisfies
 \[\Delta\cdot P(\text{wrong})\;\le\;\frac{w}{2\sqrt{eN}}\]
-for every $\Delta$ [L, \texttt{mul\_exp\_neg\_sq\_le}, \texttt{pairwise\_regret\_le}; the link to \cref{prop:hoeffding} enters as a hypothesis]. If the gap $\Delta$ is itself random with density at most $f_{\max}$ on $[0,\infty)$, then $\E[\Delta\,P(\text{wrong})]\le f_{\max}w^2/(4N)$ [L, \texttt{averaged\_regret\_le}, \texttt{averaged\_regret\_Ici\_le}; N: in simulation with $w=2$ and $\Delta\sim U[0,0.5]$, mean regret is 0.0297, 0.0081, 0.0021 and 0.0004 at $N=16,64,256,1024$ against bounds 0.125, 0.031, 0.0078 and 0.0020].
+for every $\Delta$ [L, \texttt{mul\_exp\_neg\_sq\_le}, \texttt{pairwise\_regret\_le}; the link to \cref{prop:hoeffding} enters as a hypothesis]. If $\Delta$ has density $0\le f\le f_{\max}$ on $[0,\infty)$ with integrable $f(\Delta)\Delta p_w(\Delta)$ and $p_w(\Delta)\le e^{-2N\Delta^2/w^2}$, then $\E[\Delta\,p_w(\Delta)]\le f_{\max}w^2/(4N)$ [L, \texttt{averaged\_regret\_le}, \texttt{averaged\_regret\_Ici\_le}; N: in simulation with $w=2$ and $\Delta\sim U[0,0.5]$, mean regret is 0.0297, 0.0081, 0.0021 and 0.0004 at $N=16,64,256,1024$ against bounds 0.125, 0.031, 0.0078 and 0.0020].
 \end{proposition}
 
 The worst case over gaps decays as $N^{-1/2}$ and the average over a bounded gap density as $N^{-1}$. These bounds hold for the raw proper ruler because its empirical risk is an unbiased average of bounded per-item terms. Correlation estimated from $N$ single ratings converges instead to the ranking of \cref{prop:pearson}, which can differ from the as-is ranking at every $N$.

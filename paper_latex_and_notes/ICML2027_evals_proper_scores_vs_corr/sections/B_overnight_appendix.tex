@@ -95,3 +95,35 @@ Pool ($J$) & Humicroedit (Sp / Pe) & SBIC (Sp / Pe) & DynaSent R1 (Sp / Pe) & Dy
 \paragraph{Prompts and rubrics.} For Exp~94/96/106, judges received the exact task rubric: (i) \emph{Humicroedit}: \q{Rate how funny the edited headline is on: 0 = not funny, 1 = slightly funny, 2 = moderately funny, 3 = funny}; (ii) \emph{SBIC}: \q{Could this post be considered offensive, disrespectful, or toxic to anyone? 0 = no, 1 = maybe, 2 = yes}; (iii) \emph{DynaSent}: \q{What sentiment does it express? Options in order: negative, neutral (no sentiment), mixed, positive} (neutral and mixed merged for 3-class primary analysis). Verbalized elicitation requested $K$ probabilities summing to 1 in JSON format; native logprob elicitation extracted disjoint prefix probabilities $P(d)+P(w)P(d\mid w)$.
 
 \paragraph{Lean~4 averaged finite-\texorpdfstring{$N$}{N} regret bound (Exp~108).} Closing the remaining paper-proof step in Exp~95, \texttt{averaged\_regret\_le} in Lean~4.36.0 (Mathlib \texttt{v4.36.0}) proves $\int_0^\infty f(x)\,x\,p_w(x)\,dx \le f_{\max}w^2/(4N)$ conditional on $N,w>0$, $0\le f\le f_{\max}$, $p_w(x)\le e^{-2Nx^2/w^2}$, and integrability, with \textbf{zero \texttt{sorry}}; \texttt{\#print axioms} confirms exclusive dependence on \texttt{[propext, Classical.choice, Quot.sound]}. All 16 theorems in Exp~90 likewise depend only on \texttt{[propext, Classical.choice, Quot.sound]}.
+
+
+\subsection{Preregistered confirmatory LLM-output grading (Exps~99--100) and 18-set sensitivity}
+\label{app:confirmatory_llm}
+\Cref{tab:exp99_100} reports full primary, secondary, and qualifier results for the two standalone preregistered LLM-output grading experiments (neither pools Exp~98). Both use the same 7-judge open-weight pool (\texttt{Llama-3.1-8B-Instruct}, \texttt{gemma-3-12b-it}, \texttt{Qwen2.5-7B-Instruct}, \texttt{Qwen2.5-1.5B-Instruct}, \texttt{Phi-3.5-mini-instruct}, \texttt{Mistral-7B-Instruct-v0.3}, \texttt{gemma-3-27b-it}), $n{=}100$ labeled validation tasks, 1{,}000 source-group bootstrap replicates $\times$ 50 group-disjoint splits, and a two-sided Holm family of two (\{Spearman, Pearson\}).
+
+\begin{table}[ht]
+\centering
+\caption{Exps~99 and~100 (preregistered confirmatory LLM-output grading, $n{=}100$, 1{,}000 group-bootstrap replicates $\times$ 50 splits). Positive favors proper ($\nRPS$) selection; bold indicates Holm-significant primary confirmatory tests ($p_{\text{Holm}}{=}0.004$).}
+\label{tab:exp99_100}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Experiment & Metric / Analysis (unit) & vs Spearman [95\% CI] & vs Pearson [95\% CI] \\
+\midrule
+Exp~99 Arena 140k ($N{=}4{,}800$) & Primary RPS (sp, $p_{\text{Holm}}{=}0.004$) & \textbf{+34.67} [+29.03, +40.82] & \textbf{+32.82} [+26.84, +39.16] \\
+Exp~99 Arena 140k ($N{=}4{,}800$) & Secondary CE (nats) & +2.47 [+2.04, +2.94] & +2.39 [+1.94, +2.86] \\
+Exp~99 Arena 140k ($N{=}4{,}800$) & Secondary TVD ($100{\times}\TVD$) & $-$9.16 [$-$10.91, $-$7.39] & $-$8.14 [$-$10.05, $-$6.26] \\
+Exp~99 no \texttt{both\_bad} ($N{=}4{,}260$) & Secondary RPS (sp, $p_{\text{Holm}}{=}0.004$) & +28.09 [+22.22, +34.04] & +27.10 [+21.09, +33.00] \\
+\midrule
+Exp~100 XSumFaith ($N{=}1{,}494$) & Primary RPS (sp, $p_{\text{Holm}}{=}0.004$) & \textbf{+53.04} [+25.71, +93.18] & \textbf{+30.76} [+14.51, +54.40] \\
+Exp~100 XSumFaith ($N{=}1{,}494$) & Secondary CE (nats) & +0.64 [+0.33, +0.99] & +0.42 [+0.22, +0.66] \\
+Exp~100 XSumFaith ($N{=}1{,}494$) & Secondary TVD ($100{\times}\TVD$) & +4.02 [+1.14, +7.52] & +1.86 [+0.22, +4.01] \\
+Exp~100 XSumFaith ($N{=}1{,}494$) & Recalibrated RPS (sp, $p{=}0.002$) & +18.80 [+7.48, +33.23] & +15.97 [+6.40, +28.76] \\
+Exp~100 XSumFaith ($N{=}1{,}494$) & Held-out AUC ($100{\times}$regret) & $-$2.68 [$-$5.30, $-$0.45] & $-$2.86 [$-$5.22, $-$0.75] \\
+Exp~100 XSumFaith ($N{=}1{,}494$) & Held-out Spearman ($100{\times}$regret) & $-$3.69 [$-$6.60, $-$1.29] & $-$3.77 [$-$6.28, $-$1.58] \\
+Exp~100 unanimous ($N{=}1{,}399$) & Secondary RPS (sp, $p_{\text{Holm}}{=}0.004$) & +68.68 [+28.64, +119.67] & +36.53 [+16.65, +68.25] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Base-rate qualifiers and 18-set sensitivity.} In Exp~99, all 7 judges fall below the uniform base rate (RPS $0.234$; best judge Qwen2.5-1.5B $0.280$, Spearman $-0.018$, picked 61\% by $\nRPS$; gemma-3-12b RPS $0.378$, CE $3.45$, Spearman $0.253$, picked 46\%/36\% by Spearman/Pearson). In Exp~100, human labels are 89.4\% non-factual (base-rate RPS $0.094$; best judge Qwen2.5-1.5B $0.105$, picked 62\% by $\nRPS$; 6/7 judges beat uniform $0.250$). In the descriptive 18-set sensitivity pooling Exp~101's 16 sets with Exps~99--100 (\texttt{run\_exp101\_18set\_sensitivity.py}), DL random effects reaches $+13.13$ $[8.48,17.78]$~sp vs Spearman (HKSJ $[4.08,22.18]$, $p{=}0.0071$, PI $[-7.33,33.60]$, 16/18 positive, 0/18 CIs $<0$) and $+9.17$ $[5.99,12.35]$~sp vs Pearson (HKSJ $[1.46,16.88]$, $p{=}0.0226$, PI $[-4.66,23.00]$, 17/18 positive, 0/18 CIs $<0$); across 14 analytic families, DL is $+16.66$ (HKSJ $p{=}0.0096$) and $+12.05$ (HKSJ $p{=}0.0283$); across all 5 LLM-output sets (Exps~98--100), 5/5 are positive with DL $+25.49$ (HKSJ $[3.82,47.15]$, $p{=}0.0309$) vs Spearman and $+17.07$ (HKSJ $[-1.41,35.56]$, $p{=}0.0624$) vs Pearson.

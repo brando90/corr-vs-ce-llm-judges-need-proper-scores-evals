@@ -1,21 +1,18 @@
 #!/usr/bin/env python3
-"""Comprehensive verification of ICML 2027 paper numbers against Exps 101-108 JSON/CSV results,
+"""Comprehensive verification of ICML 2027 paper numbers against Exps 99-108 JSON/CSV results,
 plus ICML 2027 compliance checks (<= 8p main body, Impact Statement, AI Disclosure Statement, anonymization)."""
-import csv, json, subprocess, sys
+import csv, glob, json, subprocess, sys
 from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
 REPO = PAPER.parents[1]
-TEX = "\n".join((PAPER / p).read_text() for p in [
-    "main.tex",
-    "sections/01_intro.tex",
-    "sections/02_theory.tex",
-    "sections/04_results.tex",
-    "sections/04b_stress_tests.tex",
-    "sections/06_limits.tex",
-    "sections/A_appendix.tex",
-    "sections/B_overnight_appendix.tex",
-])
+
+tex_files = [
+    PAPER / "main.tex",
+    *sorted((PAPER / "sections").glob("*.tex")),
+    *sorted((PAPER / "generated").glob("*.tex")),
+]
+TEX = "\n".join(p.read_text() for p in tex_files)
 
 errors = []
 checks = 0
@@ -26,12 +23,55 @@ def check_in(val: str, label: str):
     if val not in TEX:
         errors.append(f"MISSING {label}: {val!r}")
 
-# Exp 101
+# Exp 99 (Arena 140k)
+e99 = json.loads(Path(sorted(glob.glob(str(REPO / "experiments/99_*/primary_analysis/primary_results.json")))[0]).read_text())
+for comp in ("spearman", "pearson"):
+    d = e99["selector_summary"]["arena"]["diff"][f"rps|{comp}"]
+    check_in(f"{d['mean']:.2f}", f"Exp99 primary RPS {comp}")
+    check_in(f"{d['lo']:.2f}", f"Exp99 primary RPS {comp} lo")
+    check_in(f"{d['hi']:.2f}", f"Exp99 primary RPS {comp} hi")
+    ce = e99["selector_summary"]["arena"]["diff"][f"ce|{comp}"]
+    check_in(f"{ce['mean']:.2f}", f"Exp99 CE {comp}")
+    tvd = e99["selector_summary"]["arena"]["diff"][f"tvd|{comp}"]
+    check_in(f"{abs(tvd['mean']):.2f}", f"Exp99 TVD {comp}")
+e99_sec = json.loads(Path(sorted(glob.glob(str(REPO / "experiments/99_*/secondary_no_both_bad/primary_results.json")))[0]).read_text())
+for comp in ("spearman", "pearson"):
+    d = e99_sec["selector_summary"]["arena"]["diff"][f"rps|{comp}"]
+    check_in(f"{d['mean']:.2f}", f"Exp99 no_both_bad RPS {comp}")
+
+# Exp 100 (XSumFaith)
+e100 = json.loads(Path(sorted(glob.glob(str(REPO / "experiments/100_*/primary_analysis/primary_results.json")))[0]).read_text())
+for comp in ("spearman", "pearson"):
+    d = e100["selector_summary"]["xsumfaith"]["diff"][f"rps|{comp}"]
+    check_in(f"{d['mean']:.2f}", f"Exp100 primary RPS {comp}")
+    check_in(f"{d['lo']:.2f}", f"Exp100 primary RPS {comp} lo")
+    check_in(f"{d['hi']:.2f}", f"Exp100 primary RPS {comp} hi")
+    ce = e100["selector_summary"]["xsumfaith"]["diff"][f"ce|{comp}"]
+    check_in(f"{ce['mean']:.2f}", f"Exp100 CE {comp}")
+    tvd = e100["selector_summary"]["xsumfaith"]["diff"][f"tvd|{comp}"]
+    check_in(f"{tvd['mean']:.2f}", f"Exp100 TVD {comp}")
+    for sk in ("recal_rps", "disc_auc", "disc_spearman"):
+        sd = e100["selector_summary"]["xsumfaith"]["secondary"][sk]["diff"][comp]
+        check_in(f"{abs(sd['mean']):.2f}", f"Exp100 {sk} {comp}")
+e100_sec = json.loads(Path(sorted(glob.glob(str(REPO / "experiments/100_*/secondary_unanimous/primary_results.json")))[0]).read_text())
+for comp in ("spearman", "pearson"):
+    d = e100_sec["selector_summary"]["xsumfaith"]["diff"][f"rps|{comp}"]
+    check_in(f"{d['mean']:.2f}", f"Exp100 unanimous RPS {comp}")
+
+# Exp 101 (16-set baseline + 18-set descriptive sensitivity)
 e101 = json.loads((REPO / "experiments/101_lodo_and_random_effects_meta_analysis_sixteen_sets_start_20Dec2026/results/meta_analysis_16sets.json").read_text())
 check_in(f"{e101['subgroups']['spearman']['all_16']['mu_re']:.2f}", "Exp101 all16 Sp DL")
 check_in(f"{e101['subgroups']['pearson']['all_16']['mu_re']:.2f}", "Exp101 all16 Pe DL")
 check_in(f"{e101['subgroups']['spearman']['all_16']['p_hksj']:.4f}".lstrip("0"), "Exp101 all16 Sp HKSJ p")
 check_in(f"{e101['subgroups']['pearson']['all_16']['p_hksj']:.4f}".lstrip("0"), "Exp101 all16 Pe HKSJ p")
+
+e101b = json.loads((REPO / "experiments/101_lodo_and_random_effects_meta_analysis_sixteen_sets_start_20Dec2026/results/meta_analysis_18sets_sensitivity.json").read_text())
+for comp in ("spearman", "pearson"):
+    s18 = e101b["subgroups"][comp]["all_18"]
+    check_in(f"{s18['mu_re']:.2f}", f"Exp101b all18 {comp} DL")
+    check_in(f"{s18['ci_hksj'][0]:.2f}", f"Exp101b all18 {comp} HKSJ lo")
+    check_in(f"{s18['ci_hksj'][1]:.2f}", f"Exp101b all18 {comp} HKSJ hi")
+    check_in(f"{s18['p_hksj']:.4f}".lstrip("0"), f"Exp101b all18 {comp} HKSJ p")
 
 # Exp 102
 with open(REPO / "experiments/102_downstream_decisions_and_leaderboard_ranking_start_20Dec2026/results/downstream_exp94.csv") as f:

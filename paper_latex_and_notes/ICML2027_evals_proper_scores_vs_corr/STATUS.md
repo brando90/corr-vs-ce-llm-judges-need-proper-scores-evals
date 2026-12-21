@@ -1,4 +1,4 @@
-# ICML 2027 Paper Draft STATUS (12-20-2026)
-- Ported from TMLR v2 (`e74ea49`) to official ICML 2027 two-column anonymized format (`icml2027.sty`).
-- Integrated Exps 98 & 101-108 verified results + Impact Statement + Appendices.
-- Pending: page-count check (<=8 main pages) + two-lane Mega-QA audit.
+# ICML 2027 Paper Draft STATUS (12-21-2026)
+- Official ICML 2027 two-column anonymized format (icml2027.sty, 44th ICML Rio de Janeiro).
+- Integrated preregistered confirmatory LLM-output grading studies: Exp 99 (Arena 140k, 4,800 battles, CONFIRMED) and Exp 100 (XSumFaith, 1,494 summaries, CONFIRMED) with full base-rate/recalibration qualifiers, plus Exp 101b 18-set descriptive sensitivity.
+- Integrated Exps 98 & 101-108 verified results, Impact Statement, AI Disclosure Statement, and Appendices.

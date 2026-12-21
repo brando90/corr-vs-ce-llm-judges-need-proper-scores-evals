@@ -25,3 +25,9 @@ Full table for $k \in \{1, 2, 3, 5\}$ in `results/finite_rater_exp104.csv`.
 
 ## Reproduce
 `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 experiments/104_finite_rater_noise_and_debiased_proper_scores_start_20Dec2026/scripts/run_exp104.py`
+
+
+## Leak-Free Audit Update (12-20-2026, post-Mega-QA Round 1)
+- Rerun with strictly item-disjoint outer clustered bootstrap (`assert len(np.intersect1d(vi, ti)) == 0`).
+- At $k=1$ single human rater/item (`results/finite_rater_exp104.csv`): Humicroedit **+74.85 [+51.85, +97.20]** vs Spearman / **+73.09 [+49.30, +99.50]** vs Pearson; SBIC **+19.57 [+12.57, +26.33]** / **+12.72 [+5.65, +18.95]**; DynaSent R1 **+5.68 [-0.00, +12.10]** / **+4.25 [-0.09, +10.82]**; DynaSent R2 **+0.02 [-3.97, +4.49]**.
+- Nominal $k=5$ uses `min(k, available)` (SBIC actual mean = 3.614 raters/item).

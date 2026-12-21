@@ -26,3 +26,8 @@
 
 ## Reproduce
 `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 experiments/107_extraction_format_robustness_native_vs_verbalized_selection_start_20Dec2026/scripts/run_exp107.py`
+
+
+## Leak-Free Audit Update (12-20-2026, post-Mega-QA Round 1)
+- Rerun with strictly item-disjoint outer clustered bootstrap (`assert len(np.intersect1d(vi, ti)) == 0`) and paired seeds across native/verbalized/mixed regimes (`results/format_ablation_exp107.csv`).
+- Full 5-set verbalized Spearman range: **+8.16** (AlphaNLI) to **+98.66** (DICES-350), 4/5 CIs > 0; native Spearman 4/5 positive (up to **+38.33 [-0.86, +91.54]** on DICES-990); mixed DICES **+89.22 [+24.74, +157.04]** (350) and **+102.96 [+62.16, +160.32]** (990). DICES $N=63, 77$ after requiring all 8 model-format forecasts valid ($n_{\text{val}}=\min(50,\lfloor N/2\rfloor)$).

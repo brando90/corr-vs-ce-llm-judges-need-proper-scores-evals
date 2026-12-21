@@ -15,7 +15,7 @@ The advantage depends strongly on the judge pool, and we state the caveats raise
 
 \paragraph{Contributions.}
 \begin{enumerate}
-\item A formal separation of what correlation can and cannot identify about a probabilistic judge, with the core identities, a Hoeffding wrong-pick bound and a pairwise worst-case regret bound $w/(2\sqrt{eN})$ machine-checked in Lean~4 \citep{demoura2021lean4,mathlib2020}; the averaged $f_{\max}w^2/(4N)$ bound is a paper proof (\cref{sec:theory}).
+\item A formal separation of what correlation can and cannot identify about a probabilistic judge, with the core identities, a Hoeffding wrong-pick bound a pairwise worst-case regret bound $w/(2\sqrt{eN})$, and the conditional averaged bound $f_{\max}w^2/(4N)$ (Exp~108) machine-checked in Lean~4 \citep{demoura2021lean4,mathlib2020} with zero \texttt{sorry} (\cref{sec:theory}).
 \item A preregistered confirmatory selection experiment on unused data with a symmetric decision rule, plus a frontier-judge extension under the same frozen rule (\cref{sec:results}).
 \item An honest map of candidate conditions for the advantage, descriptive: miscalibrated pools (well or weakly correlated), low-agreement items (H2 measures where the calibration cost is paid, not a selection advantage; it concentrates on low-agreement items in 7 of 9 sets), and labels without a natural order (Cram\'er's $V$ and 4-class checks; Exp~97 is post hoc, on 2 sets of one family).
 \end{enumerate}
@@ -31,7 +31,7 @@ The advantage depends strongly on the judge pool, and we state the caveats raise
 \toprule
 Exp. & Data & Status & Outcome \\
 \midrule
-90, 95 & toy + theory & Lean-checked (two steps are paper proofs) & identities, toy example (monotone-recalibration step is a paper argument), Hoeffding wrong-pick bound, pairwise regret bound; averaged bound and label-noise scaling are paper proofs \\
+90, 95, 108 & toy + theory & Lean-checked (0 \texttt{sorry}) & identities, toy example, Hoeffding bound, pairwise regret, and conditional averaged bound $f_{\max}w^2/(4N)$ (Exp~108); monotone-recalibration and label-noise scaling remain paper proofs \\
 92 & 9 seen sets, 5 frontier judges & \prereg & H4 INCONCLUSIVE (0 of 9 sets); H2 supported (8 of 9 by point direction, the preregistered rule; 7 of 9 Holm) \\
 92 A02, 93 & same & \posthoc & H4 vs Spearman 3 of 9, vs Pearson 1 of 9 (two-sided Holm); H3 not distinguishable \\
 94 & 4 unused sets, 7 open-weight judges & \prereg\ (2 amendments, pre-scoring) & H4 CONFIRMED vs Spearman and Pearson (3 of 4 sets, 3 of 3 families) \\

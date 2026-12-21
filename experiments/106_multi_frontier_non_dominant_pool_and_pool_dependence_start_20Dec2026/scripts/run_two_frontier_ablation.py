@@ -116,8 +116,9 @@ def worker(args):
     vals = np.arange(K, dtype=float)
     rng = np.random.default_rng(SEED + rep * 1049 + stable_offset(pool_name, s))
 
-    boot_idx = rng.integers(0, N, size=N)
-    Qb, Hb = Q[:, boot_idx, :], H[boot_idx]
+    # Leak-free outer item-clustered bootstrap: split UNIQUE original items first, keep all copies on one side
+    boot_w = rng.multinomial(N, np.full(N, 1.0 / N))
+    Qb, Hb = Q, H
     eq_b = np.tensordot(Qb, vals, axes=([-1], [0]))
     eh_b = Hb @ vals
     rps_b = np.array([nrps_item(Qb[j], Hb) for j in range(J)])
@@ -125,7 +126,12 @@ def worker(args):
     diff_sp, diff_pe = [], []
     for _ in range(SPLITS):
         perm = rng.permutation(N)
-        vi, ti = perm[:N_VAL], perm[N_VAL:]
+        v_orig, t_orig = perm[:N_VAL], perm[N_VAL:]
+        vi = np.repeat(v_orig, boot_w[v_orig])
+        ti = np.repeat(t_orig, boot_w[t_orig])
+        if len(vi) < 3: vi = v_orig
+        if len(ti) < 3: ti = t_orig
+        assert len(np.intersect1d(vi, ti)) == 0
         br_t = np.mean(Hb[ti], axis=0, keepdims=True)
         bt = float(np.mean(nrps_item(np.repeat(br_t, len(ti), axis=0), Hb[ti])))
         test_r = np.mean(rps_b[:, ti], axis=1)
@@ -138,8 +144,9 @@ def worker(args):
 
 def two_sided_boot_p(arr):
     arr = np.asarray(arr, float)
-    p_le = float(np.mean(arr <= 0.0))
-    p_ge = float(np.mean(arr >= 0.0))
+    B = len(arr)
+    p_le = (1.0 + float(np.sum(arr <= 0.0))) / (B + 1.0)
+    p_ge = (1.0 + float(np.sum(arr >= 0.0))) / (B + 1.0)
     return min(1.0, 2.0 * min(p_le, p_ge))
 
 def holm(pvals):

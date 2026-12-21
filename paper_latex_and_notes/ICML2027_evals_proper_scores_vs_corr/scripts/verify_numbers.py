@@ -1,79 +1,106 @@
 #!/usr/bin/env python3
-"""Programmatically verify headline numbers in ICML 2027 paper against committed JSON/CSV results
-from Exps 101-108, and verify anonymization + 8-page main-body limit on main.pdf."""
-import json, subprocess, sys
+"""Comprehensive verification of ICML 2027 paper numbers against Exps 101-108 JSON/CSV results,
+plus ICML 2027 compliance checks (<= 8p main body, Impact Statement, AI Disclosure Statement, anonymization)."""
+import csv, json, subprocess, sys
 from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
 REPO = PAPER.parents[1]
 TEX = "\n".join((PAPER / p).read_text() for p in [
     "main.tex",
+    "sections/01_intro.tex",
+    "sections/02_theory.tex",
     "sections/04_results.tex",
     "sections/04b_stress_tests.tex",
     "sections/06_limits.tex",
+    "sections/A_appendix.tex",
     "sections/B_overnight_appendix.tex",
 ])
 
 errors = []
 checks = 0
 
-def assert_in_tex(val_str: str, label: str):
+def check_in(val: str, label: str):
     global checks
     checks += 1
-    if val_str not in TEX:
-        errors.append(f"MISSING {label}: expected {val_str!r} in paper TeX")
+    if val not in TEX:
+        errors.append(f"MISSING {label}: {val!r}")
 
-# 1. Exp 101 meta-analysis
+# Exp 101
 e101 = json.loads((REPO / "experiments/101_lodo_and_random_effects_meta_analysis_sixteen_sets_start_20Dec2026/results/meta_analysis_16sets.json").read_text())
-def get_dl(obj, *keys):
-    cur = obj
-    for k in keys:
-        cur = cur[k]
-    return cur
-for k in e101:
-    pass
-print("Exp101 top keys:", list(e101.keys())[:8])
+check_in(f"{e101['subgroups']['spearman']['all_16']['mu_re']:.2f}", "Exp101 all16 Sp DL")
+check_in(f"{e101['subgroups']['pearson']['all_16']['mu_re']:.2f}", "Exp101 all16 Pe DL")
+check_in(f"{e101['subgroups']['spearman']['all_16']['p_hksj']:.4f}".lstrip("0"), "Exp101 all16 Sp HKSJ p")
+check_in(f"{e101['subgroups']['pearson']['all_16']['p_hksj']:.4f}".lstrip("0"), "Exp101 all16 Pe HKSJ p")
 
-# 2. Exp 104 finite-rater k=1
-e104 = json.loads((REPO / "experiments/104_finite_rater_noise_and_debiased_proper_scores_start_20Dec2026/results/finite_rater_exp104.json").read_text())
-print("Exp104 top keys:", list(e104.keys())[:8])
+# Exp 102
+with open(REPO / "experiments/102_downstream_decisions_and_leaderboard_ranking_start_20Dec2026/results/downstream_exp94.csv") as f:
+    r102 = {(r["set"], r["metric"], r["comparator"]): float(r["mean_diff"]) for r in csv.DictReader(f)}
+for key in [("humicroedit", "mean_err", "spearman"), ("humicroedit", "pass_err", "spearman"), ("sbic_offensive", "cs_cost", "spearman")]:
+    check_in(f"{r102[key]:.2f}", f"Exp102 {key}")
 
-# 3. Exp 105 budget sweep
+# Exp 103
+with open(REPO / "experiments/103_recalibration_under_distribution_shift_start_20Dec2026/results/shift_recal_exp103.csv") as f:
+    r103 = {r["shift"]: r for r in csv.DictReader(f)}
+check_in("43.70", "Exp103 sbic:low->high raw reversal")
+check_in("9.59", "Exp103 sbic:low->high recal Spearman")
+
+# Exp 104
+with open(REPO / "experiments/104_finite_rater_noise_and_debiased_proper_scores_start_20Dec2026/results/finite_rater_exp104.csv") as f:
+    for r in csv.DictReader(f):
+        if r["k"] in ("1", "5"):
+            sp_val = r["sp_minus_nrpsu"].split()[0].lstrip("+-")
+            check_in(sp_val, f"Exp104 {r['set']} k={r['k']}")
+
+# Exp 105
 e105 = json.loads((REPO / "experiments/105_validation_budget_and_nine_metric_sweep_start_20Dec2026/results/budget_sweep_exp105.json").read_text())
-print("Exp105 top keys:", list(e105.keys())[:8])
+for n in ("25", "50", "100", "200", "400"):
+    for m in ("nrps", "ce_1e2", "ce_1e6", "spearman", "pearson"):
+        check_in(f"{e105['pooled_by_n'][n][m]:.2f}", f"Exp105 n={n} {m}")
 
-# 4. Exp 106 Part B & Part C
+# Exp 106B & 106C
 e106b = json.loads((REPO / "experiments/106_multi_frontier_non_dominant_pool_and_pool_dependence_start_20Dec2026/results/pool_composition_ablation_exp106.json").read_text())
-assert_in_tex(f"{e106b['pools']['strong_ow5']['humicroedit']['sp_minus_pr']['mean']:.2f}", "Exp106 strong_ow5 Hum")
-assert_in_tex(f"{e106b['pools']['strong_ow5']['sbic_offensive']['sp_minus_pr']['mean']:.2f}", "Exp106 strong_ow5 SBIC")
+check_in(f"{e106b['pools']['strong_ow5']['humicroedit']['sp_minus_pr']['mean']:.2f}", "Exp106B strong_ow5 Hum")
+check_in(f"{e106b['pools']['strong_ow5']['sbic_offensive']['sp_minus_pr']['mean']:.2f}", "Exp106B strong_ow5 SBIC")
 e106c = json.loads((REPO / "experiments/106_multi_frontier_non_dominant_pool_and_pool_dependence_start_20Dec2026/results/two_frontier_ablation_exp106.json").read_text())
-assert_in_tex(f"{e106c['pools']['ow7_plus_2frontier']['humicroedit']['sp_minus_pr']['mean']:.2f}", "Exp106 2frontier Hum")
-assert_in_tex(f"{e106c['pools']['ow7_all']['humicroedit']['sp_minus_pr']['mean']:.2f}", "Exp106 ow7_all480 Hum")
+check_in(f"{e106c['pools']['ow7_plus_2frontier']['humicroedit']['sp_minus_pr']['mean']:.2f}", "Exp106C 2frontier Hum")
+check_in(f"{e106c['pools']['ow7_all']['humicroedit']['sp_minus_pr']['mean']:.2f}", "Exp106C ow7_all Hum")
 
-# 5. Exp 107 paired extraction
-e107 = json.loads((REPO / "experiments/107_extraction_format_robustness_native_vs_verbalized_selection_start_20Dec2026/results/format_ablation_exp107.json").read_text())
-print("Exp107 top keys:", list(e107.keys())[:8])
+# Exp 107
+with open(REPO / "experiments/107_extraction_format_robustness_native_vs_verbalized_selection_start_20Dec2026/results/format_ablation_exp107.csv") as f:
+    for r in csv.DictReader(f):
+        sp_val = r["sp_minus_pr"].split()[0].lstrip("+-")
+        check_in(sp_val, f"Exp107 {r['regime']} {r['set']}")
 
-# 6. PDF page limit & anonymization check
+# Exp 108 Lean axiom log
+ax108 = (REPO / "experiments/108_lean_averaged_finite_n_regret_bound_and_exp90_audit_start_20Dec2026/results/lake_build_and_axioms.txt").read_text()
+checks += 1
+if "sorryAx" in ax108 or "averaged_regret_le" not in ax108:
+    errors.append("Exp108 axiom log invalid")
+
+# PDF compliance checks
 pdf = PAPER / "main.pdf"
 txt = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)
 pages = [p for p in txt.split("\x0c") if p.strip()]
-for bad in ["Brando", "Miranda", "Stanford", "brando90", "Sanmi", "Koyejo", "2606.19544", "YawwpIWqTi"]:
+for bad in ["Brando", "Miranda", "Stanford", "brando90", "Sanmi", "Koyejo", "2606.19544", "YawwpIWqTi", "Seoul"]:
     checks += 1
     if bad.lower() in txt.lower():
-        errors.append(f"FORBIDDEN/DEANONYMIZING STRING IN PDF: {bad!r}")
+        errors.append(f"FORBIDDEN/DEANONYMIZING/STALE STRING IN PDF: {bad!r}")
 
 impact_page = next((i for i, p in enumerate(pages, 1) if "Impact Statement" in p), None)
-checks += 1
+ai_page = next((i for i, p in enumerate(pages, 1) if "AI Disclosure Statement" in p), None)
+checks += 2
 if impact_page is None or impact_page > 9:
-    errors.append(f"Impact Statement on page {impact_page} (expected <= 9)")
+    errors.append(f"Impact Statement on page {impact_page}")
+if ai_page is None or ai_page > 9:
+    errors.append(f"AI Disclosure Statement missing or on page {ai_page}")
 if impact_page == 9:
     before_impact = pages[8].split("Impact Statement")[0]
     body_lines = [l.strip() for l in before_impact.splitlines() if l.strip() and not l.strip().isdigit() and "Proper-Score Selection of LLM Judges" not in l]
     if body_lines:
         errors.append(f"MAIN BODY SPILLS ONTO PAGE 9 ({len(body_lines)} lines): {body_lines[:3]}")
 
-print(f"PDF pages={len(pages)}, Impact Statement page={impact_page}, Checks={checks}, Errors={len(errors)}")
+print(f"PDF pages={len(pages)}, Impact={impact_page}, AI_Disclosure={ai_page}, Checks={checks}, Errors={len(errors)}")
 for e in errors:
     print("  ERROR:", e)
 sys.exit(1 if errors else 0)

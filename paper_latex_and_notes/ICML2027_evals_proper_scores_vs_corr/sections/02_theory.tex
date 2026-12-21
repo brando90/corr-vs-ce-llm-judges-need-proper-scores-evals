@@ -6,12 +6,12 @@
 \end{equation}
 and for unordered labels with the Brier score \citep{brier1950verification}. Both are strictly proper \citep{gneiting2007strictly}. The deployed risk of judge $j$ is $R(q_j)=\frac1M\sum_i \E_{y\sim p^*_i}\nRPS(q_{ij},y)$, and its \emph{skill} is $1-R(q_j)/R(b)$, where $b$ is the pooled human base rate used as a constant forecast for every item. Skill below 0 means the judge, deployed as is, forecasts human ratings worse than ignoring the item. Because $\E_{y\sim p^*}S(q,y)$ is linear in $p^*$ for any scoring rule $S$, one rating per item gives an unbiased estimate of $R(q_j)$; multiple ratings per item reduce variance but are not needed for consistency.
 
-\paragraph{Lean status.} Details of the setting and the Lean statements are in \cref{app:details} and \cref{app:lean} (\cref{tab:lean}). Statements marked [L] are machine-checked in Lean~4 with Mathlib; \texttt{\#print axioms} lists only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, with no \texttt{sorry} (Exp~90 and Exp~95). Statements marked [P] are paper proofs that are not Lean-checked; [N] marks numerical checks.
+\paragraph{Lean status.} Details of the setting and the Lean statements are in \cref{app:details} and \cref{app:lean} (\cref{tab:lean}). Statements marked [L] are machine-checked in Lean~4 with Mathlib; \texttt{\#print axioms} lists only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, with no \texttt{sorry} (Exps~90, 95, and 108). Statements marked [P] are paper proofs that are not Lean-checked; [N] marks numerical checks.
 
 \subsection{What correlation identifies}
 For a binary event with probability $p$ and forecast $q$, $\E_{Y\sim\mathrm{Bern}(p)}(q-Y)^2=p(1-p)+(q-p)^2$, so the Brier gap between two judges equals the gap in their squared distance to $p^*$ [L, \texttt{ebrier\_decomp}, \texttt{ebrier\_gap}]; this is the elementary binary case of the decomposition of a proper score into uncertainty plus divergence \citep{gneiting2007strictly}, related to Murphy's sample partition of the Brier score \citep{murphy1973vector}. Correlation sees a different quantity.
 
-\begin{proposition}[Pearson orders judges after affine recalibration; scalar squared error]
+\begin{proposition}[Pearson $\rho^2$ orders judges after affine recalibration; scalar squared error]
 \label{prop:pearson}
 Let $q_1,\dots,q_M$ be a judge's scalar forecasts and $p_1,\dots,p_M$ the targets, with empirical variances $0<V_q,V_p<\infty$, covariance $\sigma_{qp}$ and correlation $\rho=\sigma_{qp}/\sqrt{V_qV_p}$. For all $a,\beta$,
 \[\frac1M\sum_i(a+\beta q_i-p_i)^2\;\ge\;V_p-\frac{\sigma_{qp}^2}{V_q}=V_p(1-\rho^2),\]

@@ -131,8 +131,9 @@ def worker(args):
     vals = np.arange(K, dtype=float)
     rng = np.random.default_rng(SEED + rep * 1031 + n_val * 13 + (hash(s) % 971))
 
-    boot_idx = rng.integers(0, N, size=N)
-    Qb, Hb = Q[:, boot_idx, :], H[boot_idx]
+    # Leak-free outer item-clustered bootstrap: split UNIQUE original items first, keep all copies on one side
+    boot_w = rng.multinomial(N, np.full(N, 1.0 / N))
+    Qb, Hb = Q, H
 
     eq_b = np.tensordot(Qb, vals, axes=([-1], [0]))
     eh_b = Hb @ vals
@@ -148,7 +149,12 @@ def worker(args):
     n_use = min(n_val, N // 2)
     for sp in range(SPLITS):
         perm = rng.permutation(N)
-        vi, ti = perm[:n_use], perm[n_use:]
+        v_orig, t_orig = perm[:n_use], perm[n_use:]
+        vi = np.repeat(v_orig, boot_w[v_orig])
+        ti = np.repeat(t_orig, boot_w[t_orig])
+        if len(vi) < 3: vi = v_orig
+        if len(ti) < 3: ti = t_orig
+        assert len(np.intersect1d(vi, ti)) == 0
         br_t = np.mean(Hb[ti], axis=0, keepdims=True)
         bt = float(np.mean(nrps_item(np.repeat(br_t, len(ti), axis=0), Hb[ti])))
         test_r = np.mean(m_nrps[:, ti], axis=1)

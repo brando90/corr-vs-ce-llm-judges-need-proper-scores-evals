@@ -106,10 +106,9 @@ def worker(args):
     J, N, _ = Q.shape
     vals = np.arange(K, dtype=float)
     rng = np.random.default_rng(SEED + rep * 1009 + hash(s) % 997)
-    # Item-clustered bootstrap sample of N items
-    boot_idx = rng.integers(0, N, size=N)
-    Qb = Q[:, boot_idx, :]
-    Hb = H[boot_idx, :]
+    # Leak-free outer item-clustered bootstrap: split UNIQUE original items first, keep all copies on one side
+    boot_w = rng.multinomial(N, np.full(N, 1.0 / N))
+    Qb, Hb = Q, H
     eh_b = Hb @ vals
     eq_b = np.tensordot(Qb, vals, axes=([-1], [0]))  # (J, N)
     rps_b = np.array([nrps_per_item(Qb[j], Hb) for j in range(J)])  # (J, N)
@@ -121,8 +120,12 @@ def worker(args):
 
     for sp in range(SPLITS):
         perm = rng.permutation(N)
-        vi = perm[:N_VAL]
-        ti = perm[N_VAL:]
+        v_orig, t_orig = perm[:N_VAL], perm[N_VAL:]
+        vi = np.repeat(v_orig, boot_w[v_orig])
+        ti = np.repeat(t_orig, boot_w[t_orig])
+        if len(vi) < 3: vi = v_orig
+        if len(ti) < 3: ti = t_orig
+        assert len(np.intersect1d(vi, ti)) == 0
         if len(ti) < 20:
             continue
         # Selectors on validation split

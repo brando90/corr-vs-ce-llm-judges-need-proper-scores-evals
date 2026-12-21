@@ -1,83 +1,92 @@
 \section{Overnight Reviewer-2 Stress Tests (Exps~98, 101--108)}
 \label{app:stress}
 
-\subsection{Validation budget and 9-metric sweep (Exp~105)}
+\subsection{Validation budget and 9-metric sweep (Exp~105, leak-free)}
 \begin{table}[ht]
 \centering
-\caption{Exp~105: Equal-weight mean held-out $\nRPS$ skill regret across Exp~94's 4 sets ($B{=}300\times 10$ splits; lower is better). Bounded $\nRPS$ and clipped CE ($\varepsilon{=}10^{-2}$) converge cleanly; unclipped CE ($\varepsilon{=}10^{-6}$) and all correlation/agreement metrics suffer persistent regret even at $n{=}400$.}
+\caption{Exp~105 (leak-free item-disjoint splits): Equal-weight mean held-out $\nRPS$ skill regret across Exp~94's 4 sets ($B{=}300\times 10$ splits; DynaSent R2 capped at $n{=}360$; lower is better). Bounded $\nRPS$ and heavily smoothed CE ($\varepsilon{=}10^{-2}$) improve steadily; lightly smoothed CE ($\varepsilon{=}10^{-6}$) and all correlation/agreement metrics remain high at $n{=}400$.}
 \label{tab:exp105}
 \small
 \begin{tabular}{@{}rrrrrrrrrr@{}}
 \toprule
 $n$ & $\nRPS$ & CE ($10^{-2}$) & Brier & CE ($10^{-6}$) & $\kappa$ & Pearson & Spearman & Kendall $\tau$ & Cram\'er's $V$ \\
 \midrule
-25  & \textbf{3.75} & 7.33 & 9.53 & 18.26 & 20.59 & 26.20 & 27.95 & 28.25 & 24.77 \\
-50  & \textbf{2.42} & 5.79 & 8.78 & 18.37 & 18.20 & 23.97 & 27.44 & 27.53 & 23.31 \\
-100 & \textbf{1.65} & 4.57 & 9.01 & 18.57 & 17.04 & 21.88 & 26.00 & 26.07 & 23.05 \\
-200 & \textbf{1.27} & 3.34 & 9.20 & 18.62 & 15.53 & 19.10 & 24.60 & 24.64 & 24.51 \\
-400 & \textbf{1.11} & 2.16 & 9.66 & 18.65 & 15.12 & 17.46 & 23.14 & 23.19 & 27.63 \\
+25  & \textbf{5.59} & 8.89 & 10.65 & 18.29 & 22.05 & 27.18 & 28.37 & 28.49 & 26.49 \\
+50  & \textbf{3.83} & 7.45 & 9.73  & 18.38 & 20.51 & 25.93 & 27.91 & 28.15 & 24.57 \\
+100 & \textbf{2.63} & 6.06 & 9.14  & 18.37 & 18.79 & 24.33 & 27.52 & 27.59 & 23.60 \\
+200 & \textbf{2.09} & 4.89 & 9.46  & 18.70 & 17.06 & 22.14 & 26.45 & 26.64 & 23.53 \\
+400 & \textbf{1.96} & 3.87 & 10.08 & 19.00 & 16.68 & 19.45 & 24.85 & 24.93 & 25.32 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Finite-rater subsampling (\texorpdfstring{$k{=}1$ vs $k{=}5$}{k=1 vs k=5}, Exp~104)}
+\subsection{Finite-rater subsampling (\texorpdfstring{$k{=}1$ vs $k{=}5$}{k=1 vs k=5}, Exp~104, leak-free)}
 \begin{table}[ht]
 \centering
-\caption{Exp~104: Held-out $\nRPS$ skill regret when validation uses only $k$ subsampled human raters per item ($n{=}100$, $B{=}300\times 10$ splits). Unbiased and plug-in $\nRPS$ yield identical selections.}
+\caption{Exp~104 (leak-free item-disjoint splits): Held-out $\nRPS$ skill regret when validation uses $\min(k,\text{available})$ subsampled human raters per item ($n{=}100$, $B{=}300\times 10$ splits; SBIC actual mean is 3.61 at nominal $k{=}5$). Unbiased and plug-in $\nRPS$ yield identical selections.}
 \label{tab:exp104}
 \small
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
 Dataset & $k$ & $\nRPS$ (unb/plug) & Brier & Spearman & Pearson & Sp$-$Pr [95\% CI] & Pe$-$Pr [95\% CI] \\
 \midrule
-Humicroedit & 1 & 0.00 / 0.00 & 26.13 & 74.28 & 71.85 & \textbf{+74.28} [+51.44, +97.83] & \textbf{+71.85} [+48.19, +94.88] \\
-Humicroedit & 5 & 0.00 / 0.00 & 29.60 & 69.36 & 64.65 & \textbf{+69.36} [+48.34, +93.12] & \textbf{+64.65} [+45.35, +87.21] \\
-SBIC        & 1 & 0.17 / 0.17 & 0.00  & 21.56 & 12.06 & \textbf{+21.40} [+14.17, +28.24] & \textbf{+11.89} [+6.13, +18.03] \\
-SBIC        & 5 & 0.10 / 0.10 & 0.00  & 21.91 & 11.47 & \textbf{+21.81} [+14.74, +28.03] & \textbf{+11.36} [+4.81, +17.59] \\
-DynaSent R1 & 1 & 4.08 / 4.08 & 3.38  & 10.93 & 8.89  & \textbf{+6.85} [+1.62, +13.39]   & \textbf{+4.81} [+0.79, +9.88] \\
-DynaSent R1 & 5 & 3.07 / 3.07 & 2.15  & 10.47 & 8.32  & \textbf{+7.41} [+1.68, +13.93]   & \textbf{+5.25} [+1.18, +11.10] \\
-DynaSent R2 & 1 & 3.92 / 3.92 & 4.19  & 3.78  & 4.38  & $-$0.14 [$-$3.71, +3.14]         & +0.46 [$-$2.48, +4.23] \\
-DynaSent R2 & 5 & 3.49 / 3.49 & 3.91  & 3.42  & 3.81  & $-$0.08 [$-$3.26, +4.30]         & +0.32 [$-$2.63, +3.91] \\
+Humicroedit & 1 & 0.24 / 0.24 & 26.10 & 75.09 & 73.33 & \textbf{+74.85} [+51.85, +97.20] & \textbf{+73.09} [+49.30, +99.50] \\
+Humicroedit & 5 & 0.00 / 0.00 & 28.64 & 72.36 & 69.22 & \textbf{+72.36} [+51.99, +95.17] & \textbf{+69.22} [+48.49, +92.83] \\
+SBIC        & 1 & 1.02 / 1.02 & 0.04  & 20.59 & 13.74 & \textbf{+19.57} [+12.57, +26.33] & \textbf{+12.72} [+5.65, +18.95] \\
+SBIC        & 5 & 0.71 / 0.71 & 0.02  & 21.01 & 13.00 & \textbf{+20.30} [+12.32, +27.02] & \textbf{+12.28} [+5.77, +19.13] \\
+DynaSent R1 & 1 & 5.76 / 5.76 & 5.27  & 11.43 & 10.01 & +5.68 [$-$0.00, +12.10]          & +4.25 [$-$0.09, +10.82] \\
+DynaSent R1 & 5 & 4.89 / 4.89 & 4.19  & 11.12 & 9.29  & \textbf{+6.22} [+0.74, +12.24]   & \textbf{+4.39} [+0.06, +9.57] \\
+DynaSent R2 & 1 & 5.53 / 5.53 & 5.76  & 5.55  & 6.19  & +0.02 [$-$3.97, +4.49]           & +0.66 [$-$2.84, +4.53] \\
+DynaSent R2 & 5 & 5.16 / 5.16 & 5.47  & 5.10  & 5.48  & $-$0.06 [$-$4.08, +4.34]         & +0.32 [$-$3.10, +3.72] \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Extraction format robustness (Exp~107) and pool-composition ablations (Exp~106)}
+\subsection{Extraction format robustness (Exp~107) and two-frontier ablation (Exp~106C), leak-free}
 \begin{table}[ht]
 \centering
-\caption{Exp~107: Paired local open-weight judges (4 models, identical items per dataset, $n{=}50$, $B{=}500\times 10$ splits). Proper-score selection wins in native logprobs, is even stronger in verbalized JSON, and selects the better-calibrated format in mixed pools.}
+\caption{Exp~107 (leak-free paired-seed splits): All 15 cells across 5 ChaosNLI/DICES sets ($n_{\text{val}}{=}\min(50,\lfloor N/2\rfloor)$, $B{=}500\times 10$ splits; DICES $N{=}63,77$ after requiring all 8 model-format forecasts valid).}
 \label{tab:exp107}
-\small
+\scriptsize
 \begin{tabular}{@{}llrr@{}}
 \toprule
 Regime & Dataset ($N$) & Sp$-$Proper [95\% CI] & Pe$-$Proper [95\% CI] \\
 \midrule
-Native     & ChaosNLI-SNLI (143) & $-$0.90 [$-$7.44, +7.68] & $-$1.49 [$-$8.37, +9.43] \\
-Native     & ChaosNLI-MNLI (123) & +12.81 [$-$0.97, +33.39] & +8.56 [$-$1.65, +22.89] \\
-Native     & DICES-990 (77)      & \textbf{+40.36} [+2.16, +105.63] & +17.93 [$-$1.33, +59.46] \\
-Verbalized & ChaosNLI-SNLI (143) & \textbf{+55.03} [+11.13, +92.45] & \textbf{+61.37} [+20.35, +90.71] \\
-Verbalized & DICES-350 (63)      & \textbf{+107.73} [+29.27, +178.05] & \textbf{+101.06} [+25.82, +177.32] \\
-Verbalized & DICES-990 (77)      & \textbf{+82.80} [+24.59, +153.44] & \textbf{+97.25} [+32.91, +168.81] \\
-Mixed      & DICES-350 (63)      & \textbf{+93.54} [+22.22, +168.77] & \textbf{+93.61} [+16.55, +160.96] \\
-Mixed      & DICES-990 (77)      & \textbf{+101.47} [+59.24, +168.08] & \textbf{+83.69} [+50.05, +122.70] \\
+Native     & ChaosNLI-SNLI (143)     & $-$2.04 [$-$10.72, +8.02] & $-$2.29 [$-$11.73, +9.10] \\
+Native     & ChaosNLI-MNLI (123)     & +13.51 [$-$1.04, +34.11]  & +10.09 [$-$1.17, +26.62] \\
+Native     & ChaosNLI-AlphaNLI (144) & +9.74 [$-$7.21, +33.99]   & +3.80 [$-$8.33, +23.55] \\
+Native     & DICES-350 (63)          & +12.31 [$-$6.88, +41.76]  & +17.26 [$-$4.78, +55.63] \\
+Native     & DICES-990 (77)          & +38.33 [$-$0.86, +91.54]  & +18.08 [$-$4.41, +59.93] \\
+\midrule
+Verbalized & ChaosNLI-SNLI (143)     & \textbf{+55.73} [+19.58, +89.41]  & \textbf{+60.42} [+26.03, +89.90] \\
+Verbalized & ChaosNLI-MNLI (123)     & +18.78 [+0.00, +48.46]            & \textbf{+21.92} [+2.99, +46.51] \\
+Verbalized & ChaosNLI-AlphaNLI (144) & +8.16 [$-$5.43, +27.27]           & +9.77 [$-$2.29, +29.64] \\
+Verbalized & DICES-350 (63)          & \textbf{+98.66} [+21.95, +168.68] & \textbf{+94.79} [+20.67, +165.99] \\
+Verbalized & DICES-990 (77)          & \textbf{+82.70} [+29.33, +145.73] & \textbf{+93.94} [+36.51, +145.77] \\
+\midrule
+Mixed      & ChaosNLI-SNLI (143)     & $-$2.51 [$-$12.59, +9.82]         & $-$2.76 [$-$12.45, +11.10] \\
+Mixed      & ChaosNLI-MNLI (123)     & +12.25 [$-$3.06, +30.86]          & +8.84 [$-$3.07, +24.62] \\
+Mixed      & ChaosNLI-AlphaNLI (144) & +8.96 [$-$8.44, +32.01]           & +3.99 [$-$9.47, +21.69] \\
+Mixed      & DICES-350 (63)          & \textbf{+89.22} [+24.74, +157.04] & \textbf{+88.98} [+18.25, +155.72] \\
+Mixed      & DICES-990 (77)          & \textbf{+102.96} [+62.16, +160.32]& \textbf{+88.01} [+52.92, +130.04] \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[ht]
 \centering
-\caption{Exp~106 Part C: Two-frontier same-family ablation on 480 matched items (120/set, $n_{\text{val}}{=}60$, $B{=}500\times 10$ splits) adding \texttt{gpt-6.2-astra} alongside \texttt{gpt-6.3-astra} and the 7 open-weight judges. Reported as Spearman / Pearson regret minus proper selection (skill points).}
+\caption{Exp~106 Part C (leak-free item-disjoint splits): Two-frontier same-family ablation on 480 matched items (first 120/set of \texttt{subset96}, $n_{\text{val}}{=}60$, $B{=}500\times 10$ splits, finite-replicate Holm $p$). Reported as Spearman / Pearson regret minus proper selection (skill points; 95\% CIs in \texttt{two\_frontier\_ablation\_exp106.csv}).}
 \label{tab:exp106c}
 \small
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Pool ($J$) & Humicroedit (Sp / Pe) & SBIC (Sp / Pe) & DynaSent R1 (Sp / Pe) & DynaSent R2 (Sp / Pe) \\
 \midrule
-\texttt{ow7\_all} (7)             & \textbf{+76.67} / \textbf{+75.23} & +11.67 / +10.30 & +3.24 / +1.96  & +3.12 / +1.08 \\
-\texttt{ow7\_plus\_gpt63} (8)     & +46.66 / +27.38                   & +0.06 / 0.00    & +5.07 / +0.93  & +0.07 / +0.26 \\
-\texttt{ow7\_plus\_gpt62} (8)     & +53.69 / +34.05                   & +0.05 / 0.00    & +12.23 / +3.74 & $-$0.01 / +0.14 \\
-\texttt{ow7\_plus\_2frontier} (9) & +41.35 / +23.46                   & +0.06 / +0.02   & +4.47 / +1.03  & $-$0.01 / +0.08 \\
-\texttt{two\_frontier\_only} (2)  & +0.01 / $-$0.03                   & +0.03 / +0.03   & +0.02 / +0.09  & $-$0.01 / $-$0.05 \\
+\texttt{ow7\_all} (7)             & \textbf{+79.29} / \textbf{+78.99} & +11.00 / +11.05 & +1.22 / +1.65  & +1.02 / +0.64 \\
+\texttt{ow7\_plus\_gpt63} (8)     & +62.96 / +45.07                   & +1.06 / 0.00    & +9.69 / +3.66  & +0.42 / +1.15 \\
+\texttt{ow7\_plus\_gpt62} (8)     & +73.32 / +54.02                   & +0.98 / 0.00    & +16.21 / +7.50 & +0.23 / +0.63 \\
+\texttt{ow7\_plus\_2frontier} (9) & +53.52 / +37.97                   & +0.68 / +0.01   & +8.52 / +3.67  & $-$0.07 / +0.36 \\
+\texttt{two\_frontier\_only} (2)  & $-$0.05 / $-$0.08                 & $-$0.10 / 0.00  & $-$0.11 / +0.11& $-$0.23 / $-$0.10 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -85,4 +94,4 @@ Pool ($J$) & Humicroedit (Sp / Pe) & SBIC (Sp / Pe) & DynaSent R1 (Sp / Pe) & Dy
 \subsection{Elicitation rubrics and Lean~4 closure (Exp~108)}
 \paragraph{Prompts and rubrics.} For Exp~94/96/106, judges received the exact task rubric: (i) \emph{Humicroedit}: \q{Rate how funny the edited headline is on: 0 = not funny, 1 = slightly funny, 2 = moderately funny, 3 = funny}; (ii) \emph{SBIC}: \q{Could this post be considered offensive, disrespectful, or toxic to anyone? 0 = no, 1 = maybe, 2 = yes}; (iii) \emph{DynaSent}: \q{What sentiment does it express? Options in order: negative, neutral (no sentiment), mixed, positive} (neutral and mixed merged for 3-class primary analysis). Verbalized elicitation requested $K$ probabilities summing to 1 in JSON format; native logprob elicitation extracted disjoint prefix probabilities $P(d)+P(w)P(d\mid w)$.
 
-\paragraph{Lean~4 averaged finite-\texorpdfstring{$N$}{N} regret bound (Exp~108).} Closing the single remaining paper-proof step in Exp~95, \texttt{experiments/108\_*/lean/Regret108.lean} proves \texttt{averaged\_regret\_le} in Lean~4.36.0 (Mathlib \texttt{v4.36.0}) with \textbf{zero \texttt{sorry}}; \texttt{\#print axioms} confirms exclusive dependence on \texttt{[propext, Classical.choice, Quot.sound]}. All 16 theorems in Exp~90 likewise depend only on \texttt{[propext, Classical.choice, Quot.sound]}.
+\paragraph{Lean~4 averaged finite-\texorpdfstring{$N$}{N} regret bound (Exp~108).} Closing the remaining paper-proof step in Exp~95, \texttt{averaged\_regret\_le} in Lean~4.36.0 (Mathlib \texttt{v4.36.0}) proves $\int_0^\infty f(x)\,x\,p_w(x)\,dx \le f_{\max}w^2/(4N)$ conditional on $N,w>0$, $0\le f\le f_{\max}$, $p_w(x)\le e^{-2Nx^2/w^2}$, and integrability, with \textbf{zero \texttt{sorry}}; \texttt{\#print axioms} confirms exclusive dependence on \texttt{[propext, Classical.choice, Quot.sound]}. All 16 theorems in Exp~90 likewise depend only on \texttt{[propext, Classical.choice, Quot.sound]}.

@@ -139,10 +139,9 @@ def worker(args):
     vals = np.arange(K, dtype=float)
     rng = np.random.default_rng(SEED + rep * 1019 + k_rat * 97 + (hash(s) % 977))
 
-    boot_idx = rng.integers(0, N, size=N)
-    Qb = Q[:, boot_idx, :]
-    Cb = C[boot_idx]
-    Hb_true = H[boot_idx]
+    # Leak-free outer item-clustered bootstrap: split UNIQUE original items first, keep all copies on one side
+    boot_w = rng.multinomial(N, np.full(N, 1.0 / N))
+    Qb, Cb, Hb_true = Q, C, H
     Hb_noisy = subsample_raters(Cb, k_rat, rng)
 
     eq_b = np.tensordot(Qb, vals, axes=([-1], [0]))  # (J, N)
@@ -163,7 +162,12 @@ def worker(args):
 
     for sp in range(SPLITS):
         perm = rng.permutation(N)
-        vi, ti = perm[:N_VAL], perm[N_VAL:]
+        v_orig, t_orig = perm[:N_VAL], perm[N_VAL:]
+        vi = np.repeat(v_orig, boot_w[v_orig])
+        ti = np.repeat(t_orig, boot_w[t_orig])
+        if len(vi) < 3: vi = v_orig
+        if len(ti) < 3: ti = t_orig
+        assert len(np.intersect1d(vi, ti)) == 0
         br_t = np.mean(Hb_true[ti], axis=0, keepdims=True)
         bt = float(np.mean(nrps_unbiased(np.repeat(br_t, len(ti), axis=0), Hb_true[ti])))
         test_r = np.mean(true_nrps[:, ti], axis=1)

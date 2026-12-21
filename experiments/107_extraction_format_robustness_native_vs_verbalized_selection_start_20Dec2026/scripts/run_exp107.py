@@ -101,10 +101,13 @@ def worker(args):
     H = G[s]["H"]
     rule = RULE[s]
     J, N, K = Q.shape
-    rng = np.random.default_rng(SEED + rep * 1039 + (hash((s, regime)) % 997))
+    # Paired seed across regimes for the same (dataset, rep) + leak-free outer item-clustered bootstrap
+    import hashlib
+    s_off = int(hashlib.sha256(s.encode()).hexdigest()[:8], 16) % 10000
+    rng = np.random.default_rng(SEED + rep * 1039 + s_off)
 
-    boot_idx = rng.integers(0, N, size=N)
-    Qb, Hb = Q[:, boot_idx, :], H[boot_idx]
+    boot_w = rng.multinomial(N, np.full(N, 1.0 / N))
+    Qb, Hb = Q, H
     risk_b = np.array([item_risk(Qb[j], Hb, rule) for j in range(J)])
 
     n_use = min(N_VAL, N // 2)
@@ -113,7 +116,12 @@ def worker(args):
 
     for sp in range(SPLITS):
         perm = rng.permutation(N)
-        vi, ti = perm[:n_use], perm[n_use:]
+        v_orig, t_orig = perm[:n_use], perm[n_use:]
+        vi = np.repeat(v_orig, boot_w[v_orig])
+        ti = np.repeat(t_orig, boot_w[t_orig])
+        if len(vi) < 3: vi = v_orig
+        if len(ti) < 3: ti = t_orig
+        assert len(np.intersect1d(vi, ti)) == 0
         br_t = np.mean(Hb[ti], axis=0, keepdims=True)
         bt = float(np.mean(item_risk(np.repeat(br_t, len(ti), axis=0), Hb[ti], rule)))
         test_r = np.mean(risk_b[:, ti], axis=1)

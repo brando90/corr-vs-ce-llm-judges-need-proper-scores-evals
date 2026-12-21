@@ -39,3 +39,9 @@ Adding a second same-family frontier judge (`vals_codex__gpt-6.2-astra`, 120 ite
 | `two_frontier_only` (2) | +0.01 / -0.03 | +0.03 / +0.03 | +0.02 / +0.09 | -0.01 / -0.05 |
 
 Reproduce Part C: `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 experiments/106_multi_frontier_non_dominant_pool_and_pool_dependence_start_20Dec2026/scripts/run_two_frontier_ablation.py`
+
+
+## Leak-Free Audit Update (12-20-2026, post-Mega-QA Round 1)
+- Parts B and C rerun with strictly item-disjoint outer clustered bootstrap (`assert len(np.intersect1d(vi, ti)) == 0`) and finite-replicate p-value floor `(1+count)/(1+B)`.
+- Part B (`results/pool_composition_ablation_exp106.csv`): `strong_ow5` retains **+83.63 [+54.68, +114.65]** (Humicroedit) and **+20.08 [+8.43, +30.70]** (SBIC); adding Codex collapses regret to 0.00 on 2/4 sets (SBIC, DynaSent R2) with +1.85 on R1 and +16.89 on Humicroedit.
+- Part C (`results/two_frontier_ablation_exp106.csv`, first 120 items/set of `subset96`): `two_frontier_only` is near 0 (-0.23 to +0.11 sp); `ow7_plus_2frontier` yields +53.52 [-0.22, +135.92] ($p_{\text{Holm}}=0.479$) vs Spearman and +37.97 [-0.46, +120.10] ($p_{\text{Holm}}=1.000$) vs Pearson on Humicroedit.

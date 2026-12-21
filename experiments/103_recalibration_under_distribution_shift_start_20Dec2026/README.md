@@ -20,3 +20,8 @@ Full 18-shift table in `results/shift_recal_exp103.csv`.
 
 ## Reproduce
 `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 experiments/103_recalibration_under_distribution_shift_start_20Dec2026/scripts/run_exp103.py`
+
+
+## Audit Correction (12-20-2026, post-Mega-QA Round 1)
+- Exact raw Spearman-positive count in `results/shift_recal_exp103.csv` is **14/18** (not 13/18); source recalibration beats raw deployment on **18/18** point estimates (**17/18** CIs > 0).
+- Explicit counterexample: on `sbic:low->high`, raw proper selection reverses sharply (**-43.70 [-69.59, -30.97]** sp vs Spearman), reduced by recalibration to **-9.59 [-26.47, +1.04]** (Spearman) and **-9.74 [-26.23, -0.32]** (Pearson). None of the 18 recalibrated Spearman CIs excludes zero.

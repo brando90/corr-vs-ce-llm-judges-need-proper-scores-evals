@@ -19,3 +19,8 @@ Full per-dataset table in `results/budget_sweep_exp105.csv`.
 
 ## Reproduce
 `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 experiments/105_validation_budget_and_nine_metric_sweep_start_20Dec2026/scripts/run_exp105.py`
+
+
+## Leak-Free Audit Update (12-20-2026, post-Mega-QA Round 1)
+- Rerun with strictly item-disjoint outer clustered bootstrap (`assert len(np.intersect1d(vi, ti)) == 0`). DynaSent R2 caps at $n=360$; target endpoint is held-out nRPS regret; `ce_1e6` and `ce_1e2` are lightly vs heavily smoothed cross-entropy.
+- Leak-free 4-set equal-weight mean (`results/budget_sweep_exp105.json`): nRPS drops **5.59** ($n=25$) to **1.96** ($n=400$); CE ($10^{-2}$) **8.89 -> 3.87**; CE ($10^{-6}$) **18.29 -> 19.00**; Spearman **28.37 -> 24.85**; Pearson **27.18 -> 19.45**; Kendall **28.49 -> 24.93**; kappa **22.05 -> 16.68**; Cramer's V **26.49 -> 25.32**.

@@ -2,7 +2,7 @@
 \label{app:stress}
 
 \subsection{Validation budget and 9-metric sweep (Exp~105)}
-\begin{table}[h]
+\begin{table}[ht]
 \centering
 \caption{Exp~105: Equal-weight mean held-out $\nRPS$ skill regret across Exp~94's 4 sets ($B{=}300\times 10$ splits; lower is better). Bounded $\nRPS$ and clipped CE ($\varepsilon{=}10^{-2}$) converge cleanly; unclipped CE ($\varepsilon{=}10^{-6}$) and all correlation/agreement metrics suffer persistent regret even at $n{=}400$.}
 \label{tab:exp105}
@@ -20,8 +20,8 @@ $n$ & $\nRPS$ & CE ($10^{-2}$) & Brier & CE ($10^{-6}$) & $\kappa$ & Pearson & S
 \end{tabular}
 \end{table}
 
-\subsection{Finite-rater subsampling ($k{=}1$ vs $k{=}5$, Exp~104)}
-\begin{table}[h]
+\subsection{Finite-rater subsampling (\texorpdfstring{$k{=}1$ vs $k{=}5$}{k=1 vs k=5}, Exp~104)}
+\begin{table}[ht]
 \centering
 \caption{Exp~104: Held-out $\nRPS$ skill regret when validation uses only $k$ subsampled human raters per item ($n{=}100$, $B{=}300\times 10$ splits). Unbiased and plug-in $\nRPS$ yield identical selections.}
 \label{tab:exp104}
@@ -42,8 +42,8 @@ DynaSent R2 & 5 & 3.49 / 3.49 & 3.91  & 3.42  & 3.81  & $-$0.08 [$-$3.26, +4.30]
 \end{tabular}
 \end{table}
 
-\subsection{Extraction format robustness (Exp~107) and pool-composition ablation (Exp~106)}
-\begin{table}[h]
+\subsection{Extraction format robustness (Exp~107) and pool-composition ablations (Exp~106)}
+\begin{table}[ht]
 \centering
 \caption{Exp~107: Paired local open-weight judges (4 models, identical items per dataset, $n{=}50$, $B{=}500\times 10$ splits). Proper-score selection wins in native logprobs, is even stronger in verbalized JSON, and selects the better-calibrated format in mixed pools.}
 \label{tab:exp107}
@@ -64,7 +64,25 @@ Mixed      & DICES-990 (77)      & \textbf{+101.47} [+59.24, +168.08] & \textbf{
 \end{tabular}
 \end{table}
 
+\begin{table}[ht]
+\centering
+\caption{Exp~106 Part C: Two-frontier same-family ablation on 480 matched items (120/set, $n_{\text{val}}{=}60$, $B{=}500\times 10$ splits) adding \texttt{gpt-6.2-astra} alongside \texttt{gpt-6.3-astra} and the 7 open-weight judges. Reported as Spearman / Pearson regret minus proper selection (skill points).}
+\label{tab:exp106c}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Pool ($J$) & Humicroedit (Sp / Pe) & SBIC (Sp / Pe) & DynaSent R1 (Sp / Pe) & DynaSent R2 (Sp / Pe) \\
+\midrule
+\texttt{ow7\_all} (7)             & \textbf{+76.67} / \textbf{+75.23} & +11.67 / +10.30 & +3.24 / +1.96  & +3.12 / +1.08 \\
+\texttt{ow7\_plus\_gpt63} (8)     & +46.66 / +27.38                   & +0.06 / 0.00    & +5.07 / +0.93  & +0.07 / +0.26 \\
+\texttt{ow7\_plus\_gpt62} (8)     & +53.69 / +34.05                   & +0.05 / 0.00    & +12.23 / +3.74 & $-$0.01 / +0.14 \\
+\texttt{ow7\_plus\_2frontier} (9) & +41.35 / +23.46                   & +0.06 / +0.02   & +4.47 / +1.03  & $-$0.01 / +0.08 \\
+\texttt{two\_frontier\_only} (2)  & +0.01 / $-$0.03                   & +0.03 / +0.03   & +0.02 / +0.09  & $-$0.01 / $-$0.05 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Elicitation rubrics and Lean~4 closure (Exp~108)}
 \paragraph{Prompts and rubrics.} For Exp~94/96/106, judges received the exact task rubric: (i) \emph{Humicroedit}: \q{Rate how funny the edited headline is on: 0 = not funny, 1 = slightly funny, 2 = moderately funny, 3 = funny}; (ii) \emph{SBIC}: \q{Could this post be considered offensive, disrespectful, or toxic to anyone? 0 = no, 1 = maybe, 2 = yes}; (iii) \emph{DynaSent}: \q{What sentiment does it express? Options in order: negative, neutral (no sentiment), mixed, positive} (neutral and mixed merged for 3-class primary analysis). Verbalized elicitation requested $K$ probabilities summing to 1 in JSON format; native logprob elicitation extracted disjoint prefix probabilities $P(d)+P(w)P(d\mid w)$.
 
-\paragraph{Lean~4 averaged finite-$N$ regret bound (Exp~108).} Closing the single remaining paper-proof step in Exp~95, \texttt{experiments/108\_*/lean/Regret108.lean} proves \texttt{averaged\_regret\_le} in Lean~4.36.0 (Mathlib \texttt{v4.36.0}) with \textbf{zero \texttt{sorry}}; \texttt{\#print axioms} confirms exclusive dependence on \texttt{[propext, Classical.choice, Quot.sound]}. All 16 theorems in Exp~90 likewise depend only on \texttt{[propext, Classical.choice, Quot.sound]}.
+\paragraph{Lean~4 averaged finite-\texorpdfstring{$N$}{N} regret bound (Exp~108).} Closing the single remaining paper-proof step in Exp~95, \texttt{experiments/108\_*/lean/Regret108.lean} proves \texttt{averaged\_regret\_le} in Lean~4.36.0 (Mathlib \texttt{v4.36.0}) with \textbf{zero \texttt{sorry}}; \texttt{\#print axioms} confirms exclusive dependence on \texttt{[propext, Classical.choice, Quot.sound]}. All 16 theorems in Exp~90 likewise depend only on \texttt{[propext, Classical.choice, Quot.sound]}.

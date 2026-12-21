@@ -22,4 +22,4 @@ OPEN
 - Prompts and rubrics are not reproduced in the paper (they are in the experiment folders).
 - Venue formatting is the TMLR preprint style, not a submission.
 
-- **Moved (12-20-2026):** Active submission drafting moved to  for ICML 2027.
+- **Moved (12-20-2026):** Active submission drafting moved to `paper_latex_and_notes/ICML2027_evals_proper_scores_vs_corr/` for ICML 2027.

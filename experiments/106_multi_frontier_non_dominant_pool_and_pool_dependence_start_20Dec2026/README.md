@@ -22,3 +22,20 @@
 python3 experiments/106_multi_frontier_non_dominant_pool_and_pool_dependence_start_20Dec2026/scripts/pool_dependence_diag.py
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 experiments/106_multi_frontier_non_dominant_pool_and_pool_dependence_start_20Dec2026/scripts/run_pool_ablation.py
 ```
+
+
+## Part C: Two-Frontier Same-Family Pool on Matched 480 Items (`vals_codex__gpt-6.2-astra` + `codex__gpt-6.3-astra`)
+Adding a second same-family frontier judge (`vals_codex__gpt-6.2-astra`, 120 items/set = 480 frozen items in `data_frozen/vals_codex__gpt-6.2-astra.jsonl`, $n_{\text{val}}=60$, $B=500\times 10$ splits, Holm across 4 sets):
+- **Population alignment:** Both frontier judges sit at nearly the same skill/correlation plateau (`dynasent_r1`: +53.79 vs +51.10; `dynasent_r2`: +53.01 vs +53.34; `humicroedit`: +2.42 vs +2.12; `sbic_offensive`: +49.55 vs +49.09), both far above the 7 open-weight judges on 3/4 sets.
+- **`two_frontier_only` ($J=2$):** Regret is $\approx 0.00$ sp on all 4 sets ($-0.01$ to $+0.09$ sp).
+- **`ow7_plus_2frontier` ($J=9$):** Joint frontier dominance keeps regret near 0 on `dynasent_r2` ($-0.01$ / $+0.08$ sp) and `sbic_offensive` ($+0.06$ / $+0.02$ sp), while noisy validation correlation on `humicroedit` still yields mean regret **+41.35 sp** $[-0.33, +129.44]$ vs Spearman and **+23.46 sp** $[-0.57, +99.19]$ vs Pearson (and $+4.47$ / $+1.03$ sp on `dynasent_r1`).
+
+| Pool ($J$, $N=120$/set, $n_{\text{val}}=60$) | `humicroedit` Sp / Pe | `sbic_offensive` Sp / Pe | `dynasent_r1` Sp / Pe | `dynasent_r2` Sp / Pe |
+|---|---:|---:|---:|---:|
+| `ow7_all` (7) | **+76.67** / **+75.23** | +11.67 / +10.30 | +3.24 / +1.96 | +3.12 / +1.08 |
+| `ow7_plus_gpt63` (8) | +46.66 / +27.38 | +0.06 / 0.00 | +5.07 / +0.93 | +0.07 / +0.26 |
+| `ow7_plus_gpt62` (8) | +53.69 / +34.05 | +0.05 / 0.00 | +12.23 / +3.74 | -0.01 / +0.14 |
+| `ow7_plus_2frontier` (9) | +41.35 / +23.46 | +0.06 / +0.02 | +4.47 / +1.03 | -0.01 / +0.08 |
+| `two_frontier_only` (2) | +0.01 / -0.03 | +0.03 / +0.03 | +0.02 / +0.09 | -0.01 / -0.05 |
+
+Reproduce Part C: `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 experiments/106_multi_frontier_non_dominant_pool_and_pool_dependence_start_20Dec2026/scripts/run_two_frontier_ablation.py`

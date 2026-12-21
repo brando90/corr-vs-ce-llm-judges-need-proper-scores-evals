@@ -23,6 +23,7 @@ import argparse, gzip, json, os, platform, sys, time
 from multiprocessing import Pool
 from pathlib import Path
 import numpy as np
+from scipy.stats import rankdata
 
 HERE = Path(__file__).resolve().parent
 EXP = HERE.parent
@@ -40,6 +41,8 @@ SELECTORS = ("rps", "spearman", "pearson")
 COMPARATORS = ("spearman", "pearson")     # correlation selectors compared with the RPS selector
 TARGETS = ("rps", "ce", "tvd")            # raw-RPS regret is the primary; CE and TVD are the same selected judges scored on their own oracles
 UNITS = {"rps": "RPS skill points (100 x regret / pool-half base-rate test RPS)", "ce": "nats", "tvd": "100 x TVD"}
+SECONDARY_UNITS = {"recal_rps": "RPS skill points after per-judge logit-intercept recalibration (100 x regret / pool-half base-rate test RPS)",
+                   "disc_auc": "100 x (best - selected) held-out AUC", "disc_spearman": "100 x (best - selected) held-out Spearman"}
 GO_NOTE = RP.GO_NOTE
 PINS = RP.PINS
 G = {}
@@ -73,6 +76,58 @@ def prepare_set(P, C, groups):
                 xm=P @ np.arange(K, dtype=float), item=dict(rps=L.rps(P, Hb), ce=L.ce(P, Hb), tvd=L.tvd(P, Hb)))
 
 
+# ------------------------------------------------------------------------------------------------ descriptive secondaries S2 (PROTOCOL section 6.6; cannot change the verdict)
+LOGIT_BOUND = 10.0
+
+
+def fit_logit_shift(p_fact, y, iters=60):
+    """(a) Calibration control. Per judge, the one-parameter logit intercept shift d_j that maximizes the likelihood of the drawn votes on the labeled tasks:
+    P'(factual) = sigmoid(logit(P(factual)) + d_j). p_fact (n, J) floored forecasts of 'factual', y (n,) in {0, 1} (1 = factual). Bisection on the monotone
+    score equation sum(P' - y) = 0, clipped to [-10, 10] (a judge whose labeled votes are all one class gets the bound). Returns d (J,)."""
+    z = np.log(p_fact) - np.log1p(-p_fact)
+    lo = np.full(z.shape[1], -LOGIT_BOUND); hi = np.full(z.shape[1], LOGIT_BOUND)
+    yv = np.asarray(y, float)[:, None]
+    for _ in range(iters):
+        mid = (lo + hi) / 2
+        g = (1.0 / (1.0 + np.exp(-(z + mid))) - yv).sum(0)       # increasing in the shift
+        hi = np.where(g > 0, mid, hi); lo = np.where(g > 0, lo, mid)
+    return (lo + hi) / 2
+
+
+def apply_logit_shift(P, delta):
+    """P (..., J, 2) forecasts, delta (J,): shift the logit of P(factual) per judge and floor the result once. K = 2 only."""
+    if P.shape[-1] != 2:
+        raise ValueError("the intercept recalibration is defined for K = 2 only")
+    p1 = P[..., 1]
+    q1 = 1.0 / (1.0 + np.exp(-(np.log(p1) - np.log1p(-p1) + delta)))
+    return L.floor_probs(np.stack([1.0 - q1, q1], -1))
+
+
+def heldout_discrimination(xm_T, hT):
+    """(b) Held-out discrimination of each judge on a test half. xm_T (nT, J) = P(factual), hT (nT, 2) vote shares [no, yes]. Returns (spearman (J,), auc (J,)) with NaN
+    where undefined. Spearman: judge P(factual) against the test-half vote share of 'factual' (same definition as the metric panel). AUC: P(factual) of summaries with a
+    majority of 'yes' votes against those with a majority of 'no' votes (ties 1-1 are left out of the AUC), average ranks for tied scores."""
+    hy = hT[:, 1]
+    rx = rankdata(xm_T, axis=0); rh = rankdata(hy)
+    sx = rx.std(0); sh = rh.std()
+    with np.errstate(invalid="ignore", divide="ignore"):
+        sp = ((rx - rx.mean(0)) * (rh - rh.mean())[:, None]).mean(0) / (sx * sh)
+    sp = np.where((sx < 1e-12) | (sh < 1e-12), np.nan, sp)
+    pos, neg = hy > 0.5, hy < 0.5
+    npos, nneg = int(pos.sum()), int(neg.sum())
+    if npos == 0 or nneg == 0:
+        return sp, np.full(xm_T.shape[1], np.nan)
+    sub = pos | neg
+    rs = rankdata(xm_T[sub], axis=0)
+    auc = (rs[pos[sub]].sum(0) - npos * (npos + 1) / 2) / (npos * nneg)
+    return sp, auc
+
+
+def _mean_valid(xs):
+    x = np.asarray(xs, float); x = x[np.isfinite(x)]
+    return float(x.mean()) if len(x) else float("nan")
+
+
 def rep_task(args):
     """One bootstrap replicate of one set: resample source groups, then SPLITS_PER_REP random group-disjoint pool/test splits.
     Returns the replicate MEANS over its splits of each selector's regret and of each paired difference (correlation minus RPS), plus diagnostics."""
@@ -91,6 +146,11 @@ def rep_task(args):
     reg = {t: {s: [] for s in SELECTORS} for t in TARGETS}
     ties = {s: 0 for s in SELECTORS}; undef = {s: 0 for s in SELECTORS}; n_used = []; picks = {s: [0] * J for s in SELECTORS}
     oracle_best = {t: [] for t in TARGETS}
+    # descriptive secondaries (S2): own random stream, so the primary draws above and below are unchanged by them
+    rng2 = np.random.default_rng(np.random.SeedSequence([G["seed"], si, rep, 2]))
+    binary = (K == 2)
+    rc = {s: [] for s in SELECTORS}; rc_picks = {s: [0] * J for s in SELECTORS}
+    dis = {m: {s: [] for s in SELECTORS} for m in ("auc", "spearman")}
     for _ in range(n_splits):
         perm = uniq[rng.permutation(len(uniq))]
         poolg, testg = perm[: len(perm) // 2], perm[len(perm) // 2:]
@@ -119,6 +179,24 @@ def rep_task(args):
             norm = 100.0 / bt if t == "rps" else (1.0 if t == "ce" else 100.0)
             for s in SELECTORS:
                 reg[t][s].append((float(test[t][pick[s]]) - best) * norm)
+        if binary:
+            # (a) calibration-controlled selection: per-judge logit intercept shift fitted on the 100 labeled (drawn) votes, applied to the labeled and the test forecasts,
+            #     then the same three selectors and the RPS regret (same normalizer as the primary)
+            delta = fit_logit_shift(qL[:, :, 1], y)
+            qLr = apply_logit_shift(qL, delta)
+            rawLr = L.rps(qLr, oh[:, None, :]).mean(0)
+            spr = np.array([L.rank_corr(qLr[:, j] @ v, y.astype(float)) for j in range(J)])
+            per = np.array([L.rank_corr(qLr[:, j] @ v, y.astype(float), True) for j in range(J)])
+            testr = L.rps(apply_logit_shift(P[idxT], delta), H[idxT][:, None, :]).mean(0)
+            for name, vec in (("rps", -rawLr), ("spearman", spr), ("pearson", per)):
+                pr, _t, _u = _pick(vec, rng2); rc_picks[name][pr] += 1
+                rc[name].append((float(testr[pr]) - float(testr.min())) * 100.0 / bt)
+            # (b) held-out discrimination regret of the judges the PRIMARY selectors picked (points = 100 x (best - selected); higher AUC / Spearman is better)
+            sp_t, auc_t = heldout_discrimination(d["xm"][idxT], H[idxT])
+            for m, vals in (("spearman", sp_t), ("auc", auc_t)):
+                ok = bool(np.isfinite(vals).all())
+                for name in SELECTORS:
+                    dis[m][name].append(100.0 * (float(vals.max()) - float(vals[pick[name]])) if ok else float("nan"))
         n_used.append(int(len(Li)))
     out = dict(set=G["sets"][si], rep=int(rep), n_used_min=int(min(n_used)), n_used_max=int(max(n_used)),
                ties={s: ties[s] / n_splits for s in SELECTORS}, undefined={s: undef[s] / n_splits for s in SELECTORS},
@@ -126,6 +204,15 @@ def rep_task(args):
     for t in TARGETS:
         out[f"regret_{t}"] = {s: float(np.mean(reg[t][s])) for s in SELECTORS}
         out[f"diff_{t}"] = {c: float(np.mean(np.array(reg[t][c]) - np.array(reg[t]["rps"]))) for c in COMPARATORS}   # positive favors RPS selection
+    if binary:
+        sec = {"recal_rps": dict(regret={s: _mean_valid(rc[s]) for s in SELECTORS},
+                                 diff={c: _mean_valid(np.array(rc[c]) - np.array(rc["rps"])) for c in COMPARATORS},
+                                 pick_share={s: [x / n_splits for x in rc_picks[s]] for s in SELECTORS})}
+        for m in ("auc", "spearman"):
+            sec[f"disc_{m}"] = dict(regret={s: _mean_valid(dis[m][s]) for s in SELECTORS},
+                                    diff={c: _mean_valid(np.array(dis[m][c]) - np.array(dis[m]["rps"])) for c in COMPARATORS},
+                                    n_valid_splits=int(np.isfinite(dis[m]["rps"]).sum()))
+        out["secondary"] = sec
     return out
 
 
@@ -180,6 +267,17 @@ def summarize(boot):
                 p_up, p_dn = L.bootstrap_p(d)
                 lo, hi = pct(d)
                 o["diff"][f"{t}|{c}"] = dict(mean=float(d.mean()), lo=lo, hi=hi, p_up=p_up, p_dn=p_dn, p_two_sided=float(L.two_sided_p(p_up, p_dn)), unit=UNITS[t])
+        if all("secondary" in r for r in reps):      # S2 descriptive secondaries: same summary form, never in the Holm family, never in the verdict
+            o["secondary"] = {}
+            for name, unit in SECONDARY_UNITS.items():
+                o["secondary"][name] = dict(unit=unit, mean_regret={k: _mean_valid([r["secondary"][name]["regret"][k] for r in reps]) for k in SELECTORS}, diff={})
+                for c in COMPARATORS:
+                    d = np.array([r["secondary"][name]["diff"][c] for r in reps]); dv = d[np.isfinite(d)]
+                    if len(dv):
+                        p_up, p_dn = L.bootstrap_p(dv); lo, hi = pct(dv)
+                        o["secondary"][name]["diff"][c] = dict(mean=float(dv.mean()), lo=lo, hi=hi, p_two_sided=float(L.two_sided_p(p_up, p_dn)), n_replicates=int(len(dv)))
+                if name == "recal_rps":
+                    o["secondary"][name]["pick_share"] = {k: np.mean([r["secondary"][name]["pick_share"][k] for r in reps], axis=0).tolist() for k in SELECTORS}
         out[s] = o
     return out
 
@@ -204,17 +302,21 @@ def comparator_labels(cells, adj, margin=L.MARGIN_POINTS, alpha=0.05):
     return labs
 
 
-def decide(summ, readiness_ok, pilot_ok):
+def decide(summ, readiness_ok, pilot_ok, full_gate_status=None):
+    """full_gate_status: status of the descriptive dominance gate on the full analysis split ('DOMINATED', 'NON-DOMINANT', ...). A REFUTED under DOMINATED becomes the
+    headline INCONCLUSIVE with the descriptive label 'REFUTED-but-dominated' (exp100_lib.final_verdict, PROTOCOL section 6.4)."""
     cells = primary_cells(summ)
     keys = sorted(cells)
     adj = dict(zip(keys, [float(x) for x in L.holm([cells[k]["p"] for k in keys])]))
-    verdict = L.verdict(cells, readiness_ok=readiness_ok, pilot_ok=pilot_ok)
+    raw_verdict = L.verdict(cells, readiness_ok=readiness_ok, pilot_ok=pilot_ok)
+    verdict, dominated_label = L.final_verdict(raw_verdict, full_gate_status)
     secondary = {}
     for t in ("ce", "tvd"):   # same selected judges scored on CE and TVD: each target has its own Holm family of two; descriptive, never rescues the primary
         c2 = primary_cells(summ, target=t)
         k2 = sorted(c2)
         secondary[t] = dict(cells={f"{k[0]}|{k[1]}": c2[k] for k in k2}, holm_adjusted_p={f"{k[0]}|{k[1]}": float(a) for k, a in zip(k2, L.holm([c2[k]["p"] for k in k2]))})
-    return dict(verdict=verdict, holm_family="two tests: the one set (xsumfaith) x {Spearman, Pearson}, raw-RPS regret, alpha 0.05, two-sided with +1 floor",
+    return dict(verdict=verdict, verdict_before_dominance_rule=raw_verdict, descriptive_label=dominated_label, full_analysis_gate_status=full_gate_status,
+                holm_family="two tests: the one set (xsumfaith) x {Spearman, Pearson}, raw-RPS regret, alpha 0.05, two-sided with +1 floor",
                 holm_adjusted_p={f"{k[0]}|{k[1]}": adj[k] for k in keys}, per_comparator=comparator_labels(cells, adj),
                 cells={f"{k[0]}|{k[1]}": cells[k] for k in keys}, secondary_holm_families=secondary)
 
@@ -260,7 +362,7 @@ def assemble(inputs, human, records_by_judge, judge_names):
 def position_and_base_rate_report(d, judge_names, rows, ref):
     """Descriptive, after the verdict: mean forecast per label and human share per label (not factual / factual), per judge; skill vs the in-sample base rate."""
     hs = (d["C"].sum(0) / d["C"].sum()).tolist()
-    per = {j: dict(mean_forecast_not_factual_factual=d["P"][:, k, :].mean(0).tolist(), rps_skill_points_vs_in_sample_base_rate=rows[k]["rps_skill_points_vs_pilot_base_rate_in_sample"])
+    per = {j: dict(mean_forecast_not_factual_factual=d["P"][:, k, :].mean(0).tolist(), rps_skill_points_vs_in_sample_base_rate=rows[k]["rps_skill_points_vs_split_base_rate_in_sample"])
            for k, j in enumerate(judge_names)}
     return dict(human_share_not_factual_factual=hs, judges=per,
                 all_judges_at_or_below_base_rate=bool(all(p["rps_skill_points_vs_in_sample_base_rate"] <= 0 for p in per.values())),
@@ -290,19 +392,19 @@ def analyze_primary(inputs, human, records_by_judge, judge_names, pilot_ok, pilo
         return res
     summ = summarize(boot)
     res["selector_summary"] = summ
-    res["decision"] = decide(summ, readiness_ok=True, pilot_ok=pilot_ok)
-    res["decision"]["pilot_gate"] = pilot_note
     # raw metric panel on the whole analysis split: RPS, CE, TVD first, then Spearman, Pearson
     res["sets"] = {}
     for s in (L.PRIMARY_SET,):
         d = data[s]
         rows, ref = PL.metric_panel(d["P"], d["C"], d["groups"], draws=ci_draws)
-        gate = L.dominance_gate(d["P"], d["C"], d["groups"], draws=L.GATE_DRAWS)    # descriptive here; the verdict is not revised after this look
+        gate = L.dominance_gate(d["P"], d["C"], d["groups"], draws=L.GATE_DRAWS)    # enters the headline only through the registered REFUTED-but-dominated rule (L.final_verdict)
         gate_out = dict(gate)
         if "top_judge_index" in gate:
             gate_out["top_judge"] = judge_names[gate["top_judge_index"]]
         res["sets"][s] = dict(n_tasks=d["N"], n_groups=int(len(d["ug"])), K=d["K"], n_votes=int(d["C"].sum()), judges={j: rows[k] for k, j in enumerate(judge_names)},
                               references=ref, full_analysis_dominance_gate_descriptive=gate_out, position_and_base_rate=position_and_base_rate_report(d, judge_names, rows, ref))
+    res["decision"] = decide(summ, readiness_ok=True, pilot_ok=pilot_ok, full_gate_status=res["sets"][L.PRIMARY_SET]["full_analysis_dominance_gate_descriptive"].get("status"))
+    res["decision"]["pilot_gate"] = pilot_note
     return res
 
 
@@ -337,7 +439,8 @@ def results_table_md(r):
             lines.append(f"| reference: {name} | {_f(ref['rps'])} | {_f(ref['ce'])} | {_f(ref['tvd'])} | n/a | n/a |")
         g = d["full_analysis_dominance_gate_descriptive"]
         if g.get("status") != "readiness_failure":
-            lines += ["", f"Full-analysis dominance (descriptive, no revision of the verdict): {g['status']}, top judge {g.get('top_judge')}, joint share {g['top_joint_share']:.3f}.", ""]
+            lines += ["", f"Full-analysis dominance gate: {g['status']}, top judge {g.get('top_judge')}, joint share {g['top_joint_share']:.3f}. It changes the headline only through the registered "
+                      f"rule 'REFUTED becomes INCONCLUSIVE with the label {L.DOMINATED_LABEL} when this gate says DOMINATED'.", ""]
     dec = r["decision"]
     lines += ["## Verdict (one Holm family of two)", "", "| Set | Comparator | Holm-adjusted p |", "|---|---|---|"]
     for k, p in dec["holm_adjusted_p"].items():
@@ -346,11 +449,23 @@ def results_table_md(r):
     for t, fam in dec.get("secondary_holm_families", {}).items():
         lines += ["", f"Secondary ({t.upper()} regret, its own Holm family of two; descriptive, cannot rescue the primary): " +
                   "; ".join(f"{k} mean {_f(fam['cells'][k]['mean'])}, Holm p {_f(fam['holm_adjusted_p'][k], 4)}" for k in fam["cells"])]
+    sec = r["selector_summary"][L.PRIMARY_SET].get("secondary")
+    if sec:
+        lines += ["", "## Descriptive secondaries registered after the independent review (cannot rescue or overturn the verdict; no Holm family; p unadjusted)", "",
+                  "Same selected-judge procedure and draws as the primary except where stated. Difference = correlation-selector regret minus RPS-selector regret; positive favors RPS selection.", "",
+                  "| Secondary (unit) | Comparator | Mean | 95% interval | p (two-sided, unadjusted) |", "|---|---|---|---|---|"]
+        for name, o2 in sec.items():
+            for c in COMPARATORS:
+                dd = o2["diff"].get(c)
+                if dd:
+                    lines.append(f"| {name} ({o2['unit']}) | {c} | {_f(dd['mean'])} | [{_f(dd['lo'])}, {_f(dd['hi'])}] | {_f(dd['p_two_sided'], 4)} |")
+        lines += ["", "Pick share after recalibration (judges in pinned order): " + "; ".join(f"{k}: " + ", ".join(f"{j.split('/')[-1]} {x:.2f}" for j, x in zip(r["judges"], sec["recal_rps"]["pick_share"][k])) for k in SELECTORS)]
     pb = r["sets"][L.PRIMARY_SET]["position_and_base_rate"]
     lines += ["", f"Base-rate qualifier: all judges at or below the in-sample base rate: {pb['all_judges_at_or_below_base_rate']}. Human share not factual/factual: {[round(x, 3) for x in pb['human_share_not_factual_factual']]}."]
     if r["mode"] == "exploratory" or not r.get("registered_analysis", True):
         lines += ["", "**EXPLORATORY: not the registered analysis; this is not a registered result.**"]
-    lines += ["", f"**Headline: {dec['verdict']}.** Per comparator (descriptive): {dec['per_comparator']}. Pilot gate: {dec['pilot_gate']}.", ""]
+    lab = f" Descriptive label: {dec['descriptive_label']} (the decision rule said {dec['verdict_before_dominance_rule']} but the full analysis split is DOMINATED, so every selector picks the same judge)." if dec.get("descriptive_label") else ""
+    lines += ["", f"**Headline: {dec['verdict']}.**{lab} Per comparator (descriptive): {dec['per_comparator']}. Pilot gate: {dec['pilot_gate']}.", ""]
     return "\n".join(lines)
 
 
@@ -412,8 +527,9 @@ def cmd_build_items(a):
 
 def cmd_forecast(a):
     real = not a.judge.startswith("fake:")
+    anchor = None
     if real:
-        RP.require_go(registration_commit=a.registration_commit); RP.require_frozen_registration(a.registration_commit)
+        RP.require_go(registration_commit=a.registration_commit); anchor = RP.verify_freeze(a.registration_commit)
         RP.require_registered_input(a.inputs, "analysis_inputs_sha256")
         pins_all = RP.load_pins()
         if not pins_all.get("frozen"):
@@ -437,10 +553,15 @@ def cmd_forecast(a):
         backend = HF.HFBackend(a.judge, pins[a.judge]["revision"], device_map=a.device_map)
         revision, hw = pins[a.judge]["revision"], f"{platform.node()} {a.device_map}"
     fn = out / (a.judge.replace("/", "__").replace(":", "_") + ".jsonl")
+    dropped = PL.recover_partial_tail(fn)    # registered resume rule: drop (and log) a truncated trailing line left by a hard kill
+    if dropped:
+        print(f"RESUME: dropped {dropped} bytes of a truncated trailing line from {fn}", flush=True)
     done = {json.loads(l)["id"] for l in fn.open()} if fn.exists() else set()
     t0 = time.time()
     status = dict(judge=a.judge, revision=revision, host=hw, registration_commit=a.registration_commit, started=time.strftime("%Y-%m-%d %H:%M:%S"),
-                  prompt_template_sha256=PL.prompt_template_hash(), resumed_from=len(done), per_set={}, stopped=None)
+                  prompt_template_sha256=PL.prompt_template_hash(), resumed_from=len(done), dropped_partial_tail_bytes=dropped, per_set={}, stopped=None,
+                  git_head=(anchor or RP.head_record())["head"], freeze_anchor=anchor, inputs_sha256=PL.sha256_file(a.inputs), lib_versions=PL.lib_versions(),
+                  python=platform.python_version())
     fh = fn.open("a")
     def sink(recs):
         for r in recs:
@@ -463,22 +584,29 @@ def cmd_forecast(a):
 
 def _registered_analysis_guard(a, names):
     """Real modes only run the registered analysis: n, replicates, splits, the seven pinned judges in order, the registered files, a frozen checkout."""
-    RP.require_frozen_registration(a.registration_commit)
+    anchor = RP.verify_freeze(a.registration_commit)          # file hashes AND the git anchor (HEAD, Freeze commit line, origin/main)
     reg = RP.load_registration()
     if (a.reps, a.splits, a.n) != (reg["replicates"], reg["splits_per_replicate"], reg["n_labeled"]):
         raise RP.GoRefused(f"a registered analysis uses n={reg['n_labeled']}, reps={reg['replicates']}, splits={reg['splits_per_replicate']}; use --mode exploratory for anything else")
     if names != [j["model_id"] for j in RP.load_pins()["judges"]]:
         raise RP.GoRefused("a registered analysis needs all seven pinned judges in the pinned order")
     RP.require_registered_input(a.human, "analysis_human_counts_sha256")
+    RP.require_registered_input(a.inputs, "analysis_inputs_sha256")      # also for the unanimous secondary (S8a)
     if a.secondary_unanimous:
-        return
-    RP.require_registered_input(a.inputs, "analysis_inputs_sha256")
+        if not a.full_manifest:
+            raise RP.GoRefused("the unanimous-raters secondary needs --full-manifest")
+        RP.require_registered_full_manifest(a.full_manifest)             # the drop list comes from the registered private full manifest (S8a)
+    RP.verify_forecast_dir(a.forecasts, names, a.registration_commit, "primary", a.forecast_sums or None)   # S8b
+    return anchor
 
 
 def cmd_analyze(a):
+    names = a.judges.split(",") if a.judges else [j["model_id"] for j in RP.load_pins()["judges"]]
+    anchor = None
+    if a.mode != "exploratory":      # every registered check first (files, git anchor, forecast directory), before any file of the analysis is opened
+        anchor = _registered_analysis_guard(a, names)
     inputs = PL.read_jsonl_gz(a.inputs)
     human = {r["id"]: r["counts"] for r in PL.read_jsonl_gz(a.human)}
-    names = a.judges.split(",") if a.judges else [j["model_id"] for j in RP.load_pins()["judges"]]
     mode = a.mode
     out = Path(a.out)
     if a.secondary_unanimous:      # registered descriptive secondary: drop the summaries whose raters split (at least one 'yes' and one 'no' vote) (ids from the private full manifest), written apart, never the headline
@@ -487,14 +615,14 @@ def cmd_analyze(a):
         drop = {r["task_id"] for r in PL.read_jsonl_gz(a.full_manifest) if min(r["counts"]) > 0}
         inputs = [i for i in inputs if i["id"] not in drop]
         mode = "secondary-unanimous" if mode != "exploratory" else mode
-    if mode != "exploratory":
-        _registered_analysis_guard(a, names)
     recs = RP.load_forecasts(a.forecasts, names)
     ok, note = load_pilot_status(a.pilot_results)
     meta = dict(inputs_sha256=PL.sha256_file(a.inputs), human_counts_sha256=PL.sha256_file(a.human), registration_commit=a.registration_commit,
                 code_sha256={f: PL.sha256_file(HERE / f) for f in RP.REGISTERED_CODE},
                 pins_sha256=PL.sha256_file(PINS), frozen_manifest_sha256=PL.sha256_file(EXP / "manifest" / "task_manifest.jsonl.gz"), python=platform.python_version(),
-                numpy=np.__version__, registered_analysis=(mode != "exploratory"), n_items_analyzed=len(inputs))
+                numpy=np.__version__, registered_analysis=(mode != "exploratory"), n_items_analyzed=len(inputs),
+                git_head=(anchor or RP.head_record())["head"], freeze_anchor=anchor, argv=sys.argv[1:], utc_time=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                exploratory_run_note="every exploratory run that touches analysis-split votes is reported with this record (PROTOCOL section 6.8)" if mode == "exploratory" else None)
     if a.secondary_unanimous:
         meta["split_vote_ids_dropped"] = len(drop); meta["full_manifest_sha256"] = PL.sha256_file(a.full_manifest)
         meta["descriptive_note"] = "descriptive secondary: it cannot rescue or overturn the primary verdict"
@@ -521,7 +649,8 @@ def main(argv=None):
     p.add_argument("--out", required=True); p.add_argument("--judges", default=""); p.add_argument("--pilot-results", default=""); p.add_argument("--registration-commit", default="")
     p.add_argument("--reps", type=int, default=REPS); p.add_argument("--splits", type=int, default=SPLITS_PER_REP); p.add_argument("--n", type=int, default=N_LABELED)
     p.add_argument("--workers", type=int, default=16); p.add_argument("--mode", default="real-primary", choices=("real-primary", "exploratory"))
-    p.add_argument("--secondary-unanimous", action="store_true"); p.add_argument("--full-manifest", default=""); p.set_defaults(f=cmd_analyze)
+    p.add_argument("--secondary-unanimous", action="store_true"); p.add_argument("--full-manifest", default="")
+    p.add_argument("--forecast-sums", default="", help="OUT_SHA256SUMS_primary.txt written by the launcher (default: next to the forecast directory)"); p.set_defaults(f=cmd_analyze)
     a = ap.parse_args(argv)
     try:
         a.f(a)

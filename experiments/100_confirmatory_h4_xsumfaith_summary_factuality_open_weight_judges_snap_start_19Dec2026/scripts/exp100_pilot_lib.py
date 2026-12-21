@@ -265,11 +265,67 @@ def _num(x):
     return x if math.isfinite(x) else None
 
 
+def loo_vote_reference(C):
+    """Descriptive human reference (PROTOCOL section 6.7): every vote of a summary is predicted by the share of its OTHER votes (needs at least 2 votes; the 1e-6 floor
+    is applied once to that share), scored as a single vote with the same RPS and CE definitions as the judges. Per summary mean over its votes, then mean over
+    summaries (equal task weight). TVD is not defined against a single vote and is reported as None. A split vote (one yes, one no among the others) gives a
+    floored 0 or 1 share and so a large CE: the CE of this reference is dominated by the summaries on which the raters split."""
+    C = np.asarray(C, float)
+    ok = C.sum(1) >= 2
+    if not ok.any():
+        return dict(rps=None, ce=None, tvd=None, n_summaries=0)
+    C = C[ok]; a, b = C[:, 0], C[:, 1]; n = a + b          # a = 'no' (not factual) votes, b = 'yes' votes
+    rps_t = np.zeros(len(C)); ce_t = np.zeros(len(C))
+    for left_out, k in ((0, a), (1, b)):                    # the held-out vote is 'no' (index 0) or 'yes' (index 1), k of the summary's votes are of that kind
+        rest = C.copy(); rest[:, left_out] -= 1
+        share = np.where(k[:, None] > 0, rest / np.maximum(n - 1, 1)[:, None], 0.5)
+        q = L.floor_probs(share)
+        h = np.zeros_like(q); h[:, left_out] = 1.0
+        w = k / n                                            # fraction of this summary's votes that are of the held-out kind
+        rps_t += w * L.rps(q, h); ce_t += w * L.ce(q, h)
+    return dict(rps=float(rps_t.mean()), ce=float(ce_t.mean()), tvd=None, n_summaries=int(len(C)),
+                note="each vote predicted by the share of the other votes of the same summary, floored; per-summary mean over votes, then mean over summaries")
+
+
+def recover_partial_tail(path):
+    """Registered resume rule (PROTOCOL section 5): a hard kill can leave a truncated last line in a forecast JSONL. On resume the bytes after the last newline are
+    dropped (the file is truncated there) and the number of dropped bytes is returned so the caller logs it. Only the trailing partial line is ever dropped: a
+    corrupt line anywhere else raises ValueError (manual review, nothing is repaired silently)."""
+    p = Path(path)
+    if not p.exists():
+        return 0
+    data = p.read_bytes()
+    cut = len(data) if (not data or data.endswith(b"\n")) else data.rfind(b"\n") + 1
+    for k, line in enumerate(data[:cut].splitlines()):
+        try:
+            json.loads(line)
+        except ValueError as e:
+            raise ValueError(f"{p}: line {k + 1} is not valid JSON and is not the trailing partial line; manual review needed") from e
+    dropped = len(data) - cut
+    if dropped:
+        with p.open("r+b") as fh:
+            fh.truncate(cut)
+    return dropped
+
+
+def lib_versions():
+    """Exact versions of the libraries that matter for the forecasts, for the pilot record (the launcher's pip hash only says 'same as the pilot')."""
+    from importlib import metadata
+    out = {}
+    for n in ("torch", "transformers", "tokenizers", "accelerate", "numpy", "scipy"):
+        try:
+            out[n] = metadata.version(n)
+        except Exception:
+            out[n] = None
+    return out
+
+
 def metric_panel(P, C, groups, draws=CI_DRAWS, seed=CI_SEED):
     """Point estimates (equal task weight) and percentile 95% group-bootstrap intervals for each judge. P (N, J, K), C (N, K), groups (N,).
 
     Spearman and Pearson are between the judge's expected label and the empirical human mean label; undefined (constant) is reported as null.
-    Also returns reference forecasts that use only the pilot pool's own votes (in-sample for the pilot): uniform, pooled base rate.
+    Also returns reference forecasts (descriptive, in-sample): uniform; `split_base_rate_in_sample` = the vote share of the split being scored (the pilot split in the
+    pilot, the analysis split in the primary; in-sample, so it is a favourable reference for a constant forecast); and `human_leave_one_vote_out` (see loo_vote_reference).
     """
     P = np.asarray(P, float); C = np.asarray(C, float)
     N, J, K = P.shape
@@ -277,9 +333,10 @@ def metric_panel(P, C, groups, draws=CI_DRAWS, seed=CI_SEED):
     m = per_item_metrics(P, H)
     base = L.floor_probs(C.sum(0) / C.sum()); uni = np.full(K, 1.0 / K)
     ref = {}
-    for name, q in (("uniform", uni), ("pilot_pool_base_rate_in_sample", base)):
+    for name, q in (("uniform", uni), ("split_base_rate_in_sample", base)):
         Q = np.broadcast_to(q, (N, K))
         ref[name] = dict(rps=float(L.rps(Q, H).mean()), ce=float(L.ce(Q, H).mean()), tvd=float(L.tvd(Q, H).mean()))
+    ref["human_leave_one_vote_out"] = loo_vote_reference(C)
     ug = np.unique(groups); gi = {g: np.where(groups == g)[0] for g in ug}
     rng = np.random.default_rng(seed)
     keys = ("rps", "ce", "tvd")
@@ -301,7 +358,7 @@ def metric_panel(P, C, groups, draws=CI_DRAWS, seed=CI_SEED):
             col = arr[:, j]; fin = col[np.isfinite(col)]
             ci[k] = [float(np.percentile(fin, 2.5)), float(np.percentile(fin, 97.5))] if len(fin) >= 0.9 * draws else None
         row["ci95"] = ci
-        row["rps_skill_points_vs_pilot_base_rate_in_sample"] = float(100 * (1 - row["rps"] / ref["pilot_pool_base_rate_in_sample"]["rps"]))
+        row["rps_skill_points_vs_split_base_rate_in_sample"] = float(100 * (1 - row["rps"] / ref["split_base_rate_in_sample"]["rps"]))
         row["mean_abs_error_expected_label_vs_human_mean"] = float(np.abs(m["xm"][:, j] - hm).mean())
         row["signed_bias_expected_label_minus_human_mean"] = float((m["xm"][:, j] - hm).mean())
         out.append(row)
@@ -421,15 +478,15 @@ def _fmt(x, nd=3):
 def results_table_md(r):
     """Markdown tables. Columns: RPS, CE, TVD first, then Spearman, Pearson (the project's reporting order)."""
     lines = [f"# Exp 100 pilot results ({r['mode']})", "",
-             "Data: PILOT split only. Lower is better for ranked probability score (RPS), cross-entropy (CE, nats) and total variation distance (TVD); higher is better for Spearman and Pearson (judge expected label vs human mean label). Intervals: percentile 95% group bootstrap, 2,000 draws, resampling unit = source group. Base-rate rows are in-sample for the pilot pool.", ""]
+             "Data: PILOT split only. Lower is better for ranked probability score (RPS), cross-entropy (CE, nats) and total variation distance (TVD); higher is better for Spearman and Pearson (judge expected label vs human mean label). Intervals: percentile 95% group bootstrap, 2,000 draws, resampling unit = source group. Base-rate rows: the in-sample base rate is the vote share of the split being scored; the leave-one-vote-out row is the human reference (RPS and CE only).", ""]
     blocks = ([(L.PRIMARY_SET + " (this gate decides)", r["pooled"])] if "pooled" in r else []) + list(r.get("sets", {}).items())
     for s, d in blocks:
         lines += [f"## {s}: {d['n_tasks']} tasks, {d['n_groups']} source groups, {d['n_votes']} votes", "",
-                  "| Judge | RPS [95% CI] | CE [95% CI] | TVD [95% CI] | Spearman | Pearson | RPS skill vs base rate (points) | median label-token mass |", "|---|---|---|---|---|---|---|---|"]
+                  "| Judge | RPS [95% CI] | CE [95% CI] | TVD [95% CI] | Spearman | Pearson | RPS skill vs in-sample split base rate (points) | median label-token mass |", "|---|---|---|---|---|---|---|---|"]
         for j, row in d["judges"].items():
             c = row["ci95"]
             cell = lambda k: f"{_fmt(row[k])} [{_fmt(c[k][0])}, {_fmt(c[k][1])}]"
-            lines.append(f"| {j} | {cell('rps')} | {cell('ce')} | {cell('tvd')} | {_fmt(row['spearman'])} | {_fmt(row['pearson'])} | {row['rps_skill_points_vs_pilot_base_rate_in_sample']:.1f} | {d.get('median_cand_mass', {}).get(j, float('nan')):.2f} |")
+            lines.append(f"| {j} | {cell('rps')} | {cell('ce')} | {cell('tvd')} | {_fmt(row['spearman'])} | {_fmt(row['pearson'])} | {row['rps_skill_points_vs_split_base_rate_in_sample']:.1f} | {d.get('median_cand_mass', {}).get(j, float('nan')):.2f} |")
         for name, ref in d["references"].items():
             lines.append(f"| reference: {name} | {_fmt(ref['rps'])} | {_fmt(ref['ce'])} | {_fmt(ref['tvd'])} | n/a | n/a | n/a | n/a |")
         g = d["dominance_gate"]

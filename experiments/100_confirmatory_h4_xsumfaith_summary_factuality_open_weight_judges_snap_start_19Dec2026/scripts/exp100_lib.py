@@ -162,6 +162,9 @@ def verdict(cells, alpha=0.05, margin=MARGIN_POINTS, readiness_ok=True, pilot_ok
     """cells: {(set, comparator): dict(mean=points, lo=points, hi=points, p=two-sided p)}: ONE confirmatory set ('xsumfaith') x 2 comparators (Spearman, Pearson).
 
     Positive mean favors RPS selection. One Holm family of two. REFUTED applies before CONFIRMED.
+    This is the decision rule BEFORE the dominated-analysis rule; the headline is final_verdict(...) (PROTOCOL section 6.4, rule S3).
+    REFUTED fires if EITHER comparator's upper 95% bound is below the margin (even if the other comparator is significantly positive);
+    CONFIRMED needs BOTH comparators positive and Holm-significant. This asymmetry is intended (PROTOCOL section 6.4).
     """
     if not readiness_ok or not pilot_ok:
         return "INCONCLUSIVE"
@@ -178,3 +181,16 @@ def verdict(cells, alpha=0.05, margin=MARGIN_POINTS, readiness_ok=True, pilot_ok
     if len(positive_sig) == 2:
         return "CONFIRMED"
     return "INCONCLUSIVE"
+
+
+DOMINATED_LABEL = "REFUTED-but-dominated"
+
+
+def final_verdict(raw_verdict, full_gate_status):
+    """Registered dominated-analysis rule (PROTOCOL section 6.4, fixed in advance). If the decision rule gives REFUTED but the descriptive dominance gate on the
+    full analysis split says DOMINATED (one judge best on RPS, Spearman and Pearson in at least 90% of draws, so every selector picks it and the selector
+    difference is about 0 by construction), the headline is INCONCLUSIVE and the label 'REFUTED-but-dominated' is recorded descriptively.
+    Every other case keeps the verdict of verdict(). Returns (headline, descriptive_label or None)."""
+    if raw_verdict == "REFUTED" and full_gate_status == "DOMINATED":
+        return "INCONCLUSIVE", DOMINATED_LABEL
+    return raw_verdict, None

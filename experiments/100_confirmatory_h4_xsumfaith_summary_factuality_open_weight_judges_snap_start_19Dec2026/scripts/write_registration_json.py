@@ -24,7 +24,9 @@ pins = json.loads((EXP / "pilot" / "model_pins.json").read_text())
 reg = dict(
     registered_on="2026-12-21",   # date the written package was completed; the freeze commit carries its own date
     registered_by="ub9sc (ultimate brando9 scalable coworker, Claude Code, claude-sonnet-5-5), at Brando Miranda's instruction of 12-19-2026 13:23 PST: 'sure do them, make progress, go!'",
-    status="REGISTERED BEFORE ANY MODEL OUTPUT: no forecast, no GPU run and no human-vote analysis of Exp 100 exists at this commit",
+    status="PENDING FREEZE: becomes REGISTERED only by the commit named in REGISTRATION.md's Freeze commit line (recorded in a follow-up commit); no forecast, GPU run or human-vote analysis of Exp 100 exists at this commit",
+    design_commit_before_prior_experiment_result="eb4f70f (19 Dec 2026); Exp 99 primary result 15a6472 (21 Dec 2026); PROTOCOL.md and this registration were written after it",
+    prior_experiment_gpu_hours_recorded="about 2.9 (Exp 99 results.md, rounded; pilot inclusion not stated); combined 6-hour cap is checked by the operator, not by code",
     prompt_version=PL.PROMPT_VERSION, prompt_template_sha256=PL.prompt_template_hash(),
     pins_sha256=PL.sha256_file(EXP / "pilot" / "model_pins.json"),
     protocol_sha256=PL.sha256_file(EXP / "PROTOCOL.md"),
@@ -33,10 +35,8 @@ reg = dict(
     release=summ["release"], release_revision=summ["release_revision"],
     annotations=summ["annotations"], annotations_commit=summ["annotations_commit"],
     code_sha256={f: PL.sha256_file(HERE / f) for f in CODE},
-    items=ITEMS, launcher_sha256=PL.sha256_file(EXP / "pilot" / "launch100.sh"), tests_sha256=PL.sha256_file(EXP / "tests" / "test_exp100.py"),
-    write_registration_json_sha256=PL.sha256_file(HERE / "write_registration_json.py"),
+    items=ITEMS,
     exp98_protocol_sha256=PL.sha256_file(next(EXP.parent.glob("98_*/PROTOCOL.md"))),
-    manifest_summary_sha256=PL.sha256_file(EXP / "manifest" / "manifest_summary.json"), token_stats_sha256=PL.sha256_file(EXP / "pilot" / "token_stats.json"),
     confirmatory_set="xsumfaith", labels="1 = not factual, 2 = factual (human counts are [no, yes] votes)",
     primary_seed=20261411, pilot_gate_seed=L.GATE_SEED, pilot_gate_draws=L.GATE_DRAWS, pilot_gate_threshold=L.GATE_THRESHOLD,
     n_labeled=100, replicates=1000, splits_per_replicate=50, floor=L.EPS_FLOOR, margin_points=L.MARGIN_POINTS,
@@ -47,5 +47,8 @@ reg = dict(
     gpu_hour_cap=2.0, token_cap=16384,
     judges=[f"{j['model_id']}@{j['revision']}" for j in pins["judges"]],
 )
+# every key the Python and launcher checks compare (single source: run_exp100_pilot.EXTRA_HASHED)
+for _key, _rel in RP.EXTRA_HASHED.items():
+    reg[_key] = PL.sha256_file(EXP / _rel)
 (EXP / "REGISTRATION.json").write_text(json.dumps(reg, indent=1) + "\n")
 print(json.dumps({k: reg[k] for k in ("prompt_template_sha256", "pins_sha256", "protocol_sha256", "task_manifest_sha256")}, indent=1))

@@ -1,11 +1,13 @@
 {
  "registered_on": "2026-12-21",
  "registered_by": "ub9sc (ultimate brando9 scalable coworker, Claude Code, claude-sonnet-5-5), at Brando Miranda's instruction of 12-19-2026 13:23 PST: 'sure do them, make progress, go!'",
- "status": "REGISTERED BEFORE ANY MODEL OUTPUT: no forecast, no GPU run and no human-vote analysis of Exp 100 exists at this commit",
+ "status": "PENDING FREEZE: becomes REGISTERED only by the commit named in REGISTRATION.md's Freeze commit line (recorded in a follow-up commit); no forecast, GPU run or human-vote analysis of Exp 100 exists at this commit",
+ "design_commit_before_prior_experiment_result": "eb4f70f (19 Dec 2026); Exp 99 primary result 15a6472 (21 Dec 2026); PROTOCOL.md and this registration were written after it",
+ "prior_experiment_gpu_hours_recorded": "about 2.9 (Exp 99 results.md, rounded; pilot inclusion not stated); combined 6-hour cap is checked by the operator, not by code",
  "prompt_version": "exp100-prompts-v1-frozen-2026-12-19",
  "prompt_template_sha256": "75afd910399c7200a1f3017b7dd3203ebcf6ef182794ee313c5ab3665165334d",
  "pins_sha256": "cbedc66beaf6f9b449974e9d89f3ba2220b94c10a83f6bc80716e4472148f463",
- "protocol_sha256": "0968469674317f6538f69707fd300964dcc55397c007e4452c5ee0207bc557e4",
+ "protocol_sha256": "73369d949b97bcf5e91a42419cd95f6d26dc12162906b44489088bd238b17e17",
  "task_manifest_sha256": "fe0ae2c35ab2ede6abc601c7163483c869e8a13da3b46f3bde26b9e08c5d47ba",
  "full_manifest_sha256": "ebc7f4a3e9d362a4f6493062e65e914046b51fa66522adf7e9881e496089e0d7",
  "release": "EdinburghNLP/xsum",
@@ -13,12 +15,12 @@
  "annotations": "google-research-datasets/xsum_hallucination_annotations (factuality_annotations_xsum_summaries.csv)",
  "annotations_commit": "4abdbb2c807cb93c1df1188a1992d20a55cdcc34",
  "code_sha256": {
-  "exp100_lib.py": "c937d9fae2943ec26acc0c1ae40732d60fbeddc9920518c471391c60816a25b7",
-  "exp100_pilot_lib.py": "9b1503a9157288afa90f602abef554f1ffc0e4b5ac345d9b622c85536da52880",
+  "exp100_lib.py": "da31f93c17a89aa4c93624894ed129f84dfc116b4be7dc619db209151aa46dae",
+  "exp100_pilot_lib.py": "c2be7edc1b230872962c9c136928bd5f3cb28cd57bfd1224a2b8430eb33129a3",
   "exp100_hf_judge.py": "e23675f0ac530098a1c56faa13d47e30cc013a3760fed9430bcb2f527b276a72",
-  "run_exp100_pilot.py": "61e477fbe7b2dbe151483ca2a807985e6a5e559451a9325a063887f472614ebe",
-  "run_exp100.py": "904128ebb195e6ad9451065425632a02a6b49a1f1a233d7c0124685dcb951476",
-  "build_manifest100.py": "ca3203067b4f2c0d3290d09cf738747f40272f17e822fb059bfa0568f20e35f4",
+  "run_exp100_pilot.py": "790e6b4b2db4ca43ce5c1dfe13c2625944efbe8315e3e329513b888fcc78c407",
+  "run_exp100.py": "0d766dbd585925c12cfe9531224c8054b7e8259627edfdddd37ea896d5c532d7",
+  "build_manifest100.py": "e4d35e5e0437f94d696019605f01e1f3d03b7762c10ef45fc9cca6bcde440c77",
   "preflight_tokens100.py": "2f5b75360b41788bccbdb1bd548bff378d5c7a581605a6995c97ae2a9ac345fb"
  },
  "items": {
@@ -27,12 +29,7 @@
   "pilot_human_counts_sha256": "30fabf9080fb10ec3f9c33933daf0f7dc8fc326ff5a4891e458015257737b1bd",
   "analysis_human_counts_sha256": "714c64b6f4c9b42c44b7efb5e259976bb2e64c34125d37a7d1678f2519133175"
  },
- "launcher_sha256": "97ffc34522fffafdeebbf201c630b9c704a35fcf8f3749f32ca756ef69b521ff",
- "tests_sha256": "995ea656cd08113b73374da758e63e15b66e902175ff970cd6ffd8fe0655fc34",
- "write_registration_json_sha256": "7fc8f957c484ca09c47445599e4b7e9823a033d058543d8871654f1d603f2295",
  "exp98_protocol_sha256": "7e856d2c7163379bf98370e7a8d2adee2bdc00d9485000cdb3fa1c2aea0f3998",
- "manifest_summary_sha256": "c14c737866e30f1921f5e27cddc8b1f0f6051810e0d244a8304734b08160de4a",
- "token_stats_sha256": "3414f6a44db224abbbd36645b91c6ffcab56b046abc12ee6fba3164e4a035785",
  "confirmatory_set": "xsumfaith",
  "labels": "1 = not factual, 2 = factual (human counts are [no, yes] votes)",
  "primary_seed": 20261411,
@@ -66,5 +63,12 @@
   "microsoft/Phi-3.5-mini-instruct@2fe192450127e6a83f7441aef6e3ca586c338b77",
   "mistralai/Mistral-7B-Instruct-v0.3@c170c708c41dac9275d15a8fff4eca08d52bab71",
   "google/gemma-3-27b-it@005ad3404e59d6023443cb575daa05336842228a"
- ]
+ ],
+ "manifest_summary_sha256": "c14c737866e30f1921f5e27cddc8b1f0f6051810e0d244a8304734b08160de4a",
+ "token_stats_sha256": "3414f6a44db224abbbd36645b91c6ffcab56b046abc12ee6fba3164e4a035785",
+ "write_registration_json_sha256": "9b99a58ecb735a44cb786eaf10c6eddd66334f2e9df9de4b251abed4986b6fc7",
+ "launcher_sha256": "a356321c2633c92dae6ac56483da5d1c7441a2bdac83fc8b6e7b55b1f79979f3",
+ "tests_sha256": "954072e1274545f25b9ce05f7b35f8457d0ce41297c12e703875c5d8901a670e",
+ "power_planning_py_sha256": "725b8ef4cd2ff703f322355036a6d9388292bf85445b0be58874249bf9903cc2",
+ "power_planning_json_sha256": "9b78ac604c1486ed28795fd3c70b3f300ff8a06f47179edd66f2c26f4c7f9c9a"
 }

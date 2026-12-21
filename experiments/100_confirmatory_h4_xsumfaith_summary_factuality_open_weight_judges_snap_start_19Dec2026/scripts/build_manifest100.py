@@ -102,6 +102,11 @@ def main():
                 full_manifest_sha256=hashlib.sha256((out / "full_manifest.jsonl.gz").read_bytes()).hexdigest(),
                 task_manifest_sha256=hashlib.sha256((cd / "task_manifest.jsonl.gz").read_bytes()).hexdigest())
     (cd / "manifest_summary.json").write_text(json.dumps(summ, indent=1, sort_keys=True) + "\n")
+    # provenance of the raw inputs, kept OUTSIDE git beside the full manifest (the committed manifest_summary.json carries no raw-file hashes); added 12-21-2026 for any future rebuild
+    raw = {"annotations_csv": hashlib.sha256(Path(a.annotations).read_bytes()).hexdigest()}
+    for f in sorted(glob.glob(str(Path(a.xsum_snapshot) / "data" / "*.parquet"))):
+        raw["xsum_parquet/" + Path(f).name] = hashlib.sha256(Path(f).read_bytes()).hexdigest()
+    (out / "build_provenance.json").write_text(json.dumps(dict(raw_input_sha256=raw, annotations_commit=a.annotations_commit, xsum_revision=a.xsum_revision), indent=1, sort_keys=True) + "\n")
     print(json.dumps(summ, indent=1, sort_keys=True))
 
 

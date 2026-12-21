@@ -1,62 +1,399 @@
 {
- "MT-Bench vs Pearson | r=1.0 | effect x1.0": {
-  "effect": 1.74,
-  "se_new": 0.836,
-  "power": 0.436
+ "statement": "Power is unknown, roughly 0 to 1. It is driven mainly by calibration heterogeneity among the 7 judges, which only RPS selection can see. Neither part of this file is a bound or a prediction; INCONCLUSIVE is a possible outcome, not a likely one and not an unlikely one.",
+ "normal_approximation_one_arbitrary_scenario": {
+  "note": "ONE arbitrary scenario, NOT a bound: Exp 98 MT-Bench effects in skill points (base-rate RPS about 0.24) transplanted to a set whose base-rate RPS is about 0.094; ignores calibration heterogeneity",
+  "cells": {
+   "MT-Bench vs Pearson | r=1.0 | effect x1.0": {
+    "effect": 1.74,
+    "se_new": 0.836,
+    "power": 0.436
+   },
+   "MT-Bench vs Pearson | r=1.0 | effect x0.5": {
+    "effect": 0.87,
+    "se_new": 0.836,
+    "power": 0.115
+   },
+   "MT-Bench vs Pearson | r=0.2 | effect x1.0": {
+    "effect": 1.74,
+    "se_new": 1.87,
+    "power": 0.096
+   },
+   "MT-Bench vs Pearson | r=0.2 | effect x0.5": {
+    "effect": 0.87,
+    "se_new": 1.87,
+    "power": 0.041
+   },
+   "MT-Bench vs Pearson | r=0.05 | effect x1.0": {
+    "effect": 1.74,
+    "se_new": 3.74,
+    "power": 0.041
+   },
+   "MT-Bench vs Pearson | r=0.05 | effect x0.5": {
+    "effect": 0.87,
+    "se_new": 3.74,
+    "power": 0.029
+   },
+   "MT-Bench vs Spearman | r=1.0 | effect x1.0": {
+    "effect": 2.53,
+    "se_new": 1.102,
+    "power": 0.522
+   },
+   "MT-Bench vs Spearman | r=1.0 | effect x0.5": {
+    "effect": 1.265,
+    "se_new": 1.102,
+    "power": 0.138
+   },
+   "MT-Bench vs Spearman | r=0.2 | effect x1.0": {
+    "effect": 2.53,
+    "se_new": 2.463,
+    "power": 0.113
+   },
+   "MT-Bench vs Spearman | r=0.2 | effect x0.5": {
+    "effect": 1.265,
+    "se_new": 2.463,
+    "power": 0.045
+   },
+   "MT-Bench vs Spearman | r=0.05 | effect x1.0": {
+    "effect": 2.53,
+    "se_new": 4.926,
+    "power": 0.045
+   },
+   "MT-Bench vs Spearman | r=0.05 | effect x0.5": {
+    "effect": 1.265,
+    "se_new": 4.926,
+    "power": 0.03
+   }
+  }
  },
- "MT-Bench vs Pearson | r=1.0 | effect x0.5": {
-  "effect": 0.87,
-  "se_new": 0.836,
-  "power": 0.115
- },
- "MT-Bench vs Pearson | r=0.2 | effect x1.0": {
-  "effect": 1.74,
-  "se_new": 1.87,
-  "power": 0.096
- },
- "MT-Bench vs Pearson | r=0.2 | effect x0.5": {
-  "effect": 0.87,
-  "se_new": 1.87,
-  "power": 0.041
- },
- "MT-Bench vs Pearson | r=0.05 | effect x1.0": {
-  "effect": 1.74,
-  "se_new": 3.74,
-  "power": 0.041
- },
- "MT-Bench vs Pearson | r=0.05 | effect x0.5": {
-  "effect": 0.87,
-  "se_new": 3.74,
-  "power": 0.029
- },
- "MT-Bench vs Spearman | r=1.0 | effect x1.0": {
-  "effect": 2.53,
-  "se_new": 1.102,
-  "power": 0.522
- },
- "MT-Bench vs Spearman | r=1.0 | effect x0.5": {
-  "effect": 1.265,
-  "se_new": 1.102,
-  "power": 0.138
- },
- "MT-Bench vs Spearman | r=0.2 | effect x1.0": {
-  "effect": 2.53,
-  "se_new": 2.463,
-  "power": 0.113
- },
- "MT-Bench vs Spearman | r=0.2 | effect x0.5": {
-  "effect": 1.265,
-  "se_new": 2.463,
-  "power": 0.045
- },
- "MT-Bench vs Spearman | r=0.05 | effect x1.0": {
-  "effect": 2.53,
-  "se_new": 4.926,
-  "power": 0.045
- },
- "MT-Bench vs Spearman | r=0.05 | effect x0.5": {
-  "effect": 1.265,
-  "se_new": 4.926,
-  "power": 0.03
+ "calibration_scenarios": {
+  "note": "synthetic illustration through the registered selector code at reduced size; effect and interval in RPS skill points (positive favors RPS selection); not a prediction",
+  "design": {
+   "articles": 396,
+   "tasks_per_article": 4,
+   "factual_share": 0.1,
+   "replicates": 100,
+   "splits_per_replicate": 20,
+   "n_labeled": 100,
+   "synthetic_datasets_per_scenario": 3,
+   "margin_points": 1.0
+  },
+  "scenarios": {
+   "calibration_shift: equal discrimination d=1.5, offsets b spread": {
+    "judge_offsets_b": [
+     -4.5,
+     -4.0,
+     -3.5,
+     -3.0,
+     -2.5,
+     -2.0,
+     -1.0
+    ],
+    "judge_discrimination_d": [
+     1.5,
+     1.5,
+     1.5,
+     1.5,
+     1.5,
+     1.5,
+     1.5
+    ],
+    "datasets": [
+     {
+      "spearman": {
+       "mean": 13.845,
+       "lo": 3.051,
+       "hi": 29.087,
+       "p": 0.02
+      },
+      "pearson": {
+       "mean": 4.34,
+       "lo": -0.718,
+       "hi": 12.868,
+       "p": 0.119
+      },
+      "verdict_at_reduced_resolution": "INCONCLUSIVE",
+      "recalibrated_diff_mean": {
+       "spearman": 0.223,
+       "pearson": -0.073
+      }
+     },
+     {
+      "spearman": {
+       "mean": 12.162,
+       "lo": 1.712,
+       "hi": 25.741,
+       "p": 0.02
+      },
+      "pearson": {
+       "mean": 6.706,
+       "lo": 0.731,
+       "hi": 17.592,
+       "p": 0.02
+      },
+      "verdict_at_reduced_resolution": "CONFIRMED",
+      "recalibrated_diff_mean": {
+       "spearman": 0.104,
+       "pearson": 0.0
+      }
+     },
+     {
+      "spearman": {
+       "mean": 11.698,
+       "lo": 2.93,
+       "hi": 22.802,
+       "p": 0.04
+      },
+      "pearson": {
+       "mean": 7.216,
+       "lo": 0.841,
+       "hi": 17.791,
+       "p": 0.04
+      },
+      "verdict_at_reduced_resolution": "INCONCLUSIVE",
+      "recalibrated_diff_mean": {
+       "spearman": 0.078,
+       "pearson": 0.01
+      }
+     }
+    ]
+   },
+   "calibration_shift_wide: equal discrimination d=1.5, offsets b spread widely": {
+    "judge_offsets_b": [
+     -6.0,
+     -4.5,
+     -3.5,
+     -3.0,
+     -2.0,
+     -1.0,
+     0.0
+    ],
+    "judge_discrimination_d": [
+     1.5,
+     1.5,
+     1.5,
+     1.5,
+     1.5,
+     1.5,
+     1.5
+    ],
+    "datasets": [
+     {
+      "spearman": {
+       "mean": 44.489,
+       "lo": 14.601,
+       "hi": 89.303,
+       "p": 0.02
+      },
+      "pearson": {
+       "mean": 8.952,
+       "lo": 0.871,
+       "hi": 29.144,
+       "p": 0.04
+      },
+      "verdict_at_reduced_resolution": "CONFIRMED",
+      "recalibrated_diff_mean": {
+       "spearman": 0.223,
+       "pearson": -0.073
+      }
+     },
+     {
+      "spearman": {
+       "mean": 43.0,
+       "lo": 12.459,
+       "hi": 80.438,
+       "p": 0.02
+      },
+      "pearson": {
+       "mean": 15.563,
+       "lo": 3.133,
+       "hi": 35.607,
+       "p": 0.02
+      },
+      "verdict_at_reduced_resolution": "CONFIRMED",
+      "recalibrated_diff_mean": {
+       "spearman": 0.104,
+       "pearson": 0.0
+      }
+     },
+     {
+      "spearman": {
+       "mean": 41.874,
+       "lo": 15.667,
+       "hi": 72.94,
+       "p": 0.02
+      },
+      "pearson": {
+       "mean": 15.937,
+       "lo": 4.714,
+       "hi": 34.632,
+       "p": 0.02
+      },
+      "verdict_at_reduced_resolution": "CONFIRMED",
+      "recalibrated_diff_mean": {
+       "spearman": 0.078,
+       "pearson": 0.01
+      }
+     }
+    ]
+   },
+   "equal_offset_different_discrimination: b=-3.2, d spread": {
+    "judge_offsets_b": [
+     -3.2,
+     -3.2,
+     -3.2,
+     -3.2,
+     -3.2,
+     -3.2,
+     -3.2
+    ],
+    "judge_discrimination_d": [
+     0.0,
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     2.5,
+     3.0
+    ],
+    "datasets": [
+     {
+      "spearman": {
+       "mean": 2.225,
+       "lo": -1.078,
+       "hi": 5.367,
+       "p": 0.198
+      },
+      "pearson": {
+       "mean": 0.553,
+       "lo": -0.835,
+       "hi": 2.587,
+       "p": 0.653
+      },
+      "verdict_at_reduced_resolution": "INCONCLUSIVE",
+      "recalibrated_diff_mean": {
+       "spearman": 1.88,
+       "pearson": 0.215
+      }
+     },
+     {
+      "spearman": {
+       "mean": 1.793,
+       "lo": -1.74,
+       "hi": 6.075,
+       "p": 0.337
+      },
+      "pearson": {
+       "mean": 0.397,
+       "lo": -1.51,
+       "hi": 2.133,
+       "p": 0.812
+      },
+      "verdict_at_reduced_resolution": "INCONCLUSIVE",
+      "recalibrated_diff_mean": {
+       "spearman": 1.669,
+       "pearson": 0.322
+      }
+     },
+     {
+      "spearman": {
+       "mean": 1.854,
+       "lo": -1.413,
+       "hi": 6.079,
+       "p": 0.455
+      },
+      "pearson": {
+       "mean": 0.388,
+       "lo": -1.275,
+       "hi": 2.545,
+       "p": 0.931
+      },
+      "verdict_at_reduced_resolution": "INCONCLUSIVE",
+      "recalibrated_diff_mean": {
+       "spearman": 1.783,
+       "pearson": 0.355
+      }
+     }
+    ]
+   },
+   "null_identical_judges: b=-3.2, d=1.5": {
+    "judge_offsets_b": [
+     -3.2,
+     -3.2,
+     -3.2,
+     -3.2,
+     -3.2,
+     -3.2,
+     -3.2
+    ],
+    "judge_discrimination_d": [
+     1.5,
+     1.5,
+     1.5,
+     1.5,
+     1.5,
+     1.5,
+     1.5
+    ],
+    "datasets": [
+     {
+      "spearman": {
+       "mean": 0.25,
+       "lo": -1.976,
+       "hi": 1.785,
+       "p": 0.851
+      },
+      "pearson": {
+       "mean": -0.011,
+       "lo": -1.14,
+       "hi": 1.11,
+       "p": 0.99
+      },
+      "verdict_at_reduced_resolution": "INCONCLUSIVE",
+      "recalibrated_diff_mean": {
+       "spearman": 0.223,
+       "pearson": -0.073
+      }
+     },
+     {
+      "spearman": {
+       "mean": 0.212,
+       "lo": -1.151,
+       "hi": 1.65,
+       "p": 0.812
+      },
+      "pearson": {
+       "mean": 0.03,
+       "lo": -0.716,
+       "hi": 0.744,
+       "p": 0.95
+      },
+      "verdict_at_reduced_resolution": "REFUTED",
+      "recalibrated_diff_mean": {
+       "spearman": 0.104,
+       "pearson": 0.0
+      }
+     },
+     {
+      "spearman": {
+       "mean": 0.167,
+       "lo": -1.335,
+       "hi": 1.733,
+       "p": 0.792
+      },
+      "pearson": {
+       "mean": 0.049,
+       "lo": -0.889,
+       "hi": 0.758,
+       "p": 0.931
+      },
+      "verdict_at_reduced_resolution": "REFUTED",
+      "recalibrated_diff_mean": {
+       "spearman": 0.078,
+       "pearson": 0.01
+      }
+     }
+    ]
+   }
+  }
  }
 }

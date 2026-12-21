@@ -12,14 +12,17 @@ import run_exp100_pilot as RP
 
 CODE = RP.REGISTERED_CODE
 # Private-input hashes recorded on the CPU/GPU host when the items were built (items_report*.json, sha256sum of the human counts).
-ITEMS = dict(pilot_inputs_sha256="e8eafa4014427b64f621bd5f78b4c40c0b4162f4660c38570d6e007d48201f5e",
-             analysis_inputs_sha256="dfd4029dd0b3a30fa6a63b85c00cfeb2daeda95c2554ab2ddf2170e60284c2a2",
-             pilot_human_counts_sha256="f2ab1d7be22aed2865b8c13dadab421c8df0dcfd8d10d815c867008c67f14239",
-             analysis_human_counts_sha256="5f77f3fdbbc454332137fd709df3e6e4462ee0ffecb41523a5e019147c116d3c")
+ITEMS = dict(pilot_inputs_sha256="d186ed6f079d8d128e911301ece28ffd821ab291a9267c390aa7d6704b5929f0",
+             analysis_inputs_sha256="3892a86cc3c40220f617cb010c854f9e93eff845d3487cdf0a1ccfc807b6f86c",
+             pilot_human_counts_sha256="30fabf9080fb10ec3f9c33933daf0f7dc8fc326ff5a4891e458015257737b1bd",
+             analysis_human_counts_sha256="714c64b6f4c9b42c44b7efb5e259976bb2e64c34125d37a7d1678f2519133175")
 summ = json.loads((EXP / "manifest" / "manifest_summary.json").read_text())
+# the sizes the launcher (NEED) and the protocol state; a mismatch means the manifest or the documents drifted
+assert summ["per_set_split"]["xsumfaith"] == dict(pilot=364, analysis=1494) and summ["articles_per_split"] == dict(pilot=99, analysis=396), summ["per_set_split"]
+assert summ["full_manifest_sha256"] == "ebc7f4a3e9d362a4f6493062e65e914046b51fa66522adf7e9881e496089e0d7", "full manifest hash differs from the one computed on the GPU host"
 pins = json.loads((EXP / "pilot" / "model_pins.json").read_text())
 reg = dict(
-    registered_on="2026-12-19",
+    registered_on="2026-12-21",   # date the written package was completed; the freeze commit carries its own date
     registered_by="ub9sc (ultimate brando9 scalable coworker, Claude Code, claude-sonnet-5-5), at Brando Miranda's instruction of 12-19-2026 13:23 PST: 'sure do them, make progress, go!'",
     status="REGISTERED BEFORE ANY MODEL OUTPUT: no forecast, no GPU run and no human-vote analysis of Exp 100 exists at this commit",
     prompt_version=PL.PROMPT_VERSION, prompt_template_sha256=PL.prompt_template_hash(),
@@ -27,18 +30,21 @@ reg = dict(
     protocol_sha256=PL.sha256_file(EXP / "PROTOCOL.md"),
     task_manifest_sha256=PL.sha256_file(EXP / "manifest" / "task_manifest.jsonl.gz"),
     full_manifest_sha256=summ["full_manifest_sha256"],
-    release=summ["release"], release_revision=summ["revision"],
+    release=summ["release"], release_revision=summ["release_revision"],
+    annotations=summ["annotations"], annotations_commit=summ["annotations_commit"],
     code_sha256={f: PL.sha256_file(HERE / f) for f in CODE},
     items=ITEMS, launcher_sha256=PL.sha256_file(EXP / "pilot" / "launch100.sh"), tests_sha256=PL.sha256_file(EXP / "tests" / "test_exp100.py"),
     write_registration_json_sha256=PL.sha256_file(HERE / "write_registration_json.py"),
     exp98_protocol_sha256=PL.sha256_file(next(EXP.parent.glob("98_*/PROTOCOL.md"))),
     manifest_summary_sha256=PL.sha256_file(EXP / "manifest" / "manifest_summary.json"), token_stats_sha256=PL.sha256_file(EXP / "pilot" / "token_stats.json"),
-    confirmatory_set="arena", descriptive_thirds_seed=20261400,
-    primary_seed=20261399, pilot_gate_seed=L.GATE_SEED, pilot_gate_draws=L.GATE_DRAWS, pilot_gate_threshold=L.GATE_THRESHOLD,
+    confirmatory_set="xsumfaith", labels="1 = not factual, 2 = factual (human counts are [no, yes] votes)",
+    primary_seed=20261411, pilot_gate_seed=L.GATE_SEED, pilot_gate_draws=L.GATE_DRAWS, pilot_gate_threshold=L.GATE_THRESHOLD,
     n_labeled=100, replicates=1000, splits_per_replicate=50, floor=L.EPS_FLOOR, margin_points=L.MARGIN_POINTS,
-    sets=list(L.SETS), groups_per_set=2000, pilot_per_set=400, analysis_per_set=1600, pilot_gate="pooled pilot (1,200 groups), one gate",
-    holm="one family of two (pooled set arena x {spearman, pearson}), raw-RPS regret, alpha 0.05; CE and TVD each their own descriptive family of two",
-    gpu_hour_cap=6.0, token_cap=16384,
+    sets=list(L.SETS), groups="source articles (BBC ids)", summaries_total=364 + 1494, articles_total=99 + 396,
+    pilot_summaries=364, analysis_summaries=1494, pilot_articles=99, analysis_articles=396,
+    pilot_gate="one gate on the whole pilot (364 summaries, 99 articles; the one set)",
+    holm="one family of two (the one set xsumfaith x {spearman, pearson}), raw-RPS regret, alpha 0.05; CE and TVD each their own descriptive family of two",
+    gpu_hour_cap=2.0, token_cap=16384,
     judges=[f"{j['model_id']}@{j['revision']}" for j in pins["judges"]],
 )
 (EXP / "REGISTRATION.json").write_text(json.dumps(reg, indent=1) + "\n")

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Exp 100 forecasts on the SNAP GPU host (skampere2), meant for ssh_launch. STAGE=pilot (1,200 items x 7 judges) or STAGE=primary (4,800 items x 7 judges).
+# Exp 100 forecasts on the SNAP GPU host (skampere2), meant for ssh_launch. STAGE=pilot (364 items x 7 judges) or STAGE=primary (1,494 items x 7 judges).
 # Resumable (rerun the same command). Never prints a token, never touches another user's processes, never calls a paid API, never reads human vote counts.
 # Required env: STAGE, REG_COMMIT (full 40-character hash of the registration commit, an ancestor of origin/main, checked out detached),
 #   GO_NOTE_FILE (file quoting Brando's go "sure do them, make progress, go!" AND naming REG_COMMIT).
@@ -22,8 +22,8 @@ LEDGER="$WORK/gpu_ledger.tsv"
 JUDGES=( "Qwen/Qwen2.5-1.5B-Instruct" "microsoft/Phi-3.5-mini-instruct" "Qwen/Qwen2.5-7B-Instruct" "mistralai/Mistral-7B-Instruct-v0.3"
          "meta-llama/Llama-3.1-8B-Instruct" "google/gemma-3-12b-it" "google/gemma-3-27b-it" )
 case "$STAGE" in
-  pilot)   NEED=1200; INPUTS="$WORK/private/items/items_inputs_pilot.jsonl.gz";    OUT="$WORK/out_pilot";   SCRIPT=run_exp100_pilot.py; EXPECT=e8eafa4014427b64f621bd5f78b4c40c0b4162f4660c38570d6e007d48201f5e ;;
-  primary) NEED=4800; INPUTS="$WORK/private/items/items_inputs_analysis.jsonl.gz"; OUT="$WORK/out_primary"; SCRIPT=run_exp100.py;       EXPECT=dfd4029dd0b3a30fa6a63b85c00cfeb2daeda95c2554ab2ddf2170e60284c2a2 ;;
+  pilot)   NEED=364; INPUTS="$WORK/private/items/items_inputs_pilot.jsonl.gz";    OUT="$WORK/out_pilot";   SCRIPT=run_exp100_pilot.py; EXPECT=d186ed6f079d8d128e911301ece28ffd821ab291a9267c390aa7d6704b5929f0 ;;
+  primary) NEED=1494; INPUTS="$WORK/private/items/items_inputs_analysis.jsonl.gz"; OUT="$WORK/out_primary"; SCRIPT=run_exp100.py;       EXPECT=3892a86cc3c40220f617cb010c854f9e93eff845d3487cdf0a1ccfc807b6f86c ;;
   *) echo "FAIL[2]: STAGE must be pilot or primary"; exit 2 ;;
 esac
 mkdir -p "$WORK" "$OUT"
@@ -136,7 +136,7 @@ if [ "$STAGE" = "primary" ]; then   # throughput projection: the primary runs on
   proj=$("$PY" -I - "$WORK/out_pilot" <<'PYEOF'
 import glob, json, sys
 t = sum(json.load(open(f))["elapsed_s"] for f in glob.glob(sys.argv[1] + "/forecast_status_*.json"))
-print(int(t * 4800 / 1200 * 1.10))   # pilot seconds scaled by items, plus a 10% margin (loads scale too: conservative)
+print(int(t * 1494 / 364 * 1.10))   # pilot seconds scaled by items, plus a 10% margin (loads scale too: conservative)
 PYEOF
   ) || fail 16 "no pilot throughput record"
   rem=$(( CAP_SECONDS - $(used_seconds) ))
@@ -156,7 +156,7 @@ for j in "${JUDGES[@]}"; do
     echo "no empty GPU at $(date); polling again in 120 s"; sleep 120
   done
   used=$(used_seconds); left=$(( CAP_SECONDS - used ))
-  [ "$left" -gt 900 ] || fail 15 "6 GPU-hour cap reached (used ${used} s): the verdict is INCONCLUSIVE, no overage"
+  [ "$left" -gt 900 ] || fail 15 "2 GPU-hour cap reached (used ${used} s): the verdict is INCONCLUSIVE, no overage"
   hours=$("$PY" -I -c "print(round(($left-600)/3600.0, 3))")   # 600 s reserved for model load, which the in-process clock does not count; the hard timeout below is the full remainder
   echo "== judge $j on GPU $g $(date) (have $have of $NEED; used ${used} s of $CAP_SECONDS; clock budget ${hours} h; hard timeout ${left} s)"
   t0=$(date +%s); tstart=$(date -Is)

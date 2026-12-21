@@ -24,7 +24,7 @@ import exp100_pilot_lib as PL
 
 GO_NOTE = EXP / "pilot" / "GO_100_RUN.txt"
 PINS = EXP / "pilot" / "model_pins.json"
-PILOT_DEADLINE_HOURS = 3.0   # protocol upper estimate for pilot inference/check (section 10); the stop rule in the checklist
+PILOT_DEADLINE_HOURS = 2.0   # the experiment's whole GPU cap (PROTOCOL section 5); the launcher passes the remaining cap explicitly
 BATCH = {s: 4 for s in L.SETS}  # starting value (articles are long); OOM halving lowers it. Batch size does not change the forecasts beyond float noise.
 
 
@@ -253,7 +253,7 @@ def main(argv=None):
     sp = ap.add_subparsers(dest="cmd", required=True)
     p = sp.add_parser("status"); p.set_defaults(f=cmd_status)
     p = sp.add_parser("dry-run"); p.add_argument("--out", required=True); p.add_argument("--scenario", default="mixed", choices=sorted(PL.SCENARIOS))
-    p.add_argument("--tasks-per-set", default="7,7,6"); p.add_argument("--seed", type=int, default=2026)
+    p.add_argument("--tasks-per-set", default="20"); p.add_argument("--seed", type=int, default=2026)
     p.add_argument("--gate-draws", type=int, default=L.GATE_DRAWS); p.add_argument("--ci-draws", type=int, default=PL.CI_DRAWS); p.set_defaults(f=cmd_dry_run)
     p = sp.add_parser("build-items"); p.add_argument("--full-manifest", required=True); p.add_argument("--out", required=True); p.set_defaults(f=cmd_build_items)
     p = sp.add_parser("preflight"); p.add_argument("--inputs", required=True); p.add_argument("--out", required=True); p.add_argument("--registration-commit", default=""); p.set_defaults(f=cmd_preflight)

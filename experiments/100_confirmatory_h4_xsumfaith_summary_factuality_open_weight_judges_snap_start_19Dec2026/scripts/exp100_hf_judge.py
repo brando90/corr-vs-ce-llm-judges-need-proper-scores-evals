@@ -5,7 +5,7 @@ that follows Brando's go ('sure do them, make progress, go!', Dec 19) and the re
 Same interface as exp100_pilot_lib.FakeBackend (cand_ids, ws_ids, render, n_tokens, logprobs, max_tokens), so the extraction, the token cap, the resume logic
 and the analysis are the code the dry run already exercised. The label-token scan is the Exp 94 AMENDMENT_01 logic (run_judges.py, scan_vocab): every single
 token whose stripped decoded text is a label digit, plus the whitespace-only tokens used for the two-step path through a lone space.
-Differences from Exp 94, all required by PROTOCOL sections 4 and 5: pinned revisions, no truncation (the caller stops above 16,384 tokens), only the last
+Differences from Exp 94, all required by PROTOCOL section 3: pinned revisions, no truncation (the caller stops above 16,384 tokens), only the last
 position's logits are materialized (long prompts), prompts come from exp100_pilot_lib.render_user_message.
 """
 from __future__ import annotations
@@ -18,7 +18,7 @@ class HFBackend:
         import torch
         from transformers import AutoTokenizer, AutoModelForCausalLM
         if not revision:
-            raise ValueError(f"no pinned revision for {model_id}: pin weight and tokenizer revisions before the first call (PROTOCOL section 5)")
+            raise ValueError(f"no pinned revision for {model_id}: pin weight and tokenizer revisions before the first call (PROTOCOL section 3)")
         self.torch, self.name, self.max_tokens, self.revision = torch, model_id, max_tokens, revision
         self.tok = AutoTokenizer.from_pretrained(model_id, revision=revision)
         self.tok.padding_side = "left"

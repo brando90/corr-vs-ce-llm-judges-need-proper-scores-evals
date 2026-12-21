@@ -1,5 +1,5 @@
 """Exp 100 unit tests (CPU, no data, no model, no network). Run: python3 -m pytest -q tests/ (from the experiment folder)."""
-import importlib.util, json, sys
+import importlib.util, json, re, sys
 from pathlib import Path
 import pytest
 
@@ -126,6 +126,33 @@ def test_real_analysis_refuses_unregistered_settings():
     a = A(); a.reps, a.splits, a.n = 20, 5, 30; a.registration_commit = "a" * 40; a.human = ""; a.inputs = ""; a.secondary_unanimous = False
     with pytest.raises(RP.GoRefused):
         R._registered_analysis_guard(a, [j["model_id"] for j in RP.load_pins()["judges"]])
+
+
+def test_launcher_matches_manifest_and_registration_writer():
+    """Launcher item counts, input hashes, projection factor and cap agree with the committed manifest summary and with write_registration_json.py."""
+    summ = json.loads((EXP / "manifest" / "manifest_summary.json").read_text())
+    sh = (EXP / "pilot" / "launch100.sh").read_text()
+    wr = (EXP / "scripts" / "write_registration_json.py").read_text()
+    pil = re.search(r"pilot\)\s+NEED=(\d+);.*?EXPECT=([0-9a-f]{64})", sh)
+    pri = re.search(r"primary\)\s+NEED=(\d+);.*?EXPECT=([0-9a-f]{64})", sh)
+    assert int(pil.group(1)) == summ["per_set_split"]["xsumfaith"]["pilot"] == 364
+    assert int(pri.group(1)) == summ["per_set_split"]["xsumfaith"]["analysis"] == 1494
+    assert f'pilot_inputs_sha256="{pil.group(2)}"' in wr and f'analysis_inputs_sha256="{pri.group(2)}"' in wr
+    assert "t * 1494 / 364 * 1.10" in sh and 'CAP_SECONDS="${CAP_SECONDS:-7200}"' in sh
+    assert summ["articles_per_split"] == {"pilot": 99, "analysis": 396}
+    assert summ["full_manifest_sha256"] in wr
+
+
+def test_no_exp99_arena_leftovers_in_registered_files():
+    bad = ("arena", "exp99", "both_bad", "thirds", "20261398", "20261399", "20261400", "left/tie", "6,000")
+    for f in list((EXP / "scripts").glob("*.py")) + [EXP / "pilot" / "launch100.sh"]:
+        txt = f.read_text()
+        assert not [b for b in bad if b in txt], (f.name, [b for b in bad if b in txt])
+
+
+def test_seeds_and_constants_are_the_registered_ones():
+    assert (L.GATE_SEED, R.PRIMARY_SEED, R.N_LABELED, R.REPS, R.SPLITS_PER_REP) == (20261410, 20261411, 100, 1000, 50)
+    assert (L.EPS_FLOOR, L.MARGIN_POINTS, L.GATE_DRAWS, L.GATE_THRESHOLD, PL.TOKEN_CAP, PL.MASS_GATE) == (1e-6, 1.0, 2000, 0.9, 16384, 0.5)
 
 
 def test_registration_is_frozen():

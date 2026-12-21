@@ -74,7 +74,7 @@ def pick_max(values, rng):
 
 
 def check_forecasts(P, C, groups=None, tol=1e-6):
-    """Input gate (PROTOCOL sections 5 and 9): finite, normalized, correct label support; counts positive. Raises ValueError."""
+    """Input gate (PROTOCOL section 3): finite, normalized, correct label support; counts positive. Raises ValueError."""
     if P.ndim != 3 or C.ndim != 2 or P.shape[0] != C.shape[0] or P.shape[2] != C.shape[1]:
         raise ValueError(f"shape mismatch: forecasts {P.shape}, counts {C.shape}")
     if groups is not None and len(groups) != P.shape[0]:
@@ -87,7 +87,7 @@ def check_forecasts(P, C, groups=None, tol=1e-6):
         raise ValueError("invalid human vote counts")
 
 
-# ---------------------------------------------------------------- pilot dominance gate (PROTOCOL section 6)
+# ---------------------------------------------------------------- pilot dominance gate (PROTOCOL section 4)
 def dominance_gate(P, C, groups, draws=GATE_DRAWS, seed=GATE_SEED, threshold=GATE_THRESHOLD):
     """P: (N, J, K) judge forecasts (already floored); C: (N, K) human vote counts; groups: length-N group labels.
 
@@ -133,7 +133,7 @@ def dominance_gate(P, C, groups, draws=GATE_DRAWS, seed=GATE_SEED, threshold=GAT
                 draws=draws, threshold=threshold)
 
 
-# ---------------------------------------------------------------- multiplicity and verdict (PROTOCOL section 8)
+# ---------------------------------------------------------------- multiplicity and verdict (PROTOCOL section 6)
 def holm(p):
     p = np.asarray(p, float)
     m = len(p)
@@ -159,7 +159,7 @@ def bootstrap_p(diffs):
 
 
 def verdict(cells, alpha=0.05, margin=MARGIN_POINTS, readiness_ok=True, pilot_ok=True):
-    """cells: {(set, comparator): dict(mean=points, lo=points, hi=points, p=two-sided p)}: ONE pooled set ('arena') x 2 comparators (Spearman, Pearson).
+    """cells: {(set, comparator): dict(mean=points, lo=points, hi=points, p=two-sided p)}: ONE confirmatory set ('xsumfaith') x 2 comparators (Spearman, Pearson).
 
     Positive mean favors RPS selection. One Holm family of two. REFUTED applies before CONFIRMED.
     """

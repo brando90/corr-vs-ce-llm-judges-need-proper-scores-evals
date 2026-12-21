@@ -8,12 +8,12 @@ Subcommands
   selftest     CPU only: the whole primary pipeline on a synthetic stub with fake judges (no data, no model, no network). Safe anywhere.
   build-items  join the pinned raw releases to the frozen manifest for the ANALYSIS split (hash-checked), write judge inputs (no labels) and human counts apart.
   forecast     one judge over the analysis inputs (real model: go note + frozen pins + registration commit + a passed pilot record required).
-  analyze      readiness gates, metric panel, selector bootstrap (RPS, Spearman, Pearson selectors; raw-RPS, CE, TVD regret), ONE pooled confirmatory set, one Holm family of two, verdict.
+  analyze      readiness gates, metric panel, selector bootstrap (RPS, Spearman, Pearson selectors; raw-RPS, CE, TVD regret), ONE confirmatory set, one Holm family of two, verdict.
                In a real mode it refuses any n, replicate count, split count, judge list, input file or registration commit that is not the registered one.
   analyze --secondary-unanimous --full-manifest <private full manifest> --out <own dir>   the registered descriptive secondary: the same analysis keeping only summaries on which all raters agree, written apart.
 
-Design = PROTOCOL sections 4 and 6 (n = 100 distinct singly rated pool tasks, 1,000 source-group bootstrap replicates x 50 group-disjoint splits on the pooled set,
-one randomly drawn human vote per labeled task (a no-op with one vote), random ties, probability floor 1e-6 applied once, +1 p-value floor, one Holm family of two).
+Design = PROTOCOL sections 4 and 6 (n = 100 distinct singly rated pool tasks, 1,000 source-group bootstrap replicates x 50 group-disjoint splits on the one set,
+one randomly drawn human vote per labeled task (each summary has 2 or 3 rater votes, so the draw is real), random ties, probability floor 1e-6 applied once, +1 p-value floor, one Holm family of two).
 This is a SELF-CONTAINED re-implementation of the S94 rep_task procedure (Exp 94 run_exp94.py) with real source-group ids, not the byte-identical
 import-and-override wrapper of Exp 98 PROTOCOL 7 item 1; the differences are listed in PROTOCOL.md section 8. No calibrator (H3 is not computed here).
 A real forecast needs the go note quoting Brando's go and the registration commit hash (run_exp100_pilot.require_go). This file never creates that note.
@@ -32,7 +32,7 @@ import exp100_pilot_lib as PL
 import run_exp100_pilot as RP
 
 PRIMARY_SEED = 20261411          # fixed in REGISTRATION.md before any output; the pilot gate seed is L.GATE_SEED = 20261410
-N_LABELED = 100                  # PROTOCOL section 8: primary n; the run stops if a split cannot provide all 100
+N_LABELED = 100                  # PROTOCOL section 6: primary n; the run stops if a split cannot provide all 100
 SPLITS_PER_REP = 50
 REPS = 1000
 CI_LEVEL = (2.5, 97.5)
@@ -185,13 +185,13 @@ def summarize(boot):
 
 
 def primary_cells(summ, target="rps", sets=(L.PRIMARY_SET,)):
-    """The two primary tests: the pooled set x two comparators on raw-RPS regret (skill points). One Holm family of two."""
+    """The two primary tests: the one set x two comparators on raw-RPS regret (skill points). One Holm family of two."""
     return {(s, c): dict(mean=summ[s]["diff"][f"{target}|{c}"]["mean"], lo=summ[s]["diff"][f"{target}|{c}"]["lo"], hi=summ[s]["diff"][f"{target}|{c}"]["hi"],
                          p=summ[s]["diff"][f"{target}|{c}"]["p_two_sided"]) for s in sets for c in COMPARATORS}
 
 
 def comparator_labels(cells, adj, margin=L.MARGIN_POINTS, alpha=0.05):
-    """Per-comparator labels (PROTOCOL section 8, last bullet); the headline never uses them."""
+    """Per-comparator labels (PROTOCOL section 6.6); the headline never uses them."""
     labs = {}
     for c in COMPARATORS:
         ks = sorted(k for k in cells if k[1] == c)
@@ -214,7 +214,7 @@ def decide(summ, readiness_ok, pilot_ok):
         c2 = primary_cells(summ, target=t)
         k2 = sorted(c2)
         secondary[t] = dict(cells={f"{k[0]}|{k[1]}": c2[k] for k in k2}, holm_adjusted_p={f"{k[0]}|{k[1]}": float(a) for k, a in zip(k2, L.holm([c2[k]["p"] for k in k2]))})
-    return dict(verdict=verdict, holm_family="two tests: pooled set x {Spearman, Pearson}, raw-RPS regret, alpha 0.05, two-sided with +1 floor",
+    return dict(verdict=verdict, holm_family="two tests: the one set (xsumfaith) x {Spearman, Pearson}, raw-RPS regret, alpha 0.05, two-sided with +1 floor",
                 holm_adjusted_p={f"{k[0]}|{k[1]}": adj[k] for k in keys}, per_comparator=comparator_labels(cells, adj),
                 cells={f"{k[0]}|{k[1]}": cells[k] for k in keys}, secondary_holm_families=secondary)
 
@@ -238,7 +238,7 @@ def load_pilot_status(path):
 
 
 def readiness(inputs_by_set, records_by_judge, judge_names, n_required=N_LABELED):
-    """Elicitation gate (no labels read), per judge, per PROTOCOL section 4. Returns (ok, report)."""
+    """Elicitation gate (no labels read), per judge, per PROTOCOL section 3. Returns (ok, report)."""
     ok, egate = PL.elicitation_gate(records_by_judge, inputs_by_set)
     rep = dict(elicitation_gate=dict(passes=bool(ok), cells=egate))
     return bool(ok), rep
@@ -258,7 +258,7 @@ def assemble(inputs, human, records_by_judge, judge_names):
 
 
 def position_and_base_rate_report(d, judge_names, rows, ref):
-    """Descriptive, after the verdict: mean forecast per label and human share per label (left/tie/right), per judge; skill vs the in-sample base rate."""
+    """Descriptive, after the verdict: mean forecast per label and human share per label (not factual / factual), per judge; skill vs the in-sample base rate."""
     hs = (d["C"].sum(0) / d["C"].sum()).tolist()
     per = {j: dict(mean_forecast_not_factual_factual=d["P"][:, k, :].mean(0).tolist(), rps_skill_points_vs_in_sample_base_rate=rows[k]["rps_skill_points_vs_pilot_base_rate_in_sample"])
            for k, j in enumerate(judge_names)}
@@ -515,7 +515,7 @@ def main(argv=None):
     p = sp.add_parser("build-items"); p.add_argument("--full-manifest", required=True); p.add_argument("--out", required=True); p.set_defaults(f=cmd_build_items)
     p = sp.add_parser("forecast"); p.add_argument("--inputs", required=True); p.add_argument("--out", required=True); p.add_argument("--judge", required=True)
     p.add_argument("--registration-commit", default=""); p.add_argument("--pilot-results", default=""); p.add_argument("--device-map", default="cuda:0")
-    p.add_argument("--deadline-hours", type=float, default=12.0)
+    p.add_argument("--deadline-hours", type=float, default=2.0)
     p.add_argument("--batch", type=int, default=0); p.set_defaults(f=cmd_forecast)
     p = sp.add_parser("analyze"); p.add_argument("--inputs", required=True); p.add_argument("--human", required=True); p.add_argument("--forecasts", required=True)
     p.add_argument("--out", required=True); p.add_argument("--judges", default=""); p.add_argument("--pilot-results", default=""); p.add_argument("--registration-commit", default="")

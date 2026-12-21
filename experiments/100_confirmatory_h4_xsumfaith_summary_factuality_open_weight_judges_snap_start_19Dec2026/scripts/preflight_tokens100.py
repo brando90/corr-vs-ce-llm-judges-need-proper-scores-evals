@@ -1,5 +1,5 @@
-"""Exp 100 tokenizer-only preflight over ALL 6,000 inputs (pilot + analysis): label-token candidates and exact prompt lengths per judge; no weights, no votes read.
-Usage: python preflight99.py <full_manifest> <pins.json> <out.json>"""
+"""Exp 100 tokenizer-only preflight over ALL 1,858 inputs (pilot + analysis): label-token candidates and exact prompt lengths per judge; no weights, no votes read.
+Usage: python scripts/preflight_tokens100.py <full_manifest> <pins.json> <out.json>"""
 import sys, json
 sys.path.insert(0, "scripts")
 import exp100_lib as L, exp100_pilot_lib as PL, exp100_hf_judge as HF

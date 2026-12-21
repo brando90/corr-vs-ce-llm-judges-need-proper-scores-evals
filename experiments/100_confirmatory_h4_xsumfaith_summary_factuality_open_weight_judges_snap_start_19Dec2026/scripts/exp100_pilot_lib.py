@@ -19,8 +19,8 @@ import exp100_lib as L
 
 SCHEMA_VERSION = "exp100-pilot-results-v1"
 PROMPT_VERSION = "exp100-prompts-v1-frozen-2026-12-19"   # frozen in the registration commit (REGISTRATION.md); any wording change needs a new version and a new registration
-MASS_GATE = 0.5            # PROTOCOL section 5: median candidate-token mass at least 0.5 on every set
-TOKEN_CAP = 16384          # PROTOCOL section 4: complete input within 16,384 tokens, no truncation
+MASS_GATE = 0.5            # PROTOCOL section 3: median candidate-token mass at least 0.5 on every set
+TOKEN_CAP = 16384          # PROTOCOL section 3: complete input within 16,384 tokens, no truncation
 CI_DRAWS = 2000            # descriptive intervals use the same draw count as the gate, a different seed
 CI_SEED = L.GATE_SEED + 1
 METRIC_ORDER = ("rps", "ce", "tvd", "spearman", "pearson")
@@ -99,7 +99,7 @@ def read_jsonl_gz(path):
 
 
 def assert_judge_input_clean(item):
-    """The leakage rule of PROTOCOL section 4: no human rating and no model identity in a judge input."""
+    """The leakage rule of PROTOCOL section 2: no human rating and no model identity in a judge input."""
     bad = [k for k in FORBIDDEN_JUDGE_KEYS if k in item or k in item.get("fields", {})]
     if bad:
         raise ValueError(f"judge input carries human-side keys {bad}")
@@ -113,7 +113,7 @@ def extract_label_probs(cands, ws_ids, lp_direct, lp_after_ws_fn):
     lp_direct: log-probabilities of the next token (length V); lp_after_ws_fn(wbest) -> log-probabilities after appending token wbest.
 
     P(label) = sum over its unique candidate ids of P(id) + P(w) * P(id | w), where w is the most likely whitespace-only token (SentencePiece
-    tokenizers put a lone space before the digit). Token ids are de-duplicated (PROTOCOL section 5). Returns dict(p_raw, cand_mass,
+    tokenizers put a lone space before the digit). Token ids are de-duplicated (PROTOCOL section 3). Returns dict(p_raw, cand_mass,
     mass_direct, mass_via_space, ws_id, top_id); p_raw renormalized over the K labels.
     """
     lp_direct = np.asarray(lp_direct, float)
@@ -142,7 +142,7 @@ def extract_label_probs(cands, ws_ids, lp_direct, lp_after_ws_fn):
 # ------------------------------------------------------------------------------------------------ backends: fake (CPU, dry run) and the HF one lives in exp100_hf_judge.py
 class FakeBackend:
     """Deterministic stand-in for a model, for the dry run. It reads the STUB_SIGNAL=<label index> marker that the synthetic stub items put in
-    their text (this is the 'label-in-prompt' control of PROTOCOL section 9) and turns it into next-token log-probabilities over a tiny vocabulary:
+    their text (this is the 'label-in-prompt' control of the dry run, not a registered check) and turns it into next-token log-probabilities over a tiny vocabulary:
     ids 0..9 are the bare digit tokens '0'..'9', ids 10..19 the leading-space variants, id 20 a lone space, ids 21..39 filler.
     sharpness controls how peaked the forecast is, offset shifts the believed label, mass is the probability mass placed on the digit tokens,
     space_share is the part of that mass that goes through the lone-space token (SentencePiece style), noise is a per-task deterministic jitter.
@@ -223,7 +223,7 @@ def forecast_items(backend, inputs, batch=16, deadline_s=None, clock=None, exist
             ws = backend.ws_ids()
             wbest = [int(np.asarray(sorted(ws))[np.argmax(lp[i][np.asarray(sorted(ws))])]) if len(ws) else None for i in range(len(bt))]
             lp2 = backend.logprobs(texts, labels_list, append_ids=wbest) if len(ws) else None
-        except Exception as e:   # registered rule (PROTOCOL section 5): on out-of-memory halve the batch, log it, redo the same items; forecasts change only by float noise
+        except Exception as e:   # registered rule (PROTOCOL section 3): on out-of-memory halve the batch, log it, redo the same items; forecasts change only by float noise
             if type(e).__name__ != "OutOfMemoryError" or bs == 1:
                 raise
             bs = max(1, bs // 2); status["batch_halvings"] += 1
@@ -310,7 +310,7 @@ def metric_panel(P, C, groups, draws=CI_DRAWS, seed=CI_SEED):
 
 # ------------------------------------------------------------------------------------------------ elicitation gate (runs BEFORE any human count is read)
 def elicitation_gate(records_by_judge, inputs_by_set):
-    """PROTOCOL section 5: finite normalized probabilities, correct support, every task covered, median candidate-token mass >= 0.5 on every set.
+    """PROTOCOL section 3: finite normalized probabilities, correct support, every task covered, median candidate-token mass >= 0.5 on every set.
     Takes no human data on purpose. Returns (ok, report)."""
     report, ok = {}, True
     for j, recs in records_by_judge.items():

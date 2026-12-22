@@ -1,0 +1,49 @@
+{
+  "articles_per_split": {
+    "analysis": 198,
+    "pilot": 49
+  },
+  "canonical_noe_rule": "not_factual if annotator marks any sentence with any tag != 'NoE' (GramE included); ignore_grame saved for descriptive secondary",
+  "commit": "80a88fb12cc0bfc17ff6ee2c5ebb0c4f4dd8a5f4",
+  "excluded_summeval_overlap_ids": [
+    "2c37d44d03ce2e91310339d884d33ee5aabf9abc",
+    "3ba3bde4a1440134bb38ec22ba50db59986b544c",
+    "6721edf88c95f480a4db2c63649dbb03736aeadf"
+  ],
+  "filters_stats": {
+    "cnndm_total": 1250,
+    "dropped_non_cnndm": 996,
+    "dropped_summeval_overlap": 15,
+    "kept_articles": 247,
+    "kept_summaries": 1235,
+    "system_counts": {
+      "bart": 247,
+      "bert_sum": 247,
+      "bus": 247,
+      "pgn": 247,
+      "s2s": 247
+    },
+    "votes_per_summary": {
+      "3": 1235
+    }
+  },
+  "full_manifest_sha256": "9097007838d21ecccfde5647516f9711edfb093430635d100f87a7ee5f49690e",
+  "max_document_words": 1005,
+  "pagnoni_factuality_verification": {
+    "checked": 1250,
+    "exact_matches": 1171
+  },
+  "per_set_split": {
+    "frank_cnndm": {
+      "analysis": 990,
+      "pilot": 245
+    }
+  },
+  "repo": "artidoro/frank",
+  "sec6_analysis_floor": {
+    "expected_pool_half": 316.8,
+    "passes": true,
+    "threshold": 150.0
+  },
+  "task_manifest_sha256": "4a8923c268c130fe92755e8693066e321ca273dfc312f62670a39bce72e02376"
+}

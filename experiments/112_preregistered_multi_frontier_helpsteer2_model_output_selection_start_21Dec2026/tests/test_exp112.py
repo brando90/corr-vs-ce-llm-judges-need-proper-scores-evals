@@ -75,3 +75,13 @@ def test_manifest_and_optional_results():
         assert r["n_splits"] == 50
         assert r["primary_frontier_all"]["100"]["n_used_min"] == 100
         assert r["headline_verdict_n100"] in {"CONFIRMED", "REFUTED", "INCONCLUSIVE"}
+        # Frozen Exp 112 primary remains 5 usable judges (Opus 5.5 excluded at 90.0%)
+        assert len(r["usable_judges"]) == 5
+        assert r["usability_gate"]["anthropic__claude-opus-5-5"]["n_valid"] == 432
+    r112b = EXP112_DIR / "exp112b_frontier6_sensitivity/exp112b_results.json"
+    if r112b.exists():
+        b = json.loads(r112b.read_text(encoding="utf-8"))
+        assert b["exploratory_post_hoc"] is True
+        assert len(b["usable_judges"]) == 6
+        assert b["usability_gate"]["anthropic__claude-opus-5-5"]["valid_rate"] >= 0.95
+        assert b["verdict_n100"] in {"CONFIRMED", "REFUTED", "INCONCLUSIVE"}

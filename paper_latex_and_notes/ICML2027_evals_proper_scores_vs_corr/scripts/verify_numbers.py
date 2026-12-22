@@ -188,6 +188,24 @@ for comp in ("spearman", "pearson"):
     check_signed_in(s20["mu_re"], f"Exp101c all20 {comp} DL")
     check_in(f"{s20['p_hksj']:.4f}".lstrip("0"), f"Exp101c all20 {comp} HKSJ p")
 
+# Exp 112 preregistered multi-frontier (3-company) HelpSteer2 study
+e112 = json.loads((REPO / "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/results/exp112_results.json").read_text())
+checks += 1
+if e112.get("headline_verdict_n100") != "CONFIRMED":
+    errors.append(f"Exp112 unexpected verdict: {e112.get('headline_verdict_n100')}")
+for arm_key, budget in [
+    ("primary_frontier_all", "100"),
+    ("primary_frontier_all", "25"),
+    ("primary_frontier_all", "200"),
+    ("secondary_val_filtered_above_base", "100"),
+]:
+    c = e112[arm_key][budget]
+    check_signed_in(c["vs_spearman_nrps_sp"]["mean"], f"Exp112 {arm_key} n={budget} Sp mean")
+    check_signed_in(c["vs_pearson_nrps_sp"]["mean"], f"Exp112 {arm_key} n={budget} Pe mean")
+    check_in(f"{c['vs_spearman_nrps_sp']['p_holm']:.4f}".lstrip("0"), f"Exp112 {arm_key} n={budget} Sp p_holm")
+    check_in(f"{c['vs_spearman_ce_nats']['mean']:.3f}", f"Exp112 {arm_key} n={budget} Sp CE")
+    check_in(f"{c['vs_spearman_tvd_x100']['mean']:.2f}", f"Exp112 {arm_key} n={budget} Sp TVD")
+
 # PDF + TeX anonymization & compliance checks
 pdf = PAPER / "main.pdf"
 txt = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)

@@ -1,0 +1,12 @@
+# Companion Google Doc Update Packet (12-21-2026)
+
+**Target Google Doc (existing):** <https://docs.google.com/document/d/1hgCIUd455SJhVS0P1UAGySB28wM3PZMop59uH2TA_IQ/edit?usp=drivesdk>
+**Status:** Saved in repo because Mac Google Drive OAuth (`google-drive` MCP `Unauthorized`, `gdrive` CLI `no credentials found`) requires interactive refresh.
+
+## 1. Exp 112 — Preregistered Multi-Frontier (3-Company) & Above-Base-Rate HelpSteer2 Selection (`CONFIRMED`)
+- **Result:** On `T = 240` `HelpSteer2` prompt clusters (`N = 480` LLM responses, `1,692` human votes; pre-forecast freeze `959071b`; `$0.00` spend), homogeneous verbalized `nRPS` selection across `5` usable 2026 frontier judges spanning `3` companies (`3/5` above base rate; joint dominance `7.25%`) returns **`CONFIRMED`** at `n = 100`, saving **+7.14 `[+3.52, +11.28]` sp** vs Spearman and **+4.76 `[+2.17, +7.84]` sp** vs Pearson (both $p_{\text{Holm}} = 0.0040$; `CE +0.151/+0.089` nats; `TVD +1.58/+1.05 × 100`), and stays **`CONFIRMED`** under leak-free `val_skill > 0` filtering (**+5.49 `[+2.58, +9.08]` / +4.14 `[+1.82, +6.76]` sp**, $p_{\text{Holm}} = 0.0040$). `claude-opus-5-5` (`90.0%` valid) was excluded prior to scoring by the `95%` usability gate, and `HelpSteer2` is a previously studied corpus with new frontier forecasts.
+- **Table:** [.md](https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/HELPSTEER2_FRONTIER_RESULTS_12-21-2026.md), [mega_tech_report.pdf](https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/paper_latex_and_notes/mega_tech_report/mega_tech_report.pdf)
+
+## 2. Exp 109 — FRANK CNN/DM CPU Preflight Audit (`artidoro/frank` @ `80a88fb1`)
+- **Result:** MIT license, `3` individual per-annotator labels on `100%` of sentences (`4,942/4,942`), bundled article texts, and CNN/DM sample size (`250` articles / `1,250` summaries; `0.32 × N = 400 >= 150`) all pass, while `249/249` XSum articles overlap `Exp 100` (validating XSum exclusion) and `3/250` CNN/DM articles overlap `Exp 98` SummEval (leaving `247` unseen CNN/DM articles / `1,235` summaries once excluded at freeze).
+- **Table:** [.md](https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/109_confirmatory_h4_frank_cnndm_summary_factuality_draft_registration_start_21Dec2026/PREFLIGHT_AUDIT_12-21-2026.md)

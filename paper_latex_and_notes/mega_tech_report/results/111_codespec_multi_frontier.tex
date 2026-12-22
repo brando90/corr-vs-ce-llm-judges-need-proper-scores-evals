@@ -1,0 +1,13 @@
+%% title: Exp 111 Post hoc multi-frontier and above-base-rate selection on CodeSpec-A/B
+%% result-date: 12-21-2026
+%% result-time: 17:58
+%% experiment: 111_multi_frontier_above_base_rate_codespec_human_ratings_selection_start_21Dec2026
+%% headline: All-11 saves +11.56 [+0.16, +35.75] sp on S45 (45 tasks) and +4.27/+5.71 sp oracle-conditioned above base; Frontier-4 is null (-4.19 to +3.64 sp; 0/8 Holm at T=20-45).
+
+\subsection*{Summary}
+On two de-identified 6-class formal code-specification human-rating sets (\texttt{CodeSpec-A}: 25 tasks / 100 outputs / 318 ratings; \texttt{CodeSpec-B}: 20 clean tasks / 60 outputs / 165 ratings; pooled \texttt{S45}: 45 tasks / 160 outputs / 483 ratings) scored by 11 judges (4 frontier models from 3 companies + 4 API + 3 open-weight), task-disjoint outer bootstrap selection ($B=1{,}000\times 50$ splits) favors $\mathrm{nRPS}$ in 7/8 primary cells vs Spearman and 7/8 vs Pearson (0 CIs $<0$; 0/8 Holm-significant at $T=20\text{--}45$).
+
+\subsection*{Key numbers}
+\texttt{S45 All-11} saves $+11.56\,[+0.16,+35.75]$~sp vs Spearman ($+1.55\,[-1.81,+9.58]$ vs Pearson) at $m_{\text{val}}=28$ ($+14.63\,[+2.41,+36.32]$ at $m_{\text{val}}=22$); oracle-conditioned above-base-rate sub-pools save $+4.27$ (\texttt{S45}) and $+5.71$ (\texttt{CodeSpec-A})~sp (leak-free validation-filtered \texttt{S45}: $+5.95$~sp); \texttt{Frontier-4} alone is null ($-4.19$ to $+3.64$~sp). Adding \texttt{CodeSpec-A/B} in a descriptive 20-set sensitivity (Exp~101c) gives DL $+13.25$ ($p_{\text{HKSJ}}=0.0039$, 18/20 positive) vs Spearman and $+8.98$ ($p_{\text{HKSJ}}=0.0161$, 19/20 positive) vs Pearson.
+
+\href{https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/111_multi_frontier_above_base_rate_codespec_human_ratings_selection_start_21Dec2026/results.md}{Results ledger}

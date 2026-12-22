@@ -77,6 +77,12 @@ def main() -> int:
 
     rows = list(m18["datasets"])
     # Add CodeSpec-A and CodeSpec-B (All-11, matching Exp 101c)
+    def _extract_stat(d: dict) -> dict:
+        lo = d.get("ci95_lo", d.get("lo", d["ci95"][0] if "ci95" in d else d["mean"]))
+        hi = d.get("ci95_hi", d.get("hi", d["ci95"][1] if "ci95" in d else d["mean"]))
+        se = d.get("sd", d.get("se", (hi - lo) / (2.0 * 1.959963984540054)))
+        return {"mean": d["mean"], "lo": lo, "hi": hi, "se": se}
+
     for key, sname in [("A__All11__m12", "codespec_a"), ("B20__All11__m10", "codespec_b")]:
         c = e111["within_pool"][key]
         rows.append(
@@ -85,18 +91,8 @@ def main() -> int:
                 "pool": "all11",
                 "domain": "model_output",
                 "set": sname,
-                "spearman": {
-                    "mean": c["vs_spearman_nrps_sp"]["mean"],
-                    "lo": c["vs_spearman_nrps_sp"]["ci95_lo"],
-                    "hi": c["vs_spearman_nrps_sp"]["ci95_hi"],
-                    "se": c["vs_spearman_nrps_sp"]["sd"],
-                },
-                "pearson": {
-                    "mean": c["vs_pearson_nrps_sp"]["mean"],
-                    "lo": c["vs_pearson_nrps_sp"]["ci95_lo"],
-                    "hi": c["vs_pearson_nrps_sp"]["ci95_hi"],
-                    "se": c["vs_pearson_nrps_sp"]["sd"],
-                },
+                "spearman": _extract_stat(c["vs_spearman_nrps_sp"]),
+                "pearson": _extract_stat(c["vs_pearson_nrps_sp"]),
             }
         )
 

@@ -11,4 +11,4 @@
   - `google__gemini-4-carbon-low` (`personal-google-agy`, `useG1Credits:false`)
   - `google__gemini-4-neon-low` (`personal-google-agy`, `useG1Credits:false`)
 - **Primary Analysis:** `scripts/run_exp112.py` (`B = 1,000 × 50` prompt-cluster-disjoint splits, `n = 100`, `seed = 202612112`, two-sided Holm across `{Spearman, Pearson}` at $\alpha = 0.05$)
-- **Freeze Commit:** `PENDING_PRE_FORECAST_COMMIT` (recorded in git history before any file under `forecasts/` is created)
+- **Freeze Commit:** `959071b31ef729918f408135cd46f13a69887804` (pushed to `origin/main` before any `HelpSteer2` forecast was elicited; pre-freeze `agy` review `qa/prefreeze_protocol_review_agy.md` returned `VERDICT: GO`)

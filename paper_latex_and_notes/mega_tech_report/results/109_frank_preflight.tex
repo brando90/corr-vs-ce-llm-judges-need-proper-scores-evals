@@ -1,0 +1,13 @@
+%% title: Exp 109 FRANK CNN/DM CPU preflight audit
+%% result-date: 12-21-2026
+%% result-time: 21:20
+%% experiment: 109_confirmatory_h4_frank_cnndm_summary_factuality_draft_registration_start_21Dec2026
+%% headline: FRANK passes MIT, 3-annotator (100\% sentences), and sample-size gates (250 articles / 1,250 summaries); 3 articles overlap SummEval and must be dropped at freeze.
+
+\subsection*{Preflight findings}
+A CPU-only preflight audit (\$0, zero model runs) verified \texttt{artidoro/frank} at commit \texttt{80a88fb1} against Sections~4, 6, and~10 of \texttt{DRAFT\_REGISTRATION\_109.md} (preserved untouched). The repository carries an MIT license, bundles full article texts for all 250 CNN/DM articles (1,250 summaries across 5 systems: \texttt{bart}, \texttt{bert\_sum}, \texttt{bus}, \texttt{pgn}, \texttt{s2s}; 3,915 sentences), and releases all three individual annotator keys (\texttt{annotator\_0/1/2}) on 4,942/4,942 sentences.
+
+\subsection*{Overlap catch and pre-freeze action}
+All 249/249 FRANK XSum articles overlap Exp~100 (XSumFaith), confirming XSum exclusion. Three of 250 CNN/DM articles (15 summaries) overlap Exp~98 SummEval; excluding those three articles before freeze leaves 247 unseen CNN/DM articles (1,235 summaries, $0.32 \times 1{,}235 = 395.2 \ge 150$).
+
+\href{https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/109_confirmatory_h4_frank_cnndm_summary_factuality_draft_registration_start_21Dec2026/PREFLIGHT_AUDIT_12-21-2026.md}{Preflight audit}

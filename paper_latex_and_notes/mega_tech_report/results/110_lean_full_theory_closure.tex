@@ -1,0 +1,13 @@
+%% title: Exp 110 Lean 4.36.0 closure of all numbered Section 2 theory propositions
+%% result-date: 12-21-2026
+%% result-time: 17:58
+%% experiment: 110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026
+%% headline: All 18 declarations (25 theorems) pass lean\_check.py with 0 sorry and core axioms only; 5/5 Python numerical groups (40,200 cases) pass byte-identical.
+
+\subsection*{Formal verification summary}
+\texttt{TheoryClosure110.lean} closes every remaining numbered proposition and remark in Section~2 of the ICML~2027 manuscript in Lean~4.36.0 (Mathlib \texttt{v4.36.0}): label-noise covariance invariance and correlation attenuation (Proposition~1), positive-affine and strict-order invariance with an unbounded squared-risk family and a $[0,1]^2$ $\rho=1$ negative-skill witness (Remark~1), rational monotone recalibration (Proposition~2), and the $[0,\infty)$ domain bridge to Exp~108's conditional averaged regret bound (Proposition~4).
+
+\subsection*{Checks}
+\texttt{lean\_check.py} confirms 18/18 declarations (25/25 theorems) with zero \texttt{sorry} and exclusive dependence on \texttt{[propext, Classical.choice, Quot.sound]}. Paired Python numerical checks pass 5/5 groups (40,200 sampled cases plus exact \texttt{Fraction} witnesses, byte-identical across reruns; 3/3 \texttt{pytest}).
+
+\href{https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026/results.md}{Results ledger}

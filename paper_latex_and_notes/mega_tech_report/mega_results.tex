@@ -5,6 +5,11 @@
 1 & 11-25-2026 & 34 & A lenient point mass with reliability 1 is 0.0492 RPS worse than a constant forecast; a same-moment shape change leaves a 0.0205 RPS gap. \\
 2 & 11-27-2026 & 42 & On a polarized simulated law, a Pearson binomial forecast has correlation 1 and TVD 0.615; at 256 ratings its RPS is 0.0595 worse than persona cross-entropy. \\
 3 & 11-30-2026 & 72 & IRT MLE is strictly proper when well-specified (44 Lean decls; 1D GRM beats item-only 4/4), yet 1D IRT fails on dense DICES-350 (+0.0064 nRPS), SummEval joint Brier (+0.0198 vs Gaussian copula) and transfer (+0.0045 nRPS), Exp 46 (+0.0594 Brier), and judge discrimination ranks biased Astra \#1 (nRPS skill -0.1100). \\
+4 & 12-17-2026 & 98 & RPS selection lowered estimated regret in six comparisons. Three passed the adjusted test. The registered verdict is inconclusive. \\
+5 & 12-21-2026 & 110 & All 18 declarations (25 theorems) pass lean\_check.py with 0 sorry and core axioms only; 5/5 Python numerical groups (40,200 cases) pass byte-identical. \\
+6 & 12-21-2026 & 111 & All-11 saves +11.56 [+0.16, +35.75] sp on S45 (45 tasks) and +4.27/+5.71 sp oracle-conditioned above base; Frontier-4 is null (-4.19 to +3.64 sp; 0/8 Holm at T=20-45). \\
+7 & 12-21-2026 & 109 & FRANK passes MIT, 3-annotator (100\% sentences), and sample-size gates (250 articles / 1,250 summaries); 3 articles overlap SummEval and must be dropped at freeze. \\
+8 & 12-21-2026 & 112 & CONFIRMED (p\_Holm = 0.0040): +7.14 [+3.52, +11.28] sp vs Spearman and +4.76 [+2.17, +7.84] sp vs Pearson (leak-free val\_skill > 0: +5.49 / +4.14 sp); all 3 metrics agree. \\
 \bottomrule
 \end{longtable}
 
@@ -22,3 +27,28 @@
 \section{Item Response Theory (IRT) properness, misspecification, and validation in LLM evaluation and LLM judges (11-30-2026)}
 \ResultMeta{3}{72}{11-30-2026 12:35}{72_irt_properness_misspecification_validation_lean_start_30Nov2026}
 \input{results/72_irt_properness_misspecification}
+
+\clearpage
+\section{Does ranked probability score select a better judge?}
+\ResultMeta{4}{98}{12-17-2026 16:28}{98_confirmatory_h4_model_output_grading_sets_open_weight_judges_snap_start_14Dec2026}
+\input{results/98_primary}
+
+\clearpage
+\section{Exp 110 Lean 4.36.0 closure of all numbered Section 2 theory propositions}
+\ResultMeta{5}{110}{12-21-2026 17:58}{110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026}
+\input{results/110_lean_full_theory_closure}
+
+\clearpage
+\section{Exp 111 Post hoc multi-frontier and above-base-rate selection on CodeSpec-A/B}
+\ResultMeta{6}{111}{12-21-2026 17:58}{111_multi_frontier_above_base_rate_codespec_human_ratings_selection_start_21Dec2026}
+\input{results/111_codespec_multi_frontier}
+
+\clearpage
+\section{Exp 109 FRANK CNN/DM CPU preflight audit}
+\ResultMeta{7}{109}{12-21-2026 21:20}{109_confirmatory_h4_frank_cnndm_summary_factuality_draft_registration_start_21Dec2026}
+\input{results/109_frank_preflight}
+
+\clearpage
+\section{Exp 112 Preregistered multi-frontier (3-company) and above-base-rate selection on HelpSteer2}
+\ResultMeta{8}{112}{12-21-2026 21:48}{112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026}
+\input{results/112_helpsteer2_multi_frontier}

@@ -113,6 +113,13 @@ CURATED_EXPT_FILES = [
     "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/exp112b_frontier6_sensitivity/exp112b_summary.csv",
     "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/exp112b_frontier6_sensitivity/anthropic__claude-opus-5-5_complete.jsonl",
     "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/scripts/run_exp112b_sensitivity.py",
+    # Exp 113 preregistered unseen FRANK CNN/DM multi-frontier study + Exp 113B post hoc HS2 audit + Exp 101e
+    "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/scripts/run_exp113.py",
+    "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/scripts/run_exp113_hs2_recal_downstream.py",
+    "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/manifest/exp113_sample_manifest.json",
+    "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/results/exp113a_results.json",
+    "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/results/exp113b_hs2_recal_downstream.json",
+    "experiments/101_lodo_and_random_effects_meta_analysis_sixteen_sets_start_20Dec2026/results/meta_analysis_22sets_sensitivity.json",
 ]
 
 
@@ -152,6 +159,12 @@ def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
         return (json.dumps(obj, indent=2) + "\n").encode("utf-8")
     if rel_path.endswith("two_frontier_ablation_exp106.json"):
         text = data.decode("utf-8").replace("vals_codex__", "openai__")
+        return text.encode("utf-8")
+    if rel_path.endswith("run_exp113_hs2_recal_downstream.py"):
+        text = data.decode("utf-8").replace(
+            'EXP112_DIR = REPO / "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026"',
+            'EXP112_DIR = Path(__file__).resolve().parents[2] / "exp112"',
+        )
         return text.encode("utf-8")
     if rel_path.endswith("numerical_check_exp110.py"):
         text = data.decode("utf-8").replace(
@@ -225,15 +238,16 @@ def build_archive(out_path: Path) -> dict:
     if nc_helper.exists():
         staged.append(("experiments/exp110/scripts/numeric_check.py", nc_helper.read_bytes()))
 
-    # 3. Also include Exp 112 anonymized forecasts if present
-    exp112_fc_dir = (
-        REPO_DIR
-        / "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/forecasts"
-    )
-    if exp112_fc_dir.is_dir():
-        for fc in sorted(exp112_fc_dir.glob("*.jsonl")):
-            rel_repo = fc.relative_to(REPO_DIR).as_posix()
-            staged.append((_anonymized_arcname(rel_repo), fc.read_bytes()))
+    # 3. Also include Exp 112 and Exp 113 anonymized forecasts if present
+    for exp_sub in (
+        "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/forecasts",
+        "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/forecasts",
+    ):
+        fc_dir = REPO_DIR / exp_sub
+        if fc_dir.is_dir():
+            for fc in sorted(fc_dir.glob("*.jsonl")):
+                rel_repo = fc.relative_to(REPO_DIR).as_posix()
+                staged.append((_anonymized_arcname(rel_repo), fc.read_bytes()))
 
     # 4. README
     readme = ("README_ANONYMOUS_SUPPLEMENT.md", _readme_bytes([a for a, _ in staged]))

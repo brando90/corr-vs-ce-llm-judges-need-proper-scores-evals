@@ -442,45 +442,52 @@ def cmd_analyze_pilot(args):
     print(json.dumps(dec, indent=2))
 
 
-def verify_pilot_provenance(pilot_results: dict, expected_commit: str | None = None, pilot_forecasts_dir: Path | None = None) -> None:
+def verify_pilot_provenance(
+    pilot_results: dict,
+    expected_commit: str,
+    pilot_forecasts_dir: Path,
+    expected_judges: list[str],
+) -> None:
     if pilot_results.get("decision", {}).get("status") != "PILOT_PASSED_non_dominant_pooled":
         raise SystemExit(
             f"REFUSED: pilot_results status is {pilot_results.get('decision', {}).get('status')}, not PILOT_PASSED_non_dominant_pooled"
         )
-    if expected_commit:
-        got_c = str(pilot_results.get("registration_commit") or "")
-        if got_c != expected_commit:
-            raise SystemExit(f"REFUSED: pilot_results registration_commit {got_c!r} != expected {expected_commit!r}")
-    if pilot_forecasts_dir is not None:
-        fshas = pilot_results.get("forecast_sha256")
-        if not isinstance(fshas, dict) or not fshas:
-            raise SystemExit("REFUSED: pilot_results missing forecast_sha256 provenance map")
-        for j, want in fshas.items():
-            fp = Path(pilot_forecasts_dir) / f"{j.replace('/', '__')}.jsonl"
-            if not fp.exists():
-                raise SystemExit(f"REFUSED: pilot forecast file missing for provenance check: {fp}")
-            got = L.sha256_file(fp)
-            if got != want:
-                raise SystemExit(f"REFUSED: pilot forecast SHA mismatch for {j}: got {got[:12]} want {str(want)[:12]}")
+    got_c = str(pilot_results.get("registration_commit") or "")
+    if not expected_commit or got_c != expected_commit:
+        raise SystemExit(f"REFUSED: pilot_results registration_commit {got_c!r} != expected {expected_commit!r}")
+    fshas = pilot_results.get("forecast_sha256")
+    if not isinstance(fshas, dict) or set(fshas.keys()) != set(expected_judges):
+        raise SystemExit(
+            f"REFUSED: pilot_results forecast_sha256 keys mismatch expected judges: missing={sorted(set(expected_judges) - set(fshas or {}))}"
+        )
+    for j in expected_judges:
+        want = fshas[j]
+        fp = Path(pilot_forecasts_dir) / f"{j.replace('/', '__')}.jsonl"
+        if not fp.exists():
+            raise SystemExit(f"REFUSED: pilot forecast file missing for provenance check: {fp}")
+        got = L.sha256_file(fp)
+        if got != want:
+            raise SystemExit(f"REFUSED: pilot forecast SHA mismatch for {j}: got {got[:12]} want {str(want)[:12]}")
 
 
 def cmd_analyze(args):
+    pins = json.loads((EXP / "pilot/model_pins.json").read_text(encoding="utf-8"))["judges"]
+    judge_names = [j["model_id"] for j in pins]
     if not args.exploratory_no_pilot:
-        if not args.pilot_results:
-            raise SystemExit("REFUSED: --pilot-results is required for confirmatory analysis (pass --exploratory-no-pilot only for exploratory runs)")
-        if args.registration_commit and not args.exploratory_no_freeze:
+        if not args.pilot_results or not args.pilot_forecasts or not args.registration_commit:
+            raise SystemExit(
+                "REFUSED: --pilot-results, --pilot-forecasts, and --registration-commit are all required for confirmatory analysis "
+                "(pass --exploratory-no-pilot only for exploratory runs)"
+            )
+        if not args.exploratory_no_freeze:
             L.verify_freeze(EXP, expected_commit=args.registration_commit)
         pr = json.loads(Path(args.pilot_results).read_text(encoding="utf-8"))
         verify_pilot_provenance(
             pr,
             expected_commit=args.registration_commit,
-            pilot_forecasts_dir=Path(args.pilot_forecasts) if args.pilot_forecasts else None,
+            pilot_forecasts_dir=Path(args.pilot_forecasts),
+            expected_judges=judge_names,
         )
-    elif args.pilot_results:
-        pr = json.loads(Path(args.pilot_results).read_text(encoding="utf-8"))
-        verify_pilot_provenance(pr, expected_commit=args.registration_commit)
-    pins = json.loads((EXP / "pilot/model_pins.json").read_text(encoding="utf-8"))["judges"]
-    judge_names = [j["model_id"] for j in pins]
     if args.full_manifest and args.counts_key != "counts":
         inputs, human, _ = PL.build_items(args.full_manifest, split="analysis", counts_key=args.counts_key)
     else:
@@ -539,7 +546,7 @@ def main() -> int:
     a.add_argument("--counts-key", default="counts")
     a.add_argument("--forecasts", required=True)
     a.add_argument("--pilot-results", help="Path to pilot_results.json (required; enforces PILOT_PASSED_non_dominant_pooled)")
-    a.add_argument("--pilot-forecasts", help="Optional path to pilot forecast dir for SHA-256 provenance verification")
+    a.add_argument("--pilot-forecasts", help="Path to pilot forecast dir (required for confirmatory analysis; SHA-256 provenance verification)")
     a.add_argument("--registration-commit", help="Expected 40-char frozen commit SHA")
     a.add_argument("--exploratory-no-pilot", action="store_true", help="Explicit opt-in for non-confirmatory exploratory runs without pilot gate")
     a.add_argument("--exploratory-no-freeze", action="store_true")

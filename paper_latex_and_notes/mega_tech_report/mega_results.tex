@@ -10,6 +10,7 @@
 6 & 12-21-2026 & 111 & All-11 saves +11.56 [+0.16, +35.75] sp on S45 (45 tasks) and +4.27/+5.71 sp oracle-conditioned above base; Frontier-4 is null (-4.19 to +3.64 sp; 0/8 Holm at T=20-45). \\
 7 & 12-21-2026 & 109 & FRANK passes MIT, 3-annotator (100\% sentences), and sample-size gates (250 articles / 1,250 summaries); 3 articles overlap SummEval and must be dropped at freeze. \\
 8 & 12-21-2026 & 112 & CONFIRMED (p\_Holm = 0.0040): +7.14 [+3.52, +11.28] sp vs Spearman and +4.76 [+2.17, +7.84] sp vs Pearson (leak-free val\_skill > 0: +5.49 / +4.14 sp); all 3 metrics agree. \\
+9 & 12-22-2026 & 113 & CONFIRMED on unseen FRANK CNN/DM (6/6 frontier judges > base rate, +26 to +37 sp): +4.42/+2.77 sp as-is (p\_Holm = 0.0040) and +3.78/+1.18 sp after 1-param logit-intercept recalibration (p\_Holm = 0.0040/0.0060). \\
 \bottomrule
 \end{longtable}
 
@@ -52,3 +53,8 @@
 \section{Exp 112 Preregistered multi-frontier (3-company) and above-base-rate selection on HelpSteer2}
 \ResultMeta{8}{112}{12-21-2026 21:48}{112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026}
 \input{results/112_helpsteer2_multi_frontier}
+
+\clearpage
+\section{Exp 113 Preregistered multi-frontier (3-company) unseen FRANK CNN/DM selection and HelpSteer2 recalibration/downstream audit}
+\ResultMeta{9}{113}{12-22-2026 11:05}{113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026}
+\input{results/113_frank_frontier_and_hs2_recal}

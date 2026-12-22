@@ -206,8 +206,26 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def verify_freeze(exp_dir: Path, expected_commit: str | None = None, reg_path: Path | None = None) -> dict:
-    """Verify REGISTRATION.json exists, has a 40-hex commit (matching expected_commit if given), and all hashes match."""
+REQUIRED_FROZEN_FILES = (
+    "PROTOCOL.md",
+    "DRAFT_REGISTRATION_109.md",
+    "manifest/task_manifest.jsonl.gz",
+    "manifest/manifest_summary.json",
+    "manifest/FRANK_LICENSE_MIT.txt",
+    "pilot/model_pins.json",
+    "pilot/token_stats.json",
+    "pilot/launch109.sh",
+    "scripts/exp109_lib.py",
+    "scripts/exp109_pilot_lib.py",
+    "scripts/exp109_hf_judge.py",
+    "scripts/build_manifest109.py",
+    "scripts/preflight_tokens109.py",
+    "scripts/run_exp109.py",
+)
+
+
+def verify_freeze(exp_dir: Path, expected_commit: str | None = None, reg_path: Path | None = None, required_files=REQUIRED_FROZEN_FILES) -> dict:
+    """Verify REGISTRATION.json exists, has a 40-hex commit, contains all required files, and all hashes match."""
     exp_dir = Path(exp_dir)
     rp = Path(reg_path) if reg_path else (exp_dir / "REGISTRATION.json")
     if not rp.exists():
@@ -221,8 +239,9 @@ def verify_freeze(exp_dir: Path, expected_commit: str | None = None, reg_path: P
     files_sha = reg.get("files_sha256")
     if not isinstance(files_sha, dict) or not files_sha:
         raise ValueError("REGISTRATION.json missing files_sha256 map")
-    if "pilot/token_stats.json" not in files_sha:
-        raise ValueError("REGISTRATION.json missing pilot/token_stats.json preflight hash")
+    missing_req = sorted(set(required_files) - set(files_sha.keys()))
+    if missing_req:
+        raise ValueError(f"REGISTRATION.json missing required frozen files: {missing_req}")
     mismatches = []
     for rel, want in files_sha.items():
         p = exp_dir / rel

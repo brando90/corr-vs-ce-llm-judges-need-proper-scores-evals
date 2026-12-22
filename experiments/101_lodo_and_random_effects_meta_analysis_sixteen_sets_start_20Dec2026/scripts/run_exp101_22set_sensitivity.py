@@ -27,8 +27,12 @@ E113_PATH = REPO / "experiments/113_preregistered_multi_frontier_frank_cnndm_and
 
 def _row_from_ci(exp: str, pool: str, set_name: str, family: str, verdict: str, sp: dict, pe: dict, lo_k="lo", hi_k="hi") -> dict:
     def mk(d):
-        lo = float(d[lo_k]) if lo_k in d else float(d["ci95"][0])
-        hi = float(d[hi_k]) if hi_k in d else float(d["ci95"][1])
+        if lo_k in d and hi_k in d:
+            lo, hi = float(d[lo_k]), float(d[hi_k])
+        elif "ci95_lo" in d and "ci95_hi" in d:
+            lo, hi = float(d["ci95_lo"]), float(d["ci95_hi"])
+        else:
+            lo, hi = float(d["ci95"][0]), float(d["ci95"][1])
         se = float(d["sd"]) if "sd" in d else (hi - lo) / (2.0 * 1.96)
         return {
             "mean": float(d["mean"]),

@@ -217,6 +217,42 @@ if e112b_p.exists():
         check_in(f"{c['vs_spearman_ce_nats']['mean']:.3f}", f"Exp112b {arm_key} Sp CE")
         check_in(f"{c['vs_spearman_tvd_x100']['mean']:.2f}", f"Exp112b {arm_key} Sp TVD")
 
+# Exp 113A preregistered unseen FRANK CNN/DM multi-frontier study + Exp 113B post hoc HS2 audit + Exp 101e
+e113a_p = REPO / "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/results/exp113a_results.json"
+if e113a_p.exists():
+    e113a = json.loads(e113a_p.read_text())
+    checks += 1
+    if e113a.get("headline_verdict_n100") != "CONFIRMED":
+        errors.append(f"Exp113A unexpected verdict: {e113a.get('headline_verdict_n100')}")
+    p100 = e113a["primary_as_is"]["100"]
+    check_signed_in(p100["vs_spearman_nrps_sp"]["mean"], "Exp113A primary n=100 Sp mean")
+    check_signed_in(p100["vs_pearson_nrps_sp"]["mean"], "Exp113A primary n=100 Pe mean")
+    check_in(f"{p100['vs_spearman_ce_nats']['mean']:.3f}", "Exp113A primary Sp CE")
+    check_in(f"{p100['vs_pearson_ce_nats']['mean']:.3f}", "Exp113A primary Pe CE")
+    rc = e113a["secondary_recal_n100"]
+    check_signed_in(rc["vs_spearman_nrps_sp"]["mean"], "Exp113A recal Sp mean")
+    check_signed_in(rc["vs_pearson_nrps_sp"]["mean"], "Exp113A recal Pe mean")
+    vp = e113a["val_filtered_above_base"]["100"]
+    check_signed_in(vp["vs_spearman_nrps_sp"]["mean"], "Exp113A val_pos Sp mean")
+    check_signed_in(vp["vs_pearson_nrps_sp"]["mean"], "Exp113A val_pos Pe mean")
+
+e113b_p = REPO / "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/results/exp113b_hs2_recal_downstream.json"
+if e113b_p.exists():
+    e113b = json.loads(e113b_p.read_text())
+    f5 = e113b["frontier5"]
+    check_signed_in(f5["recal_nrps_sp"]["vs_spearman"]["mean"], "Exp113B F5 recal Sp")
+    check_signed_in(f5["recal_nrps_sp"]["vs_pearson"]["mean"], "Exp113B F5 recal Pe")
+    check_in(f"{f5['mean_grade_mae']['vs_spearman']['mean']:.3f}", "Exp113B F5 mean_grade_mae Sp")
+    check_in(f"{100.0 * f5['pass_rate_ge3_mae']['vs_spearman']['mean']:.2f}", "Exp113B F5 pass_rate_ge3_mae Sp")
+
+e101e_p = REPO / "experiments/101_lodo_and_random_effects_meta_analysis_sixteen_sets_start_20Dec2026/results/meta_analysis_22sets_sensitivity.json"
+if e101e_p.exists():
+    e101e = json.loads(e101e_p.read_text())
+    for comp in ("spearman", "pearson"):
+        u19 = e101e["unseen_19"]["subgroups"][comp]["unseen_19"]
+        check_signed_in(u19["mu_re"], f"Exp101e unseen_19 {comp} DL")
+        check_in(f"{u19['p_hksj']:.4f}".lstrip("0"), f"Exp101e unseen_19 {comp} HKSJ p")
+
 # PDF + TeX anonymization & compliance checks
 pdf = PAPER / "main.pdf"
 txt = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)

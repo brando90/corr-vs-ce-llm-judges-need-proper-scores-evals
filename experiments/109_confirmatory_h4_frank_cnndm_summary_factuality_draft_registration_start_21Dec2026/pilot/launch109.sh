@@ -11,7 +11,8 @@ REG_IDLE_MIB=1000
 REG_CUDA_POOL="0 1 2 3 4 5 6 7"
 
 STAGE="${STAGE:?set STAGE=pilot|primary}"
-REG_COMMIT="${REG_COMMIT:?set REG_COMMIT (40-char sha)}"
+REG_COMMIT="${REG_COMMIT:?set REG_COMMIT (40-char frozen content sha)}"
+POINTER_COMMIT="${POINTER_COMMIT:?set POINTER_COMMIT (40-char 2-step REGISTRATION.json pointer sha)}"
 WORK="$REG_WORK"; WORK98="$REG_WORK98"; CAP_SECONDS="$REG_CAP_SECONDS"; IDLE_MIB="$REG_IDLE_MIB"; CUDA_POOL="$REG_CUDA_POOL"
 EXPDIR="experiments/109_confirmatory_h4_frank_cnndm_summary_factuality_draft_registration_start_21Dec2026"
 LEDGER="$WORK/gpu_ledger.tsv"
@@ -37,9 +38,9 @@ echo "== Exp 109 launcher STAGE=$STAGE $(date) host=$(hostname) =="
 fail() { echo "FAIL[$1]: $2" >&2; echo "FAILED $1 $2 $(date)" > "$WORK/STATUS_$STAGE"; exit "$1"; }
 exec 9>"$WORK/.launch.lock"; flock -n 9 || fail 75 "another Exp 109 launcher owns $WORK"
 
-SRC="$WORK/repo_${REG_COMMIT:0:8}"
+SRC="$WORK/repo_${POINTER_COMMIT:0:8}"
 if [ ! -d "$SRC/.git" ]; then git clone -q https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals "$SRC" || fail 20 "git clone failed"; fi
-( cd "$SRC" && git fetch -q origin && git checkout -q --detach "$REG_COMMIT" ) || fail 20 "checkout $REG_COMMIT failed"
+( cd "$SRC" && git fetch -q origin && git checkout -q --detach "$POINTER_COMMIT" ) || fail 20 "checkout $POINTER_COMMIT failed"
 EXP="$SRC/$EXPDIR"
 
 unset PYTHONPATH PYTHONHOME TORCH_CUDNN_SDPA_ENABLED HF_TOKEN
@@ -136,8 +137,9 @@ from pathlib import Path
 exp = Path(sys.argv[1])
 sys.path.insert(0, str(exp / "scripts"))
 import run_exp109 as R
+pins = [j["model_id"] for j in json.loads((exp / "pilot/model_pins.json").read_text(encoding="utf-8"))["judges"]]
 pr = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
-R.verify_pilot_provenance(pr, expected_commit=sys.argv[3], pilot_forecasts_dir=Path(sys.argv[4]))
+R.verify_pilot_provenance(pr, expected_commit=sys.argv[3], pilot_forecasts_dir=Path(sys.argv[4]), expected_judges=pins)
 PYEOF
   pilot_s=$(used_seconds pilot require_exists) || fail 15 "GPU ledger parse failed for pilot (fail-closed)"
   [ "${pilot_s:-0}" -gt 0 ] || fail 16 "no pilot throughput record in ledger"

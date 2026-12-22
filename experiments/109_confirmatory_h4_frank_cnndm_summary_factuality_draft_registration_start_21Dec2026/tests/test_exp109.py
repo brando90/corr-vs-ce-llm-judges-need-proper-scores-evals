@@ -69,7 +69,7 @@ def test_verify_freeze_and_pilot_provenance(tmp_path):
     with pytest.raises(ValueError, match="missing"):
         L.verify_freeze(tmp_path, expected_commit="a" * 40)
 
-    # Create valid mini frozen tree
+    # Create valid mini frozen tree (test full required_files enforcement + custom subset)
     (tmp_path / "pilot").mkdir()
     f1 = tmp_path / "pilot/token_stats.json"
     f1.write_text('{"ok": true}\n', encoding="utf-8")
@@ -78,14 +78,17 @@ def test_verify_freeze_and_pilot_provenance(tmp_path):
         "files_sha256": {"pilot/token_stats.json": L.sha256_file(f1)},
     }
     (tmp_path / "REGISTRATION.json").write_text(json.dumps(reg), encoding="utf-8")
-    assert L.verify_freeze(tmp_path, expected_commit="a" * 40)["registration_commit"] == "a" * 40
+    # Default REQUIRED_FROZEN_FILES must reject incomplete manifest
+    with pytest.raises(ValueError, match="missing required frozen files"):
+        L.verify_freeze(tmp_path, expected_commit="a" * 40)
+    assert L.verify_freeze(tmp_path, expected_commit="a" * 40, required_files=("pilot/token_stats.json",))["registration_commit"] == "a" * 40
 
     # Tampering fails closed
     f1.write_text('{"ok": false}\n', encoding="utf-8")
     with pytest.raises(ValueError, match="hash verification failed"):
-        L.verify_freeze(tmp_path, expected_commit="a" * 40)
+        L.verify_freeze(tmp_path, expected_commit="a" * 40, required_files=("pilot/token_stats.json",))
 
-    # Pilot provenance rejects commit mismatch and missing/tampered forecast file
+    # Pilot provenance rejects commit mismatch, missing judge, and tampered forecast file
     pf = tmp_path / "j0.jsonl"
     pf.write_text('{"task_id": "t1"}\n', encoding="utf-8")
     pr = {
@@ -93,12 +96,14 @@ def test_verify_freeze_and_pilot_provenance(tmp_path):
         "decision": {"status": "PILOT_PASSED_non_dominant_pooled"},
         "forecast_sha256": {"j0": L.sha256_file(pf)},
     }
-    R.verify_pilot_provenance(pr, expected_commit="a" * 40, pilot_forecasts_dir=tmp_path)
+    R.verify_pilot_provenance(pr, expected_commit="a" * 40, pilot_forecasts_dir=tmp_path, expected_judges=["j0"])
     with pytest.raises(SystemExit):
-        R.verify_pilot_provenance(pr, expected_commit="b" * 40, pilot_forecasts_dir=tmp_path)
+        R.verify_pilot_provenance(pr, expected_commit="a" * 40, pilot_forecasts_dir=tmp_path, expected_judges=["j0", "j1"])
+    with pytest.raises(SystemExit):
+        R.verify_pilot_provenance(pr, expected_commit="b" * 40, pilot_forecasts_dir=tmp_path, expected_judges=["j0"])
     pf.write_text('{"task_id": "tampered"}\n', encoding="utf-8")
     with pytest.raises(SystemExit):
-        R.verify_pilot_provenance(pr, expected_commit="a" * 40, pilot_forecasts_dir=tmp_path)
+        R.verify_pilot_provenance(pr, expected_commit="a" * 40, pilot_forecasts_dir=tmp_path, expected_judges=["j0"])
 
 
 def test_launch109_gpu_ledger_fail_closed(tmp_path):

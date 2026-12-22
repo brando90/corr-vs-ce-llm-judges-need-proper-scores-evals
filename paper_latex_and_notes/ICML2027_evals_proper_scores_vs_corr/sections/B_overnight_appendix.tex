@@ -1,4 +1,4 @@
-\section{Additional Stress Tests and Frontier Extensions (Exps~98--112)}
+\section{Additional Stress Tests and Frontier Extensions (Exps~98--113)}
 \label{app:stress}
 
 \subsection{Validation budget and 9-metric sweep (Exp~105, leak-free)}
@@ -181,6 +181,37 @@ Secondary Frontier-5 ($n{=}200$, 134)      & \textbf{+7.02} [+3.40, +11.95] & \t
 \midrule
 Exploratory Frontier-6 ($n{=}100$, 100; Exp~112b) & \textbf{+6.45} [+3.34, +10.24] & \textbf{+4.66} [+2.18, +7.51] & 0.0040 & +0.123 / +0.073 & +1.90 / +1.61 \\
 Exploratory Frontier-6 $\text{val\_skill}{>}0$ ($n{=}100$) & \textbf{+5.15} [+2.51, +8.31] & \textbf{+4.18} [+1.98, +6.59] & 0.0040 & +0.088 / +0.061 & +1.64 / +1.51 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Preregistered unseen-corpus multi-frontier study (Exp~113A) and HelpSteer2 recalibration/downstream audit (Exp~113B)}
+\label{app:exp113}
+Exp~113A (\prereg; protocol, manifest, and scripts frozen prior to any forecast) evaluates 6 homogeneous verbalized frontier judges from 3 companies on $T{=}198$ \emph{unseen} FRANK CNN/DM analysis articles ($N{=}594$ summaries, 3 systems/article, 1{,}782 human annotations; 0 overlap with SummEval or XSumFaith; 0/594 articles truncated; 0 same-article batch collisions). All 6/6 judges pass the $\ge 95\%$ usability gate (5/6 at 100\%, \texttt{claude-opus-5-5} at 97.0\%) and all 6/6 strongly beat the balanced human base rate ($\nRPS{=}0.2500$, 50.17\% factual) by $+25.89$ to $+37.17$~sp with Spearman $0.711\text{--}0.738$, yet maximum joint dominance is only 7.4\% because \texttt{claude-sonnet-5-5} leads $\nRPS$ ($0.1571$, $+37.17$~sp, CE $0.482$) while ranking last on Spearman ($0.711$), whereas \texttt{gpt-6.3-astra} leads Spearman ($0.738$, $+28.53$~sp, CE $0.624$). \Cref{tab:exp113} reports all primary and secondary results ($B{=}1{,}000\times 50$ article-disjoint splits) alongside the post hoc Exp~113B HelpSteer2 recalibration and downstream audit. Adding Exp~113A to Exp~101's 18-set sensitivity yields an \texttt{unseen\_19} zero-reuse sensitivity with DL \textbf{+12.43} (HKSJ $[+3.96,+20.90]$, $p{=}0.0064$, 17/19 pos, 0/19 CIs $<0$) vs Spearman and \textbf{+8.57} (HKSJ $[+1.43,+15.70]$, $p{=}0.0213$, 18/19 pos) vs Pearson (\texttt{all\_22}: $+12.20/+8.17$~sp, $p{=}0.0028/0.0127$).
+
+\begin{table}[ht]
+\centering
+\caption{Exp~113A (\prereg, unseen FRANK CNN/DM $T{=}198$ articles / $N{=}594$ summaries / 1{,}782 votes, 6/6 frontier judges $>$ base rate; secondary $n{=}200$ caps at distinct validation items, averaging 187.36 across 967/1{,}000 replicates; \texttt{top1\_acc} excludes 3-way human ties and retains 54/198 2-way-winner ties) and Exp~113B (\posthoc, frozen Exp~112/112b HelpSteer2; draws $n{=}100$ from bootstrap-expanded validation indices matching Exp~112, $\approx 83$ distinct responses in split~0). Positive favors proper ($\nRPS$) selection; bold marks Holm-significant cells ($p_{\text{Holm}}{<}0.05$).}
+\label{tab:exp113}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Study & Arm / Metric ($n{=}100$ unless noted) & vs Spearman [95\% CI] & vs Pearson [95\% CI] & $p_{\text{Holm}}$ (Sp / Pe) \\
+\midrule
+Exp~113A (\prereg) & \textbf{Primary as-is $\nRPS$ (sp)} & \textbf{+4.42} [+2.26, +6.88] & \textbf{+2.77} [+1.32, +4.44] & \textbf{0.0040 / 0.0040} \\
+Exp~113A (\prereg) & Secondary $n{=}25$ / $n{=}50$ / $n{\le}200$ (sp) & \textbf{+2.18} / \textbf{+3.26} / \textbf{+5.22} & \textbf{+1.50} / \textbf{+2.16} / \textbf{+2.95} & \textbf{0.0240} / \textbf{0.0040} / \textbf{0.0040} \\
+Exp~113A (\prereg) & \textbf{Recalibrated \texttt{H113-recal} (sp)} & \textbf{+3.78} [+1.77, +6.39] & \textbf{+1.18} [+0.29, +2.33] & \textbf{0.0040 / 0.0060} \\
+Exp~113A (\prereg) & Leak-free $\text{val\_skill}{>}0$ (0.02\% fb, sp) & \textbf{+4.37} [+2.25, +6.80] & \textbf{+2.75} [+1.31, +4.43] & \textbf{0.0040 / 0.0040} \\
+Exp~113A (\prereg) & \texttt{ignore-GramE} / \texttt{unanimous} (sp) & \textbf{+5.11} / +2.93 & \textbf{+2.62} / +1.35 & \textbf{0.0040} / 0.0639 \\
+Exp~113A (\prereg) & Downstream \texttt{mean\_fact\_mae} (pp) & \textbf{+2.20} [+1.08, +3.35] & \textbf{+1.37} [+0.56, +2.36] & \textbf{0.0040 / 0.0040} \\
+Exp~113A (\prereg) & Downstream \texttt{pass\_rate\_mae} / \texttt{top1\_acc} (pp) & \textbf{$-$1.37} / $-$0.85 & \textbf{$-$0.81} / $-$0.62 & \textbf{0.0320} / 0.7233 \\
+Exp~113A (\prereg) & Downstream selective \texttt{aurc} (pp) & +0.47 [$-$0.07, +1.09] & +0.26 [$-$0.07, +0.65] & 0.1958 / 0.1958 \\
+\midrule
+Exp~113B (\posthoc) & HelpSteer2 F5 / F6 ordinal \texttt{recal\_nrps} (sp) & +1.25 / +1.02 & +0.55 / +0.37 & 0.0959 / 0.2018 (F6: 0.1279 / 0.3377) \\
+Exp~113B (\posthoc) & HelpSteer2 F5 / F6 \texttt{mean\_grade\_mae} (grade) & \textbf{+0.144} / \textbf{+0.140} & \textbf{+0.110} / \textbf{+0.116} & \textbf{0.0040 / 0.0040} \\
+Exp~113B (\posthoc) & HelpSteer2 F5 / F6 \texttt{pass\_rate\_ge3\_mae} (pp) & \textbf{+5.61} / \textbf{+5.69} & \textbf{+4.36} / \textbf{+4.84} & \textbf{0.0040 / 0.0040} \\
+Exp~113B (\posthoc) & HelpSteer2 F5 / F6 \texttt{pairwise\_choice\_acc} (pp) & $-$1.07 / $-$0.85 & $-$1.15 / $-$0.94 & 0.5155 (F6: 0.6074) \\
 \bottomrule
 \end{tabular}}
 \end{table}

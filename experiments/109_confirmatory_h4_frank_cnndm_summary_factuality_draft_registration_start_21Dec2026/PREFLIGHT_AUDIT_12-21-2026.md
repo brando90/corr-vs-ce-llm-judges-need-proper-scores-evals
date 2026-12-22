@@ -1,0 +1,27 @@
+# Exp 109 CPU Preflight Audit: `artidoro/frank` CNN/DM Summary Factuality (12-21-2026)
+
+**As of:** 12-21-2026 (local Mac CPU only, `$0.00`, zero model runs, zero GPU usage).
+**Draft audited (untouched):** `DRAFT_REGISTRATION_109.md` (authored by `ub9sc`).
+**Machine-readable receipt:** `results/preflight_audit_12-21-2026.json` (`2/2` `pytest` passing in `tests/test_preflight_exp109.py`).
+
+## Verdict: `BLOCKERS_FOUND` (1 Minor Pre-Freeze Action Required: Exclude 3 Overlapping SummEval Articles)
+
+All core data-availability, license, per-annotator, and sample-size feasibility gates in Sections 4, 6, and 10 of `DRAFT_REGISTRATION_109.md` **PASS** on `artidoro/frank` @ `80a88fb12cc0bfc17ff6ee2c5ebb0c4f4dd8a5f4`, with **one exact overlap catch**: `3` of `250` FRANK CNN/DM articles (`15` summaries) overlap `Exp 98` SummEval's `100` CNN/DM articles and must be excluded before freezing the manifest (leaving **`247` non-overlapping CNN/DM articles / `1,235` summaries**, still well above Section 6's `0.32 × N >= 150` floor at `395.2`).
+
+## Gate-by-Gate Audit Table
+
+| §10 Check | Measured Fact (`artidoro/frank` @ `80a88fb1`) | Gate Status |
+|---|---|---|
+| License (`§10.1`) | Repository `LICENSE` is MIT (`1,073` B, SHA-256 `3ac303fd...`); CNN/DM articles follow internal evaluation-only reuse (matching `Exp 98` Decision 3) | **PASS** |
+| Pinned files (`§10.2`) | `human_annotations_sentence.json` (`9,943,311` B, SHA-256 `a17c6fb1...`, `2,246` records); `benchmark_data.json` (`7,824,473` B, SHA-256 `37b2871c...`, `2,246` records) | **PASS** |
+| Per-annotator labels (`§4`, `§10.3`) | Released for `100%` of sentences (`4,942/4,942` sentences have exactly `3` individual keys: `annotator_0`, `annotator_1`, `annotator_2`); Section 4 majority-only stop rule does **NOT** trigger | **PASS** |
+| Error typology & unit (`§4`, `§10.4`) | Sentence-level annotations across `9` tags: `NoE` (`8,962`), `EntE` (`1,770`), `OutE` (`1,610`), `CircE` (`840`), `CorefE` (`807`), `RelE` (`730`), `GramE` (`708`), `LinkE` (`374`), `OtherE` (`160`); `3,915` CNN/DM sentences. Confirm in final freeze whether `annotator_k` is the same rater across sentences of one summary before summary-level aggregation | **PASS (confirm linking at freeze)** |
+| CNN/DM counts & `§6` floor (`§6`, `§10.5`) | `k = 250` CNN/DM articles × `m = 5` systems (`bart`, `bert_sum`, `bus`, `pgn`, `s2s`) = `1,250` summaries (`375` `valid`, `875` `test`); `0.32 × 1,250 = 400.0 >= 150` (after excluding `3` SummEval overlap articles: `247` articles / `1,235` summaries -> `395.2 >= 150`) | **PASS** |
+| Article-ID overlap (`§3`, `§10.6`) | **XSum:** `249/249` (`100%`) overlap `Exp 100` XSumFaith (`495` articles) -> validates excluding XSum. **CNN/DM:** **`3/250` articles overlap `Exp 98` SummEval** (`2c37d44d03ce2e91310339d884d33ee5aabf9abc`, `3ba3bde4a1440134bb38ec22ba50db59986b544c`, `6721edf88c95f480a4db2c63649dbb03736aeadf`) | **ACTION REQUIRED (drop 3 articles at freeze)** |
+| Article text provenance (`§10.7`) | `250/250` CNN/DM records include full `article` text directly inside `human_annotations_sentence.json` and `benchmark_data.json` | **PASS** |
+
+## Pre-Freeze Prescription
+Before freezing `Exp 109` for a future SNAP GPU run:
+1. Exclude the `3` SummEval-overlapping CNN/DM article hashes (`15` summaries), freezing the remaining `247` CNN/DM articles (`1,235` summaries; `5` systems/article).
+2. Confirm per-summary `annotator_0/1/2` linkage across sentences in `artidoro/frank`'s paper/code before locking the binary summary-level `NoE` rule.
+3. No model inference or GPU compute was run in this preflight audit (`$0.00`).

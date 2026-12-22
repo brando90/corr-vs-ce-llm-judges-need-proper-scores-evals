@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""Build and verify a double-blind anonymized ICML 2027 supplementary code-and-data archive.
+
+Packages anonymized LaTeX paper sources, Lean 4 formal proofs (with sanitized relative
+project paths), and license-clean de-identified experiment scripts and results into a
+self-contained .zip archive, then scans 100% of archived filenames and uncompressed bytes
+for author, institution, cluster, repository, or internal benchmark identifiers.
+
+Usage:
+    python3 build_anonymous_supplement.py [--out /tmp/icml2027_anonymous_supplement.zip]
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+import zipfile
+from pathlib import Path
+
+PAPER_DIR = Path(__file__).resolve().parents[1]
+REPO_DIR = PAPER_DIR.parents[1]
+
+# Case-insensitive forbidden tokens that must NEVER appear in any archived path or byte.
+FORBIDDEN_TOKENS = [
+    "brando",
+    "miranda",
+    "koyejo",
+    "sanmi",
+    "stanford",
+    "vals.ai",
+    "valkyrie",
+    "brando90",
+    "skampere",
+    "mercury1",
+    "mercury2",
+    "veribench",
+    "cert-judge",
+    "trustworthy-theorem-judges",
+    "correlation-is-not-trust",
+    "corr-vs-ce-llm-judges",
+    "judges-dont-need-psychometrics",
+    "ub9sc",
+    "grokbot",
+    "2606.19544",
+    "bh388th6008",
+    "yawwpiwqti",
+    "/users/",
+    "/dfs/",
+    "/lfs/",
+]
+
+# Files inside the paper directory that are strictly internal and excluded from the blind zip.
+PAPER_EXCLUDE_PARTS = {
+    "qa",
+    "STATUS.md",
+    "GDOC_COMPANION_UPDATE_12-21-2026.md",
+    "verify_numbers.py",
+    "build_anonymous_supplement.py",
+    "test_anonymous_supplement.py",
+    "__pycache__",
+    ".pytest_cache",
+}
+PAPER_ALLOWED_SUFFIXES = {".tex", ".bib", ".sty", ".bst", ".pdf", ".png", ".jpg", ".svg"}
+
+# Curated, double-blind-safe experiment artifacts to include (relative to REPO_DIR).
+# Excludes qa/, internal export scripts, raw absolute paths, and non-redistributable texts.
+CURATED_EXPT_FILES = [
+    # Lean 4 formal proofs (Exps 108, 110)
+    "experiments/108_lean_averaged_finite_n_regret_bound_and_exp90_audit_start_20Dec2026/lean/lakefile.lean",
+    "experiments/108_lean_averaged_finite_n_regret_bound_and_exp90_audit_start_20Dec2026/lean/lean-toolchain",
+    "experiments/108_lean_averaged_finite_n_regret_bound_and_exp90_audit_start_20Dec2026/lean/AveragedRegret108.lean",
+    "experiments/108_lean_averaged_finite_n_regret_bound_and_exp90_audit_start_20Dec2026/results/lake_build_and_axioms.txt",
+    "experiments/110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026/lean/lakefile.lean",
+    "experiments/110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026/lean/lean-toolchain",
+    "experiments/110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026/lean/TheoryClosure110.lean",
+    "experiments/110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026/scripts/numerical_checks_110.py",
+    "experiments/110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026/results/lean_check_report.json",
+    "experiments/110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026/results/numerical_check_report.json",
+    # De-identified Exp 111 code-spec selection study (excludes export_deidentified_data.py)
+    "experiments/111_multi_frontier_above_base_rate_codespec_human_ratings_selection_start_21Dec2026/scripts/run_exp111.py",
+    "experiments/111_multi_frontier_above_base_rate_codespec_human_ratings_selection_start_21Dec2026/data/codespec_items.csv",
+    "experiments/111_multi_frontier_above_base_rate_codespec_human_ratings_selection_start_21Dec2026/data/forecasts_11judges.json",
+    "experiments/111_multi_frontier_above_base_rate_codespec_human_ratings_selection_start_21Dec2026/results/exp111_results.json",
+    "experiments/111_multi_frontier_above_base_rate_codespec_human_ratings_selection_start_21Dec2026/results/exp111_summary.csv",
+    # Exp 101 meta-analysis summaries
+    "experiments/101_lodo_and_random_effects_meta_analysis_sixteen_sets_start_20Dec2026/results/meta_analysis_16sets.json",
+    "experiments/101_lodo_and_random_effects_meta_analysis_sixteen_sets_start_20Dec2026/results/meta_analysis_18sets_sensitivity.json",
+    "experiments/101_lodo_and_random_effects_meta_analysis_sixteen_sets_start_20Dec2026/results/meta_analysis_20sets_codespec_sensitivity.json",
+    # Exp 102-107 leak-free stress-test summaries
+    "experiments/102_downstream_decisions_and_leaderboard_ranking_start_20Dec2026/results/downstream_exp94.csv",
+    "experiments/103_recalibration_under_distribution_shift_start_20Dec2026/results/shift_recal_exp103.csv",
+    "experiments/104_finite_rater_noise_and_debiased_proper_scores_start_20Dec2026/results/finite_rater_exp104.csv",
+    "experiments/105_validation_budget_and_nine_metric_sweep_start_20Dec2026/results/budget_sweep_exp105.json",
+    "experiments/106_multi_frontier_non_dominant_pool_and_pool_dependence_start_20Dec2026/results/pool_composition_ablation_exp106.json",
+    "experiments/106_multi_frontier_non_dominant_pool_and_pool_dependence_start_20Dec2026/results/two_frontier_ablation_exp106.json",
+    "experiments/107_extraction_format_robustness_native_vs_verbalized_selection_start_20Dec2026/results/format_ablation_exp107.csv",
+    # Exp 112 preregistered multi-frontier HelpSteer2 study (included automatically when present)
+    "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/scripts/run_exp112.py",
+    "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/manifest/exp112_sample_manifest.json",
+    "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/results/exp112_results.json",
+    "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/results/exp112_summary.csv",
+]
+
+
+def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
+    """Sanitize known local filesystem paths inside JSON reports before archiving."""
+    if rel_path.endswith("lean_check_report.json"):
+        obj = json.loads(data.decode("utf-8"))
+        if "project" in obj:
+            obj["project"] = "code/exp110_lean"
+        return (json.dumps(obj, indent=2) + "\n").encode("utf-8")
+    if rel_path.endswith("exp112_results.json"):
+        obj = json.loads(data.decode("utf-8"))
+        if "source_repo" in obj:
+            obj["source_repo"] = "anonymous_supplement"
+        return (json.dumps(obj, indent=2) + "\n").encode("utf-8")
+    return data
+
+
+def _anonymized_arcname(rel_path: str) -> str:
+    """Map repo-relative paths to clean, non-identifying archive paths."""
+    if rel_path.startswith("paper_latex_and_notes/ICML2027_evals_proper_scores_vs_corr/"):
+        sub = rel_path.split("paper_latex_and_notes/ICML2027_evals_proper_scores_vs_corr/", 1)[1]
+        return f"paper/{sub}"
+    if rel_path.startswith("experiments/"):
+        parts = Path(rel_path).parts
+        exp_num = parts[1].split("_", 1)[0]
+        rest = "/".join(parts[2:])
+        return f"experiments/exp{exp_num}/{rest}"
+    return rel_path
+
+
+def _readme_bytes(members: list[str]) -> bytes:
+    text = (
+        "# Anonymous Supplementary Material (ICML 2027)\n\n"
+        "This archive contains the double-blind anonymized paper sources, Lean 4.36.0 formal\n"
+        "proofs (`experiments/exp108/`, `experiments/exp110/`), and de-identified reproduction\n"
+        "scripts and summary tables for the empirical studies reported in the manuscript.\n\n"
+        "## Verification\n"
+        "- Lean 4 proofs: run `lake build` inside `experiments/exp110/lean` (Lean 4.36.0 + Mathlib v4.36.0).\n"
+        "- Numerical checks: `python3 experiments/exp110/scripts/numerical_checks_110.py`.\n"
+        "- Selection analyses: `python3 experiments/exp111/scripts/run_exp111.py` and\n"
+        "  `python3 experiments/exp112/scripts/run_exp112.py` (when included).\n\n"
+        f"Total archived files: {len(members) + 1}\n"
+    )
+    return text.encode("utf-8")
+
+
+def build_archive(out_path: Path) -> dict:
+    """Build the anonymized zip archive and verify zero identifying strings."""
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    staged: list[tuple[str, bytes]] = []
+
+    # 1. Paper files
+    for p in sorted(PAPER_DIR.rglob("*")):
+        if not p.is_file():
+            continue
+        rel_paper = p.relative_to(PAPER_DIR)
+        if any(part in PAPER_EXCLUDE_PARTS for part in rel_paper.parts):
+            continue
+        if p.suffix.lower() not in PAPER_ALLOWED_SUFFIXES:
+            continue
+        if p.name.startswith("main.") and p.suffix.lower() not in {".tex", ".pdf"}:
+            continue
+        rel_repo = p.relative_to(REPO_DIR).as_posix()
+        arcname = _anonymized_arcname(rel_repo)
+        staged.append((arcname, p.read_bytes()))
+
+    # 2. Curated experiment files
+    for rel_repo in CURATED_EXPT_FILES:
+        src = REPO_DIR / rel_repo
+        if not src.exists():
+            continue
+        arcname = _anonymized_arcname(rel_repo)
+        data = _sanitize_bytes(rel_repo, src.read_bytes())
+        staged.append((arcname, data))
+
+    # 3. Also include Exp 112 anonymized forecasts if present
+    exp112_fc_dir = (
+        REPO_DIR
+        / "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/forecasts"
+    )
+    if exp112_fc_dir.is_dir():
+        for fc in sorted(exp112_fc_dir.glob("*.jsonl")):
+            rel_repo = fc.relative_to(REPO_DIR).as_posix()
+            staged.append((_anonymized_arcname(rel_repo), fc.read_bytes()))
+
+    # 4. README
+    readme = ("README_ANONYMOUS_SUPPLEMENT.md", _readme_bytes([a for a, _ in staged]))
+    staged.insert(0, readme)
+
+    # Write deterministic zip (fixed timestamp for reproducible sha256)
+    with zipfile.ZipFile(out_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for arcname, data in staged:
+            zi = zipfile.ZipInfo(filename=arcname, date_time=(2026, 12, 21, 0, 0, 0))
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            zf.writestr(zi, data)
+
+    leaks = scan_archive(out_path)
+    sha256 = hashlib.sha256(out_path.read_bytes()).hexdigest()
+    return {
+        "out_path": str(out_path),
+        "n_files": len(staged),
+        "size_bytes": out_path.stat().st_size,
+        "sha256": sha256,
+        "leaks": leaks,
+    }
+
+
+def scan_archive(zip_path: Path) -> list[dict]:
+    """Scan every filename and every uncompressed byte stream in zip_path for forbidden tokens."""
+    leaks: list[dict] = []
+    with zipfile.ZipFile(zip_path, "r") as zf:
+        for info in zf.infolist():
+            name_low = info.filename.lower()
+            for tok in FORBIDDEN_TOKENS:
+                if tok in name_low:
+                    leaks.append({"member": info.filename, "where": "filename", "token": tok})
+            raw = zf.read(info.filename)
+            # Decode permissively for text/code/JSON/TeX/PDF metadata scan
+            text_low = raw.decode("latin-1").lower()
+            for tok in FORBIDDEN_TOKENS:
+                if tok in text_low:
+                    leaks.append({"member": info.filename, "where": "content", "token": tok})
+    return leaks
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Build and audit anonymized ICML 2027 supplement zip.")
+    ap.add_argument(
+        "--out",
+        default="/tmp/icml2027_anonymous_supplement.zip",
+        help="Output .zip path (default: /tmp/icml2027_anonymous_supplement.zip)",
+    )
+    args = ap.parse_args()
+    res = build_archive(Path(args.out))
+    print(json.dumps(res, indent=2))
+    if res["leaks"]:
+        print(f"ERROR: Found {len(res['leaks'])} anonymization leak(s)!", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

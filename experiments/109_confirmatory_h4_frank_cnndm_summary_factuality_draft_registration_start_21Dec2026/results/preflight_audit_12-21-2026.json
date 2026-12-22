@@ -1,0 +1,107 @@
+{
+  "audit_date": "12-21-2026",
+  "source_repo": "https://github.com/artidoro/frank",
+  "pinned_commit_sha": "80a88fb12cc0bfc17ff6ee2c5ebb0c4f4dd8a5f4",
+  "raw_files": {
+    "LICENSE": {
+      "bytes": 1073,
+      "sha256": "3ac303fd4e49e6c133cfc32d8d518fba224fd431872c7bc086e27d597e3e7df3",
+      "is_mit": true
+    },
+    "human_annotations_sentence.json": {
+      "bytes": 9943311,
+      "sha256": "a17c6fb1f66b14e3f2d2c11fa9037839a34fa6c3f4ac3932c1da6a4771ec111f",
+      "total_records": 2246,
+      "top_keys": [
+        "article",
+        "hash",
+        "model_name",
+        "reference",
+        "split",
+        "summary",
+        "summary_sentences",
+        "summary_sentences_annotations"
+      ]
+    },
+    "benchmark_data.json": {
+      "bytes": 7824473,
+      "sha256": "37b2871cf526cf7726f7cedf017f7abee0e826e709a91501ebbd7f9f644cdc05",
+      "total_records": 2246,
+      "cnndm_unique_articles": 250,
+      "all_cnndm_have_article_text": true
+    }
+  },
+  "dataset_counts": {
+    "xsum": 996,
+    "cnndm": 1250
+  },
+  "cnndm": {
+    "n_summaries": 1250,
+    "k_articles": 250,
+    "m_summaries_per_article_min": 5,
+    "m_summaries_per_article_max": 5,
+    "n_systems": 5,
+    "systems": [
+      "bart",
+      "bert_sum",
+      "bus",
+      "pgn",
+      "s2s"
+    ],
+    "split_counts": {
+      "test": 875,
+      "valid": 375
+    },
+    "n_sentences": 3915,
+    "sec6_floor_0p32_times_n": 400.0,
+    "sec6_floor_threshold": 150.0,
+    "sec6_floor_pass": true,
+    "cnndm_valid_summaries": 375,
+    "cnndm_test_summaries": 875
+  },
+  "xsum": {
+    "n_summaries": 996,
+    "k_articles": 249
+  },
+  "annotations": {
+    "per_annotator_labels_released": true,
+    "annotator_keys_seen": [
+      "annotator_0",
+      "annotator_1",
+      "annotator_2"
+    ],
+    "annotator_counts_per_sentence": {
+      "3": 4942
+    },
+    "error_label_counts": {
+      "NoE": 8962,
+      "EntE": 1770,
+      "OutE": 1610,
+      "CircE": 840,
+      "CorefE": 807,
+      "RelE": 730,
+      "GramE": 708,
+      "LinkE": 374,
+      "OtherE": 160
+    }
+  },
+  "overlap_audit": {
+    "summeval_articles_checked": 100,
+    "cnndm_overlap_with_summeval": 3,
+    "cnndm_overlap_with_summeval_ids": [
+      "2c37d44d03ce2e91310339d884d33ee5aabf9abc",
+      "3ba3bde4a1440134bb38ec22ba50db59986b544c",
+      "6721edf88c95f480a4db2c63649dbb03736aeadf"
+    ],
+    "xsumfaith_articles_checked": 495,
+    "xsum_overlap_with_xsumfaith": 249
+  },
+  "gates": {
+    "license_mit": true,
+    "per_annotator_labels_released": true,
+    "sec6_n150_floor_pass": true,
+    "zero_summeval_overlap": false,
+    "benchmark_article_texts_present": true
+  },
+  "overall_preflight_verdict": "BLOCKERS_FOUND"
+}

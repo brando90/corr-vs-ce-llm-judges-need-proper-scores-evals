@@ -433,6 +433,8 @@ def cmd_analyze_pilot(args):
 
 
 def cmd_analyze(args):
+    if not args.pilot_results and not args.exploratory_no_pilot:
+        raise SystemExit("REFUSED: --pilot-results is required for confirmatory analysis (pass --exploratory-no-pilot only for exploratory runs)")
     if args.pilot_results:
         pr = json.loads(Path(args.pilot_results).read_text(encoding="utf-8"))
         if pr.get("decision", {}).get("status") != "PILOT_PASSED_non_dominant_pooled":
@@ -494,7 +496,8 @@ def main() -> int:
     a.add_argument("--full-manifest")
     a.add_argument("--counts-key", default="counts")
     a.add_argument("--forecasts", required=True)
-    a.add_argument("--pilot-results", help="Path to pilot_results.json (enforces PILOT_PASSED_non_dominant_pooled)")
+    a.add_argument("--pilot-results", help="Path to pilot_results.json (required; enforces PILOT_PASSED_non_dominant_pooled)")
+    a.add_argument("--exploratory-no-pilot", action="store_true", help="Explicit opt-in for non-confirmatory exploratory runs without pilot gate")
     a.add_argument("--out", required=True)
     a.add_argument("--secondary-unanimous", action="store_true")
     a.add_argument("--reps", type=int, default=REPS)

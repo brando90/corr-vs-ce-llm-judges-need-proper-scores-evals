@@ -69,17 +69,18 @@ pick_gpu() {
 
 used_seconds() {
   "$PY" -I - "$LEDGER" "$WORK" "${1:-}" <<'PYEOF'
-import sys, os, datetime
+import sys, os, datetime, time
 ledger, work, only = sys.argv[1:4]
 rows = [l.rstrip("\n").split("\t") for l in open(ledger)] if os.path.exists(ledger) else []
 rows = [r for r in rows if not only or r[1] == only]
 ends = {(r[1], r[2], r[3]) for r in rows if r[0] == "END"}
 tot = sum(int(r[5]) for r in rows if r[0] == "END")
+now = time.time()
 for r in rows:
     if r[0] == "START" and (r[1], r[2], r[3]) not in ends:
         f = os.path.join(work, "out_pilot" if r[1] == "pilot" else "out_primary", r[2].replace("/", "__") + ".jsonl")
         t0 = datetime.datetime.fromisoformat(r[3]).timestamp()
-        last = os.path.getmtime(f) if os.path.exists(f) else t0
+        last = os.path.getmtime(f) if os.path.exists(f) else now
         tot += int(max(last - t0, 0) + 60)
 print(tot)
 PYEOF
@@ -111,7 +112,8 @@ for j in "${JUDGES[@]}"; do
     [ $(( $(date +%s) - WAIT_START )) -lt 21600 ] || fail 14 "no empty GPU for 6h"
     echo "no empty GPU at $(date); polling in 120s"; sleep 120
   done
-  used=$(used_seconds); left=$(( CAP_SECONDS - used ))
+  used=$(used_seconds) || fail 15 "GPU ledger parse failed (fail-closed)"
+  left=$(( CAP_SECONDS - used ))
   [ "$left" -gt 300 ] || fail 15 "1.5 GPU-hour cap reached (used ${used}s)"
   hours=$("$PY" -I -c "print(round(max(0.05, ($left-120)/3600.0), 3))")
   echo "== judge $j on GPU $g $(date) (have $have/$NEED; used ${used}s/${CAP_SECONDS}s)"

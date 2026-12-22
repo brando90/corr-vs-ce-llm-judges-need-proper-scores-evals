@@ -206,6 +206,17 @@ for arm_key, budget in [
     check_in(f"{c['vs_spearman_ce_nats']['mean']:.3f}", f"Exp112 {arm_key} n={budget} Sp CE")
     check_in(f"{c['vs_spearman_tvd_x100']['mean']:.2f}", f"Exp112 {arm_key} n={budget} Sp TVD")
 
+# Exp 112b exploratory Frontier-6 sensitivity
+e112b_p = REPO / "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/exp112b_frontier6_sensitivity/exp112b_results.json"
+if e112b_p.exists():
+    e112b = json.loads(e112b_p.read_text())
+    for arm_key in ("frontier6_all", "frontier6_val_filtered_above_base"):
+        c = e112b[arm_key]["100"]
+        check_signed_in(c["vs_spearman_nrps_sp"]["mean"], f"Exp112b {arm_key} Sp mean")
+        check_signed_in(c["vs_pearson_nrps_sp"]["mean"], f"Exp112b {arm_key} Pe mean")
+        check_in(f"{c['vs_spearman_ce_nats']['mean']:.3f}", f"Exp112b {arm_key} Sp CE")
+        check_in(f"{c['vs_spearman_tvd_x100']['mean']:.2f}", f"Exp112b {arm_key} Sp TVD")
+
 # PDF + TeX anonymization & compliance checks
 pdf = PAPER / "main.pdf"
 txt = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)

@@ -104,11 +104,15 @@ CURATED_EXPT_FILES = [
     "experiments/106_multi_frontier_non_dominant_pool_and_pool_dependence_start_20Dec2026/results/pool_composition_ablation_exp106.json",
     "experiments/106_multi_frontier_non_dominant_pool_and_pool_dependence_start_20Dec2026/results/two_frontier_ablation_exp106.json",
     "experiments/107_extraction_format_robustness_native_vs_verbalized_selection_start_20Dec2026/results/format_ablation_exp107.csv",
-    # Exp 112 preregistered multi-frontier HelpSteer2 study (included automatically when present)
+    # Exp 112 preregistered multi-frontier HelpSteer2 study + Exp 112b exploratory Frontier-6 sensitivity
     "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/scripts/run_exp112.py",
     "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/manifest/exp112_sample_manifest.json",
     "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/results/exp112_results.json",
     "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/results/exp112_summary.csv",
+    "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/exp112b_frontier6_sensitivity/exp112b_results.json",
+    "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/exp112b_frontier6_sensitivity/exp112b_summary.csv",
+    "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/exp112b_frontier6_sensitivity/anthropic__claude-opus-5-5_complete.jsonl",
+    "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/scripts/run_exp112b_sensitivity.py",
 ]
 
 
@@ -118,6 +122,21 @@ def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
         obj = json.loads(data.decode("utf-8"))
         if "project" in obj:
             obj["project"] = "code/exp110_lean"
+        return (json.dumps(obj, indent=2) + "\n").encode("utf-8")
+    if rel_path.endswith("run_exp112b_sensitivity.py"):
+        text = (
+            data.decode("utf-8")
+            .replace("stanford-claude", "profile-1")
+            .replace("vals-claude", "profile-2")
+            .replace("personal-claude", "profile-3")
+            .replace(".claude-su", ".claude-p1")
+            .replace(".claude-vals", ".claude-p2")
+        )
+        return text.encode("utf-8")
+    if rel_path.endswith("exp112b_results.json"):
+        obj = json.loads(data.decode("utf-8"))
+        if "elicitation_completion" in obj and isinstance(obj["elicitation_completion"], dict):
+            obj["elicitation_completion"]["profiles_used"] = ["subscription_cli"]
         return (json.dumps(obj, indent=2) + "\n").encode("utf-8")
     if rel_path.endswith("exp112_results.json"):
         obj = json.loads(data.decode("utf-8"))

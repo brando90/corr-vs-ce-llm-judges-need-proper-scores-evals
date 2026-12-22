@@ -29,3 +29,16 @@ def test_draft_registration_untouched():
     assert draft.exists()
     text = draft.read_text(encoding="utf-8")
     assert "NOT frozen, NOT registered, nothing run" in text
+
+
+def test_frank_79_factuality_edge_cases_audit_receipt():
+    receipt = EXP109_DIR / "results/frank_factuality_79_edge_cases_audit.json"
+    assert receipt.exists(), "Run scripts/audit_frank_factuality_edge_cases.py first"
+    data = json.loads(receipt.read_text(encoding="utf-8"))
+    assert data["total_cnndm_summaries"] == 1250
+    assert data["exact_binary_majority_noe"] == 1171
+    assert data["total_discrepancies_vs_binary_majority"] == 79
+    assert data["exact_counter_most_common_1"] == 1231
+    assert data["explained_by_counter_mc1_annotator0_tie_break"] == 61
+    assert data["remaining_upstream_file_disagreements"] == 19
+    assert len(data["upstream_disagreement_rows"]) == 19

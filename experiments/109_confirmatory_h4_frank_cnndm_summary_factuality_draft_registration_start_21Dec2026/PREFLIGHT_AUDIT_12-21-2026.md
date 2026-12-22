@@ -26,3 +26,11 @@ Before freezing `Exp 109` for a future SNAP GPU run:
 2. Confirm per-summary `annotator_0/1/2` linkage across sentences and `GramE` handling (whether grammar-only errors count as factual or non-factual) in `artidoro/frank`'s paper/code before locking the binary summary-level `NoE` rule.
 3. Complete the remaining non-data pre-freeze items (`§10.8` tokenizer preflight, `§10.9` exact GPU-hour ledgers, `§10.10` judge Hub creation dates, and `§10.11` explicit go + opposite-model-family review) before launching any SNAP GPU job.
 4. No model inference or GPU compute was run in this preflight audit (`$0.00`).
+
+## 79/1,250 Sentence-vs-Summary `Factuality` Edge-Case Audit (Resolved 12-22-2026)
+- **Script & receipt:** `scripts/audit_frank_factuality_edge_cases.py` -> `results/frank_factuality_79_edge_cases_audit.json`.
+- **Algebraic breakdown on all `1,250` FRANK CNN/DM summaries:**
+  - Binary per-sentence majority (`NoE >= 2/3`) matches `human_annotations.json`'s `Factuality` column on **`1,171/1,250`** (`79` discrepancies).
+  - **`61/79` (`77.2%`)** are exact 3-way 1-1-1 sentence ties where `annotator_0 == ['NoE']` and annotators 1 & 2 mark two distinct non-`NoE` error categories: `collections.Counter(tags).most_common(1)` insertion-order tie-breaking selects `annotator_0` (`'NoE'`, factual `1.0`), whereas binary `NoE >= 2/3` scores the sentence non-factual (`0.0`). Under `Counter.most_common(1)`, exact agreement rises to **`1,231/1,250`** (`98.5%`).
+  - The remaining **`18/79`** (`22.8%`; plus `1` row `20b231e5.../bus` matched by binary majority but not `mc1`, for `19` total non-`mc1` rows across `12` articles) are upstream discrepancies between `human_annotations.json` (including its per-category columns such as `CorefE`/`Other`) and unweighted 3-annotator counts in `human_annotations_sentence.json`.
+- **Impact on Exp 109:** **None.** Exp 109's canonical binary per-annotator vote rule reads `human_annotations_sentence.json` directly and never uses `human_annotations.json`'s `Factuality` column, so it is unaffected by `Counter.most_common(1)` tie-breaking.

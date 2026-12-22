@@ -253,6 +253,68 @@ if e101e_p.exists():
         check_signed_in(u19["mu_re"], f"Exp101e unseen_19 {comp} DL")
         check_in(f"{u19['p_hksj']:.4f}".lstrip("0"), f"Exp101e unseen_19 {comp} HKSJ p")
 
+# Exp 115A Lean 4.36.0 K>=3 ordinal shape blindness + numerical witness
+e115_lean_p = REPO / "experiments/115_lean_ordinal_shape_blindness_and_nested_recal_phase_diagram_start_22Dec2026/results/lean_check_115_report.json"
+e115_num_p = REPO / "experiments/115_lean_ordinal_shape_blindness_and_nested_recal_phase_diagram_start_22Dec2026/results/numerical_check_115_report.json"
+if e115_lean_p.exists() and e115_num_p.exists():
+    e115_lean = json.loads(e115_lean_p.read_text())
+    e115_num = json.loads(e115_num_p.read_text())
+    checks += 2
+    if e115_lean.get("outcome") != "passed" or e115_lean.get("problems"):
+        errors.append("Exp115A lean_check_115_report did not pass")
+    if e115_num.get("outcome") != "passed" or not e115_num.get("exact_witnesses", {}).get("all_exact_match"):
+        errors.append("Exp115A numerical_check_115_report did not pass")
+    for decl in (
+        "OrdinalShape115.ordinalRPS_proper_decomp",
+        "OrdinalShape115.ordinalRPS_strictly_proper",
+        "OrdinalShape115.cdf_eq_imp_pmf_eq",
+        "OrdinalShape115.mean_equiv_corr_and_scalar_recal_blind",
+        "OrdinalShape115.ordinal_k3_mean_matched_neg_skill_witness",
+        "OrdinalShape115.ordinal_k3_any_mean_recal_lower_bound",
+    ):
+        checks += 1
+        if decl not in e115_lean.get("axioms", {}) or not set(e115_lean["axioms"][decl]).issubset(core_axioms):
+            errors.append(f"Exp115A axiom check failed for {decl}")
+    check_in("81.82", "Exp115A K=3 mean-exact witness neg skill")
+    check_in("1/16", "Exp115A K=3 mean-recal lower bound")
+
+# Exp 114 preregistered Arena 140k frontier study + Exp 114b + Exp 101f + Exp 115B
+e114_p = REPO / "experiments/114_preregistered_multi_frontier_arena_pairwise_preference_selection_start_22Dec2026/results/exp114_results.json"
+if e114_p.exists():
+    e114 = json.loads(e114_p.read_text())
+    checks += 1
+    if e114.get("headline_verdict_n100") != "REFUTED":
+        errors.append(f"Exp114 unexpected verdict: {e114.get('headline_verdict_n100')}")
+    p100 = e114["primary_as_is"]["100"]
+    check_signed_in(p100["vs_spearman_nrps_sp"]["mean"], "Exp114 primary n=100 Sp mean")
+    check_signed_in(p100["vs_pearson_nrps_sp"]["mean"], "Exp114 primary n=100 Pe mean")
+    check_in(f"{100.0 * e114['joint_dominance_frac']:.2f}", "Exp114 joint dominance")
+
+e114b_p = REPO / "experiments/114_preregistered_multi_frontier_arena_pairwise_preference_selection_start_22Dec2026/exp114b_frontier5_sensitivity/exp114b_results.json"
+if e114b_p.exists():
+    e114b = json.loads(e114b_p.read_text())
+    p100b = e114b["primary_as_is"]["100"]
+    check_signed_in(p100b["vs_spearman_nrps_sp"]["mean"], "Exp114b F5 Sp mean")
+    check_signed_in(p100b["vs_pearson_nrps_sp"]["mean"], "Exp114b F5 Pe mean")
+
+e101f_p = REPO / "experiments/101_lodo_and_random_effects_meta_analysis_sixteen_sets_start_20Dec2026/results/meta_analysis_23sets_sensitivity.json"
+if e101f_p.exists():
+    e101f = json.loads(e101f_p.read_text())
+    for comp in ("spearman", "pearson"):
+        a23 = e101f["all_23"]["subgroups"][comp]["all_23"]
+        check_signed_in(a23["mu_re"], f"Exp101f all_23 {comp} DL")
+        check_in(f"{a23['p_hksj']:.4f}".lstrip("0"), f"Exp101f all_23 {comp} HKSJ p")
+
+e115b_p = REPO / "experiments/115_lean_ordinal_shape_blindness_and_nested_recal_phase_diagram_start_22Dec2026/results/exp115b_synthesis.json"
+if e115b_p.exists():
+    e115b = json.loads(e115b_p.read_text())
+    by_ds_a = {r["dataset"]: r for r in e115b["audit_a_dispersion"]}
+    check_signed_in(by_ds_a["helpsteer2_frontier6"]["mean_full_minus_adj_sp"], "Exp115B HS2 full-adj")
+    check_signed_in(by_ds_a["arena140k_frontier6"]["mean_full_minus_adj_sp"], "Exp115B Arena full-adj")
+    by_ds_b = {r["dataset"]: r for r in e115b["audit_b_recal_phase"]}
+    check_signed_in(by_ds_b["frank_cnndm_frontier6"]["by_n"]["100"]["cv1p_sp_gain"]["mean"], "Exp115B FRANK cv1p Sp")
+    check_signed_in(by_ds_b["frank_cnndm_frontier6"]["by_n"]["100"]["cv2p_sp_gain"]["mean"], "Exp115B FRANK cv2p Sp")
+
 # PDF + TeX anonymization & compliance checks
 pdf = PAPER / "main.pdf"
 txt = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)

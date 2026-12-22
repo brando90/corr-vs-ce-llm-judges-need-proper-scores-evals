@@ -120,6 +120,22 @@ CURATED_EXPT_FILES = [
     "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/results/exp113a_results.json",
     "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/results/exp113b_hs2_recal_downstream.json",
     "experiments/101_lodo_and_random_effects_meta_analysis_sixteen_sets_start_20Dec2026/results/meta_analysis_22sets_sensitivity.json",
+    "experiments/101_lodo_and_random_effects_meta_analysis_sixteen_sets_start_20Dec2026/results/meta_analysis_23sets_sensitivity.json",
+    # Exp 114 preregistered Arena 140k multi-frontier study + Exp 114b 3-company Frontier-5 sensitivity
+    "experiments/114_preregistered_multi_frontier_arena_pairwise_preference_selection_start_22Dec2026/scripts/run_exp114.py",
+    "experiments/114_preregistered_multi_frontier_arena_pairwise_preference_selection_start_22Dec2026/manifest/exp114_sample_manifest.json",
+    "experiments/114_preregistered_multi_frontier_arena_pairwise_preference_selection_start_22Dec2026/manifest/sample_audit.json",
+    "experiments/114_preregistered_multi_frontier_arena_pairwise_preference_selection_start_22Dec2026/results/exp114_results.json",
+    "experiments/114_preregistered_multi_frontier_arena_pairwise_preference_selection_start_22Dec2026/results/exp114_judge_table.csv",
+    "experiments/114_preregistered_multi_frontier_arena_pairwise_preference_selection_start_22Dec2026/exp114b_frontier5_sensitivity/exp114b_results.json",
+    # Exp 115 Lean 4.36.0 K>=3 ordinal shape-blindness proof & empirical synthesis
+    "experiments/115_lean_ordinal_shape_blindness_and_nested_recal_phase_diagram_start_22Dec2026/lean/lakefile.toml",
+    "experiments/115_lean_ordinal_shape_blindness_and_nested_recal_phase_diagram_start_22Dec2026/lean/lean-toolchain",
+    "experiments/115_lean_ordinal_shape_blindness_and_nested_recal_phase_diagram_start_22Dec2026/lean/OrdinalShape115.lean",
+    "experiments/115_lean_ordinal_shape_blindness_and_nested_recal_phase_diagram_start_22Dec2026/scripts/numerical_check_115.py",
+    "experiments/115_lean_ordinal_shape_blindness_and_nested_recal_phase_diagram_start_22Dec2026/results/lean_check_115_report.json",
+    "experiments/115_lean_ordinal_shape_blindness_and_nested_recal_phase_diagram_start_22Dec2026/results/numerical_check_115_report.json",
+    "experiments/115_lean_ordinal_shape_blindness_and_nested_recal_phase_diagram_start_22Dec2026/results/exp115b_synthesis.json",
 ]
 
 
@@ -192,8 +208,8 @@ def _readme_bytes(members: list[str]) -> bytes:
     text = (
         "# Anonymous Supplementary Material (ICML 2027)\n\n"
         "This archive contains the double-blind anonymized paper sources, Lean 4.36.0 formal\n"
-        "proofs (`experiments/exp108/`, `experiments/exp110/`), and de-identified reproduction\n"
-        "scripts and summary tables for the empirical studies reported in the manuscript.\n\n"
+        "proofs (`experiments/exp108/`, `experiments/exp110/`, `experiments/exp115/`), and de-identified\n"
+        "reproduction scripts and summary tables for Exps 101--115 (including `exp114/` and `exp115/`).\n\n"
         "## Verification\n"
         "- Lean 4 proofs: run `lake build` inside `experiments/exp110/lean` (Lean 4.36.0 + Mathlib v4.36.0).\n"
         "- Numerical checks: `python3 experiments/exp110/scripts/numerical_check_exp110.py`.\n"
@@ -238,10 +254,11 @@ def build_archive(out_path: Path) -> dict:
     if nc_helper.exists():
         staged.append(("experiments/exp110/scripts/numeric_check.py", nc_helper.read_bytes()))
 
-    # 3. Also include Exp 112 and Exp 113 anonymized forecasts if present
+    # 3. Also include Exp 112, Exp 113, and Exp 114 anonymized forecasts if present
     for exp_sub in (
         "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/forecasts",
         "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/forecasts",
+        "experiments/114_preregistered_multi_frontier_arena_pairwise_preference_selection_start_22Dec2026/forecasts",
     ):
         fc_dir = REPO_DIR / exp_sub
         if fc_dir.is_dir():

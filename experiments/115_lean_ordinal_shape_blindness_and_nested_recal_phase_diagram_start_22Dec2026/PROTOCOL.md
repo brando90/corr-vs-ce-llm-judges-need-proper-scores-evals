@@ -1,0 +1,12 @@
+# Exp 115 PROTOCOL (12-22-2026): Lean 4.36.0 $K \ge 3$ Ordinal Shape-Blindness Proof + Real-Judge Mean-Matched Dispersion Audit & Leak-Free 5-Fold Nested CV Recalibration Phase Diagram
+
+## 1. Purpose
+Exp 115 closes two foundational theoretical and empirical gaps raised by our ICML 2027 study:
+1. **Part 115A (Lean 4.36.0 Theory Extension, `lean/OrdinalShape115.lean`):** Extends `Exp 110` (scalar / binary $K = 2$ squared error) to general $(K+1)$-category ordinal `nRPS`, proving with `0 sorry` and core axioms only (`propext`, `Classical.choice`, `Quot.sound`):
+   - Exact `nRPS` strict-propriety decomposition (`ordinalRPS_proper_decomp`, `ordinalRPS_strictly_proper`, `cdf_eq_imp_pmf_eq`);
+   - Mean-equivalence blindness (`mean_equiv_corr_and_scalar_recal_blind`): two $(K+1)$-category forecasts with identical item-level conditional expectation $\mu_Q(i)$ tie identically on Pearson correlation, scalar MSE, and *every* mean-only simplex recalibrator $F(\mu_Q(i))$;
+   - Concrete $K = 3$ mean-exact negative-skill witness (`ordinal_k3_mean_matched_neg_skill_witness`): `trueCorr = 1` and `0` scalar MSE yet strictly negative `nRPS` skill relative to the constant marginal base rate;
+   - Universal $1/16$ excess-RPS lower bound (`ordinal_k3_any_mean_recal_lower_bound`) for *every* mean-only simplex recalibrator $F : \mathbb{R} \to \Delta^2$ on an equal-mean consensus-vs-polarized pair.
+2. **Part 115B (Post Hoc Empirical Mechanism Synthesis, `scripts/run_exp115_synthesis.py`):**
+   - **Audit A (Mean-Matched Simplex Collapse & Dispersion Skill, $K \ge 3$):** Compares real frontier and open-weight judges' full elicited simplexes $q_{ij}$ against exact mean-matched sharp adjacent-pair (`q_adj`) and maximum-entropy exponential-tilt (`q_maxent`) twins ($\max|\Delta\mu| < 10^{-10}$, $\Delta\rho = \Delta\rho_s = 0$) across `HelpSteer2` (`Exp 112/112b`, $K=5$), `Arena 140k` (`Exp 114`, $K=3$), `CodeSpec-S45` (`Exp 111`, $K=6$), and `Exp 94`'s 4 sets ($K \in \{3, 4\}$), overall and stratified by human inter-rater disagreement.
+   - **Audit B (Leak-Free Cluster-Grouped 5-Fold Nested CV Recalibration Phase Diagram, $n = 100$):** Across `HelpSteer2` (`Frontier-6`), `FRANK CNN/DM` (`Frontier-6`), `Arena 140k` (`Frontier-4`), and `Exp 94`'s 4 open-weight sets, compares `As-Is`, `1-Param Exponential Tilt`, and `2-Param Temperature + Tilt` under cluster-grouped `5-Fold CV-nRPS`, `In-Sample nRPS`, `Spearman + Recal`, and `Pearson + Recal` on `60 × 5 = 300` shared deterministic (`zlib.crc32`-seeded) leak-free cluster-disjoint splits per dataset.

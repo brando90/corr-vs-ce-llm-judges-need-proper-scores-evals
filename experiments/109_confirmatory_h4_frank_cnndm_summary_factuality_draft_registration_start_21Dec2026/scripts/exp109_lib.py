@@ -11,6 +11,8 @@ Follows DRAFT_REGISTRATION_109.md / PROTOCOL.md (Exp 109, 12-21-2026):
 from __future__ import annotations
 
 import hashlib
+import json
+from pathlib import Path
 import numpy as np
 from scipy.stats import rankdata
 
@@ -194,3 +196,42 @@ def final_verdict(raw_verdict: str, desc_label: str | None, full_gate_status: st
     if raw_verdict == "REFUTED" and full_gate_status == "DOMINATED":
         return "INCONCLUSIVE", DOMINATED_LABEL
     return raw_verdict, desc_label
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with Path(path).open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def verify_freeze(exp_dir: Path, expected_commit: str | None = None, reg_path: Path | None = None) -> dict:
+    """Verify REGISTRATION.json exists, has a 40-hex commit (matching expected_commit if given), and all hashes match."""
+    exp_dir = Path(exp_dir)
+    rp = Path(reg_path) if reg_path else (exp_dir / "REGISTRATION.json")
+    if not rp.exists():
+        raise ValueError(f"REGISTRATION.json missing at {rp}; cannot run confirmatory stage before freeze")
+    reg = json.loads(rp.read_text(encoding="utf-8"))
+    rc = str(reg.get("registration_commit", ""))
+    if len(rc) != 40 or any(c not in "0123456789abcdef" for c in rc.lower()):
+        raise ValueError(f"REGISTRATION.json has non-frozen registration_commit={rc!r}")
+    if expected_commit and rc != expected_commit:
+        raise ValueError(f"REGISTRATION.json commit {rc} != expected {expected_commit}")
+    files_sha = reg.get("files_sha256")
+    if not isinstance(files_sha, dict) or not files_sha:
+        raise ValueError("REGISTRATION.json missing files_sha256 map")
+    if "pilot/token_stats.json" not in files_sha:
+        raise ValueError("REGISTRATION.json missing pilot/token_stats.json preflight hash")
+    mismatches = []
+    for rel, want in files_sha.items():
+        p = exp_dir / rel
+        if not p.exists():
+            mismatches.append(f"MISSING {rel}")
+        else:
+            got = sha256_file(p)
+            if got != want:
+                mismatches.append(f"MISMATCH {rel}: got={got[:12]} want={str(want)[:12]}")
+    if mismatches:
+        raise ValueError("REGISTRATION.json hash verification failed: " + "; ".join(mismatches))
+    return reg

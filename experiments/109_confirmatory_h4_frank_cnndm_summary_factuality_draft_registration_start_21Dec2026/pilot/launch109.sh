@@ -80,18 +80,32 @@ for r in rows:
     if r[0] == "START" and (r[1], r[2], r[3]) not in ends:
         f = os.path.join(work, "out_pilot" if r[1] == "pilot" else "out_primary", r[2].replace("/", "__") + ".jsonl")
         t0 = datetime.datetime.fromisoformat(r[3]).timestamp()
-        last = os.path.getmtime(f) if os.path.exists(f) else now
-        tot += int(max(last - t0, 0) + 60)
+        mtime_elapsed = (os.path.getmtime(f) - t0) if os.path.exists(f) else 0.0
+        wall_elapsed = now - t0
+        tot += int(max(wall_elapsed, mtime_elapsed, 0.0) + 60)
 print(tot)
 PYEOF
 }
 
+"$PY" -I - "$EXP" "$REG_COMMIT" <<'PYEOF' || fail 11 "REGISTRATION.json freeze verification failed"
+import sys
+from pathlib import Path
+exp = Path(sys.argv[1])
+sys.path.insert(0, str(exp / "scripts"))
+import exp109_lib as L
+L.verify_freeze(exp, expected_commit=sys.argv[2])
+PYEOF
+
 if [ "$STAGE" = "primary" ]; then
   [ -n "${PILOT_RESULTS:-}" ] && [ -s "$PILOT_RESULTS" ] || fail 12 "PILOT_RESULTS missing for primary stage"
-  "$PY" -I - "$PILOT_RESULTS" <<'PYEOF' || fail 12 "pilot did not pass PILOT_PASSED_non_dominant_pooled"
+  "$PY" -I - "$EXP" "$PILOT_RESULTS" "$REG_COMMIT" "$WORK/out_pilot" <<'PYEOF' || fail 12 "pilot gate or provenance check failed"
 import json, sys
-r = json.load(open(sys.argv[1]))
-assert r.get("decision", {}).get("status") == "PILOT_PASSED_non_dominant_pooled", r.get("decision")
+from pathlib import Path
+exp = Path(sys.argv[1])
+sys.path.insert(0, str(exp / "scripts"))
+import run_exp109 as R
+pr = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+R.verify_pilot_provenance(pr, expected_commit=sys.argv[3], pilot_forecasts_dir=Path(sys.argv[4]))
 PYEOF
   pilot_s=$(used_seconds pilot)
   [ "${pilot_s:-0}" -gt 0 ] || fail 16 "no pilot throughput record in ledger"

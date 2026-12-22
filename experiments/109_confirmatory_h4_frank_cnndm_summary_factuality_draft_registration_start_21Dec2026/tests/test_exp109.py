@@ -59,3 +59,43 @@ def test_constant_forecasts_fail_pilot_dominance_readiness():
     C = np.tile([2.0, 1.0], (N, 1))
     gate = L.dominance_gate(P, C, groups, draws=20, seed=1)
     assert gate["status"] == "readiness_failure"
+
+
+def test_verify_freeze_and_pilot_provenance(tmp_path):
+    import json
+    import pytest
+
+    # Unfrozen / missing REGISTRATION.json must fail closed
+    with pytest.raises(ValueError, match="missing"):
+        L.verify_freeze(tmp_path, expected_commit="a" * 40)
+
+    # Create valid mini frozen tree
+    (tmp_path / "pilot").mkdir()
+    f1 = tmp_path / "pilot/token_stats.json"
+    f1.write_text('{"ok": true}\n', encoding="utf-8")
+    reg = {
+        "registration_commit": "a" * 40,
+        "files_sha256": {"pilot/token_stats.json": L.sha256_file(f1)},
+    }
+    (tmp_path / "REGISTRATION.json").write_text(json.dumps(reg), encoding="utf-8")
+    assert L.verify_freeze(tmp_path, expected_commit="a" * 40)["registration_commit"] == "a" * 40
+
+    # Tampering fails closed
+    f1.write_text('{"ok": false}\n', encoding="utf-8")
+    with pytest.raises(ValueError, match="hash verification failed"):
+        L.verify_freeze(tmp_path, expected_commit="a" * 40)
+
+    # Pilot provenance rejects commit mismatch and missing/tampered forecast file
+    pf = tmp_path / "j0.jsonl"
+    pf.write_text('{"task_id": "t1"}\n', encoding="utf-8")
+    pr = {
+        "registration_commit": "a" * 40,
+        "decision": {"status": "PILOT_PASSED_non_dominant_pooled"},
+        "forecast_sha256": {"j0": L.sha256_file(pf)},
+    }
+    R.verify_pilot_provenance(pr, expected_commit="a" * 40, pilot_forecasts_dir=tmp_path)
+    with pytest.raises(SystemExit):
+        R.verify_pilot_provenance(pr, expected_commit="b" * 40, pilot_forecasts_dir=tmp_path)
+    pf.write_text('{"task_id": "tampered"}\n', encoding="utf-8")
+    with pytest.raises(SystemExit):
+        R.verify_pilot_provenance(pr, expected_commit="a" * 40, pilot_forecasts_dir=tmp_path)

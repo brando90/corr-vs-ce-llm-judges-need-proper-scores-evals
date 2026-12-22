@@ -297,6 +297,20 @@ if e114b_p.exists():
     check_signed_in(p100b["vs_spearman_nrps_sp"]["mean"], "Exp114b F5 Sp mean")
     check_signed_in(p100b["vs_pearson_nrps_sp"]["mean"], "Exp114b F5 Pe mean")
 
+e114c_p = REPO / "experiments/114_preregistered_multi_frontier_arena_pairwise_preference_selection_start_22Dec2026/exp114c_frontier6_sensitivity/exp114c_results.json"
+if e114c_p.exists():
+    e114c = json.loads(e114c_p.read_text())
+    p100c = e114c["primary_as_is"]["100"]
+    checks += 2
+    if e114c.get("headline_verdict_n100") != "REFUTED":
+        errors.append(f"Exp114c unexpected verdict: {e114c.get('headline_verdict_n100')}")
+    if len(e114c.get("valid_counts", {})) != 6 or any(v != 540 for v in e114c["valid_counts"].values()):
+        errors.append(f"Exp114c valid_counts not 6x540: {e114c.get('valid_counts')}")
+    check_signed_in(p100c["vs_spearman_nrps_sp"]["mean"], "Exp114c F6 Sp mean")
+    check_signed_in(p100c["vs_pearson_nrps_sp"]["mean"], "Exp114c F6 Pe mean")
+    check_in(f"{100.0 * e114c['joint_dominance_frac']:.2f}", "Exp114c F6 joint dominance")
+    check_in(r"\label{fig:phase}", "Figure 2 phase diagram label")
+
 e101f_p = REPO / "experiments/101_lodo_and_random_effects_meta_analysis_sixteen_sets_start_20Dec2026/results/meta_analysis_23sets_sensitivity.json"
 if e101f_p.exists():
     e101f = json.loads(e101f_p.read_text())

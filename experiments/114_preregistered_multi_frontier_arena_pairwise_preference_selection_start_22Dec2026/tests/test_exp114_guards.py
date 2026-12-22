@@ -67,3 +67,15 @@ def test_verify_freeze_rejects_uncommitted_files(tmp_path: Path):
     (tmp_path / "REGISTRATION.json").write_text(json.dumps({"registration_commit": "0" * 40}), encoding="utf-8")
     with pytest.raises(RuntimeError):
         R114.verify_freeze(tmp_path)
+
+
+def test_exp114c_frontier6_preserves_frozen_exp114():
+    reg = R114.verify_freeze(EXP114_DIR)
+    p = EXP114_DIR / "exp114c_frontier6_sensitivity/exp114c_results.json"
+    assert p.exists()
+    d = json.loads(p.read_text(encoding="utf-8"))
+    assert d["frozen_exp114_intact"] is True
+    assert d["frozen_exp114_registration_commit"] == reg["registration_commit"]
+    assert d["headline_verdict_n100"] == "REFUTED"
+    assert len(d["valid_counts"]) == 6
+    assert all(v == 540 for v in d["valid_counts"].values())

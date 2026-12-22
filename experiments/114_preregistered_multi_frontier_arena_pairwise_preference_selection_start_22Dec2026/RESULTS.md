@@ -1,4 +1,4 @@
-# Exp 114 Results (12-22-2026): Preregistered Multi-Frontier Chatbot Arena 140k Pairwise Preference Selection + Post Hoc 3-Company Frontier-5 Sensitivity (`Exp 114b`)
+# Exp 114 Results (12-22-2026): Preregistered Multi-Frontier Chatbot Arena 140k Pairwise Preference Selection + Post Hoc 3-Company Frontier-5/Frontier-6 Sensitivities (`Exp 114b`/`114c`)
 
 ## 1. Headline Preregistered Verdict (`H114-primary`, `n = 100`, `B = 1,000 x 50` splits)
 - **Frozen Registration:** Commit `21a64203b37504e5fe147632091d5545fe599fe8` (pointer `bb86dc4`, pushed to `origin/main` before any forecast; `verify_freeze()` passed against Git blobs and `labels_sha256 = c9a0686d...`).
@@ -18,9 +18,10 @@
 | `google__gemini-4-neon-low` | Google | 540/540 | 0.2136 | +8.99 | 1.011 | 58.16 | 0.326 | 0.341 | 50.9% | 0.247 | `[0.386, 0.220, 0.394]` |
 | `openai__gpt-6.3-astra` | OpenAI | 540/540 | 0.2152 | +8.31 | 1.013 | 57.24 | 0.330 | 0.337 | 50.4% | 0.244 | `[0.380, 0.229, 0.391]` |
 | `openai__gpt-6.2-astra` | OpenAI | 540/540 | 0.2306 | +1.76 | 1.067 | 57.03 | 0.270 | 0.278 | 47.4% | 0.177 | `[0.406, 0.196, 0.398]` |
+| `anthropic__claude-sonnet-5-5` (*Exp 114c*) | Anthropic | 540/540 | 0.2313 | +1.46 | 1.109 | 59.92 | 0.225 | 0.235 | 46.5% | 0.166 | `[0.405, 0.119, 0.476]` |
 | *Human Base Rate* | — | 540 | 0.2347 | 0.00 | — | — | — | — | — | — | `[0.387, 0.246, 0.367]` |
 
-## 3. Pre-Specified Secondaries (`n = 100`) & Post Hoc `Exp 114b` 3-Company `Frontier-5` Sensitivity
+## 3. Pre-Specified Secondaries (`n = 100`) & Post Hoc `Exp 114b`/`114c` 3-Company `Frontier-5`/`Frontier-6` Sensitivities
 - **Pairwise Arena Agreement (`H114-agreement`):** vs `argmax_acc`: `+0.14 [-0.79, +1.32]` sp ($p_{\text{Holm}} = 1.0000$); vs `linear_kappa`: `+0.14 [-0.75, +1.35]` sp ($p_{\text{Holm}} = 1.0000$).
 - **Leak-Free 5-Fold CV Recalibration (`H114-cv-recal`, `200 x 10` shared splits):**
   - `1-param` tilt: CV5 vs Sp `+0.29 [-0.64, +1.70]`, vs Pe `+0.22 [-0.69, +1.36]` ($p_{\text{Holm}} = 1.0$); in-sample minus CV5 `+0.02 [-0.44, +0.54]` sp.
@@ -29,3 +30,4 @@
 - **`no_both_bad` (`N = 491`):** `+0.17 [-0.51, +1.14]` sp (Sp) / `+0.16 [-0.40, +1.09]` sp (Pe, $p_{\text{Holm}} = 1.0$).
 - **Downstream (`H114-downstream`, pp):** `left_mae` `-0.14/-0.17`, `tie_mae` `+0.01/-0.00`, `right_mae` `-0.13/-0.08`, `acc_3way` `+0.12/+0.08`, `aurc` `-0.04/-0.06` (all $p_{\text{Holm}} = 1.0$).
 - **Post Hoc `Exp 114b` 3-Company `Frontier-5` (`exp114b_frontier5_sensitivity/`, completing `claude-opus-5-5` to `540/540` in `6`-battle chunks without touching frozen `forecasts/`):** All `5/5` judges beat base rate (`+1.76` to `+10.06` sp), joint dominance `55.70%`, same verdict **`REFUTED`** (`+0.15 [-0.68, +1.30]` sp vs Sp, `+0.04 [-0.61, +0.93]` sp vs Pe, $p_{\text{Holm}} = 1.0000$).
+- **Post Hoc `Exp 114c` 3-Company `Frontier-6` (`exp114c_frontier6_sensitivity/`, additionally completing `claude-sonnet-5-5` to `540/540` via `personal-claude` without touching frozen `forecasts/` or `exp114b`):** All `6/6` frontier judges across `3` companies beat base rate (`+1.46` to `+10.06` sp), joint dominance `55.70%`, same verdict **`REFUTED`** (`+0.15 [-0.70, +1.37]` sp vs Sp, `+0.04 [-0.64, +0.97]` sp vs Pe, $p_{\text{Holm}} = 1.0000$).

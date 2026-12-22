@@ -16,10 +16,10 @@ The advantage depends strongly on the judge pool, and we state the caveats raise
 \paragraph{Contributions.}
 \begin{enumerate}
 \item A formal separation of what correlation identifies about a probabilistic judge, with all numbered propositions and remarks in \cref{sec:theory} plus $K{\ge}3$ ordinal mean-equivalence blindness---identities, label-noise scaling, invariance and $[0,1]$/$K{=}3$ negative-skill witnesses at $\rho=1$, rational monotone recalibration, Hoeffding, pairwise regret $w/(2\sqrt{eN})$, and conditional averaged bound $f_{\max}w^2/(4N)$ (Exps~90, 95, 108, 110, 115A)---Lean~4 checked \citep{demoura2021lean4,mathlib2020}, 0 \texttt{sorry}.
-\item Nine preregistered tests with prespecified rules: five CONFIRMED (Exps~94, 99, 100, 112, 113A), three INCONCLUSIVE (Exps~92, 96, 98), and one REFUTED under the $+1$~sp margin in a well-calibrated rank-aligned frontier pool (Exp~114), plus 16/18/19/23-set meta-analyses (\cref{sec:results}).
+\item Nine preregistered tests with prespecified rules: five CONFIRMED (Exps~94, 99, 100, 112, 113A), three INCONCLUSIVE (Exps~92, 96, 98), and one REFUTED under the $+1$~sp margin in an above-base-rate, rank-aligned frontier pool (Exp~114), plus 16/18/19/23-set meta-analyses (\cref{sec:results}).
 \item An honest map of candidate conditions for the advantage, descriptive: miscalibrated pools (well or weakly correlated), low-agreement items (H2 measures where the calibration cost is paid, not a selection advantage; it concentrates on low-agreement items in 7 of 9 sets), and labels without a natural order (Cram\'er's $V$ and 4-class checks; Exp~97 is post hoc, on 2 sets of one family).
 \end{enumerate}
-\Cref{tab:status} lists every analysis and whether it was preregistered.
+\Cref{tab:status} lists every analysis and whether it was preregistered (IDs 90--115 match frozen preregistration records).
 
 \begin{table}[t]
 \centering
@@ -46,7 +46,7 @@ Exp. & Data & Status & Outcome \\
 111 & CodeSpec-A/B (45t/160i), 11 judges (4 frontier) & \posthoc & \texttt{All-11} +11.56~sp (\texttt{S45}), oracle skill$>0$ +4.27/+5.71, Frontier-4 null ($-4.19$..$+3.64$); 20-set DL +13.25/+8.98 ($p{=}.0039/.0161$) \\
 112 & HelpSteer2 (240p/480i), 5 frontier (3 cos.) & \prereg & H4 CONFIRMED (+7.14/+4.76~sp, $p_{\text{Holm}}{=}.0040$; leak-free $\text{val\_skill}{>}0$: +5.49/+4.14~sp; 3/5 $>$ base rate) \\
 113A & Unseen FRANK CNN/DM (198a/594s), 6 frontier & \prereg & H4 CONFIRMED (+4.42/+2.77~sp, $p_{\text{Holm}}{=}.0040$; recal.\ +3.78/+1.18~sp, $p_{\text{Holm}}{=}.0040/.0060$; 6/6 $>$ base) \\
-114 & Arena 140k (540b), 4 frontier (2 cos.; 114b: 5/3 cos.) & \prereg & H4 REFUTED (+0.14/+0.12~sp, $p_{\text{Holm}}{=}1.0$; 4/4 $>$ base, 70.25\% dom.; 114b: +0.15/+0.04~sp) \\
+114 & Arena 140k (540b), 4 frontier (2 cos.; 114b/c: 5--6/3 cos.) & \prereg\ (b/c \posthoc) & H4 REFUTED (+0.14/+0.12~sp, $p_{\text{Holm}}{=}1.0$; 4/4 $>$ base, 70.25\% pooled / 48.95\% max-judge dom.; 114b/c: +0.15/+0.04~sp) \\
 115 & Lean $K{\ge}3$ ordinal + 7-set dispersion \& CV recal. & Lean + \posthoc & 6/6 Lean decls (0 \texttt{sorry}); frontier +24.9--25.9~sp vs sharp; 2p recal.\ reduces FRANK ($-$0.00/+0.12) \\
 \bottomrule
 \end{tabular}}

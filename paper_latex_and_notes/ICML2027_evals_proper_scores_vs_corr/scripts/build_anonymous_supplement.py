@@ -28,7 +28,14 @@ FORBIDDEN_TOKENS = [
     "koyejo",
     "sanmi",
     "stanford",
+    "_snap_",
     "vals.ai",
+    "vals_codex",
+    "vals-codex",
+    "codex-vals",
+    "claude-su",
+    "personal-google",
+    ".gemini/",
     "valkyrie",
     "brando90",
     "skampere",
@@ -67,14 +74,16 @@ PAPER_ALLOWED_SUFFIXES = {".tex", ".bib", ".sty", ".bst", ".pdf", ".png", ".jpg"
 # Excludes qa/, internal export scripts, raw absolute paths, and non-redistributable texts.
 CURATED_EXPT_FILES = [
     # Lean 4 formal proofs (Exps 108, 110)
-    "experiments/108_lean_averaged_finite_n_regret_bound_and_exp90_audit_start_20Dec2026/lean/lakefile.lean",
+    "experiments/108_lean_averaged_finite_n_regret_bound_and_exp90_audit_start_20Dec2026/lean/lakefile.toml",
+    "experiments/108_lean_averaged_finite_n_regret_bound_and_exp90_audit_start_20Dec2026/lean/lake-manifest.json",
     "experiments/108_lean_averaged_finite_n_regret_bound_and_exp90_audit_start_20Dec2026/lean/lean-toolchain",
-    "experiments/108_lean_averaged_finite_n_regret_bound_and_exp90_audit_start_20Dec2026/lean/AveragedRegret108.lean",
+    "experiments/108_lean_averaged_finite_n_regret_bound_and_exp90_audit_start_20Dec2026/lean/Regret108.lean",
     "experiments/108_lean_averaged_finite_n_regret_bound_and_exp90_audit_start_20Dec2026/results/lake_build_and_axioms.txt",
-    "experiments/110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026/lean/lakefile.lean",
+    "experiments/110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026/lean/lakefile.toml",
+    "experiments/110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026/lean/lake-manifest.json",
     "experiments/110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026/lean/lean-toolchain",
     "experiments/110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026/lean/TheoryClosure110.lean",
-    "experiments/110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026/scripts/numerical_checks_110.py",
+    "experiments/110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026/scripts/numerical_check_exp110.py",
     "experiments/110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026/results/lean_check_report.json",
     "experiments/110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026/results/numerical_check_report.json",
     # De-identified Exp 111 code-spec selection study (excludes export_deidentified_data.py)
@@ -104,7 +113,7 @@ CURATED_EXPT_FILES = [
 
 
 def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
-    """Sanitize known local filesystem paths inside JSON reports before archiving."""
+    """Sanitize known local filesystem paths and workspace labels before archiving."""
     if rel_path.endswith("lean_check_report.json"):
         obj = json.loads(data.decode("utf-8"))
         if "project" in obj:
@@ -115,6 +124,22 @@ def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
         if "source_repo" in obj:
             obj["source_repo"] = "anonymous_supplement"
         return (json.dumps(obj, indent=2) + "\n").encode("utf-8")
+    if rel_path.endswith("exp112_sample_manifest.json"):
+        obj = json.loads(data.decode("utf-8"))
+        if "source_manifest" in obj:
+            obj["source_manifest"] = "helpsteer2_analysis_manifest"
+        if "experiment" in obj:
+            obj["experiment"] = "exp112_helpsteer2_multi_frontier"
+        return (json.dumps(obj, indent=2) + "\n").encode("utf-8")
+    if rel_path.endswith("two_frontier_ablation_exp106.json"):
+        text = data.decode("utf-8").replace("vals_codex__", "openai__")
+        return text.encode("utf-8")
+    if rel_path.endswith("numerical_check_exp110.py"):
+        text = data.decode("utf-8").replace(
+            'NUMERIC_CHECK_DIR = Path.home() / ".gemini/config/skills/proof-lean-numeric/scripts"',
+            'NUMERIC_CHECK_DIR = Path(__file__).resolve().parent',
+        )
+        return text.encode("utf-8")
     return data
 
 
@@ -139,7 +164,7 @@ def _readme_bytes(members: list[str]) -> bytes:
         "scripts and summary tables for the empirical studies reported in the manuscript.\n\n"
         "## Verification\n"
         "- Lean 4 proofs: run `lake build` inside `experiments/exp110/lean` (Lean 4.36.0 + Mathlib v4.36.0).\n"
-        "- Numerical checks: `python3 experiments/exp110/scripts/numerical_checks_110.py`.\n"
+        "- Numerical checks: `python3 experiments/exp110/scripts/numerical_check_exp110.py`.\n"
         "- Selection analyses: `python3 experiments/exp111/scripts/run_exp111.py` and\n"
         "  `python3 experiments/exp112/scripts/run_exp112.py` (when included).\n\n"
         f"Total archived files: {len(members) + 1}\n"
@@ -167,14 +192,19 @@ def build_archive(out_path: Path) -> dict:
         arcname = _anonymized_arcname(rel_repo)
         staged.append((arcname, p.read_bytes()))
 
-    # 2. Curated experiment files
+    # 2. Curated experiment files (fail hard if any curated path is missing)
     for rel_repo in CURATED_EXPT_FILES:
         src = REPO_DIR / rel_repo
         if not src.exists():
-            continue
+            raise FileNotFoundError(f"Missing curated supplement file: {src}")
         arcname = _anonymized_arcname(rel_repo)
         data = _sanitize_bytes(rel_repo, src.read_bytes())
         staged.append((arcname, data))
+
+    # Bundle helper numeric_check.py alongside Exp 110 script if available locally
+    nc_helper = Path.home() / ".gemini/config/skills/proof-lean-numeric/scripts/numeric_check.py"
+    if nc_helper.exists():
+        staged.append(("experiments/exp110/scripts/numeric_check.py", nc_helper.read_bytes()))
 
     # 3. Also include Exp 112 anonymized forecasts if present
     exp112_fc_dir = (

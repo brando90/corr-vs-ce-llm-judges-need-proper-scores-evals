@@ -101,9 +101,9 @@ def main() -> int:
     rows.append(
         {
             "exp": "Exp112",
-            "pool": "frontier6_3co",
+            "pool": "frontier5_3co",
             "domain": "model_output",
-            "set": "helpsteer2_frontier6",
+            "set": "helpsteer2_frontier5",
             "spearman": {
                 "mean": c112["vs_spearman_nrps_sp"]["mean"],
                 "lo": c112["vs_spearman_nrps_sp"]["ci95_lo"],
@@ -119,7 +119,34 @@ def main() -> int:
         }
     )
 
-    out = {"note": "Descriptive 21-set sensitivity (Exp 101d): 18-set + Exp 111 CodeSpec-A/B + Exp 112 HelpSteer2 Frontier-6.", "subgroups": {}}
+    out = {
+        "note": (
+            "Descriptive 21-set sensitivity (Exp 101d): 18-set + Exp 111 CodeSpec-A/B + "
+            "Exp 112 HelpSteer2 Frontier-5 (all_21 shares corpus dependence with Exp 98 "
+            "helpsteer2; dedup_20_frontier_hs2 replaces Exp 98 helpsteer2 with Exp 112 "
+            "helpsteer2_frontier5; corpus_merged_20 merges both HelpSteer2 rows with "
+            "equal weights and conservative perfectly-correlated SE)."
+        ),
+        "subgroups": {},
+    }
+    rows_dedup = [r for r in rows if r.get("set") != "helpsteer2"]
+    hs98 = next(r for r in rows if r.get("set") == "helpsteer2")
+    hs112 = next(r for r in rows if r.get("set") == "helpsteer2_frontier5")
+    merged_hs = {
+        "exp": "Exp98+Exp112",
+        "pool": "merged_helpsteer2",
+        "domain": "model_output",
+        "set": "helpsteer2_merged",
+    }
+    for comp in ("spearman", "pearson"):
+        merged_hs[comp] = {
+            "mean": 0.5 * (hs98[comp]["mean"] + hs112[comp]["mean"]),
+            "lo": 0.5 * (hs98[comp]["lo"] + hs112[comp]["lo"]),
+            "hi": 0.5 * (hs98[comp]["hi"] + hs112[comp]["hi"]),
+            "se": 0.5 * (hs98[comp]["se"] + hs112[comp]["se"]),
+        }
+    rows_merged = [r for r in rows if r.get("set") not in {"helpsteer2", "helpsteer2_frontier5"}] + [merged_hs]
+
     for comp in ("spearman", "pearson"):
         out["subgroups"][comp] = {
             "all_21": dl_hksj(
@@ -127,7 +154,19 @@ def main() -> int:
                 [r[comp]["se"] for r in rows],
                 [r[comp]["lo"] for r in rows],
                 [r[comp]["hi"] for r in rows],
-            )
+            ),
+            "dedup_20_frontier_hs2": dl_hksj(
+                [r[comp]["mean"] for r in rows_dedup],
+                [r[comp]["se"] for r in rows_dedup],
+                [r[comp]["lo"] for r in rows_dedup],
+                [r[comp]["hi"] for r in rows_dedup],
+            ),
+            "corpus_merged_20": dl_hksj(
+                [r[comp]["mean"] for r in rows_merged],
+                [r[comp]["se"] for r in rows_merged],
+                [r[comp]["lo"] for r in rows_merged],
+                [r[comp]["hi"] for r in rows_merged],
+            ),
         }
     out_path = EXP112 / "results/meta_analysis_21sets_sensitivity.json"
     out_path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")

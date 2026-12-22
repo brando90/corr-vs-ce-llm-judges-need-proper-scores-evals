@@ -24,8 +24,13 @@ def test_build_and_zero_leaks(tmp_path: Path):
     assert "README_ANONYMOUS_SUPPLEMENT.md" in names
     assert "paper/main.tex" in names
     assert "paper/main.pdf" in names
+    assert "experiments/exp108/lean/Regret108.lean" in names
+    assert "experiments/exp108/lean/lakefile.toml" in names
     assert "experiments/exp110/lean/TheoryClosure110.lean" in names
+    assert "experiments/exp110/lean/lakefile.toml" in names
+    assert "experiments/exp110/scripts/numerical_check_exp110.py" in names
     assert "experiments/exp111/scripts/run_exp111.py" in names
+    assert "experiments/exp112/manifest/exp112_sample_manifest.json" in names
     # Internal files must never be packaged
     assert not any("qa/" in n for n in names)
     assert not any("verify_numbers.py" in n for n in names)

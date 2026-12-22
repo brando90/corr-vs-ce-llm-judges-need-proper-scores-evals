@@ -1,7 +1,7 @@
 # Companion Google Doc Update Packet (12-21-2026)
 
 **Target Google Doc (existing):** <https://docs.google.com/document/d/1hgCIUd455SJhVS0P1UAGySB28wM3PZMop59uH2TA_IQ/edit?usp=drivesdk>
-**As of:** `12-21-2026` (`23:28 CST`, synced directly to the Companion Google Doc via `gdocs`).
+**As of:** `12-22-2026` (Round 7 QA fixes applied; live Companion Google Doc last synced `12-21-2026 23:28 CST`).
 
 ## 1. Exp 112 & Exp 112b — Preregistered Multi-Frontier (3-Company) & Above-Base-Rate HelpSteer2 Selection (`CONFIRMED`)
 - **Primary Exp 112 (`Frontier-5`, pre-forecast freeze `959071b`, `$0.00` spend):** On `T = 240` `HelpSteer2` prompt clusters (`N = 480` LLM responses, `1,692` human votes), homogeneous verbalized `nRPS` selection across `5` usable 2026 frontier judges spanning `3` companies (`3/5` above base rate; joint dominance `7.25%`) returns **`CONFIRMED`** at `n = 100`, saving **+7.14 `[+3.52, +11.28]` sp** vs Spearman and **+4.76 `[+2.17, +7.84]` sp** vs Pearson (both $p_{\text{Holm}} = 0.0040$; `CE +0.151/+0.089` nats; `TVD +1.58/+1.05 × 100`), and stays **`CONFIRMED`** under leak-free `val_skill > 0` filtering (**+5.49 `[+2.58, +9.08]` / +4.14 `[+1.82, +6.76]` sp**, $p_{\text{Holm}} = 0.0040$, `13.92%` fallback).
@@ -10,7 +10,7 @@
 
 ## 2. Exp 110 (Lean 4.36.0 Theory Closure) & Exp 111 (Post Hoc `CodeSpec-A/B` Selection)
 - **Exp 110:** All `18/18` declarations (`25/25` theorems) covering every numbered Section 2 proposition and remark compile with `0 sorry` and core axioms only (`5/5` Python numerical checks across `40,200` cases byte-identical).
-- **Exp 111:** Across `45` clean tasks (`160` outputs, `483` human ratings, `11` judges from `3` companies), `7/8` primary cells are positive (`0/8` Holm-sig at `T = 20–45`, `0` CIs `< 0`; `S45 All-11` `+11.56 [+0.16, +35.75]` sp; oracle above-base `+4.27/+5.71` sp; `Frontier-4` null `-4.19..+3.64` sp).
+- **Exp 111:** Across `45` clean tasks (`160` pooled outputs / `159` entering `All-11`, `483` human ratings, `11` judges from `3` companies), `7/8` primary cells are positive (`0/8` Holm-sig at `T = 20–45`, `0` CIs `< 0`; `S45 All-11` `+11.56 [+0.16, +35.75]` sp; above-base-rate Spearman comparisons `+4.27` / `+5.71` sp across pools; `Frontier-4` null `-4.19..+3.64` sp).
 
 ## 3. Exp 109 — FRANK CNN/DM Pre-Freeze Package (`artidoro/frank` @ `80a88fb1`)
 - **Status:** Full pre-freeze package (`247` unseen CNN/DM articles / `1,235` summaries after excluding `3` SummEval-overlapping articles; `49` pilot / `198` analysis articles; `0.32 × 990 = 316.8 >= 150`; 4-test Holm family `{Sp, Pe} × {as-is, recal}`; `DRAFT_REGISTRATION_109.md` untouched) underwent opposite-family pre-freeze review (`vals-codex gpt-6.3-astra high`) + Round 6 QA + 79/1,250 FRANK `Factuality` edge-case audit (`results/frank_factuality_79_edge_cases_audit.json`), leaving only the 2 SNAP-dependent pre-freeze items (`pilot/token_stats.json` and prior Exp 99/100 `gpu_ledger.tsv` reconciliation). Live SNAP GPU run awaits Cisco VPN recovery from `whale.stanford.edu` banner timeout (`0` forecasts run).

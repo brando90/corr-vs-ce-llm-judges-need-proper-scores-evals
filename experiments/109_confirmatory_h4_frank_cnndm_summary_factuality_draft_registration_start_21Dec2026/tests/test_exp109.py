@@ -99,3 +99,27 @@ def test_verify_freeze_and_pilot_provenance(tmp_path):
     pf.write_text('{"task_id": "tampered"}\n', encoding="utf-8")
     with pytest.raises(SystemExit):
         R.verify_pilot_provenance(pr, expected_commit="a" * 40, pilot_forecasts_dir=tmp_path)
+
+
+def test_launch109_gpu_ledger_fail_closed(tmp_path):
+    import subprocess
+    launch = (EXP109_DIR / "pilot/launch109.sh").read_text(encoding="utf-8")
+    start = launch.index("import datetime, os, sys")
+    end = launch.index("PYEOF", start)
+    parser_code = launch[start:end]
+    def run_parser(ledger_path, only="", mode="allow_missing"):
+        return subprocess.run([sys.executable, "-c", parser_code, str(ledger_path), only, mode], capture_output=True, text=True)
+    good = tmp_path / "good.tsv"
+    good.write_text("START\tpilot\tj1\t2026-12-22T10:00:00-06:00\nEND\tpilot\tj1\t2026-12-22T10:00:00-06:00\t2026-12-22T10:02:00-06:00\t120\n", encoding="utf-8")
+    r = run_parser(good, "pilot", "require_exists")
+    assert r.returncode == 0 and r.stdout.strip() == "120"
+    unmatched = tmp_path / "unmatched.tsv"
+    unmatched.write_text("START\tpilot\tj1\t2026-12-22T10:00:00-06:00\n", encoding="utf-8")
+    assert run_parser(unmatched).returncode != 0
+    neg = tmp_path / "neg.tsv"
+    neg.write_text("START\tpilot\tj1\t2026-12-22T10:00:00-06:00\nEND\tpilot\tj1\t2026-12-22T10:00:00-06:00\t2026-12-22T10:02:00-06:00\t-300\n", encoding="utf-8")
+    assert run_parser(neg).returncode != 0
+    bad = tmp_path / "bad.tsv"
+    bad.write_text("BOGUS\tpilot\tj1\t2026-12-22T10:00:00-06:00\n", encoding="utf-8")
+    assert run_parser(bad).returncode != 0
+    assert run_parser(tmp_path / "missing.tsv", "pilot", "require_exists").returncode != 0

@@ -68,21 +68,53 @@ pick_gpu() {
 }
 
 used_seconds() {
-  "$PY" -I - "$LEDGER" "$WORK" "${1:-}" <<'PYEOF'
-import sys, os, datetime, time
-ledger, work, only = sys.argv[1:4]
-rows = [l.rstrip("\n").split("\t") for l in open(ledger)] if os.path.exists(ledger) else []
-rows = [r for r in rows if not only or r[1] == only]
-ends = {(r[1], r[2], r[3]) for r in rows if r[0] == "END"}
-tot = sum(int(r[5]) for r in rows if r[0] == "END")
-now = time.time()
-for r in rows:
-    if r[0] == "START" and (r[1], r[2], r[3]) not in ends:
-        f = os.path.join(work, "out_pilot" if r[1] == "pilot" else "out_primary", r[2].replace("/", "__") + ".jsonl")
-        t0 = datetime.datetime.fromisoformat(r[3]).timestamp()
-        mtime_elapsed = (os.path.getmtime(f) - t0) if os.path.exists(f) else 0.0
-        wall_elapsed = now - t0
-        tot += int(max(wall_elapsed, mtime_elapsed, 0.0) + 60)
+  "$PY" -I - "$LEDGER" "${1:-}" "${2:-allow_missing}" <<'PYEOF'
+import datetime, os, sys
+ledger, only, missing_mode = sys.argv[1:4]
+if not os.path.exists(ledger):
+    if missing_mode == "require_exists":
+        raise SystemExit(f"GPU ledger missing: {ledger}")
+    print(0)
+    raise SystemExit(0)
+starts = {}
+ends = set()
+tot = 0
+with open(ledger, encoding="utf-8") as fh:
+    for lineno, raw in enumerate(fh, 1):
+        line = raw.rstrip("\n")
+        if not line:
+            continue
+        r = line.split("\t")
+        kind = r[0]
+        if kind == "START":
+            if len(r) != 4:
+                raise SystemExit(f"Malformed START at line {lineno}: {r}")
+            datetime.datetime.fromisoformat(r[3])
+            key = (r[1], r[2], r[3])
+            if key in starts:
+                raise SystemExit(f"Duplicate START at line {lineno}: {key}")
+            starts[key] = lineno
+        elif kind == "END":
+            if len(r) != 6:
+                raise SystemExit(f"Malformed END at line {lineno}: {r}")
+            datetime.datetime.fromisoformat(r[3])
+            datetime.datetime.fromisoformat(r[4])
+            dur = int(r[5])
+            if dur < 0:
+                raise SystemExit(f"Negative duration at line {lineno}: {dur}")
+            key = (r[1], r[2], r[3])
+            if key not in starts:
+                raise SystemExit(f"END without matching START at line {lineno}: {key}")
+            if key in ends:
+                raise SystemExit(f"Duplicate END at line {lineno}: {key}")
+            ends.add(key)
+            if not only or r[1] == only:
+                tot += dur
+        else:
+            raise SystemExit(f"Unknown ledger record type at line {lineno}: {kind!r}")
+unreconciled = [k for k in starts if k not in ends]
+if unreconciled:
+    raise SystemExit(f"Unreconciled START record(s) in GPU ledger (fail-closed): {unreconciled}")
 print(tot)
 PYEOF
 }
@@ -107,10 +139,11 @@ import run_exp109 as R
 pr = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
 R.verify_pilot_provenance(pr, expected_commit=sys.argv[3], pilot_forecasts_dir=Path(sys.argv[4]))
 PYEOF
-  pilot_s=$(used_seconds pilot)
+  pilot_s=$(used_seconds pilot require_exists) || fail 15 "GPU ledger parse failed for pilot (fail-closed)"
   [ "${pilot_s:-0}" -gt 0 ] || fail 16 "no pilot throughput record in ledger"
   proj=$("$PY" -I -c "print(int($pilot_s * 990 / 245 * 1.10))")
-  rem=$(( CAP_SECONDS - $(used_seconds) ))
+  used_all=$(used_seconds "" require_exists) || fail 15 "GPU ledger parse failed (fail-closed)"
+  rem=$(( CAP_SECONDS - used_all ))
   echo "throughput projection: primary needs ~${proj}s, remaining cap ${rem}s"
   [ "$proj" -le "$rem" ] || fail 16 "projected primary time ${proj}s exceeds remaining cap ${rem}s"
 fi
@@ -132,12 +165,12 @@ for j in "${JUDGES[@]}"; do
   hours=$("$PY" -I -c "print(round(max(0.05, ($left-120)/3600.0), 3))")
   echo "== judge $j on GPU $g $(date) (have $have/$NEED; used ${used}s/${CAP_SECONDS}s)"
   t0=$(date +%s); tstart=$(date -Is)
-  printf 'START\t%s\t%s\t%s\n' "$STAGE" "$j" "$tstart" >> "$LEDGER"
+  printf 'START\t%s\t%s\t%s\n' "$STAGE" "$j" "$tstart" >> "$LEDGER" || fail 15 "failed to append START to GPU ledger"
   CUDA_VISIBLE_DEVICES="$g" timeout -k 30 "$(( left - 60 ))" "$PY" scripts/run_exp109.py forecast \
     --inputs "$INPUTS" --out "$OUT" --judge "$j" --registration-commit "$REG_COMMIT" \
     --device-map cuda:0 --deadline-hours "$hours"
   rc=$?
-  printf 'END\t%s\t%s\t%s\t%s\t%s\n' "$STAGE" "$j" "$tstart" "$(date -Is)" "$(( $(date +%s) - t0 ))" >> "$LEDGER"
+  printf 'END\t%s\t%s\t%s\t%s\t%s\n' "$STAGE" "$j" "$tstart" "$(date -Is)" "$(( $(date +%s) - t0 ))" >> "$LEDGER" || fail 15 "failed to append END to GPU ledger"
   [ "$rc" -eq 0 ] || fail 62 "judge $j exited $rc"
   n=$(wc -l < "$f"); [ "$n" -eq "$NEED" ] || fail 63 "judge $j has $n forecasts, expected $NEED"
 done

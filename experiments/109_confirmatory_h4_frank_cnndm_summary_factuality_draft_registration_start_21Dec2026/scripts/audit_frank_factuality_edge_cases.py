@@ -1,22 +1,5 @@
 #!/usr/bin/env python3
-"""Reproducible algebraic audit of the 79/1,250 FRANK CNN/DM Factuality discrepancies.
-
-Explains why build_manifest109.py's binary per-sentence majority-NoE reconstruction
-matches human_annotations.json's Factuality column on 1,171/1,250 CNN/DM summaries
-and differs on 79/1,250:
-  - 61/79 (77.2%): exact 3-way 1-1-1 sentence ties where annotator_0 == ['NoE']
-    and annotators 1 & 2 mark two distinct non-NoE error categories. Under
-    collections.Counter(tags).most_common(1) insertion-order tie-breaking,
-    annotator_0 ('NoE') wins the tie (factual=1.0), whereas binary NoE >= 2/3
-    marks the sentence non-factual (0.0).
-  - 18/79 (22.8%, 1.44% of 1,250 across 12 articles): upstream discrepancies
-    between human_annotations.json (including its per-category columns such as
-    CorefE/Other) and unweighted 3-annotator counts in human_annotations_sentence.json.
-
-Exp 109's canonical summary-level per-annotator vote rule reads
-human_annotations_sentence.json directly and never uses human_annotations.json's
-Factuality column, so it is unaffected by Counter.most_common(1) tie-breaking.
-"""
+"""Reproducible algebraic audit of the 79/1,250 FRANK CNN/DM Factuality discrepancies."""
 from __future__ import annotations
 
 import argparse
@@ -41,6 +24,8 @@ def audit_frank_factuality(raw_dir: Path) -> dict:
     exact_binary_maj = 0
     exact_mc1 = 0
     explained_by_mc1_tie = 0
+    explained_single_tag_111 = 0
+    explained_multi_tag = 0
     upstream_disagreements = []
 
     for r in ann:
@@ -56,24 +41,29 @@ def audit_frank_factuality(raw_dir: Path) -> dict:
         sents = r.get("summary_sentences_annotations", [])
         n = len(sents)
 
-        # Binary per-sentence majority: >= 2 of 3 annotators mark all tags == 'NoE'
         s_bin = []
-        # Counter(tags).most_common(1)[0][0] == 'NoE' in annotator_0/1/2 insertion order
         s_mc1 = []
+        has_multitag_diff_sent = False
         for sa in sents:
             n_noe = sum(
                 1
                 for labs in sa.values()
                 if all(str(x) == "NoE" for x in (labs if isinstance(labs, list) else [labs]))
             )
-            s_bin.append(1.0 if n_noe >= 2 else 0.0)
+            b_val = 1.0 if n_noe >= 2 else 0.0
+            s_bin.append(b_val)
 
             tags = []
+            lens = []
             for ak in ("annotator_0", "annotator_1", "annotator_2"):
                 labs = sa[ak] if isinstance(sa[ak], list) else [sa[ak]]
+                lens.append(len(labs))
                 tags.extend(str(x) for x in labs)
             top_tag, _ = collections.Counter(tags).most_common(1)[0]
-            s_mc1.append(1.0 if top_tag == "NoE" else 0.0)
+            m_val = 1.0 if top_tag == "NoE" else 0.0
+            s_mc1.append(m_val)
+            if abs(b_val - m_val) > 1e-6 and any(l > 1 for l in lens):
+                has_multitag_diff_sent = True
 
         m_bin = sum(s_bin) / n
         m_mc1 = sum(s_mc1) / n
@@ -86,6 +76,10 @@ def audit_frank_factuality(raw_dir: Path) -> dict:
             exact_mc1 += 1
         if (not bin_ok) and mc1_ok:
             explained_by_mc1_tie += 1
+            if has_multitag_diff_sent:
+                explained_multi_tag += 1
+            else:
+                explained_single_tag_111 += 1
         if not mc1_ok:
             upstream_disagreements.append({
                 "hash": h,
@@ -105,6 +99,8 @@ def audit_frank_factuality(raw_dir: Path) -> dict:
         "total_discrepancies_vs_binary_majority": total_cnndm - exact_binary_maj,
         "exact_counter_most_common_1": exact_mc1,
         "explained_by_counter_mc1_annotator0_tie_break": explained_by_mc1_tie,
+        "explained_single_tag_111_ties": explained_single_tag_111,
+        "explained_multi_tag_ties": explained_multi_tag,
         "remaining_upstream_file_disagreements": len(upstream_disagreements),
         "remaining_unique_articles": len({d["hash"] for d in upstream_disagreements}),
         "exp109_impact": "NONE: Exp 109 canonical binary per-annotator vote rule reads human_annotations_sentence.json directly and never uses human_annotations.json Factuality.",

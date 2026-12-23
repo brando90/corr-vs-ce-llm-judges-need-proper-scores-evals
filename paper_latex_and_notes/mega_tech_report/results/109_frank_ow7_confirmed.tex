@@ -1,0 +1,15 @@
+%% title: Exp 109 (CONFIRMED 4/4 on unseen FRANK CNN/DM OW-7) and Exp 101h (25-set meta-analysis)
+%% result-date: 12-23-2026
+%% result-time: 09:56
+%% experiment: 109_confirmatory_h4_frank_cnndm_summary_factuality_draft_registration_start_21Dec2026
+%% headline: Exp 109 preregistered FRANK CNN/DM (7 OW judges, 990 summaries, 0.349 GPU-h) returns CONFIRMED on 4/4 primary Holm tests (as-is +21.24/+12.15 sp, recal +15.30/+7.84 sp, all p\_Holm = 0.0080; CE +2.433/+1.349 nats; ignore-GramE CONFIRMED +14.10/+6.87 sp); Exp 101h 25-set DL reaches +10.51/+6.79 sp (HKSJ p = 0.0022/0.0106, 0/25 CIs < 0).
+
+\subsection*{Exp 109: Preregistered Unseen FRANK CNN/DM Confirmatory Study (7 Open-Weight Judges)}
+Pre-registered in two Git commits prior to any forecast (\texttt{c1f0f88c} / \texttt{730a2a9a}; 14/14 frozen file SHA-256s verified; 1,256 s = 0.349 GPU-h total on SNAP \texttt{skampere2}), Exp~109 passed its pilot dominance gate (\texttt{PILOT\_PASSED\_non\_dominant\_pooled}, top joint share 0.05\%) and returned \textbf{CONFIRMED} across all 4/4 primary Holm tests ($N{=}990$ summaries / 198 unseen articles / 2,970 votes, $n{=}100$, $B{=}1{,}000\times 50$):
+\begin{itemize}
+\item As-is $\mathrm{nRPS}$: \textbf{+21.24} $[+12.64,+31.67]$~sp vs.\ Spearman and \textbf{+12.15} $[+4.96,+20.05]$~sp vs.\ Pearson (both $p_{\text{Holm}}{=}0.0080$; CE $+2.433/+1.349$~nats; TVD $+1.53/+0.48$).
+\item Recalibrated $\mathrm{nRPS}$: \textbf{+15.30} $[+9.38,+22.30]$~sp vs.\ Spearman and \textbf{+7.84} $[+3.85,+12.43]$~sp vs.\ Pearson (both $p_{\text{Holm}}{=}0.0080$; CE $+0.255/+0.157$~nats; TVD $+2.32/+0.91$).
+\item Pre-specified secondaries: \texttt{ignore-GramE} \textbf{CONFIRMED} ($+14.10/+6.87$~sp); \texttt{unanimous} ($N{=}583$) INCONCLUSIVE ($+12.96/+1.12$~sp). Honest qualifier: all 7/7 OW judges trail the balanced 0.2500 base rate (best Qwen2.5-1.5B 0.2540), pairing directly with Exp~113A (6/6 frontier judges $>$ base rate, CONFIRMED $+4.42/+2.77$~sp).
+\item Exp~101h (25-set sensitivity): DL \textbf{+10.51} $[+7.62,+13.40]$~sp (HKSJ $p{=}0.0022$, 23/25 pos) vs.\ Spearman and \textbf{+6.79} $[+4.83,+8.75]$~sp (HKSJ $p{=}0.0106$, 24/25 pos, 0/25 CIs $<0$) vs.\ Pearson (17-family clustered: $+12.78/+8.66$~sp, $p_{\text{HKSJ}}{=}0.0085/0.0283$).
+\end{itemize}
+\href{https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/109_confirmatory_h4_frank_cnndm_summary_factuality_draft_registration_start_21Dec2026/RESULTS.md}{Exp 109 results}

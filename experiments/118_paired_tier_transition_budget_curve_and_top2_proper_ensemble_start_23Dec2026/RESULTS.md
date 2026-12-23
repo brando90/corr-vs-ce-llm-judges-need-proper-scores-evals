@@ -36,6 +36,6 @@
 | --- | ---: | ---: | ---: | ---: |
 | HelpSteer2 ($K=5$) | **+21.80 / +18.69** (Exp 98) | **+6.45 / +4.66** (Exp 112b) | +7.14 / +4.76 (Exp 112 F5) | $-$15.35 / $-$14.03 |
 | Arena 140k ($K=3$) | **+34.67 / +32.82** (Exp 99) | **+0.15 / +0.04** (Exp 114c) | +0.14 / +0.12 (Exp 114 F4) | $-$34.52 / $-$32.77 |
-| FRANK CNN/DM ($K=2$) | Queued (Exp 109 frozen `c1f0f88c`) | **+4.42 / +2.77** (Exp 113A) | +4.42 / +2.77 (Exp 113A) | Pending Exp 109 |
+| FRANK CNN/DM ($K=2$) | **+21.24 / +12.15** (Exp 109) | **+4.42 / +2.77** (Exp 113A) | +4.42 / +2.77 (Exp 113A) | $-$16.82 / $-$9.38 |
 
-- **Takeaway:** Upgrading from open-weight to multi-company frontier judges compresses selection regret on identical benchmarks (`HelpSteer2`: `3.4×` compression while remaining `CONFIRMED`; `Arena 140k`: collapse into the rank-aligned `REFUTED` boundary), matching our pool-dependence framework.
+- **Takeaway:** Upgrading from open-weight to multi-company frontier judges compresses selection regret on all three paired benchmarks (`HelpSteer2`: `3.4×` compression while remaining `CONFIRMED`; `FRANK CNN/DM`: `4.8×` compression while remaining `CONFIRMED` both as-is and after recalibration; `Arena 140k`: collapse into the rank-aligned `REFUTED` boundary), matching our pool-dependence framework.

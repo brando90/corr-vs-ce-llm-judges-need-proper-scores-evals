@@ -1,0 +1,12 @@
+# Experiment 119: Lean 4.36.0 Multi-Class Ordinal Ambiguity Decomposition, $J$-Judge Finite-$N$ Regret, and Leak-Free Convex Proper Simplex Stacking
+
+- **Date started:** `2026-12-23`
+- **Status:** Formal Lean 4.36.0 proof (`119A`) + exploratory methodological synthesis (`119B`) on frozen local item-level forecast pools (`$0.00` cash spend; Mac CPU).
+- **Project goal:** Directly closes two core theory-to-practice questions for the ICML 2027 manuscript:
+  1. **Part 119A (Lean 4.36.0 + Mathlib v4.36.0 + Python numerical verification):**
+     - Proves the exact **Multi-Class Ordinal $\nRPS$ Krogh–Vedelsby Ambiguity Identity** (`ordinalRPS_ambiguity_decomp`) for any $(K+1)$-category ordinal distribution $p$ and affine combination $w q_1 + (1-w) q_2$:
+       $$\mathrm{expectedRPS}(w q_1 + (1-w) q_2, p) = w\,\mathrm{expectedRPS}(q_1, p) + (1-w)\,\mathrm{expectedRPS}(q_2, p) - w(1-w)\,\mathrm{cdfDistSq}(q_1, q_2).$$
+     - Proves the **Dominance Non-Dilution Theorem** (`ordinalRPS_dominant_no_dilution`): whenever judge 1 dominates judge 2 by at least their squared CDF diversity ($\mathrm{expectedRPS}(q_2, p) - \mathrm{expectedRPS}(q_1, p) \ge \mathrm{cdfDistSq}(q_1, q_2)$), every $w \in [0, 1]$ satisfies $\mathrm{expectedRPS}(q_1, p) \le \mathrm{expectedRPS}(w q_1 + (1-w) q_2, p)$ (optimal convex weight $w^* = 1$, explaining `Exp 118`'s `-15.24` sp equal-weight dominant-pool dilution and showing why validation-optimal convex weighting eliminates dilution!).
+     - Proves the **General $J$-Judge ($J = m + 1 \ge 2$) Finite-$N$ Selection Regret Bound** (`multi_judge_regret_bound`): extending `Section 2.2` `Prop. 5` from $J = 2$ to arbitrary $m \ge 1$ competitors with $\sum_{j=1}^m \Delta_j p_w(j) \le w \frac{\sqrt{\log m} + 1/\sqrt{2e}}{\sqrt{N}}$.
+  2. **Part 119B (Leak-Free Validation-Optimal Convex Proper Simplex Stacking across all 12 Git-tracked pools / 6 families, $n = 100$, `80 × 5` cluster-disjoint splits):**
+     - Evaluates zero-hyperparameter **Closed-Form `Convex-Top2 Proper`** ($\hat{w}^* = \mathrm{clip}_{[0,1]}(\frac{1}{2} + \frac{\widehat{R}_{\mathrm{val}}(\hat{j}_2) - \widehat{R}_{\mathrm{val}}(\hat{j}_1)}{2 \widehat{D}_{\mathrm{CDF},\mathrm{val}}(\hat{j}_1, \hat{j}_2)})$) and **`Simplex-J Proper Stacking`** ($\arg\min_{w \in \Delta^{J-1}} \widehat{R}_{\mathrm{val}}(\sum_j w_j q_j)$) against `Top-1 Proper`, naive `Equal-Top2 Proper`, `Top-1 Spearman/Pearson`, and `ReLU-Spearman-Weighted Ensemble`.

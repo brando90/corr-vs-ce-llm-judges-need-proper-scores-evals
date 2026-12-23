@@ -15,20 +15,21 @@ The advantage is pool-dependent, and we state the caveats directly. (i)~Humicroe
 
 \paragraph{Contributions.}
 \begin{enumerate}
-\item A formal separation of what correlation identifies about a probabilistic judge, with all numbered propositions and remarks in \cref{sec:theory} plus $K{\ge}3$ ordinal mean-equivalence blindness---identities, label-noise scaling, invariance and $[0,1]$/$K{=}3$ negative-skill witnesses at $\rho=1$, rational monotone recalibration, Hoeffding, pairwise regret $w/(2\sqrt{eN})$, and conditional averaged bound $f_{\max}w^2/(4N)$ (Exps~90, 95, 108, 110, 115A)---Lean~4 checked \citep{demoura2021lean4,mathlib2020}, 0 \texttt{sorry}.
-\item Ten preregistered tests: five CONFIRMED (Exps~94, 99, 100, 112, 113A), four INCONCLUSIVE (Exps~92, 96, 98, 117), and one REFUTED under the $+1$~sp margin (Exp~114), plus 16/18/20/24-set meta-analyses and a validation-only prospective diagnostic (14/14 regime acc.; Exps~116--117, \cref{sec:results}).
-\item An honest map of candidate conditions for the advantage, descriptive: miscalibrated pools (well or weakly correlated), low-agreement items (H2 measures where the calibration cost is paid, not a selection advantage; it concentrates on low-agreement items in 7 of 9 sets), and labels without a natural order (Cram\'er's $V$ and 4-class checks; Exp~97 is post hoc, on 2 sets of one family).
+\item A formal separation of what correlation identifies about a probabilistic judge, with all numbered propositions/remarks in \cref{sec:theory}, $K{\ge}3$ ordinal shape-blindness, and general $J$-judge regret/ordinal ambiguity stacking (Exps~90, 95, 108, 110, 115A, 119A) Lean~4 checked \citep{demoura2021lean4,mathlib2020}, 0 \texttt{sorry}.
+\item Eleven preregistered tests: six CONFIRMED (Exps~94, 99, 100, 109, 112, 113A), four INCONCLUSIVE (Exps~92, 96, 98, 117), and one REFUTED under the $+1$~sp margin (Exp~114), plus 16--25-set meta-analyses, prospective diagnostic (14/14; Exps~116--117), and convex stacking/psychometric/tail stress tests (Exps~118--121).
+\item An honest map of candidate conditions for the advantage: miscalibrated pools, low-agreement/contested items (H2 calibration cost in 7/9 sets; Exp~121 direct contested-item \& $\mathrm{CVaR}_{0.20}$ selection advantage), and unordered labels (Exp~97).
 \end{enumerate}
-\Cref{tab:status} lists every analysis and whether it was preregistered (IDs 90--118 retain repository/preregistration numbering).
+\Cref{tab:status} lists every analysis and whether it was preregistered (IDs 90--121 retain repository/preregistration numbering).
 
 \begin{table}[t]
 \centering
-\caption{Status of each analysis. \prereg: analysis plan committed before the outcome was computed. \posthoc: anything else, including reruns and sensitivity checks on seen data.}
+\caption{Status of each analysis (\prereg: frozen before scoring; \posthoc: reruns/sensitivities).}
 \label{tab:status}
 \scriptsize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{0.92}
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}lllp{6.0cm}@{}}
+\begin{tabular}{@{}lllp{6.3cm}@{}}
 \toprule
 Exp. & Data & Status & Outcome \\
 \midrule
@@ -42,7 +43,8 @@ Exp. & Data & Status & Outcome \\
 98 & 3 LLM-output sets, 7 OW & \prereg & H4 INCONCLUSIVE (6/6 positive, 3/6 Holm pass) \\
 99 & Arena 140k (4{,}800), 7 OW & \prereg & H4 CONFIRMED (+34.67/+32.82~sp); all judges $<$ base rate \\
 100 & XSumFaith flagged (1{,}494), 7 OW & \prereg & H4 CONFIRMED (+53.04/+30.76~sp); $<$ base rate; recal +18.80/+15.97, AUC favors corr. \\
-101--107 & Exps~93/94/98 (101b: +99/100) & \posthoc & Meta-analysis (16/18 sets) \& 6 leak-free stress tests \\
+109 & Unseen FRANK CNN/DM (990s), 7 OW & \prereg & H4 CONFIRMED 4/4 (as-is +21.24/+12.15, recal +15.30/+7.84~sp, $p_{\text{Holm}}{=}.0080$); $<$ base \\
+101--107 & Exps~93/94/98 (101b--h: +99--117) & \posthoc & Meta-analysis (16--25 sets) \& 6 leak-free stress tests \\
 111 & CodeSpec-A/B (45t/160i), 11 judges (4 frontier) & \posthoc & \texttt{All-11} +11.56~sp (\texttt{S45}), oracle skill$>0$ +4.27/+5.71, Frontier-4 null ($-4.19$..$+3.64$); 20-set DL +13.25/+8.98 ($p{=}.0039/.0161$) \\
 112 & HelpSteer2 (240p/480i), 5 frontier (3 cos.) & \prereg & H4 CONFIRMED (+7.14/+4.76~sp, $p_{\text{Holm}}{=}.0040$; leak-free $\text{val\_skill}{>}0$: +5.49/+4.14~sp; 3/5 $>$ base rate) \\
 113A & Unseen FRANK CNN/DM (198a/594s), 6 frontier & \prereg & H4 CONFIRMED (+4.42/+2.77~sp, $p_{\text{Holm}}{=}.0040$; recal.\ +3.78/+1.18~sp, $p_{\text{Holm}}{=}.0040/.0060$; 6/6 $>$ base) \\
@@ -50,7 +52,9 @@ Exp. & Data & Status & Outcome \\
 115 & Lean $K{\ge}3$ ordinal + 7-set dispersion \& CV recal. & Lean + \posthoc & 6/6 Lean decls (0 \texttt{sorry}); frontier +24.9--25.9~sp vs sharp; 2p recal.\ reduces FRANK ($-$0.00/+0.12) \\
 116 & 13 pools (6 fam.), val-only OOF & \posthoc & Zero-tuning OOF predicts test ($r{=}0.992/0.994$, MAE 1.27/1.12, 13/13 acc., 0/13 CI$<0$) \\
 117 & Unseen HS3-Pref ($K{=}7$, 480p), 6 fr. & \prereg & INCONCLUSIVE (+0.70/+0.53~sp, $p{=}0.3716$; 6/6$>$base); OOF +0.75/+0.56; disp.\ +23.38/+1.08 \\
-118 & 12 Git pools (excl.\ Arena) + OW/Fr. & \posthoc & Budget $n{\in}[25,200]$ (0/12 CI$<0$); Top-2 Pr.\ beats Top-2 Sp/Pe (+10.98/+9.23) but dilutes dom.\ ($-$15.24); OW$\to$Fr.\ shift \\
+118 & 12 Git pools (excl.\ Arena) + OW/Fr. & \posthoc & Budget $n{\in}[25,200]$ (0/12 CI$<0$); Top-2 Pr.\ vs Sp/Pe (+10.98/+9.23), dom.\ ($-$15.24); 3/3 OW$\to$Fr.\ shifts \\
+119 & Lean $J$-regret/ambig.\ + 12p stack & Lean+\posthoc & 7/7 Lean decls (0 \texttt{sorry}); Simplex-J +3.98 vs Top-1 Pr.\ (0 CI$<0$), +14.64 vs Eq.-Top2 dom. \\
+120--121 & 12p psychom.\ \& 7p tail/OOD & \posthoc & Beats $\rho_c$ (+6.55), $\mathrm{ECE}_{10}$ (+5.03), log.\ disc.\ (+12.28), Brier (+2.37; $\approx$MSE +0.88); cont.\ +16.24, $\mathrm{CVaR}_{0.20}$ +24.41, OOD 6/6 \\
 \bottomrule
 \end{tabular}}
 \vspace{-6pt}

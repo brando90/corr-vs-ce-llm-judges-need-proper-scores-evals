@@ -156,6 +156,26 @@ CURATED_EXPT_FILES = [
     # Exp 118 validation-budget scaling, Top-2 proper simplex ensemble & paired tier-transition synthesis
     "experiments/118_paired_tier_transition_budget_curve_and_top2_proper_ensemble_start_23Dec2026/scripts/run_exp118.py",
     "experiments/118_paired_tier_transition_budget_curve_and_top2_proper_ensemble_start_23Dec2026/results/exp118_results.json",
+    # Exp 109 preregistered FRANK CNN/DM OW-7 results + Exp 101h 25-set meta-analysis
+    "experiments/109_confirmatory_h4_frank_cnndm_summary_factuality_draft_registration_start_21Dec2026/results/pilot_results.json",
+    "experiments/109_confirmatory_h4_frank_cnndm_summary_factuality_draft_registration_start_21Dec2026/results/primary_results.json",
+    "experiments/109_confirmatory_h4_frank_cnndm_summary_factuality_draft_registration_start_21Dec2026/results/secondary_ignore_grame_results.json",
+    "experiments/109_confirmatory_h4_frank_cnndm_summary_factuality_draft_registration_start_21Dec2026/results/secondary_unanimous_results.json",
+    "experiments/101_lodo_and_random_effects_meta_analysis_sixteen_sets_start_20Dec2026/results/meta_analysis_25sets_sensitivity.json",
+    # Exp 119 Lean 4.36.0 ambiguity / J-judge regret + convex proper simplex stacking
+    "experiments/119_lean_ordinal_ambiguity_j_judge_regret_and_convex_simplex_stacking_start_23Dec2026/lean/lakefile.toml",
+    "experiments/119_lean_ordinal_ambiguity_j_judge_regret_and_convex_simplex_stacking_start_23Dec2026/lean/lean-toolchain",
+    "experiments/119_lean_ordinal_ambiguity_j_judge_regret_and_convex_simplex_stacking_start_23Dec2026/lean/StackingRegret119.lean",
+    "experiments/119_lean_ordinal_ambiguity_j_judge_regret_and_convex_simplex_stacking_start_23Dec2026/scripts/numerical_check_119.py",
+    "experiments/119_lean_ordinal_ambiguity_j_judge_regret_and_convex_simplex_stacking_start_23Dec2026/scripts/run_exp119_convex_stacking.py",
+    "experiments/119_lean_ordinal_ambiguity_j_judge_regret_and_convex_simplex_stacking_start_23Dec2026/results/lean_check_119_report.json",
+    "experiments/119_lean_ordinal_ambiguity_j_judge_regret_and_convex_simplex_stacking_start_23Dec2026/results/numerical_check_119_report.json",
+    "experiments/119_lean_ordinal_ambiguity_j_judge_regret_and_convex_simplex_stacking_start_23Dec2026/results/exp119b_stacking_results.json",
+    # Exp 120 psychometric & calibration-aware selector shootout + Exp 121 contested/CVaR/OOD stress tests
+    "experiments/120_psychometric_and_calibration_selectors_concordance_ece_irt_brier_wasserstein_start_23Dec2026/scripts/run_exp120.py",
+    "experiments/120_psychometric_and_calibration_selectors_concordance_ece_irt_brier_wasserstein_start_23Dec2026/results/exp120_results.json",
+    "experiments/121_contested_item_subgroup_cvar_tail_risk_minority_dissent_and_cross_domain_transfer_start_23Dec2026/scripts/run_exp121.py",
+    "experiments/121_contested_item_subgroup_cvar_tail_risk_minority_dissent_and_cross_domain_transfer_start_23Dec2026/results/exp121_results.json",
 ]
 
 
@@ -209,6 +229,17 @@ def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
             .replace("Exp 109 (OW-7; frozen c1f0f88c/730a2a9a, queued on SNAP)", "Exp 109 (OW-7; queued)")
         )
         return text.encode("utf-8")
+    if rel_path.endswith("lean_check_119_report.json"):
+        obj = json.loads(data.decode("utf-8"))
+        obj["project"] = "code/exp119_lean"
+        obj["file"] = "code/exp119_lean/StackingRegret119.lean"
+        obj["command"] = "lake env lean StackingRegret119.lean (copy with #print axioms appended)"
+        return (json.dumps(obj, indent=2) + "\n").encode("utf-8")
+    if rel_path.endswith("pilot_results.json") and "109_" in rel_path:
+        obj = json.loads(data.decode("utf-8"))
+        if "registration_commit" in obj:
+            obj["registration_commit"] = "anonymous_frozen_commit"
+        return (json.dumps(obj, indent=2) + "\n").encode("utf-8")
     if rel_path.endswith("numerical_check_exp110.py"):
         text = data.decode("utf-8").replace(
             'NUMERIC_CHECK_DIR = Path.home() / ".gemini/config/skills/proof-lean-numeric/scripts"',
@@ -235,8 +266,8 @@ def _readme_bytes(members: list[str]) -> bytes:
     text = (
         "# Anonymous Supplementary Material (ICML 2027)\n\n"
         "This archive contains the double-blind anonymized paper sources, Lean 4.36.0 formal\n"
-        "proofs (`experiments/exp108/`, `experiments/exp110/`, `experiments/exp115/`), and de-identified\n"
-        "reproduction scripts and summary tables for Exps 101--118 (including `exp114/`, `exp115/`, `exp116/`, `exp117/`, and `exp118/`).\n\n"
+        "proofs (`experiments/exp108/`, `experiments/exp110/`, `experiments/exp115/`, `experiments/exp119/`), and de-identified\n"
+        "reproduction scripts and summary tables for Exps 101--121.\n\n"
         "## Verification\n"
         "- Lean 4 proofs: run `lake build` inside `experiments/exp110/lean` (Lean 4.36.0 + Mathlib v4.36.0).\n"
         "- Numerical checks: `python3 experiments/exp110/scripts/numerical_check_exp110.py`.\n"

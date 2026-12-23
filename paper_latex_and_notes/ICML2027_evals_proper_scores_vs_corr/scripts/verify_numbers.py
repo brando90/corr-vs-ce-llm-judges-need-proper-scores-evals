@@ -401,6 +401,95 @@ if e118_p.exists():
     check_signed_in(pc["HelpSteer2 (K=5, helpfulness)"]["delta_sp_frontier_minus_ow"], "Exp118 Part C HS2 delta Sp")
     check_signed_in(pc["Arena 140k (K=3, pairwise preference)"]["delta_pe_frontier_minus_ow"], "Exp118 Part C Arena delta Pe")
 
+# Exp 109 preregistered FRANK CNN/DM OW-7 + Exp 101h 25-set meta-analysis
+e109_p = REPO / "experiments/109_confirmatory_h4_frank_cnndm_summary_factuality_draft_registration_start_21Dec2026/results/primary_results.json"
+if e109_p.exists():
+    e109 = json.loads(e109_p.read_text())
+    checks += 1
+    if e109.get("verdict") != "CONFIRMED":
+        errors.append(f"Exp109 unexpected verdict: {e109.get('verdict')}")
+    for k in ("as_is|spearman", "as_is|pearson", "recal|spearman", "recal|pearson"):
+        check_signed_in(e109["primary_4test_holm"][k]["mean"], f"Exp109 primary {k}")
+    check_in(f"{e109['secondary_ce']['as_is|spearman']['mean']:.3f}", "Exp109 CE as_is Sp")
+
+e101h_p = REPO / "experiments/101_lodo_and_random_effects_meta_analysis_sixteen_sets_start_20Dec2026/results/meta_analysis_25sets_sensitivity.json"
+if e101h_p.exists():
+    e101h = json.loads(e101h_p.read_text())
+    for comp in ("spearman", "pearson"):
+        a25 = e101h["all_25"]["subgroups"][comp]["all_25"]
+        check_signed_in(a25["mu_re"], f"Exp101h all_25 {comp} DL")
+        check_in(f"{a25['p_hksj']:.4f}".lstrip("0"), f"Exp101h all_25 {comp} HKSJ p")
+
+# Exp 119A Lean 4.36.0 + Exp 119B Convex Proper Simplex Stacking
+e119_lean_p = REPO / "experiments/119_lean_ordinal_ambiguity_j_judge_regret_and_convex_simplex_stacking_start_23Dec2026/results/lean_check_119_report.json"
+e119_num_p = REPO / "experiments/119_lean_ordinal_ambiguity_j_judge_regret_and_convex_simplex_stacking_start_23Dec2026/results/numerical_check_119_report.json"
+if e119_lean_p.exists() and e119_num_p.exists():
+    e119_l = json.loads(e119_lean_p.read_text())
+    e119_n = json.loads(e119_num_p.read_text())
+    checks += 2
+    if e119_l.get("outcome") != "passed" or e119_l.get("problems"):
+        errors.append("Exp119A lean_check_119_report did not pass")
+    if e119_n.get("outcome") != "passed" or e119_n.get("multi_judge_regret_violations", 1) != 0:
+        errors.append("Exp119A numerical_check_119_report did not pass")
+    for decl in (
+        "StackingRegret119.cdf_affine_comb",
+        "StackingRegret119.ordinalRPS_ambiguity_decomp",
+        "StackingRegret119.ordinalRPS_jensen_two",
+        "StackingRegret119.ordinalRPS_dominant_no_dilution",
+        "StackingRegret119.ordinalRPS_equal_risk_half_gain",
+        "StackingRegret119.multi_judge_regret_bound",
+        "StackingRegret119.stacking_regret_witness",
+    ):
+        checks += 1
+        if decl not in e119_l.get("axioms", {}) or not set(e119_l["axioms"][decl]).issubset(core_axioms):
+            errors.append(f"Exp119A axiom check failed for {decl}")
+
+e119b_p = REPO / "experiments/119_lean_ordinal_ambiguity_j_judge_regret_and_convex_simplex_stacking_start_23Dec2026/results/exp119b_stacking_results.json"
+if e119b_p.exists():
+    e119b = json.loads(e119b_p.read_text())
+    s119 = e119b["summary"]
+    checks += 2
+    if s119["convex2_vs_top1_pr"]["all_n_ci_below_0"] != 0 or s119["simplex_vs_top1_pr"]["all_n_ci_below_0"] != 0:
+        errors.append("Exp119B stacking CI<0 vs Top-1 Proper != 0")
+    if s119["simplex_vs_top1_sp"]["all_n_ci_below_0"] != 0:
+        errors.append("Exp119B Simplex-J vs Top-1 Sp CI<0 != 0")
+    check_signed_in(s119["convex2_vs_top1_pr"]["all_mean"], "Exp119B Convex-Top2 vs Top-1 Pr")
+    check_signed_in(s119["simplex_vs_top1_pr"]["all_mean"], "Exp119B Simplex-J vs Top-1 Pr")
+    check_signed_in(s119["simplex_vs_equal2_pr"]["dom_mean"], "Exp119B Simplex-J vs Eq-Top2 Dom")
+    check_signed_in(s119["simplex_vs_top1_sp"]["all_mean"], "Exp119B Simplex-J vs Top-1 Sp")
+    check_signed_in(s119["simplex_vs_corr_ens"]["all_mean"], "Exp119B Simplex-J vs Corr Ens")
+
+# Exp 120 Psychometric & calibration-aware selector shootout
+e120_p = REPO / "experiments/120_psychometric_and_calibration_selectors_concordance_ece_irt_brier_wasserstein_start_23Dec2026/results/exp120_results.json"
+if e120_p.exists():
+    e120 = json.loads(e120_p.read_text())
+    s120r = e120["summary_nrps_sp"]
+    s120w = e120["summary_w1_x100"]
+    checks += 1
+    if any(s120r[k]["all12_n_ci_below_0"] != 0 for k in ("concordance", "mean_mse", "ece10", "irt_disc", "brier")):
+        errors.append("Exp120 nRPS CI<0 != 0")
+    for k in ("irt_disc", "concordance", "ece10", "brier", "mean_mse"):
+        check_signed_in(s120r[k]["all12_mean"], f"Exp120 nRPS vs {k}")
+        check_signed_in(s120w[k]["all12_mean"], f"Exp120 W1 vs {k}")
+
+# Exp 121 Contested-item subgroup, CVaR_0.20, dissent Brier & OOD transfer
+e121_p = REPO / "experiments/121_contested_item_subgroup_cvar_tail_risk_minority_dissent_and_cross_domain_transfer_start_23Dec2026/results/exp121_results.json"
+if e121_p.exists():
+    e121 = json.loads(e121_p.read_text())
+    sa = e121["part_a_summary"]
+    sb = e121["part_b_summary"]
+    checks += 2
+    if any(sa[k]["n_ci_below_0"] != 0 for k in ("contested_sp", "contested_pe", "cvar20_sp", "cvar20_pe", "event_brier_sp", "event_brier_pe")):
+        errors.append("Exp121 Part A CI<0 != 0")
+    if sb["sp_n_ci_below_0"] != 0 or sb["pe_n_ci_below_0"] != 0:
+        errors.append("Exp121 Part B OOD CI<0 != 0")
+    check_signed_in(sa["contested_sp"]["mean"], "Exp121 contested Sp")
+    check_signed_in(sa["contested_pe"]["mean"], "Exp121 contested Pe")
+    check_signed_in(sa["cvar20_sp"]["mean"], "Exp121 CVaR20 Sp")
+    check_signed_in(sa["cvar20_pe"]["mean"], "Exp121 CVaR20 Pe")
+    check_signed_in(sa["event_brier_sp"]["mean"], "Exp121 event Brier Sp")
+    check_signed_in(sb["sp_mean"], "Exp121 OOD Sp mean")
+
 # PDF + TeX anonymization & compliance checks
 pdf = PAPER / "main.pdf"
 txt = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)

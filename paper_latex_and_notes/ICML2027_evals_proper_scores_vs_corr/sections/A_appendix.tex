@@ -14,7 +14,7 @@
 \label{app:lean}
 \begin{table}[h]
 \centering
-\caption{Lean~4 theorems cited in \cref{sec:theory}. Sources: \texttt{experiments/90\_*/lean/SelectionSC/Basic.lean} and \texttt{Hoeffding.lean}, \texttt{experiments/95\_*/lean}, \texttt{experiments/108\_*/lean/Regret108.lean}, \texttt{experiments/110\_*/lean/TheoryClosure110.lean}, and \texttt{experiments/115\_*/lean/OrdinalShape115.lean}; axiom logs in the same folders.}
+\caption{Lean~4 theorems cited in \cref{sec:theory}. Sources: \texttt{experiments/90\_*/lean/SelectionSC/Basic.lean} and \texttt{Hoeffding.lean}, \texttt{experiments/95\_*/lean}, \texttt{experiments/108\_*/lean/Regret108.lean}, \texttt{experiments/110\_*/lean/TheoryClosure110.lean}, \texttt{experiments/115\_*/lean/OrdinalShape115.lean}, and \texttt{experiments/119\_*/lean/StackingRegret119.lean}; axiom logs in the same folders.}
 \label{tab:lean}
 \small
 \begin{tabular}{@{}p{6.2cm}p{8.0cm}@{}}
@@ -35,6 +35,7 @@ Lean name & Statement \\
 \texttt{pearson\_pos\_affine\_inv}, \texttt{strictMono\_order\_iff}, \texttt{deployed\_sq\_risk\_unbounded}, \texttt{simplex\_rho\_one\_neg\_skill\_witness} (Exp~110) & positive-affine Pearson and monotone rank-order invariance; unbounded deployed squared risk at fixed $\rho$; $[0,1]^2$ simplex witness with $\rho=1$ and Brier skill $-3/5<0$ \\
 \texttt{toy\_mono\_recal\_*}, \texttt{toy\_any\_recal\_cal\_ge}, \texttt{toy\_best\_mono\_orders} (Exp~110) & explicit strictly increasing $g_{\mathrm{Aff}}, g_{\mathrm{Mono}}:\mathbb{Q}\to\mathbb{Q}$ achieve excess $0$, while $\forall g:\mathbb{Q}\to\mathbb{Q}$, $\mathrm{excess}(g\circ q_{\mathrm{Cal}})\ge 1/100$ (attained at $\mathrm{id}$) \\
 \texttt{ordinalRPS\_*}, \texttt{cdf\_eq\_imp\_pmf\_eq}, \texttt{mean\_equiv\_corr\_\allowbreak and\_scalar\_recal\_blind}, \texttt{ordinal\_k3\_*} (Exp~115A) & general $(K{+}1)$-class ordinal $\nRPS$ strict propriety; mean-equivalent simplices tie on correlation, scalar MSE, and every mean-only recalibrator $F(\mu)$; $K{=}3$ mean-exact witness with $\rho{=}1$ and $-81.82\%$ skill; universal $1/16$ excess-RPS lower bound for any mean-only recalibrator \\
+\texttt{cdf\_affine\_comb}, \texttt{ordinalRPS\_ambiguity\_decomp}, \texttt{ordinalRPS\_jensen\_two}, \texttt{ordinalRPS\_dominant\_no\_dilution}, \texttt{ordinalRPS\_equal\_risk\_half\_gain}, \texttt{multi\_judge\_regret\_bound}, \texttt{stacking\_regret\_witness} (Exp~119A) & exact $(K{+}1)$-class ordinal $\nRPS$ ambiguity identity ($D_{\text{CDF}}(q_1,q_2){=}\frac{1}{K}\sum_{c<K}(F_c(q_1){-}F_c(q_2))^2$), convexity on $w{\in}[0,1]$, dominance non-dilution ($R_2{-}R_1{\ge}D_{\text{CDF}}\Rightarrow R_1{\le}R(wq_1{+}(1{-}w)q_2)$), equal-risk $\tfrac{1}{4}D_{\text{CDF}}$ gain at $w{=}\tfrac{1}{2}$, and $\sum_{j=1}^m\Delta_j p_w(j){\le}w(\sqrt{\log m}{+}1/\sqrt{2e})/\sqrt{N}$ given $m{\ge}1$, $N,w{>}0$, $\Delta_j,p_w(j){\ge}0$, $\sum_j p_w(j){\le}1$, $p_w(j){\le}e^{-2N\Delta_j^2/w^2}$ \\
 \bottomrule
 \end{tabular}
 \end{table}

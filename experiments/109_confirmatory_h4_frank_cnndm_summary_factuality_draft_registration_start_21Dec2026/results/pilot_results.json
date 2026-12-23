@@ -1,0 +1,224 @@
+{
+  "schema_version": "exp109-pilot-results-v1",
+  "registration_commit": "c1f0f88cae8f9af0cd78fec073333c84f87c6a08",
+  "forecast_sha256": {
+    "meta-llama/Llama-3.1-8B-Instruct": "890e95c4c5a2a634b44de68c151bb4ff154940408c1cf848fb41421120d342c0",
+    "google/gemma-3-12b-it": "bd11940d1857fd4f7c6039579603dcaea205b8a960be722bd1c093e88a0c4778",
+    "Qwen/Qwen2.5-7B-Instruct": "6aa1b740d1c27b3a3fb5ec01d69d48ed8b2229f9e4dd5408b0456fa65852b98c",
+    "Qwen/Qwen2.5-1.5B-Instruct": "305f43027f36b8b80b2ed25f83821fb779e12fe85fd509642bcf3e697c20325a",
+    "microsoft/Phi-3.5-mini-instruct": "a9e8c955f62bf8e940a4d5c02208b46b0d74ab6d3da589bb56c8fbdd07c445e5",
+    "mistralai/Mistral-7B-Instruct-v0.3": "e9e58d0b78c8682271030f671d40a2a719438477f8c9732e69766a48939bfbb1",
+    "google/gemma-3-27b-it": "217c0825a12bb5e488d94873fad39df5d5b1a44d9df8dc18312d432004f9629d"
+  },
+  "judges": [
+    "meta-llama/Llama-3.1-8B-Instruct",
+    "google/gemma-3-12b-it",
+    "Qwen/Qwen2.5-7B-Instruct",
+    "Qwen/Qwen2.5-1.5B-Instruct",
+    "microsoft/Phi-3.5-mini-instruct",
+    "mistralai/Mistral-7B-Instruct-v0.3",
+    "google/gemma-3-27b-it"
+  ],
+  "elicitation_gate": {
+    "passes": true,
+    "cells": {
+      "meta-llama/Llama-3.1-8B-Instruct|frank_cnndm": {
+        "n": 245,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999996966455514,
+        "min_cand_mass": 0.9999943003524823,
+        "passes": true
+      },
+      "google/gemma-3-12b-it|frank_cnndm": {
+        "n": 245,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999999908265719,
+        "min_cand_mass": 0.9999987410538317,
+        "passes": true
+      },
+      "Qwen/Qwen2.5-7B-Instruct|frank_cnndm": {
+        "n": 245,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 1.0000000038507422,
+        "min_cand_mass": 0.9999998674942234,
+        "passes": true
+      },
+      "Qwen/Qwen2.5-1.5B-Instruct|frank_cnndm": {
+        "n": 245,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.999989031925443,
+        "min_cand_mass": 0.9997585902505162,
+        "passes": true
+      },
+      "microsoft/Phi-3.5-mini-instruct|frank_cnndm": {
+        "n": 245,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999997625928538,
+        "min_cand_mass": 0.999087607655379,
+        "passes": true
+      },
+      "mistralai/Mistral-7B-Instruct-v0.3|frank_cnndm": {
+        "n": 245,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 0.9999796265160583,
+        "min_cand_mass": 0.9998708345887196,
+        "passes": true
+      },
+      "google/gemma-3-27b-it|frank_cnndm": {
+        "n": 245,
+        "n_missing": 0,
+        "finite_normalized_right_support": true,
+        "median_cand_mass": 1.000000002345138,
+        "min_cand_mass": 0.9999999404488892,
+        "passes": true
+      }
+    }
+  },
+  "dominance_gate": {
+    "status": "NON-DOMINANT",
+    "top_judge_index": 2,
+    "top_joint_share": 0.0005,
+    "joint_share": [
+      0.0,
+      0.0,
+      0.0005,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "best_share": {
+      "rps": [
+        0.0935,
+        0.0,
+        0.0295,
+        0.877,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "spearman": [
+        0.0,
+        0.2615,
+        0.004,
+        0.0,
+        0.0,
+        0.0,
+        0.7345
+      ],
+      "pearson": [
+        0.2355,
+        0.002,
+        0.6965,
+        0.0035,
+        0.0,
+        0.0,
+        0.0625
+      ]
+    },
+    "undefined_draws": 0,
+    "draws": 2000,
+    "threshold": 0.9,
+    "top_judge": "Qwen/Qwen2.5-7B-Instruct"
+  },
+  "judge_panel": {
+    "meta-llama/Llama-3.1-8B-Instruct": {
+      "rps": 0.2866590278225408,
+      "ce": 1.2415855380491292,
+      "tvd": 0.3169430646651635,
+      "spearman": 0.5772666768776665,
+      "pearson": 0.5599940484774315,
+      "rps_skill_points_vs_split_base_rate_in_sample": -14.665521425083373,
+      "mean_p_factual": 0.7605187730616062,
+      "human_factual_share": 0.49795918367346936
+    },
+    "google/gemma-3-12b-it": {
+      "rps": 0.3340004981580862,
+      "ce": 3.10548646110198,
+      "tvd": 0.3390243230711111,
+      "spearman": 0.6375501641995919,
+      "pearson": 0.5073458418073069,
+      "rps_skill_points_vs_split_base_rate_in_sample": -33.60242504291031,
+      "mean_p_factual": 0.7840992358277077,
+      "human_factual_share": 0.49795918367346936
+    },
+    "Qwen/Qwen2.5-7B-Instruct": {
+      "rps": 0.3017817722039737,
+      "ce": 3.2000163062816034,
+      "tvd": 0.30621703169448955,
+      "spearman": 0.5672551633750033,
+      "pearson": 0.5825432109055354,
+      "rps_skill_points_vs_split_base_rate_in_sample": -20.714719955641204,
+      "mean_p_factual": 0.7619213588201159,
+      "human_factual_share": 0.49795918367346936
+    },
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+      "rps": 0.26146324890505823,
+      "ce": 0.8198833235133682,
+      "tvd": 0.3038342798882201,
+      "spearman": 0.3936702775792641,
+      "pearson": 0.4062142425259251,
+      "rps_skill_points_vs_split_base_rate_in_sample": -4.5870419533927675,
+      "mean_p_factual": 0.5207166539249187,
+      "human_factual_share": 0.49795918367346936
+    },
+    "microsoft/Phi-3.5-mini-instruct": {
+      "rps": 0.43678267234445173,
+      "ce": 5.426660973384043,
+      "tvd": 0.4439217400112239,
+      "spearman": 0.5083683950977549,
+      "pearson": 0.3201423248311419,
+      "rps_skill_points_vs_split_base_rate_in_sample": -74.7159796579749,
+      "mean_p_factual": 0.9367040356167075,
+      "human_factual_share": 0.49795918367346936
+    },
+    "mistralai/Mistral-7B-Instruct-v0.3": {
+      "rps": 0.37913993481887126,
+      "ce": 3.1553353637720427,
+      "tvd": 0.38795494084936644,
+      "spearman": 0.4881609303272529,
+      "pearson": 0.4449990602074446,
+      "rps_skill_points_vs_split_base_rate_in_sample": -51.65850051647838,
+      "mean_p_factual": 0.8693690782097483,
+      "human_factual_share": 0.49795918367346936
+    },
+    "google/gemma-3-27b-it": {
+      "rps": 0.35173030356592144,
+      "ce": 4.457593878362267,
+      "tvd": 0.3521153002889859,
+      "spearman": 0.6627297488456515,
+      "pearson": 0.5308084667670829,
+      "rps_skill_points_vs_split_base_rate_in_sample": -40.69446535748655,
+      "mean_p_factual": 0.8446318535917496,
+      "human_factual_share": 0.49795918367346936
+    }
+  },
+  "references": {
+    "uniform": {
+      "rps": 0.25,
+      "ce": 0.6931471805599453,
+      "tvd": 0.3517006802721088
+    },
+    "split_base_rate_in_sample": {
+      "rps": 0.2499958350687214,
+      "ce": 0.693138850674259,
+      "tvd": 0.3518089682687769
+    },
+    "human_leave_one_vote_out": {
+      "rps": 0.2224486829939007,
+      "ce": 2.2544178832386095,
+      "tvd": null,
+      "n_summaries": 245
+    }
+  },
+  "decision": {
+    "status": "PILOT_PASSED_non_dominant_pooled",
+    "stop": false
+  }
+}

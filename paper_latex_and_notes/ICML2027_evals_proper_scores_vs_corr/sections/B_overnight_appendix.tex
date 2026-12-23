@@ -1,4 +1,4 @@
-\section{Additional Stress Tests and Frontier Extensions (Exps~98--118)}
+\section{Additional Stress Tests and Frontier Extensions (Exps~98--121)}
 \label{app:stress}
 
 \subsection{Validation budget and 9-metric sweep (Exp~105, leak-free)}
@@ -262,7 +262,7 @@ Exp~94 DynaSent R2 (OW7) & 3 & $-$0.32 (4/7) & $-$1.60 (1/7) & $-$0.74 / $-$0.39
 \end{tabular}}
 \end{table}
 
-\subsection{Prospective validation-only pool diagnostic (Exp~116) and preregistered $K{=}7$ HelpSteer3-Preference study (Exp~117)}
+\subsection{Prospective validation-only pool diagnostic (Exp~116) and preregistered \texorpdfstring{$K{=}7$}{K=7} HelpSteer3-Preference study (Exp~117)}
 \label{app:exp116_117}
 To test whether a practitioner can identify high-gain vs.\ low-gain judge pools \emph{before} seeing held-out labels, Exp~116 (\posthoc; 13 item-level pools across 6 dataset families, $n{=}100$, $80\times 5$ cluster-disjoint splits) computes a zero-tuning 5-fold out-of-fold validation-only estimator $\hat{\Delta}_{\text{oof}}^{\text{val}}$ purely from the $n{=}100$ single-vote validation split (\cref{tab:exp116}). Averaged across validation splits, pool-level $\bar{\Delta}_{\text{oof}}^{\text{val}}$ predicts held-out $\bar{\Delta}^{\text{test}}$ with Pearson $r{=}0.992$ ($r_{\text{Sp}}{=}0.978$, MAE $1.27$~sp) vs.\ Spearman and $r{=}0.994$ ($r_{\text{Sp}}{=}0.962$, MAE $1.12$~sp) vs.\ Pearson, achieving \textbf{13/13 (100\%)} pool-level regime accuracy ($\Delta{>}{+}1.0$~sp; LODFO 100\%, MAE $1.65/1.16$~sp), while single-split ($n{=}100$) flag rates exhibit finite-sample variance (56--99\% on strong-gain pools vs.\ 0.3--38\% on low-gain pools) and \texttt{Always-Proper} has \textbf{0/13} CIs below zero ($+11.87$ vs.\ gated $+11.56$~sp). Exp~117 (\prereg; 2-step pre-forecast freeze prior to any forecast) then evaluates 6 homogeneous 3-company frontier judges on $T{=}480$ unseen $K{=}7$ HelpSteer3-Preference pairs \citep{wang2025helpsteer3} (1{,}440 votes, 3 raters/pair, 0 truncated, 0 overlap with HelpSteer2/Arena; 480/480 for OpenAI/Google, 474/480 for Anthropic). All 6/6 beat the base rate ($\nRPS{=}0.1974$) by $+21.90\text{--}36.33$~sp with $\rho_{\text{pool,Sp}}{=}{+}1.000$ and 45.50\% pooled / 35.50\% max-judge joint-win, returning \textbf{INCONCLUSIVE} ($+0.70/+0.53$~sp, $p_{\text{Holm}}{=}0.3716$; \cref{tab:exp117}). Crucially, Exp~116's locked validation-only estimator prospectively predicted $+0.75/+0.56$~sp (errors $0.05/0.04$~sp; \textbf{14/14} pool-level regime accuracy; single-split flag rate 38.0\%), while all 6/6 frontier judges beat exact mean-matched sharp collapse by \textbf{+23.38~sp} and max-entropy by \textbf{+1.08~sp} (high-disagreement $n{=}89$: $+25.93$ vs.\ sharp, $-1.53$ vs.\ max-entropy; low-disagreement $n{=}391$: $+23.28$ / $+1.70$~sp). Adding Exp~117 yields 24-set DL $+10.11/+6.61$~sp ($p_{\text{HKSJ}}{=}0.0039/0.0155$, 22/24 and 23/24 pos, 0 CIs $<0$) and \texttt{dedup\_20} DL $+7.64/+4.50$~sp ($p_{\text{HKSJ}}{=}0.0255/0.0673$; excl.\ Humicroedit $p{=}0.0039/0.0042$).
 
@@ -311,7 +311,7 @@ CV5 recal.\ 1p / 2p vs.\ Sp (60$\times$5, sp) & +0.57 [$-$2.35, +3.23] & +0.36 [
 
 \subsection{Validation-budget scaling, leak-free Top-2 proper ensembling, and paired tier-transition synthesis (Exp~118)}
 \label{app:exp118}
-Exp~118 (\posthoc) evaluates three methodological extensions across the 12 self-contained Git-tracked item-level pools (6 families: Exp~94 $\times 4$, Exp~96 $\times 4$, Exp~112/112b sharing 480 HS2 items, Exp~113A, Exp~117; private-label Arena 140k Exps~114/114c are excluded from Parts~A--B and included in Part~C) (\cref{tab:exp118}). First, sweeping validation budgets $n\in\{25,50,100,150,200\}$ ($60\times 5$ cluster-disjoint splits; smaller pools cap at distinct validation items: Exp~96 $\approx 95$, HS2/HS3 $\approx 151$, FRANK $\approx 188$ at $n{=}200$) confirms \textbf{0/12} Always-Proper CIs $<0$ against both Spearman and Pearson at every budget, while single-split Spearman OOF SD drops $2.2\times$ ($25.64\to 11.49$~sp) and pool-level expected OOF correlation stays $r_{\text{Pe}}\in[0.988,0.999]$ vs.\ Spearman ($0.980\text{--}0.999$, regime acc.\ $75.0\text{--}100.0\%$ vs.\ Pearson). Second, at $n{=}100$ ($80\times 5$ splits), equal-weight \texttt{Top-2 Proper} simplex averaging $\tfrac{1}{2}(q_{\hat{j}_1}+q_{\hat{j}_2})$ beats \texttt{Top-2 Spearman} by \textbf{+10.98~sp} (10/12 pos, 0/12 CI$<0$) and \texttt{Top-2 Pearson} by \textbf{+9.23~sp} (12/12 pos, 0/12 CI$<0$); relative to \texttt{Top-1 Proper}, \texttt{Top-2 Proper} gains mainly on DynaSent (OW-4 mean $+4.89$~sp: DynaSent R1/R2 $+11.61/+15.07$ CIs $>0$, Humicroedit $-4.08$ CI $<0$; Frontier-4 mean $+0.55$~sp, 0/4 CIs $>0$) and hurts dominant-judge pools (\textbf{$-$15.24~sp}, 5/12 CIs $<0$, all-12 mean $-$3.27~sp), reinforcing \texttt{Top-1 Proper} as the minimax-safe default. Third, paired corpus comparisons (note different sample sizes $N{=}832\text{ vs }480$, $4{,}800\text{ vs }540$ and native logprobs vs.\ verbalized JSON, where Exp~107 showed verbalized JSON typically raises miscalibration) quantify regret compression from 7 open-weight judges to 6 frontier judges: HelpSteer2 ($+21.80/+18.69 \to +6.45/+4.66$~sp, remaining CONFIRMED) and Arena 140k ($+34.67/+32.82 \to +0.15/+0.04$~sp, collapsing into the rank-aligned REFUTED boundary).
+Exp~118 (\posthoc) evaluates three methodological extensions across the 12 self-contained Git-tracked item-level pools (6 families: Exp~94 $\times 4$, Exp~96 $\times 4$, Exp~112/112b sharing 480 HS2 items, Exp~113A, Exp~117; private-label Arena 140k Exps~114/114c are excluded from Parts~A--B and included in Part~C) (\cref{tab:exp118}). First, sweeping validation budgets $n\in\{25,50,100,150,200\}$ ($60\times 5$ cluster-disjoint splits; smaller pools cap at distinct validation items: Exp~96 $\approx 95$, HS2/HS3 $\approx 151$, FRANK $\approx 188$ at $n{=}200$) confirms \textbf{0/12} Always-Proper CIs $<0$ against both Spearman and Pearson at every budget, while single-split Spearman OOF SD drops $2.2\times$ ($25.64\to 11.49$~sp) and pool-level expected OOF correlation stays $r_{\text{Pe}}\in[0.988,0.999]$ vs.\ Spearman ($0.980\text{--}0.999$, regime acc.\ $75.0\text{--}100.0\%$ vs.\ Pearson). Second, at $n{=}100$ ($80\times 5$ splits), equal-weight \texttt{Top-2 Proper} simplex averaging $\tfrac{1}{2}(q_{\hat{j}_1}+q_{\hat{j}_2})$ beats \texttt{Top-2 Spearman} by \textbf{+10.98~sp} (10/12 pos, 0/12 CI$<0$) and \texttt{Top-2 Pearson} by \textbf{+9.23~sp} (12/12 pos, 0/12 CI$<0$); relative to \texttt{Top-1 Proper}, \texttt{Top-2 Proper} gains mainly on DynaSent (OW-4 mean $+4.89$~sp: DynaSent R1/R2 $+11.61/+15.07$ CIs $>0$, Humicroedit $-4.08$ CI $<0$; Frontier-4 mean $+0.55$~sp, 0/4 CIs $>0$) and hurts dominant-judge pools (\textbf{$-$15.24~sp}, 5/12 CIs $<0$, all-12 mean $-$3.27~sp), reinforcing \texttt{Top-1 Proper} as the minimax-safe default. Third, paired corpus comparisons (note different sample sizes $N{=}832\text{ vs }480$, $4{,}800\text{ vs }540$ and native logprobs vs.\ verbalized JSON, where Exp~107 showed verbalized JSON typically raises miscalibration) quantify regret compression from 7 open-weight judges to 6 frontier judges: HelpSteer2 ($+21.80/+18.69 \to +6.45/+4.66$~sp, remaining CONFIRMED), FRANK CNN/DM ($N{=}990\text{ vs }594$, $+21.24/+12.15 \to +4.42/+2.77$~sp, CONFIRMED $\to$ CONFIRMED), and Arena 140k ($+34.67/+32.82 \to +0.15/+0.04$~sp, collapsing into the rank-aligned REFUTED boundary).
 
 \begin{table}[ht]
 \centering
@@ -331,7 +331,93 @@ Part B: \texttt{Top-2 Pr} vs \texttt{Top-1 Pr} & Mean $-$3.27~sp & Med.\ $-$1.55
 Part B: \texttt{Top-2 Pr} vs \texttt{Top-1 Sp / Pe} & +9.18 / +7.10~sp & +6.80 / +4.21 & 9/12 pos & +5.34 / +3.78 & +30.66 / +27.69 & $-$8.46 / $-$10.17 \\
 \midrule
 Part C: HelpSteer2 ($K{=}5$, OW$\to$F6) & OW +21.80 / +18.69 & F6 +6.45 / +4.66 & $\Delta$ $-$15.35 / $-$14.03 & \multicolumn{3}{c}{CONFIRMED (Exp~112 F5: +7.14/+4.76)} \\
+Part C: FRANK CNN/DM ($K{=}2$, OW$\to$F6) & OW +21.24 / +12.15 & F6 +4.42 / +2.77 & $\Delta$ $-$16.82 / $-$9.38 & \multicolumn{3}{c}{CONFIRMED $\to$ CONFIRMED (Exp~109 $\to$ 113A)} \\
 Part C: Arena 140k ($K{=}3$, OW$\to$F6) & OW +34.67 / +32.82 & F6 +0.15 / +0.04 & $\Delta$ $-$34.52 / $-$32.77 & \multicolumn{3}{c}{REFUTED (Exp~114 F4: +0.14/+0.12)} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Preregistered unseen FRANK CNN/DM open-weight study (Exp~109) and 25-set sensitivity (Exp~101h)}
+\label{app:exp109}
+Pre-registered in two Git commits prior to any forecast (7 open-weight judges, 247 unseen CNN/DM articles excluding 3 SummEval overlaps: 49 pilot articles / 245 summaries; 198 analysis articles / 990 summaries / 2{,}970 votes; $B{=}1{,}000\times 50$ article-disjoint splits), Exp~109 passed its pilot dominance gate (top joint share 0.05\%) and returned \textbf{CONFIRMED} on all 4/4 primary Holm tests (\cref{tab:exp109}). As in Exp~99, all 7/7 open-weight judges trail the balanced 0.2500 base rate (best Qwen2.5-1.5B 0.2540 vs.\ gemma-3-27b 0.3197), pairing directly with Exp~113A (6/6 frontier judges $>$ base rate, CONFIRMED $+4.42/+2.77$~sp). As in Exp~100, held-out discrimination favors correlation (AUC $-5.80/-4.76$, Spearman $-11.65/-9.44$, $p{=}0.002$), 50.5\% (176{,}593/350{,}000) of preregistered 1-parameter logit-intercept fits hit the $\pm 10$ clip bound, and the \texttt{unanimous} ($N{=}583$) secondary shows negative TVD ($-3.94/-2.93$, $p_{\text{Holm}}{=}0.024/0.008$). Adding Exp~109 yields 25-set DL \textbf{+10.51} $[+7.62,+13.40]$~sp ($p_{\text{HKSJ}}{=}0.0022$, 23/25 pos) vs.\ Spearman and \textbf{+6.79} $[+4.83,+8.75]$~sp ($p_{\text{HKSJ}}{=}0.0106$, 24/25 pos, 0/25 CIs $<0$) vs.\ Pearson (note \texttt{all\_25} pools both OW-7 and Frontier runs on HelpSteer2, Arena 140k, and FRANK; collapsing repeated corpora into 17 families gives $+12.78/+8.66$~sp, $p_{\text{HKSJ}}{=}0.0085/0.0283$, and \texttt{dedup\_20} gives $+7.64/+4.50$~sp).
+
+\begin{table}[ht]
+\centering
+\caption{Exp~109 (\prereg, unseen FRANK CNN/DM 7 open-weight judges, $N{=}990$ summaries / 198 articles / 2{,}970 votes, $n{=}100$, $B{=}1{,}000\times 50$; pilot joint-win 0.05\%). All 4 primary Holm tests return \textbf{CONFIRMED} ($p_{\text{Holm}}{=}0.0080$).}
+\label{tab:exp109}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Primary / Secondary Test & $\nRPS$ Gain [95\% CI] (sp) & $p_{\text{Holm}}$ & CE Gain (nats) & TVD Gain ($\times 100$) \\
+\midrule
+\textbf{Primary \texttt{as\_is|spearman}} & \textbf{+21.24} [+12.64, +31.67] & \textbf{0.0080} & +2.433 [+1.946, +2.923] & +1.53 [$-$0.61, +3.89] \\
+\textbf{Primary \texttt{as\_is|pearson}}  & \textbf{+12.15} [+4.96, +20.05]  & \textbf{0.0080} & +1.349 [+0.888, +1.798] & +0.48 [$-$1.22, +2.24] \\
+\textbf{Primary \texttt{recal|spearman}}  & \textbf{+15.30} [+9.38, +22.30]  & \textbf{0.0080} & +0.255 [+0.172, +0.355] & +2.32 [+0.84, +3.98] \\
+\textbf{Primary \texttt{recal|pearson}}   & \textbf{+7.84} [+3.85, +12.43]   & \textbf{0.0080} & +0.157 [+0.089, +0.230] & +0.91 [$-$0.02, +1.96] \\
+Secondary \texttt{ignore-GramE} / \texttt{unanimous} & \multicolumn{4}{c}{\texttt{ignore-GramE}: +14.10/+6.87~sp (CONF.) \quad|\quad \texttt{unanimous} ($N{=}583$): +12.96/+1.12~sp (INC., TVD $-$3.94/$-$2.93)} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Convex proper simplex stacking (Exp~119B), psychometric/calibration baselines (Exp~120), and contested-item/tail/OOD robustness (Exp~121)}
+\label{app:exp119_121}
+\Cref{tab:exp119,tab:exp120,tab:exp121} summarize Exps~119B--121 ($n{=}100$ single-vote validation labels, $80\times 5$ cluster-disjoint splits). Guided by Exp~119A's Lean-checked ambiguity and dominance non-dilution theorems, validation-optimal \texttt{Closed-Form Convex-Top2} and \texttt{Simplex-J Proper Stacking} (\cref{tab:exp119}) automatically shift weight onto the dominant judge ($\hat{w}_1{=}0.943$, $\max_j \hat{w}_j{=}0.909$ on dominant pools vs.\ $0.730/0.667$ Frontier and $0.695/0.581$ OW), recovering \textbf{+14.56/+14.64~sp} over naive \texttt{Equal-Top2} on dominant pools and beating \texttt{Top-1 Proper} by \textbf{+2.61/+3.98~sp} (0/12 CIs $<0$). In Exp~120 (\cref{tab:exp120}), \texttt{Ordinal nRPS} beats standardized logistic discrimination (an observable 2PL-style median-split logistic slope on z-standardized judge means, $\lambda{=}0.05$), Lin's Concordance $\rho_c$, improper $\mathrm{ECE}_{10}$, and order-blind Brier with \textbf{0/12} CIs $<0$ on held-out $\nRPS$, while \texttt{Scalar Mean-MSE} captures most affine miscalibration and nearly ties $\nRPS$ ($+0.88$~sp mean, $0.00$ median, 0/12 CIs $>0$ or $<0$, $+0.08$ Frontier; $+2.20$~sp on Brier); on normalized 1-Wasserstein ($W_1$), $\nRPS$ has positive 12-pool mean gain against all 7 comparators (0/12 CIs $<0$ on 6/7; 1/12 CI $<0$ vs.\ $\rho_c$ on 3-rater HelpSteer3). In Exp~121 (\cref{tab:exp121}), unstratified $\nRPS$ selection protects contested/split-vote items (closing H2's selection gap), worst-quintile tail risk $\mathrm{CVaR}_{0.20}$, and coarsened binary event Brier (7/7 positive vs.\ both correlations; events: funny on Humicroedit, offensive/maybe on SBIC, non-neutral on DynaSent, low-helpfulness on HS2, non-factual on FRANK, side-A preferred on HS3), with directional zero-target-label OOD domain/round/position-swap gains (6/6 positive vs.\ Spearman, 5/6 vs.\ Pearson, 0/6 outer-bootstrap CIs $>0$ or $<0$).
+
+\begin{table}[ht]
+\centering
+\caption{Exp~119B (\posthoc, 12 Git-tracked pools / 6 families, incl.\ paired HS2 F5/F6 on 480 items matching Exp~118, $n{=}100$, $80\times 5$ splits): validation-optimal \texttt{Closed-Form Convex-Top2} and \texttt{Simplex-J Proper Stacking} eliminate naive \texttt{Equal-Top2}'s dominant-pool dilution (0/12 CIs $<0$).}
+\label{tab:exp119}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Comparison (sp) & All-12 Mean & Med. & Pos (CI$>0$/$<0$) & Frontier (4p) & OW (4p) & Dom.\ (4p) \\
+\midrule
+\texttt{Convex-Top2} vs \texttt{Top-1 Proper} & \textbf{+2.61} & +0.62 & 8/12 (3 / \textbf{0}) & +0.79 & +7.33 & $-$0.28 \\
+\texttt{Convex-Top2} vs \texttt{Equal-Top2}   & \textbf{+5.66} & +1.73 & 9/12 (6 / \textbf{0}) & +0.14 & +2.29 & \textbf{+14.56} \\
+\texttt{Simplex-J} vs \texttt{Top-1 Proper}   & \textbf{+3.98} & +0.73 & 9/12 (3 / \textbf{0}) & \textbf{+1.23} & \textbf{+10.90} & $-$0.20 \\
+\texttt{Simplex-J} vs \texttt{Equal-Top2}     & \textbf{+7.03} & +6.11 & 11/12 (8 / \textbf{0}) & +0.59 & +5.86 & \textbf{+14.64} \\
+\texttt{Simplex-J} vs \texttt{Top-1 Sp / Pe}  & \textbf{+16.63 / +14.34} & +7.24 / +5.34 & 10/12 (8 / \textbf{0}) & +5.78 / +4.40 & +36.17 / +33.68 & +7.96 / +4.93 \\
+\texttt{Simplex-J} vs \texttt{ReLU-Sp Ens.}   & \textbf{+19.95} & +7.93 & 11/12 (9 / \textbf{0}) & +2.84 & +17.10 & +39.92 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Exp~120 (\posthoc, 12 Git-tracked pools / 11 $K{\ge}3$ pools, incl.\ paired HS2 F5/F6 matching Exp~118, $n{=}100$, $80\times 5$ splits): \texttt{Ordinal nRPS} minus alternative psychometric and calibration selectors on held-out $\nRPS$ (sp), normalized 1-Wasserstein $100{\times}W_1$ ($W_1(q,h){=}\frac{1}{K-1}\sum_{k<K}|F_k(q){-}F_k(h)|$), and Multi-Class Brier (sp).}
+\label{tab:exp120}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Alternative Selector & $\nRPS$ Mean (sp) & Pos (CI$>0$/$<0$) & $K{\ge}3$ Mean & Frontier (4p) & $100{\times}W_1$ (CI$<0$) & Brier (sp) \\
+\midrule
+Std.\ Logistic Disc.\ (2PL-style) & \textbf{+12.28} & 10/12 (4 / \textbf{0}) & +13.26 & +4.25 & \textbf{+2.27} (0) & +8.00 \\
+Lin's Concordance ($\rho_c$) & \textbf{+6.55}  & 8/12 (2 / \textbf{0})  & +6.45  & +4.16 & +0.87 (1) & +5.01 \\
+Argmax $\mathrm{ECE}_{10}$  & \textbf{+5.03}  & 6/12 (2 / \textbf{0})  & +5.54  & +3.45 & \textbf{+1.55} (0) & +1.07 \\
+Order-Blind Brier           & \textbf{+2.37}  & 5/12 (1 / \textbf{0})  & +2.58  & +0.42 & \textbf{+0.59} (0) & $-$0.39 \\
+Scalar Mean-MSE             & +0.88           & 4/12 (0 / \textbf{0})  & +0.95  & +0.08 & +0.07 (0) & +2.20 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Exp~121 (\posthoc, Part~A: 7 primary multi-rater pools, $n{=}100$, $80\times 5$ splits; subgroup and $\mathrm{CVaR}_{0.20}$ differences are scaled by overall test base-rate $\nRPS$; Part~B: 6 zero-target-label OOD domain/round/position-swap transfers, $80\times 5$ outer cluster-bootstrap splits). Positive favors $\nRPS$ selection; 0 CIs $<0$ across every row.}
+\label{tab:exp121}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Held-Out Subgroup / Tail / OOD Metric & vs Spearman Mean / Med.\ (sp) & Pos (CI$>0$/$<0$) & vs Pearson Mean / Med.\ (sp) & Pos (CI$>0$/$<0$) \\
+\midrule
+Part A: Contested (split-vote) $\nRPS$ & \textbf{+16.24} / +6.24 & 6/7 (5 / \textbf{0}) & \textbf{+12.94} / +3.06 & \textbf{7/7} (2 / \textbf{0}) \\
+Part A: Unanimous $\nRPS$              & \textbf{+24.60} / +9.07 & 5/7 (4 / \textbf{0}) & \textbf{+22.08} / +8.89 & 6/7 (2 / \textbf{0}) \\
+Part A: Worst-quintile $\mathrm{CVaR}_{0.20}$ & \textbf{+24.41} / +13.55 & 6/7 (3 / \textbf{0}) & \textbf{+17.28} / +4.31 & 6/7 (1 / \textbf{0}) \\
+Part A: Coarsened Binary Event Brier   & \textbf{+29.85} / +6.35 & \textbf{7/7} (4 / \textbf{0}) & \textbf{+26.89} / +4.06 & \textbf{7/7} (2 / \textbf{0}) \\
+Part B: OOD domain/round/swap (6 transfers) & +0.84 & \textbf{6/6} (0 / \textbf{0}) & +0.59 & 5/6 (0 / \textbf{0}) \\
 \bottomrule
 \end{tabular}}
 \end{table}

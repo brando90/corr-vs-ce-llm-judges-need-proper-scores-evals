@@ -2923,7 +2923,7 @@
     ]
   },
   "part_c_tier_transition": {
-    "n_paired_complete": 2,
+    "n_paired_complete": 3,
     "pairs": [
       {
         "benchmark": "HelpSteer2 (K=5, helpfulness)",
@@ -2955,17 +2955,18 @@
       },
       {
         "benchmark": "FRANK CNN/DM (K=2, summary factuality)",
-        "ow_exp": "Exp 109 (OW-7; frozen c1f0f88c/730a2a9a, queued on SNAP)",
+        "ow_exp": "Exp 109 (OW-7)",
         "frontier_exp": "Exp 113A (Frontier-6)",
-        "ow_sp_mean": null,
-        "ow_pe_mean": null,
+        "ow_sp_mean": 21.235175580645976,
+        "ow_pe_mean": 12.14579075249423,
         "frontier_sp_mean": 4.4152779997665315,
         "frontier_pe_mean": 2.7678653390497847,
         "prereg_frontier_sp_mean": 4.4152779997665315,
         "prereg_frontier_pe_mean": 2.7678653390497847,
-        "delta_sp_frontier_minus_ow": null,
-        "delta_pe_frontier_minus_ow": null,
-        "ratio_frontier_over_ow_sp": null
+        "delta_sp_frontier_minus_ow": -16.819897580879445,
+        "delta_pe_frontier_minus_ow": -9.377925413444446,
+        "ratio_frontier_over_ow_sp": 0.20792283930021635,
+        "exp109_verdict": "CONFIRMED"
       }
     ]
   }

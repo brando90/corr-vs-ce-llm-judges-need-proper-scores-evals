@@ -1,15 +1,24 @@
 {
   "outcome": "passed",
+  "round": "Round 14 correction 2026-12-23",
   "j_simplex_cases": 20000,
   "max_ambiguity_abs_err": 4.440892098500626e-16,
   "max_self_uncertainty_abs_err": 1.1102230246251565e-16,
   "jensen_violations": 0,
   "exact_fraction_j3_k3": {
+    "description": "Independent exact-fraction computation; r_bar, avg_r, ambiguity each derived from their definitions, then Krogh-Vedelsby identity verified as equality of independent values.",
     "r_bar": "2/9",
     "avg_r": "4/9",
     "ambiguity": "2/9",
+    "krogh_vedelsby_identity_holds": true,
+    "expected_values_match": true,
+    "jensen_exact_holds": true,
     "exact_match": true
   },
   "argmin_bridge_checks": 5000,
-  "argmin_bridge_violations": 0
+  "argmin_erm_violations": 0,
+  "argmin_hpair_holds": 249,
+  "argmin_hpair_fails": 4751,
+  "argmin_regret_bound_violations_on_hpair_subset": 0,
+  "scope_note": "end_to_end_argmin_regret_bound assumes hpair as a hypothesis. ERM (herm) alone does NOT prove hpair. This script reports the hpair hold/fail split and verifies the regret bound only on the hpair-satisfying subset. The prior Round 13 version of this script artificially clipped pw_raw = min(sel_p, exp(...)) which made the regret check tautological; that construction has been removed."
 }

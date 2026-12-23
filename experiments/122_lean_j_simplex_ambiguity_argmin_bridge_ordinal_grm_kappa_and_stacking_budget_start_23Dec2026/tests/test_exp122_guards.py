@@ -49,4 +49,10 @@ def test_lean_and_numerical_122_passed():
         d = json.loads(num_p.read_text(encoding="utf-8"))
         assert d["outcome"] == "passed"
         assert d["jensen_violations"] == 0
-        assert d["argmin_bridge_violations"] == 0
+        # Round 14 schema: ERM-provable structural facts and regret bound on hpair subset
+        if "argmin_erm_violations" in d:
+            assert d["argmin_erm_violations"] == 0
+            assert d["argmin_regret_bound_violations_on_hpair_subset"] == 0
+        else:
+            # Round 13 frozen schema
+            assert d["argmin_bridge_violations"] == 0

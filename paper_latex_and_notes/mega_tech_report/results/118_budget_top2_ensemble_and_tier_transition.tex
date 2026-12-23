@@ -2,7 +2,7 @@
 %% result-date: 12-23-2026
 %% result-time: 00:48
 %% experiment: 118_paired_tier_transition_budget_curve_and_top2_proper_ensemble_start_23Dec2026
-%% headline: Exp 118 confirms 0/12 Always-Proper CIs < 0 across n in {25..200} (1-split OOF SD 25.64 -> 11.49 sp), shows Top-2 Proper beats Top-2 Spearman/Pearson (+10.98/+9.23 sp, 0/12 CI < 0) and helps non-dominant pools (+4.89 OW, +0.55 frontier) but dilutes dominant pools (-15.24 sp vs Top-1 Proper), and quantifies paired OW-7 -> Frontier-6 compression (HS2 +21.80 -> +6.45, Arena +34.67 -> +0.15 sp); Exp 109 frozen pre-forecast (c1f0f88c / 730a2a9a, 7/7 token preflight pass) and queued on SNAP skampere2.
+%% headline: Exp 118 confirms 0/12 Always-Proper CIs < 0 across n in {25..200} (1-split OOF SD 25.64 -> 11.49 sp), shows Top-2 Proper beats Top-2 Spearman/Pearson (+10.98/+9.23 sp, 0/12 CI < 0) and helps non-dominant pools (+4.89 OW, +0.55 frontier) but dilutes dominant pools (-15.24 sp vs Top-1 Proper), and quantifies paired OW-7 -> Frontier-6 compression (HS2 +21.80 -> +6.45, Arena +34.67 -> +0.15 sp); Exp 109 subsequently returned CONFIRMED 4/4 (fragment 13).
 
 \subsection*{Exp 118: Budget Scaling, Leak-Free Top-2 Proper Simplex Ensembling, and Paired Tier-Transition Synthesis}
 Evaluated across all 12 self-contained Git-tracked item-level pools (6 families: Exp~94 $\times 4$, Exp~96 $\times 4$, Exp~112/112b, Exp~113A, Exp~117; \texttt{3/3} pytest guards pass):
@@ -12,8 +12,8 @@ Evaluated across all 12 self-contained Git-tracked item-level pools (6 families:
 \item \textbf{Part C (Paired OW-7 vs.\ Frontier-6 tier transition):} On identical benchmarks, upgrading from 7 open-weight judges to 6 frontier judges compresses selection regret from $+21.80/+18.69$ to $+6.45/+4.66$~sp on HelpSteer2 (remaining CONFIRMED; Exp~112 F5 $+7.14/+4.76$) and from $+34.67/+32.82$ to $+0.15/+0.04$~sp on Arena 140k (collapsing into the rank-aligned REFUTED boundary; Exp~114 F4 $+0.14/+0.12$).
 \end{itemize}
 
-\subsection*{Exp 109: Preregistered FRANK CNN/DM Open-Weight-7 Pre-Forecast Freeze (Queued on SNAP)}
-Prior to any forecast (\texttt{0} forecasts on disk or \texttt{/lfs}), Exp~109 completed full CPU preflight on \texttt{skampere2} (\texttt{7/7} judges pass \texttt{token\_stats.json} with $\max\le 1{,}994 < 16{,}384$; reconciled prior Exp~99+100 GPU ledger $3.420$~GPU-h leaving $2.580 \ge 1.500$~GPU-h cap) and two-step Git freeze (\texttt{REG\_COMMIT} \texttt{c1f0f88c} / \texttt{POINTER\_COMMIT} \texttt{730a2a9a}; 14/14 frozen files verified). The detached \texttt{tmux} driver \texttt{exp109\_frank} is live on \texttt{skampere2} polling every 120s for the first empty H200 GPU ($\le 1{,}000$~MiB, 0 compute apps).
+\subsection*{Exp 109: Preregistered FRANK CNN/DM Open-Weight-7 Pre-Forecast Freeze (historical)}
+Exp~109 completed CPU preflight (\texttt{7/7} judges pass \texttt{token\_stats.json}) and a two-step Git freeze before any forecast. This fragment preserves the freeze context only; the subsequently completed CONFIRMED 4/4 result appears in fragment~13, so the earlier queued-driver status is not current.
 
 \href{https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/118_paired_tier_transition_budget_curve_and_top2_proper_ensemble_start_23Dec2026/RESULTS.md}{Exp 118 results} $\cdot$
 \href{https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/blob/main/experiments/109_confirmatory_h4_frank_cnndm_summary_factuality_draft_registration_start_21Dec2026/STATUS.md}{Exp 109 status}

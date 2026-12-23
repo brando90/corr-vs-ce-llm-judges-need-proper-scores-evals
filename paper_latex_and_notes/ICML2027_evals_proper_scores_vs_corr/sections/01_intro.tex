@@ -15,11 +15,11 @@ The advantage is pool-dependent, and we state the caveats directly. (i)~Humicroe
 
 \paragraph{Contributions.}
 \begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
-\item A formal separation of correlation vs.\ deployed proper risk, with all \cref{sec:theory} propositions/remarks, $K{\ge}3$ shape-blindness, and $J$-simplex/ERM \texttt{argmin} regret (Exps~90, 95, 108, 110, 115A, 119A, 122A) Lean~4 checked \citep{demoura2021lean4,mathlib2020}, 0 \texttt{sorry}.
-\item Eleven preregistered tests: six CONFIRMED (94, 99, 100, 109, 112, 113A), four INCONCLUSIVE (92, 96, 98, 117), and one REFUTED under $+1$~sp (114), plus 16--25-set meta-analyses, prospective diagnostic (14/14; 116--117), and stacking/psychometric/corruption/AURC audits (118--123).
+\item A formal separation of correlation vs.\ deployed proper risk, with all \cref{sec:theory} propositions/remarks, $K{\ge}3$ shape-blindness, $J$-simplex/ERM \texttt{argmin} regret, and Bessel-unbiased uncertainty/Spherical proofs (Exps~90, 95, 108, 110, 115A, 119A, 122A, 125A) Lean~4 checked \citep{demoura2021lean4,mathlib2020}, 0 \texttt{sorry}.
+\item Eleven preregistered tests: six CONFIRMED (94, 99, 100, 109, 112, 113A), four INCONCLUSIVE (92, 96, 98, 117), and one REFUTED under $+1$~sp (114), plus 16--25-set meta-analyses, prospective diagnostic (14/14; 116--117), and stacking/psychometric/corruption/AURC/cascade audits (118--123, 125--126).
 \item Candidate conditions for the advantage: miscalibrated pools, contested items (H2 in 7/9 sets; Exp~121 contested/$\mathrm{CVaR}_{0.20}$), and unordered labels (97).
 \end{enumerate}
-\Cref{tab:status} lists every analysis and status (IDs 90--123 keep repository numbering).
+\Cref{tab:status} lists every analysis and status (IDs 90--126 keep repository numbering; ID~124 reserved).
 
 \begin{table}[t]
 \centering
@@ -53,7 +53,7 @@ Exp. & Data & Status & Outcome \\
 116 & 13 pools (6 fam.), val-only OOF & \posthoc & Zero-tuning OOF predicts test ($r{=}0.992/0.994$, MAE 1.27/1.12, 13/13 acc., 0/13 CI$<0$) \\
 117 & Unseen HS3-Pref ($K{=}7$, 480p), 6 fr. & \prereg & INCONCLUSIVE (+0.70/+0.53~sp, $p{=}0.3716$; 6/6$>$base); OOF +0.75/+0.56; disp.\ +23.38/+1.08 \\
 118 & 12 Git pools (excl.\ Arena) + OW/Fr. & \posthoc & Budget $n{\in}[25,200]$ (0/12 CI$<0$); Top-2 Pr.\ vs Sp/Pe (+10.98/+9.23), dom.\ ($-$15.24); 3/3 OW$\to$Fr.\ shifts \\
-119--123 & Lean $J$-stack/ERM + 12p/7p audits & Lean+\posthoc & 14 Lean decls (119A/122A); Simplex-J-Shrink +2.91..3.89 ($n{=}15..200$, 0 CI$<0$); beats cum.-logit (+10.24), $\kappa_q$ (+8.00), $\rho_c$ (+6.55), $\mathrm{ECE}_{10}$ (+5.03); $\le 30\%$ corruption \& AURC (+11.48/+14.59) \\
+119--123, 125--126 & Lean + 12p/7p/4p/8p audits & Lean+\posthoc & 21 Lean decls (119A/122A/125A); \texttt{Shrink} +2.91..3.89 (0 CI$<0$); beats GRM MLE (+10.53), SVD IRT (+32.54), $\kappa_q$/med.-$\kappa_l$ (+8.00/+6.53), Spherical (+0.61); Bessel AURC (+11.66/+14.77), cohort RMSE vs.\ Sp (+2.64\%/+2.58~pp), 20\% cascade (+16.18/+13.32~sp, 32.4\% on 6/8p) \\
 \bottomrule
 \end{tabular}}
 \vspace{-6pt}

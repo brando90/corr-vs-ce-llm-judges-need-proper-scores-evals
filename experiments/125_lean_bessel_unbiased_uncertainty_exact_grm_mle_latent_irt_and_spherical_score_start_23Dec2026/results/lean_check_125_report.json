@@ -1,0 +1,57 @@
+{
+  "project": "experiments/125_lean_bessel_unbiased_uncertainty_exact_grm_mle_latent_irt_and_spherical_score_start_23Dec2026/lean",
+  "file": "BesselSpherical125.lean",
+  "declarations": [
+    "BesselSpherical125.cdf_empHist2",
+    "BesselSpherical125.two_rater_bessel_unbiased",
+    "BesselSpherical125.general_r_bessel_unbiased",
+    "BesselSpherical125.bessel_excess_risk_unbiased",
+    "BesselSpherical125.cauchy_schwarz_fin",
+    "BesselSpherical125.spherical_score_proper",
+    "BesselSpherical125.spherical_and_brier_order_blind_k3_witness"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean BesselSpherical125.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "exit_code": 0,
+  "output_tail": "<<<PROOFCHECK-REPORT>>>\n'BesselSpherical125.cdf_empHist2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BesselSpherical125.two_rater_bessel_unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BesselSpherical125.general_r_bessel_unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BesselSpherical125.bessel_excess_risk_unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BesselSpherical125.cauchy_schwarz_fin' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BesselSpherical125.spherical_score_proper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BesselSpherical125.spherical_and_brier_order_blind_k3_witness' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+  "axioms": {
+    "BesselSpherical125.cdf_empHist2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BesselSpherical125.two_rater_bessel_unbiased": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BesselSpherical125.general_r_bessel_unbiased": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BesselSpherical125.bessel_excess_risk_unbiased": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BesselSpherical125.cauchy_schwarz_fin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BesselSpherical125.spherical_score_proper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BesselSpherical125.spherical_and_brier_order_blind_k3_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

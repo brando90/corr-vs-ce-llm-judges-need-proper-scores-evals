@@ -4,3 +4,38 @@
 - Integrated Exps 98 & 101-108 verified results, Exp 110 Lean 4.36.0 closure of all numbered Section 2 propositions/remark (18 declarations, 0 sorry), Exp 111 post hoc multi-frontier (3 companies) and above-base-rate CodeSpec-A/B study (+ Exp 101c 20-set & Exp 101d 21-set descriptive sensitivities), Impact Statement, AI Disclosure Statement, Appendices, and double-blind anonymized supplement builder (`scripts/build_anonymous_supplement.py`, 0 leaks).
 - Round 4 Light QA (`vals-codex gpt-6.3-astra high`, `qa/round4_vals_codex_exp110_111.md`) passed; Round 5 two-pass Antigravity (`agy`) QA (`qa/round5_agy_carbon_high.md` + `qa/round5_agy_neon_high.md`) resolved all verified findings; Round 6 Light QA (`vals-codex gpt-6.3-astra high`, `qa/round6_vals_codex_exp109_112b.md`) passed Exp 112b (`Frontier-6` `+6.45/+4.66` sp, `p_Holm=0.0040`, frozen Exp 112 untouched), ICML 2027 `main.pdf` (`219/219`, `0` overfull, `0` leaks), and anonymous supplement (`66` files, `0` leaks), while keeping Exp 109 `PENDING_FREEZE` awaiting SNAP VPN access.
 - Round 7 Adversarial QA (`personal-codex`, `qa/round7_personal_codex_1036cd7.md`): fixed clean-checkout anonymous supplement reproducibility (tracked Exp 111's two de-identified exports), hardened Exp 109 `launch109.sh` + `run_exp109.py` (registered-freeze verification, full pilot provenance binding, separate exploratory output path, fail-closed GPU ledger parser), and refined the 79/1,250 FRANK edge-case breakdown (`53` single-tag + `8` multi-tag = `61` `Counter.most_common(1)` recoveries; `18` residual / `19` non-`mc1` rows across `12` articles). Exp 109 remains `PENDING_FREEZE` awaiting Stanford Cisco VPN access to SNAP (`skampere2`) for `pilot/token_stats.json` and Exp 99/100 `gpu_ledger.tsv` reconciliation.
+
+---
+
+## Rounds 8–14 addendum — 12-23-2026 (through commit `0339c28`)
+
+### Round 8 (commit `2db2e54`, 12-22-2026)
+- Completed Exps 114/114b (Arena 140k frontier boundary: preregistered Exp 114 **REFUTED** under +1.0 sp practical-absence margin, +0.14/+0.12 sp, p_Holm=1.0; 4/4 frontier judges > base rate, 70.25% joint dominance — confirms pool-dominance boundary from Exp 106 with genuine falsifiability), Exp 101f (23-set meta), Exp 115A/B (Lean 4.36.0 ordinal shape-blindness proof: 6/6 declarations, zero sorry, standard axioms; real-judge mean-matched dispersion audit + leak-free 5-fold nested CV recalibration phase diagram). Round 8 two-family QA (`qa/QA_ROUND8_CODEX_12-22-2026.md`, `qa/QA_ROUND8_GEMINI_NEON_HIGH_12-22-2026.md`).
+
+### Round 9 (commit `f0a91d6`, 12-22-2026)
+- Completed Exp 114c (Frontier-6 sensitivity), camera-ready Figure 2 phase diagram. Round 9 Reviewer 2 mock review + 2-family QA fixes (`qa/QA_ROUND9_CODEX_REVIEWER2_12-22-2026.md`, `qa/QA_ROUND9_GEMINI_NEON_HIGH_12-22-2026.md`).
+
+### Round 10 (commit `55a8c3a`, 12-22-2026)
+- Exps 116-117 integrated: Exp 116 (validation-only prospective pool diagnostic & LODFO prediction: 13/13 regime accuracy, r=0.992, zero test-label access); Exp 117 (preregistered HelpSteer3-Preference K=7: **INCONCLUSIVE**, +0.70/+0.53 sp, p_Holm=0.3716; REG_COMMIT `eafd574`, pointer `70452ff`). Exp 101g (24-set meta). ICML 2027 paper/Figure 2/supplement/mega-report updated. Round 10 two-pass agy QA (293/293, 0 leaks; `qa/QA_ROUND10_AGY_CARBON_HIGH_12-22-2026.md`, `qa/QA_ROUND10_AGY_NEON_HIGH_12-22-2026.md`).
+
+### Round 11 (commit `966cd13`, 12-23-2026)
+- Exp 118 (budget scaling n∈{25..200}, Top-2 proper ensemble, paired tier transition; 12 pools, 6 families; exploratory/post hoc with prior exposure). Exp 109 status updated. Tightened abstract. Round 11 two-pass agy QA (304/304, 0 leaks; `qa/QA_ROUND11_AGY_CARBON_HIGH_12-23-2026.md`, `qa/QA_ROUND11_AGY_NEON_HIGH_12-23-2026.md`).
+
+### Round 12 (commit `b03607f`, 12-23-2026)
+- **Exp 109 harvested: CONFIRMED 4/4** (supported by `experiments/109_.../RESULTS.md` and `STATUS.md`): preregistered confirmatory study on unseen FRANK CNN/DM (7 open-weight judges, 247 unseen articles, 198 analysis articles / 990 summaries / 2,970 human votes). All 4 primary Holm tests positive and significant at p_Holm=0.0080, 0 reversals: as_is|spearman **+21.24** [+12.64,+31.67] sp, as_is|pearson **+12.15** [+4.96,+20.05] sp, recal|spearman **+15.30** [+9.38,+22.30] sp, recal|pearson **+7.84** [+3.85,+12.43] sp. Pre-forecast two-step freeze: REG_COMMIT `c1f0f88`, POINTER_COMMIT `730a2a9` (14/14 hashes verified). GPU: 1,256 s = 0.349 GPU-h under 1.500 GPU-h cap, $0.00 cash. Also: Exps 101h (25-set meta), 118C, 119-121 integrated; Lean 4.36.0 proofs (Exp 119A StackingRegret119.lean); paper <=8p body (349/349 checks); 2-lane QA.
+
+### Round 13 (commit `939b91e`, 12-23-2026)
+- Exps 122-123 integrated. **Exp 122A Lean 4.36.0** (SimplexArgmin122.lean: 7/7 declarations, zero sorry, standard axioms — J-simplex ambiguity, ERM argmin bridge, self-uncertainty identity). Exp 119A upgraded to 7 declarations with non-zero regret witness. Exp 122B/122C and Exp 123A/123B are **exploratory/post hoc with prior exposure** (below the 1,000-draw confirmatory standard). Paper <=8p body (395/395 checks); 2-lane QA. **Round 13 reported `supplement: leaks=0` — this was a false negative** (see Round 14 correction below).
+
+### Round 14 (commit `0339c28`, 12-23-2026)
+- **Supplement anonymization correction** (`qa/QA_ROUND14_SUPPLEMENT_ANONYMIZATION_CORRECTION_12-23-2026.md`): Round 13's zero-leak result for the Desktop archive (SHA-256 `9bf10676...`) was a **false negative**. Direct member inspection found the Exp 114 registration commit `21a64203...`, the Exp 117 registration commit `eafd5745...`, and repeated registration fields in optional forecast JSONL. The correction rewrites `build_anonymous_supplement.py` to enumerate all reachable project commits, sanitize full and abbreviated commit IDs (prefix lengths 7–40) in every staged UTF-8 member, reject binary/PDF matches, scan raw bytes and decoded PDF Flate streams, and delete the candidate archive and raise on any finding. The numerical helper is now required from tracked `src/numeric_check.py`. Verification: new archive SHA-256 `e3681684...`; 146 members; 6,471 registration-hash occurrences replaced; builder findings: 0; independent scanner (642 project commits, prefix 7–40, 79 decoded PDF streams): 0 findings; independent `pdfinfo`/`pdftotext` scan: 0 findings; two builds byte-identical; `pytest tests/test_anonymous_supplement.py`: 6 passed. Receipts in `build_receipts/round14_*`.
+- **Central Exp 90/94/95/99/100 supplement curation and verifier hardening are in progress** (not yet complete).
+
+### Current bundle status — DO NOT SUBMIT
+The Desktop bundle remains on **DO NOT SUBMIT** hold pending all of:
+1. **Claim corrections** for Exp 122–123 (exploratory/post hoc provenance and prior-exposure labeling; Round 14 corrections in progress).
+2. **Exp 124 registration and outcomes** — Exp 124 is scaffolding/registration pending with **NO outcomes** (`scripts/run_exp124.py` never executed; no REGISTRATION.json yet).
+3. **PDF rebuilds** after all corrections land.
+4. **Exactly one final Antigravity `gemini-4-carbon-high` effort-high light-QA pass** — this QA has **not** been run yet. Do not represent any QA as having cleared the bundle.
+
+The Round 14 correction closes the confirmed anonymization blocker but does not clear the separate Exp 122–123 claim/provenance corrections or the requested final light QA.

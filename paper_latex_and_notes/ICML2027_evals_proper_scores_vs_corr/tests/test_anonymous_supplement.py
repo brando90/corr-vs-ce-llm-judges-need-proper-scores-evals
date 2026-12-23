@@ -35,9 +35,16 @@ def test_build_and_zero_leaks(tmp_path: Path):
 
     with zipfile.ZipFile(out_zip, "r") as zf:
         names = set(zf.namelist())
+        exp100 = json.loads(zf.read("experiments/exp100/primary_analysis/primary_results.json"))
     assert "README_ANONYMOUS_SUPPLEMENT.md" in names
     assert "paper/main.tex" in names
     assert "paper/main.pdf" in names
+    assert "experiments/exp90/lean/SelectionSC.lean" in names
+    assert "experiments/exp95/lean/Regret95.lean" in names
+    assert "experiments/exp94/results/part1_cells.csv" in names
+    assert "experiments/exp99/primary_analysis/primary_results.json" in names
+    assert "experiments/exp100/primary_analysis/primary_results.json" in names
+    assert exp100["argv"] == ["anonymous_analysis_command"]
     assert "experiments/exp108/lean/Regret108.lean" in names
     assert "experiments/exp108/lean/lakefile.toml" in names
     assert "experiments/exp110/lean/TheoryClosure110.lean" in names

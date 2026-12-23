@@ -1,16 +1,17 @@
-% Mega tech report: all results of this repo, one section per result, in chronological order (Rule 93).
-% Do not list results here by hand: build_mega_report.py regenerates mega_results.tex from results/*.tex.
+% Selected ICML 2027 evidence fragments in chronological order; not the complete repository history.
+% build_mega_report.py validates mega_results.tex and builds this report deterministically.
 \documentclass[11pt]{article}
 \input{mega_preamble}
 \input{mega_meta}
-\title{Mega tech report: all results in chronological order}
+\title{Mega tech report: selected ICML 2027 evidence in chronological order}
 \author{Brando Miranda}
-\date{Built \MegaBuilt\ ($\MegaCount$ results)}
+\date{Built \MegaBuilt\ ($\MegaCount$ selected fragments)}
 \begin{document}
 \maketitle
-\noindent Result fragments in the order each result first landed on \texttt{main}. This build compiles \MegaCount\ chronological result fragments in
-\texttt{results/}; each experiment's \texttt{results.md} and Google Doc stay the working record. Metrics: RPS, CE and TVD
-(lower is better) come first, Spearman and Pearson are secondary.
+\noindent This report compiles \MegaCount\ selected result fragments in the order each result first landed on \texttt{main}.
+It is not the complete all-experiment history; \texttt{experiments/README.md} and each experiment's \texttt{results.md}
+are the authoritative records. Metrics: ranked probability score (RPS), cross-entropy (CE) and total variation
+ distance (TVD) (lower is better) come first, Spearman and Pearson are secondary.
 \bigskip
 \input{mega_results}
 \end{document}

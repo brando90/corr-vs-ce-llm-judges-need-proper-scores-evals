@@ -129,7 +129,7 @@ theorem ordinalRPS_jensen_two {K : ℕ} (q1 q2 p : Fin (K + 1) → ℝ) (w : ℝ
   linarith
 
 theorem ordinalRPS_dominant_no_dilution {K : ℕ} (q1 q2 p : Fin (K + 1) → ℝ) (w : ℝ)
-    (hp : ∑ y : Fin (K + 1), p y = 1) (hw0 : 0 ≤ w) (hw1 : w ≤ 1)
+    (hp : ∑ y : Fin (K + 1), p y = 1) (_hw0 : 0 ≤ w) (hw1 : w ≤ 1)
     (hdom : cdfDistSq q1 q2 ≤ expectedRPS q2 p - expectedRPS q1 p) :
     expectedRPS q1 p ≤ expectedRPS (affineMix w q1 q2) p := by
   rw [ordinalRPS_ambiguity_decomp q1 q2 p w hp]

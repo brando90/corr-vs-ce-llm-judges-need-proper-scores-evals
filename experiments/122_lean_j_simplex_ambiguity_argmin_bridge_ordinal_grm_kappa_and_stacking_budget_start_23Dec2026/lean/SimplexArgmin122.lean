@@ -425,7 +425,7 @@ theorem simplex_argmin_witness :
     let q : Fin 3 → Fin 3 → ℝ := ![ ![1, 0, 0], ![0, 1, 0], ![0, 0, 1] ]
     let p : Fin 3 → ℝ := ![1 / 3, 1 / 3, 1 / 3]
     let μ : Fin 2 → ℝ := ![9 / 10, 1 / 10]
-    let Rhat : Fin 3 → Fin 2 → ℝ := ![ ![0, 1], ![1, 0], ![2, 2] ]
+    let _Rhat : Fin 3 → Fin 2 → ℝ := ![ ![0, 1], ![1, 0], ![2, 2] ]
     let jhat : Fin 2 → Fin 3 := ![0, 1]
     let Δ : Fin 2 → ℝ := ![1 / 2, 1 / 2]
     expectedRPS (simplexMix w q) p ≤ ∑ j : Fin 3, w j * expectedRPS (q j) p ∧

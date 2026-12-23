@@ -1,0 +1,36 @@
+%% title: Exps 125--126 (post hoc, exploratory): Lean 4 Bessel-Unbiased Uncertainty \& Spherical Score, L2-Penalized GRM MLE, Joint Latent IRT, Leaderboard Calibration, \& 20\%-Budget Cascades
+%% result-date: 12-23-2026
+%% result-time: 13:15
+%% experiment: 125_lean_bessel_unbiased_uncertainty_exact_grm_mle_latent_irt_and_spherical_score_start_23Dec2026
+%% headline: 7/7 Lean 4.36.0 decls (0 warnings, 25k numeric checks); nRPS beats L2-penalized GRM MLE (+10.53), 1D SVD IRT proxy (+32.54), median-kappa (+6.53), Spherical (+0.61; Brier -0.07); Bessel AURC (+11.66/+14.77); cohort RMSE vs Sp (+2.64\%/+2.58 pp, 0/4 CI<0); 20\% cascade (+16.18/+13.32 sp, 32.4\% flagship gain on 6/8 pos.-gap pools)
+%% status: COMPLETE (post hoc exploratory + Lean 4.36.0 kernel verified)
+
+\subsection*{Overview}
+Round~14 closes the remaining theoretical, psychometric, and deployment questions with two new experiments (\textbf{Exps~125--126}; ID~124 reserved for an unfrozen reanalysis) and zero-warning Lean~4.36.0 polish across Exps~119A, 122A, and 125A at \$0.00 cash spend.
+
+\subsection*{Exp~125A: Lean~4.36.0 Bessel-Unbiased Uncertainty \& Spherical Score}
+\texttt{BesselSpherical125.lean} proves 7 declarations with zero warnings and core axioms \texttt{[propext, Classical.choice, Quot.sound]} only:
+(1)~\texttt{cdf\_empHist2},
+(2)~\texttt{two\_rater\_bessel\_unbiased} (unconditional exact product-measure proof on $(\mathrm{Fin}(K{+}1))^2$),
+(3)~\texttt{general\_r\_bessel\_unbiased} ($R \ge 2$ Bessel de-biasing $\mathbb{E}[\frac{R}{R-1} U_{\mathrm{RPS}}(\hat H_R)] = U_{\mathrm{RPS}}(p)$ given binomial CDF 1st/2nd moments),
+(4)~\texttt{bessel\_excess\_risk\_unbiased},
+(5)~\texttt{cauchy\_schwarz\_fin},
+(6)~\texttt{spherical\_score\_proper}, and
+(7)~\texttt{spherical\_and\_brier\_order\_blind\_k3\_witness} (exact 3-class \texttt{Fin 3} tie on Spherical and Brier while $\mathrm{nRPS}(q_{\mathrm{far}}, p) = 2\,\mathrm{nRPS}(q_{\mathrm{near}}, p) = 16/25$).
+Standalone \texttt{numerical\_check\_125.py} passes 25{,}000/25{,}000 checks with 0 violations (max error $2.50\times 10^{-16}$).
+
+\subsection*{Exp~125B--C: L2-Penalized Ordered-Threshold GRM MLE, 1D SVD IRT Proxy, Spherical, \& Bessel-Unbiased AURC}
+Across 12 Git-tracked pools ($n{=}100$, $80\times 5$ cluster-disjoint splits), \texttt{Ordinal $\mathrm{nRPS}$} beats every comparator with 0/12 CIs $<0$ on $\mathrm{nRPS}$:
+\begin{itemize}
+  \item \textbf{$L_2$-penalized ($\lambda{=}0.05$) ordered-threshold GRM / proportional-odds MLE:} $+10.53$~sp all-12 ($+14.07$~sp primary-7, $100\times W_1 = +1.97$, 0 CI$<0$, Brier $+6.37$~sp).
+  \item \textbf{Joint 1D SVD linear factor-loading proxy (IRT-style consensus):} $+32.54$~sp all-12 ($+15.82$~sp primary-7, $100\times W_1 = +6.09$, 0 CI$<0$, Brier $+25.80$~sp).
+  \item \textbf{Predictive-median $\kappa_{\mathrm{lin}}$:} $+6.53$~sp all-12 ($+9.20$~sp primary-7, $100\times W_1 = +0.97$ with 1/12 CI$<0$, Brier $+4.57$~sp).
+  \item \textbf{Bounded strictly proper Spherical Score:} $+0.61$~sp all-12 ($+0.99$~sp primary-7, $100\times W_1 = +0.08$, 0 CI$<0$; adverse Brier $-0.07$~sp disclosed).
+  \item \textbf{Bessel-unbiased selective AURC (7 primary corpora, 100\% $R_i \ge 2$, unclipped U-statistic oracle on the same finite panel):} \texttt{Top-1 Proper} $+11.66/+10.14$~sp vs.\ Spearman/Pearson, \texttt{Simplex-J} $+14.77$~sp (7/7 CI$>0$), within-judge $U_{\mathrm{RPS}}$ vs.\ exact $\lfloor 0.20 M \rfloor / M$ random 20\% escalation $+3.65$~sp (Frontier-3 $+2.92$~sp; plug-in $+4.03$~sp, bias only $0.38$~sp).
+\end{itemize}
+
+\subsection*{Exp~126: Multi-System Leaderboard Calibration \& 20\%-Budget Fast-to-Flagship Cascade}
+\begin{itemize}
+  \item \textbf{Part~A (4 real LLM-output benchmarks, clean CodeSpec $N{=}159$):} vs.\ Spearman, \texttt{Top-1 Proper} cuts cohort mean-score RMSE by $+2.64\%$ of scale (FRANK 5 systems $+3.53\%$, HS2 $+3.55\%$, CodeSpec $+3.37\%$, HS3 $+0.11\%$) and pass-rate RMSE by $+2.58$~pp (0/4 CI$<0$) while preserving pairwise ordering ($+0.01$~pp; \texttt{Simplex-J-Shrink} $+2.34\%$ / $+2.41$~pp / $+0.12$~pp; vs.\ Pearson: $+1.35\%$ / $+1.30$~pp / $-0.14$~pp, 0/4 CI$<0$).
+  \item \textbf{Part~B (8 multi-tier pools, 20\% flagship budget):} Proper 20\%-Cascade beats Spearman/Pearson 20\%-Cascade by $+16.18/+13.32$~sp (0/8 CI$<0$), within-Proper $U_{\mathrm{RPS}}$ beats exact random 20\% routing by $+2.86$~sp (0/8 CI$<0$), and spending 20\% flagship compute recovers $32.4\%$ of 100\%-flagship gain across the 6/8 positive-gap pools (up to $62.3\%$ on CodeSpec All-11; OW/API$\to$Flagship 5-pool $+23.07/+19.54/+4.61$~sp, Frontier-3 $+4.70/+2.97/-0.07$~sp).
+\end{itemize}

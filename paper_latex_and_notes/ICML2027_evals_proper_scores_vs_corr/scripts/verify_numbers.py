@@ -1,27 +1,87 @@
 #!/usr/bin/env python3
 """Comprehensive verification of ICML 2027 paper numbers against Exps 99-108 JSON/CSV results,
 plus ICML 2027 compliance checks (<= 8p main body, Impact Statement, AI Disclosure Statement, anonymization)."""
-import csv, glob, json, subprocess, sys
+import csv, glob, json, os, subprocess, sys
 from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
-REPO = PAPER.parents[1]
+REPO = Path(os.environ.get("VERIFY_NUMBERS_REPO", str(PAPER.parents[1])))
+EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "447"))
 
 tex_files = [
     PAPER / "main.tex",
     *sorted((PAPER / "sections").glob("*.tex")),
     *sorted((PAPER / "generated").glob("*.tex")),
 ]
-TEX = "\n".join(p.read_text() for p in tex_files)
+TEX_SOURCES = {p.relative_to(PAPER).as_posix(): p.read_text() for p in tex_files}
+TEX = "\n".join(TEX_SOURCES.values())
 
 errors = []
 checks = 0
 
-def check_in(val: str, label: str):
+
+def source_text(source: str | None) -> str:
+    if source is None:
+        return TEX
+    if source not in TEX_SOURCES:
+        raise KeyError(f"Unknown TeX scope {source!r}; available: {sorted(TEX_SOURCES)}")
+    return TEX_SOURCES[source]
+
+
+def check_in(val: str, label: str, source: str | None = None):
     global checks
     checks += 1
-    if val not in TEX:
-        errors.append(f"MISSING {label}: {val!r}")
+    if val not in source_text(source):
+        errors.append(f"MISSING {label} in {source or 'global TeX'}: {val!r}")
+
+
+def check_not_in(val: str, label: str, source: str | None = None):
+    global checks
+    checks += 1
+    if val in source_text(source):
+        errors.append(f"FORBIDDEN {label} in {source or 'global TeX'}: {val!r}")
+
+
+# Every historically optional artifact is required now: existence conditionals must not skip checks.
+REQUIRED_ARTIFACTS = [
+    "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/exp112b_frontier6_sensitivity/exp112b_results.json",
+    "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/results/exp113a_results.json",
+    "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/results/exp113b_hs2_recal_downstream.json",
+    "experiments/101_lodo_and_random_effects_meta_analysis_sixteen_sets_start_20Dec2026/results/meta_analysis_22sets_sensitivity.json",
+    "experiments/115_lean_ordinal_shape_blindness_and_nested_recal_phase_diagram_start_22Dec2026/results/lean_check_115_report.json",
+    "experiments/115_lean_ordinal_shape_blindness_and_nested_recal_phase_diagram_start_22Dec2026/results/numerical_check_115_report.json",
+    "experiments/114_preregistered_multi_frontier_arena_pairwise_preference_selection_start_22Dec2026/results/exp114_results.json",
+    "experiments/114_preregistered_multi_frontier_arena_pairwise_preference_selection_start_22Dec2026/exp114b_frontier5_sensitivity/exp114b_results.json",
+    "experiments/114_preregistered_multi_frontier_arena_pairwise_preference_selection_start_22Dec2026/exp114c_frontier6_sensitivity/exp114c_results.json",
+    "experiments/101_lodo_and_random_effects_meta_analysis_sixteen_sets_start_20Dec2026/results/meta_analysis_23sets_sensitivity.json",
+    "experiments/115_lean_ordinal_shape_blindness_and_nested_recal_phase_diagram_start_22Dec2026/results/exp115b_synthesis.json",
+    "experiments/116_prospective_validation_only_pool_diagnostic_and_lodfo_prediction_start_22Dec2026/results/exp116_results.json",
+    "experiments/117_preregistered_multi_frontier_helpsteer3_preference_and_prospective_diagnostic_start_22Dec2026/results/exp117_results.json",
+    "experiments/101_lodo_and_random_effects_meta_analysis_sixteen_sets_start_20Dec2026/results/meta_analysis_24sets_sensitivity.json",
+    "experiments/118_paired_tier_transition_budget_curve_and_top2_proper_ensemble_start_23Dec2026/results/exp118_results.json",
+    "experiments/109_confirmatory_h4_frank_cnndm_summary_factuality_draft_registration_start_21Dec2026/results/primary_results.json",
+    "experiments/101_lodo_and_random_effects_meta_analysis_sixteen_sets_start_20Dec2026/results/meta_analysis_25sets_sensitivity.json",
+    "experiments/119_lean_ordinal_ambiguity_j_judge_regret_and_convex_simplex_stacking_start_23Dec2026/results/lean_check_119_report.json",
+    "experiments/119_lean_ordinal_ambiguity_j_judge_regret_and_convex_simplex_stacking_start_23Dec2026/results/numerical_check_119_report.json",
+    "experiments/119_lean_ordinal_ambiguity_j_judge_regret_and_convex_simplex_stacking_start_23Dec2026/results/exp119b_stacking_results.json",
+    "experiments/120_psychometric_and_calibration_selectors_concordance_ece_irt_brier_wasserstein_start_23Dec2026/results/exp120_results.json",
+    "experiments/121_contested_item_subgroup_cvar_tail_risk_minority_dissent_and_cross_domain_transfer_start_23Dec2026/results/exp121_results.json",
+    "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/results/lean_check_122_report_round14_2026-12-23.json",
+    "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/results/numerical_check_122_report_round14_2026-12-23.json",
+    "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/results/exp122_results.json",
+    "experiments/123_adversarial_rater_corruption_breakdown_and_uncertainty_selective_escalation_aurc_start_23Dec2026/results/exp123_results.json",
+    "experiments/125_lean_bessel_unbiased_uncertainty_exact_grm_mle_latent_irt_and_spherical_score_start_23Dec2026/results/lean_check_125_report.json",
+    "experiments/125_lean_bessel_unbiased_uncertainty_exact_grm_mle_latent_irt_and_spherical_score_start_23Dec2026/results/numerical_check_125_report.json",
+    "experiments/125_lean_bessel_unbiased_uncertainty_exact_grm_mle_latent_irt_and_spherical_score_start_23Dec2026/results/exp125_results.json",
+    "experiments/126_cost_aware_pareto_frontier_judge_routing_and_leaderboard_system_ranking_regret_start_23Dec2026/data/exp126_cohort_ids.json",
+    "experiments/126_cost_aware_pareto_frontier_judge_routing_and_leaderboard_system_ranking_regret_start_23Dec2026/results/exp126_results.json",
+]
+missing_artifacts = [rel for rel in REQUIRED_ARTIFACTS if not (REPO / rel).is_file()]
+if missing_artifacts:
+    print(f"Missing required artifacts ({len(missing_artifacts)}):")
+    for rel in missing_artifacts:
+        print(f"  {rel}")
+    sys.exit(2)
 
 # Exp 99 (Arena 140k)
 e99 = json.loads(Path(sorted(glob.glob(str(REPO / "experiments/99_*/primary_analysis/primary_results.json")))[0]).read_text())
@@ -151,15 +211,16 @@ for decl in (
 
 # Exp 111 multi-frontier & above-base-rate CodeSpec-A/B + Exp 101c 20-set sensitivity
 e111 = json.loads((REPO / "experiments/111_multi_frontier_above_base_rate_codespec_human_ratings_selection_start_21Dec2026/results/exp111_results.json").read_text())
-def check_signed_in(val: float, label: str):
+def check_signed_in(val: float, label: str, source: str | None = None):
     global checks
     checks += 1
     s_pos = f"+{val:.2f}"
     s_neg_tex = f"$-${abs(val):.2f}"
     s_neg_ascii = f"-{abs(val):.2f}"
-    ok = (s_pos in TEX) if val >= 0 else (s_neg_tex in TEX or s_neg_ascii in TEX)
+    haystack = source_text(source)
+    ok = (s_pos in haystack) if val >= 0 else (s_neg_tex in haystack or s_neg_ascii in haystack)
     if not ok:
-        errors.append(f"MISSING SIGNED {label}: {val:+.2f}")
+        errors.append(f"MISSING SIGNED {label} in {source or 'global TeX'}: {val:+.2f}")
 
 for key in (
     "S45__All11__m28",
@@ -491,16 +552,24 @@ if e121_p.exists():
     check_signed_in(sb["sp_mean"], "Exp121 OOD Sp mean")
 
 # Exp 122A Lean 4.36.0 + Exp 122B/C Ordinal GRM, Kappa, Shrinkage
-e122_lean_p = REPO / "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/results/lean_check_122_report.json"
-e122_num_p = REPO / "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/results/numerical_check_122_report.json"
+e122_lean_p = REPO / "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/results/lean_check_122_report_round14_2026-12-23.json"
+e122_num_p = REPO / "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/results/numerical_check_122_report_round14_2026-12-23.json"
 if e122_lean_p.exists() and e122_num_p.exists():
     e122_l = json.loads(e122_lean_p.read_text())
     e122_n = json.loads(e122_num_p.read_text())
     checks += 2
-    if e122_l.get("outcome") != "passed" or e122_l.get("problems"):
-        errors.append("Exp122A lean_check_122_report did not pass")
-    if e122_n.get("outcome") != "passed" or e122_n.get("argmin_bridge_violations", 1) != 0:
-        errors.append("Exp122A numerical_check_122_report did not pass")
+    if e122_l.get("outcome") != "passed" or e122_l.get("problems") or e122_l.get("warnings"):
+        errors.append("Exp122A Round 14 Lean report did not pass with zero problems/warnings")
+    exact122 = e122_n.get("exact_fraction_j3_k3", {})
+    exact_ok = all(exact122.get(key) is True for key in ("krogh_vedelsby_identity_holds", "expected_values_match", "jensen_exact_holds", "exact_match"))
+    if (
+        e122_n.get("outcome") != "passed"
+        or e122_n.get("argmin_erm_violations", 1) != 0
+        or e122_n.get("argmin_regret_bound_violations_on_hpair_subset", 1) != 0
+        or e122_n.get("argmin_hpair_holds") != 249
+        or not exact_ok
+    ):
+        errors.append("Exp122A Round 14 numerical report, exact witnesses, or hpair-subset check did not pass")
     for decl in (
         "SimplexArgmin122.cdf_simplex_comb",
         "SimplexArgmin122.ordinalRPS_j_simplex_ambiguity",
@@ -553,6 +622,75 @@ if e123_p.exists():
     check_signed_in(s123b["aurc_simplex_vs_sp"]["mean"], "Exp123B AURC Simplex vs Sp")
     check_signed_in(s123b["esc20_urps_vs_random_within_pr"]["mean"], "Exp123B U_RPS vs random")
 
+# Exp 125A Lean + numerical checks
+e125_l = json.loads((REPO / "experiments/125_lean_bessel_unbiased_uncertainty_exact_grm_mle_latent_irt_and_spherical_score_start_23Dec2026/results/lean_check_125_report.json").read_text())
+e125_n = json.loads((REPO / "experiments/125_lean_bessel_unbiased_uncertainty_exact_grm_mle_latent_irt_and_spherical_score_start_23Dec2026/results/numerical_check_125_report.json").read_text())
+checks += 2
+if e125_l.get("outcome") != "passed" or e125_l.get("problems") or "warning:" in e125_l.get("output_tail", "").lower():
+    errors.append("Exp125A Lean check failed or had warnings")
+if e125_n.get("outcome") != "passed" or e125_n.get("total_checks") != 25000 or e125_n.get("violations") != 0:
+    errors.append("Exp125A numerical check failed")
+for decl in (
+    "BesselSpherical125.cdf_empHist2",
+    "BesselSpherical125.two_rater_bessel_unbiased",
+    "BesselSpherical125.general_r_bessel_unbiased",
+    "BesselSpherical125.bessel_excess_risk_unbiased",
+    "BesselSpherical125.cauchy_schwarz_fin",
+    "BesselSpherical125.spherical_score_proper",
+    "BesselSpherical125.spherical_and_brier_order_blind_k3_witness",
+):
+    checks += 1
+    if decl not in e125_l.get("axioms", {}) or not set(e125_l["axioms"][decl]).issubset(core_axioms):
+        errors.append(f"Exp125A axiom check failed for {decl}")
+
+# Exp 125B-C Exact GRM MLE, Joint Latent IRT, Spherical, Median Kappa, Bessel AURC
+e125 = json.loads((REPO / "experiments/125_lean_bessel_unbiased_uncertainty_exact_grm_mle_latent_irt_and_spherical_score_start_23Dec2026/results/exp125_results.json").read_text())
+s125b_12 = e125["part_b_exact_grm_irt_spherical_median_kappa"]["summary_all_12"]
+s125b_7 = e125["part_b_exact_grm_irt_spherical_median_kappa"]["summary_primary_7"]
+checks += 1
+if any(s125b_12["vs_nrps_target_nrps_sp"][k]["n_sig_neg"] != 0 for k in ("exact_ordered_grm_mle", "joint_latent_irt_loading", "median_kappa_lin", "spherical_proper")):
+    errors.append("Exp125B nRPS CI<0 != 0")
+for k in ("exact_ordered_grm_mle", "joint_latent_irt_loading", "median_kappa_lin", "spherical_proper"):
+    check_signed_in(s125b_12["vs_nrps_target_nrps_sp"][k]["mean"], f"Exp125B all12 nRPS vs {k}")
+    check_signed_in(s125b_7["vs_nrps_target_nrps_sp"][k]["mean"], f"Exp125B prim7 nRPS vs {k}")
+    check_signed_in(s125b_12["vs_nrps_target_w1_x100"][k]["mean"], f"Exp125B all12 W1 vs {k}")
+    check_signed_in(s125b_12["vs_nrps_target_brier_sp"][k]["mean"], f"Exp125B all12 Brier vs {k}")
+
+s125c_7 = e125["part_c_bessel_unbiased_selective_aurc"]["summary_primary_7"]
+s125c_f = e125["part_c_bessel_unbiased_selective_aurc"]["summary_frontier_3"]
+checks += 1
+if any(r["min_raters"] < 2.0 for r in e125["part_c_bessel_unbiased_selective_aurc"]["pools"]) or s125c_7["bessel_aurc_simplex_vs_sp"]["n_sig_pos"] != 7 or s125c_7["bessel_aurc_pr_vs_sp"]["n_sig_neg"] != 0:
+    errors.append("Exp125C Bessel AURC check failed")
+check_signed_in(s125c_7["bessel_aurc_pr_vs_sp"]["mean"], "Exp125C Bessel AURC Top-1 vs Sp")
+check_signed_in(s125c_7["bessel_aurc_pr_vs_pe"]["mean"], "Exp125C Bessel AURC Top-1 vs Pe")
+check_signed_in(s125c_7["bessel_aurc_simplex_vs_sp"]["mean"], "Exp125C Bessel AURC Simplex vs Sp")
+check_signed_in(s125c_7["bessel_esc20_urps_vs_exact_rand20"]["mean"], "Exp125C Bessel U_RPS vs exact rand")
+check_signed_in(s125c_f["bessel_esc20_urps_vs_exact_rand20"]["mean"], "Exp125C Frontier-3 Bessel U_RPS vs exact rand")
+check_signed_in(s125c_7["plugin_esc20_urps_vs_exact_rand20"]["mean"], "Exp125C Plugin U_RPS vs exact rand")
+
+# Exp 126A-B Leaderboard/cohort calibration & 20%-budget fast->flagship cascade
+e126 = json.loads((REPO / "experiments/126_cost_aware_pareto_frontier_judge_routing_and_leaderboard_system_ranking_regret_start_23Dec2026/results/exp126_results.json").read_text())
+s126a = e126["part_a_leaderboard_cohort_calibration"]["summary_4_benchmarks"]
+checks += 1
+if any(s126a[k]["n_sig_neg"] != 0 for k in ("mean_rmse_red_top1_vs_sp", "pass_rmse_red_top1_vs_sp", "mean_rmse_red_shrink_vs_sp", "pass_rmse_red_shrink_vs_sp")):
+    errors.append("Exp126A cohort RMSE CI<0 != 0")
+for k in ("mean_rmse_red_top1_vs_sp", "mean_rmse_red_shrink_vs_sp", "pass_rmse_red_top1_vs_sp", "pass_rmse_red_shrink_vs_sp", "order_acc_diff_top1_vs_sp", "order_acc_diff_shrink_vs_sp"):
+    check_signed_in(s126a[k]["mean"], f"Exp126A {k}")
+
+s126b = e126["part_b_fast_to_flagship_cascade"]["summary_8_pools"]
+checks += 1
+if any(s126b[k]["n_sig_neg"] != 0 for k in ("cascade20_pr_vs_sp", "cascade20_pr_vs_pe", "cascade20_urps_vs_rand_within_pr")):
+    errors.append("Exp126B cascade CI<0 != 0")
+check_signed_in(s126b["cascade20_pr_vs_sp"]["mean"], "Exp126B C20 Pr vs Sp")
+check_signed_in(s126b["cascade20_pr_vs_pe"]["mean"], "Exp126B C20 Pr vs Pe")
+check_signed_in(s126b["cascade20_urps_vs_rand_within_pr"]["mean"], "Exp126B U_RPS vs rand")
+check_in(f"{100.0 * e126['part_b_fast_to_flagship_cascade']['mean_frac_flagship_gain_recovered_at_20pct']:.1f}", "Exp126B mean rec@20%")
+for subk in ("summary_ow_to_flagship_5", "summary_frontier_3"):
+    sub = e126["part_b_fast_to_flagship_cascade"][subk]
+    check_signed_in(sub["cascade20_pr_vs_sp"]["mean"], f"Exp126B {subk} C20 Sp")
+    check_signed_in(sub["cascade20_pr_vs_pe"]["mean"], f"Exp126B {subk} C20 Pe")
+    check_signed_in(sub["cascade20_urps_vs_rand_within_pr"]["mean"], f"Exp126B {subk} U_RPS")
+
 # PDF + TeX anonymization & compliance checks
 pdf = PAPER / "main.pdf"
 txt = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)
@@ -572,18 +710,27 @@ for bad in FORBIDDEN_BLIND:
 
 impact_page = next((i for i, p in enumerate(pages, 1) if "Impact Statement" in p), None)
 ai_page = next((i for i, p in enumerate(pages, 1) if "AI Disclosure Statement" in p), None)
-checks += 2
+checks += 3
+aux_txt = (PAPER / "main.aux").read_text() if (PAPER / "main.aux").exists() else ""
+if "\\newlabel{sec:limits}{{6}{8}" not in aux_txt:
+    errors.append("Section 6 (sec:limits) is not on page 8 in main.aux (main body exceeds 8-page ICML limit)")
 if impact_page is None or impact_page > 9:
     errors.append(f"Impact Statement on page {impact_page}")
 if ai_page is None or ai_page > 9:
     errors.append(f"AI Disclosure Statement missing or on page {ai_page}")
 if impact_page == 9:
-    before_impact = pages[8].split("Impact Statement")[0]
+    layout_p9 = subprocess.check_output(["pdftotext", "-layout", "-f", "9", "-l", "9", str(pdf), "-"], text=True)
+    if "Limitations and Conclusion" in layout_p9 or "6. Limitations" in layout_p9:
+        errors.append("Section 6 spills onto page 9 (pdftotext -layout)")
+    before_impact = layout_p9.split("Impact Statement")[0]
     body_lines = [l.strip() for l in before_impact.splitlines() if l.strip() and not l.strip().isdigit() and "Proper-Score Selection of LLM Judges" not in l]
     if body_lines:
         errors.append(f"MAIN BODY SPILLS ONTO PAGE 9 ({len(body_lines)} lines): {body_lines[:3]}")
 
-print(f"PDF pages={len(pages)}, Impact={impact_page}, AI_Disclosure={ai_page}, Checks={checks}, Errors={len(errors)}")
+if checks != EXPECTED_CHECKS:
+    errors.append(f"Check-count drift: executed {checks}, expected {EXPECTED_CHECKS}; missing artifacts or edited checks must be reviewed")
+
+print(f"PDF pages={len(pages)}, Impact={impact_page}, AI_Disclosure={ai_page}, Checks={checks}, Expected={EXPECTED_CHECKS}, Errors={len(errors)}")
 for e in errors:
     print("  ERROR:", e)
 sys.exit(1 if errors else 0)

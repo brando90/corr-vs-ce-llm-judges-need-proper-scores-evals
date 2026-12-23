@@ -190,6 +190,37 @@ PAPER_ALLOWED_SUFFIXES = {".tex", ".bib", ".sty", ".bst", ".pdf", ".png", ".jpg"
 CURATED_EXPT_FILES = [
     # Required tracked numerical-check helper; archived beside the Exp 110 check.
     "src/numeric_check.py",
+    # Central Exp 90/95 Lean proofs and deterministic numerical evidence.
+    "experiments/90_selection_sample_complexity_corr_vs_proper_vs_corr_recal_toy_theory_scaling_start_07Dec2026/lean/SelectionSC.lean",
+    "experiments/90_selection_sample_complexity_corr_vs_proper_vs_corr_recal_toy_theory_scaling_start_07Dec2026/lean/SelectionSC/Basic.lean",
+    "experiments/90_selection_sample_complexity_corr_vs_proper_vs_corr_recal_toy_theory_scaling_start_07Dec2026/lean/SelectionSC/Hoeffding.lean",
+    "experiments/90_selection_sample_complexity_corr_vs_proper_vs_corr_recal_toy_theory_scaling_start_07Dec2026/lean/lakefile.toml",
+    "experiments/90_selection_sample_complexity_corr_vs_proper_vs_corr_recal_toy_theory_scaling_start_07Dec2026/lean/lake-manifest.json",
+    "experiments/90_selection_sample_complexity_corr_vs_proper_vs_corr_recal_toy_theory_scaling_start_07Dec2026/lean/lean-toolchain",
+    "experiments/90_selection_sample_complexity_corr_vs_proper_vs_corr_recal_toy_theory_scaling_start_07Dec2026/lean/build_output_07Dec2026.txt",
+    "experiments/90_selection_sample_complexity_corr_vs_proper_vs_corr_recal_toy_theory_scaling_start_07Dec2026/lean/axioms_output_07Dec2026.txt",
+    "experiments/90_selection_sample_complexity_corr_vs_proper_vs_corr_recal_toy_theory_scaling_start_07Dec2026/results/theory_numerics.json",
+    "experiments/90_selection_sample_complexity_corr_vs_proper_vs_corr_recal_toy_theory_scaling_start_07Dec2026/results/toy_exact.json",
+    "experiments/95_lean_finite_n_regret_bound_raw_proper_selection_exp90_followup_start_14Dec2026/lean/Regret95.lean",
+    "experiments/95_lean_finite_n_regret_bound_raw_proper_selection_exp90_followup_start_14Dec2026/lean/axioms_output_14Dec2026.txt",
+    "experiments/95_lean_finite_n_regret_bound_raw_proper_selection_exp90_followup_start_14Dec2026/results/numerical_checks.json",
+    # Exp 94 real multi-annotator summary tables (raw texts and internal QA excluded).
+    "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/results/hypotheses.json",
+    "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/results/part1_cells.csv",
+    "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/results/part2_strata.csv",
+    "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/results/part3_selection.csv",
+    # Exp 99/100 preregistered primary and secondary numerical evidence.
+    "experiments/99_confirmatory_h4_arena_pairwise_groups_open_weight_judges_snap_start_19Dec2026/primary_analysis/primary_results.json",
+    "experiments/99_confirmatory_h4_arena_pairwise_groups_open_weight_judges_snap_start_19Dec2026/primary_analysis/PRIMARY_TABLE.md",
+    "experiments/99_confirmatory_h4_arena_pairwise_groups_open_weight_judges_snap_start_19Dec2026/secondary_no_both_bad/primary_results.json",
+    "experiments/99_confirmatory_h4_arena_pairwise_groups_open_weight_judges_snap_start_19Dec2026/secondary_no_both_bad/PRIMARY_TABLE.md",
+    "experiments/99_confirmatory_h4_arena_pairwise_groups_open_weight_judges_snap_start_19Dec2026/manifest/manifest_summary.json",
+    "experiments/99_confirmatory_h4_arena_pairwise_groups_open_weight_judges_snap_start_19Dec2026/stage1_sample_size_plan/sample_size_plan.json",
+    "experiments/100_confirmatory_h4_xsumfaith_summary_factuality_open_weight_judges_snap_start_19Dec2026/primary_analysis/primary_results.json",
+    "experiments/100_confirmatory_h4_xsumfaith_summary_factuality_open_weight_judges_snap_start_19Dec2026/primary_analysis/PRIMARY_TABLE.md",
+    "experiments/100_confirmatory_h4_xsumfaith_summary_factuality_open_weight_judges_snap_start_19Dec2026/secondary_unanimous/primary_results.json",
+    "experiments/100_confirmatory_h4_xsumfaith_summary_factuality_open_weight_judges_snap_start_19Dec2026/secondary_unanimous/PRIMARY_TABLE.md",
+    "experiments/100_confirmatory_h4_xsumfaith_summary_factuality_open_weight_judges_snap_start_19Dec2026/manifest/manifest_summary.json",
     # Lean 4 formal proofs (Exps 108, 110)
     "experiments/108_lean_averaged_finite_n_regret_bound_and_exp90_audit_start_20Dec2026/lean/lakefile.toml",
     "experiments/108_lean_averaged_finite_n_regret_bound_and_exp90_audit_start_20Dec2026/lean/lake-manifest.json",
@@ -296,15 +327,41 @@ CURATED_EXPT_FILES = [
     "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/scripts/numerical_check_122.py",
     "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/scripts/run_exp122.py",
     "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/results/lean_check_122_report.json",
-    "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/results/numerical_check_122_report.json",
+    "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/results/lean_check_122_report_round14_2026-12-23.json",
+    "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/results/numerical_check_122_report_round13_frozen.json",
+    "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/results/numerical_check_122_report_round14_2026-12-23.json",
     "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/results/exp122_results.json",
     "experiments/123_adversarial_rater_corruption_breakdown_and_uncertainty_selective_escalation_aurc_start_23Dec2026/scripts/run_exp123.py",
     "experiments/123_adversarial_rater_corruption_breakdown_and_uncertainty_selective_escalation_aurc_start_23Dec2026/results/exp123_results.json",
+    # Exp 125 Lean 4.36.0 Bessel-unbiased uncertainty & Spherical + exact GRM MLE / joint IRT / Bessel AURC
+    "experiments/125_lean_bessel_unbiased_uncertainty_exact_grm_mle_latent_irt_and_spherical_score_start_23Dec2026/lean/lakefile.toml",
+    "experiments/125_lean_bessel_unbiased_uncertainty_exact_grm_mle_latent_irt_and_spherical_score_start_23Dec2026/lean/lean-toolchain",
+    "experiments/125_lean_bessel_unbiased_uncertainty_exact_grm_mle_latent_irt_and_spherical_score_start_23Dec2026/lean/BesselSpherical125.lean",
+    "experiments/125_lean_bessel_unbiased_uncertainty_exact_grm_mle_latent_irt_and_spherical_score_start_23Dec2026/scripts/numerical_check_125.py",
+    "experiments/125_lean_bessel_unbiased_uncertainty_exact_grm_mle_latent_irt_and_spherical_score_start_23Dec2026/scripts/run_exp125_bessel.py",
+    "experiments/125_lean_bessel_unbiased_uncertainty_exact_grm_mle_latent_irt_and_spherical_score_start_23Dec2026/tests/test_exp125_bessel_guards.py",
+    "experiments/125_lean_bessel_unbiased_uncertainty_exact_grm_mle_latent_irt_and_spherical_score_start_23Dec2026/results/lean_check_125_report.json",
+    "experiments/125_lean_bessel_unbiased_uncertainty_exact_grm_mle_latent_irt_and_spherical_score_start_23Dec2026/results/numerical_check_125_report.json",
+    "experiments/125_lean_bessel_unbiased_uncertainty_exact_grm_mle_latent_irt_and_spherical_score_start_23Dec2026/results/exp125_results.json",
+    "experiments/125_lean_bessel_unbiased_uncertainty_exact_grm_mle_latent_irt_and_spherical_score_start_23Dec2026/PROTOCOL.md",
+    "experiments/125_lean_bessel_unbiased_uncertainty_exact_grm_mle_latent_irt_and_spherical_score_start_23Dec2026/RESULTS.md",
+    # Exp 126 multi-system leaderboard calibration & 20%-budget fast->flagship cascade
+    "experiments/126_cost_aware_pareto_frontier_judge_routing_and_leaderboard_system_ranking_regret_start_23Dec2026/data/exp126_cohort_ids.json",
+    "experiments/126_cost_aware_pareto_frontier_judge_routing_and_leaderboard_system_ranking_regret_start_23Dec2026/scripts/run_exp126_cascade.py",
+    "experiments/126_cost_aware_pareto_frontier_judge_routing_and_leaderboard_system_ranking_regret_start_23Dec2026/tests/test_exp126_cascade_guards.py",
+    "experiments/126_cost_aware_pareto_frontier_judge_routing_and_leaderboard_system_ranking_regret_start_23Dec2026/results/exp126_results.json",
+    "experiments/126_cost_aware_pareto_frontier_judge_routing_and_leaderboard_system_ranking_regret_start_23Dec2026/PROTOCOL.md",
+    "experiments/126_cost_aware_pareto_frontier_judge_routing_and_leaderboard_system_ranking_regret_start_23Dec2026/RESULTS.md",
 ]
 
 
 def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
     """Sanitize known local filesystem paths and workspace labels before archiving."""
+    if "100_confirmatory_h4_" in rel_path and rel_path.endswith("primary_results.json"):
+        obj = json.loads(data.decode("utf-8"))
+        if isinstance(obj.get("argv"), list):
+            obj["argv"] = ["anonymous_analysis_command"]
+        return (json.dumps(obj, indent=2) + "\n").encode("utf-8")
     if rel_path.endswith("lean_check_report.json"):
         obj = json.loads(data.decode("utf-8"))
         if "project" in obj:
@@ -392,13 +449,17 @@ def _readme_bytes(members: list[str]) -> bytes:
     text = (
         "# Anonymous Supplementary Material (ICML 2027)\n\n"
         "This archive contains the double-blind anonymized paper sources, Lean 4.36.0 formal\n"
-        "proofs (`experiments/exp108/`, `experiments/exp110/`, `experiments/exp115/`, `experiments/exp119/`, `experiments/exp122/`), and de-identified\n"
-        "reproduction scripts and summary tables for Exps 101--123.\n\n"
+        "proofs (`experiments/exp90/`, `experiments/exp95/`, `experiments/exp108/`, `experiments/exp110/`,\n"
+        "`experiments/exp115/`, `experiments/exp119/`, `experiments/exp122/`, `experiments/exp125/`), and de-identified\n"
+        "reproduction scripts and summary tables for the central Exps 90--126 evidence (ID 124 reserved).\n\n"
         "## Verification\n"
-        "- Lean 4 proofs: run `lake build` inside `experiments/exp110/lean` (Lean 4.36.0 + Mathlib v4.36.0).\n"
+        "- Lean 4 proofs: run `lake build` inside `experiments/exp90/lean` and `experiments/exp110/lean`\n"
+        "  (Lean 4.36.0 + Mathlib v4.36.0); from `exp90/lean`, check Exp 95 with\n"
+        "  `lake env lean ../../exp95/lean/Regret95.lean`.\n"
         "- Numerical checks: `python3 experiments/exp110/scripts/numerical_check_exp110.py`.\n"
         "- Selection analyses: `python3 experiments/exp111/scripts/run_exp111.py` and\n"
-        "  `python3 experiments/exp112/scripts/run_exp112.py` (when included).\n\n"
+        "  `python3 experiments/exp112/scripts/run_exp112.py` (when included). Exp 99/100 primary and\n"
+        "  secondary JSON results and Exp 94 summary CSVs are included without raw private texts.\n\n"
         f"Total archived files: {len(members) + 1}\n"
     )
     return text.encode("utf-8")

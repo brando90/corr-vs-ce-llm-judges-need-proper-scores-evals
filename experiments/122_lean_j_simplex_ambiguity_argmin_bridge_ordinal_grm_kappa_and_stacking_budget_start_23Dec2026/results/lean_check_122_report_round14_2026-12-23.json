@@ -1,0 +1,36 @@
+{
+  "project": "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/lean",
+  "file": "SimplexArgmin122.lean",
+  "round": "Round 14 correction 2026-12-23",
+  "change": "Nonsemantic cleanup: 'let Rhat' -> 'let _Rhat' at line 428 in simplex_argmin_witness. The let-binding was shadowed by the explicit (Rhat := ...) argument at the end_to_end_argmin_regret_bound call site, so the original binding was never referenced. This silences the linter.unusedVariables warning without changing any proof term or statement.",
+  "declarations": [
+    "SimplexArgmin122.cdf_simplex_comb",
+    "SimplexArgmin122.ordinalRPS_j_simplex_ambiguity",
+    "SimplexArgmin122.ordinalRPS_j_simplex_jensen",
+    "SimplexArgmin122.ordinalRPS_self_uncertainty_eq",
+    "SimplexArgmin122.argmin_suboptimal_probs_valid",
+    "SimplexArgmin122.end_to_end_argmin_regret_bound",
+    "SimplexArgmin122.simplex_argmin_witness"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "warnings": [],
+  "command": "lake env lean .proofcheck_round14_SimplexArgmin122.lean  (copy of SimplexArgmin122.lean with #print axioms appended)",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "exit_code": 0,
+  "sorry_count": 0,
+  "admit_count": 0,
+  "custom_axiom_count": 0,
+  "output_tail": "'SimplexArgmin122.cdf_simplex_comb' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SimplexArgmin122.ordinalRPS_j_simplex_ambiguity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SimplexArgmin122.ordinalRPS_j_simplex_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SimplexArgmin122.ordinalRPS_self_uncertainty_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SimplexArgmin122.argmin_suboptimal_probs_valid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SimplexArgmin122.end_to_end_argmin_regret_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SimplexArgmin122.simplex_argmin_witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "axioms": {
+    "SimplexArgmin122.cdf_simplex_comb": ["propext", "Classical.choice", "Quot.sound"],
+    "SimplexArgmin122.ordinalRPS_j_simplex_ambiguity": ["propext", "Classical.choice", "Quot.sound"],
+    "SimplexArgmin122.ordinalRPS_j_simplex_jensen": ["propext", "Classical.choice", "Quot.sound"],
+    "SimplexArgmin122.ordinalRPS_self_uncertainty_eq": ["propext", "Classical.choice", "Quot.sound"],
+    "SimplexArgmin122.argmin_suboptimal_probs_valid": ["propext", "Classical.choice", "Quot.sound"],
+    "SimplexArgmin122.end_to_end_argmin_regret_bound": ["propext", "Classical.choice", "Quot.sound"],
+    "SimplexArgmin122.simplex_argmin_witness": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "supersedes": "results/lean_check_122_report.json (Round 13, 2026-12-23, commit 939b91e) which contained an unusedVariables linter warning for 'Rhat' at line 428 contradicting the '0 warnings' claim in RESULTS.md"
+}

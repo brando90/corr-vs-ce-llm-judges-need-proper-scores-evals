@@ -1,4 +1,4 @@
-\section{Additional Stress Tests and Frontier Extensions (Exps~98--115)}
+\section{Additional Stress Tests and Frontier Extensions (Exps~98--117)}
 \label{app:stress}
 
 \subsection{Validation budget and 9-metric sweep (Exp~105, leak-free)}
@@ -258,6 +258,53 @@ Exp~94 Humicroedit (OW7) & 4 & +2.59 (7/7) & $-$32.75 (0/7) & +74.73 / +73.67 & 
 Exp~94 SBIC (OW7)        & 3 & +0.67 (7/7) & $-$12.48 (0/7) & +20.44 / +11.89 & +28.56 / +17.77 & +0.00 & +14.29 / +9.85 \\
 Exp~94 DynaSent R1 (OW7) & 3 & $-$0.65 (6/7) & $-$0.06 (4/7) & +7.13 / +4.79 & +3.83 / +3.58 & +0.06 & +2.10 / +1.81 \\
 Exp~94 DynaSent R2 (OW7) & 3 & $-$0.32 (4/7) & $-$1.60 (1/7) & $-$0.74 / $-$0.39 & $-$0.11 / +1.02 & $-$0.43 & +2.00 / +2.66 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Prospective validation-only pool diagnostic (Exp~116) and preregistered $K{=}7$ HelpSteer3-Preference study (Exp~117)}
+\label{app:exp116_117}
+To test whether a practitioner can identify high-gain vs.\ low-gain judge pools \emph{before} seeing held-out labels, Exp~116 (\posthoc; 13 item-level pools across 6 dataset families, $n{=}100$, $80\times 5$ cluster-disjoint splits) computes a zero-tuning 5-fold out-of-fold validation-only estimator $\hat{\Delta}_{\text{oof}}^{\text{val}}$ purely from the $n{=}100$ single-vote validation split (\cref{tab:exp116}). Averaged across validation splits, pool-level $\bar{\Delta}_{\text{oof}}^{\text{val}}$ predicts held-out $\bar{\Delta}^{\text{test}}$ with Pearson $r{=}0.992$ ($r_{\text{Sp}}{=}0.978$, MAE $1.27$~sp) vs.\ Spearman and $r{=}0.994$ ($r_{\text{Sp}}{=}0.962$, MAE $1.12$~sp) vs.\ Pearson, achieving \textbf{13/13 (100\%)} pool-level regime accuracy ($\Delta{>}{+}1.0$~sp; LODFO 100\%, MAE $1.65/1.16$~sp), while single-split ($n{=}100$) flag rates exhibit finite-sample variance (56--99\% on strong-gain pools vs.\ 0.3--38\% on low-gain pools) and \texttt{Always-Proper} has \textbf{0/13} CIs below zero ($+11.87$ vs.\ gated $+11.56$~sp). Exp~117 (\prereg; 2-step pre-forecast freeze prior to any forecast) then evaluates 6 homogeneous 3-company frontier judges on $T{=}480$ unseen $K{=}7$ HelpSteer3-Preference pairs \citep{wang2025helpsteer3} (1{,}440 votes, 3 raters/pair, 0 truncated, 0 overlap with HelpSteer2/Arena; 480/480 for OpenAI/Google, 474/480 for Anthropic). All 6/6 beat the base rate ($\nRPS{=}0.1974$) by $+21.90\text{--}36.33$~sp with $\rho_{\text{pool,Sp}}{=}{+}1.000$ and 45.50\% pooled / 35.50\% max-judge joint-win, returning \textbf{INCONCLUSIVE} ($+0.70/+0.53$~sp, $p_{\text{Holm}}{=}0.3716$; \cref{tab:exp117}). Crucially, Exp~116's locked validation-only estimator prospectively predicted $+0.75/+0.56$~sp (errors $0.05/0.04$~sp; \textbf{14/14} pool-level regime accuracy; single-split flag rate 38.0\%), while all 6/6 frontier judges beat exact mean-matched sharp collapse by \textbf{+23.38~sp} and max-entropy by \textbf{+1.08~sp} (high-disagreement $n{=}89$: $+25.93$ vs.\ sharp, $-1.53$ vs.\ max-entropy; low-disagreement $n{=}391$: $+23.28$ / $+1.70$~sp). Adding Exp~117 yields 24-set DL $+10.11/+6.61$~sp ($p_{\text{HKSJ}}{=}0.0039/0.0155$, 22/24 and 23/24 pos, 0 CIs $<0$) and \texttt{dedup\_20} DL $+7.64/+4.50$~sp ($p_{\text{HKSJ}}{=}0.0255/0.0673$; excl.\ Humicroedit $p{=}0.0039/0.0042$).
+
+\begin{table}[ht]
+\centering
+\caption{Exp~116 (strictly validation-only 5-fold OOF diagnostic at $n{=}100$, $80\times 5$ splits across 13 pools / 6 families) plus zero-leakage prospective test on unseen Exp~117 (bottom row; 14/14 regime accuracy at $+1.0$~sp threshold).}
+\label{tab:exp116}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcrrrrrr@{}}
+\toprule
+Pool / Study & Family & $K$ & $\hat{\Delta}_{\text{oof}}^{\text{val}}$ Sp & $\Delta^{\text{test}}$ Sp & $\hat{\Delta}_{\text{oof}}^{\text{val}}$ Pe & $\Delta^{\text{test}}$ Pe & Match \\
+\midrule
+Exp~94 Humicroedit (OW7) & Humicroedit & 4 & +75.57 & +74.68 & +75.22 & +73.57 & \checkmark \\
+Exp~96 Humicroedit (+Codex) & Humicroedit & 4 & +45.27 & +34.27 & +32.97 & +23.88 & \checkmark \\
+Exp~94 SBIC (OW7) & SBIC & 3 & +20.15 & +20.60 & +11.41 & +11.13 & \checkmark \\
+Exp~112 / 112b HS2 (F5 / F6) & HelpSteer2 & 5 & +7.17 / +6.71 & +7.08 / +5.91 & +5.31 / +5.44 & +4.57 / +4.70 & \checkmark \\
+Exp~94 DynaSent R1 / R2 (OW7) & DynaSent & 3 & +6.26 / $-$0.93 & +6.92 / $-$0.87 & +4.83 / $-$0.04 & +4.65 / $-$0.23 & \checkmark \\
+Exp~113A FRANK (F6) & FRANK & 2 & +3.80 & +4.02 & +2.45 & +2.70 & \checkmark \\
+Exp~96 DynaSent R1/R2, SBIC (+Codex) & Mixed & 3 & +3.01/+0.37/+0.05 & +1.36/+0.14/0.00 & +0.98/+0.08/0.00 & +0.17/+0.29/0.00 & \checkmark \\
+Exp~114 / 114c Arena (F4 / F6) & Arena140k & 3 & +0.21 / $-$0.21 & +0.11 / +0.12 & +0.19 / $-$0.36 & +0.08 / +0.01 & \checkmark \\
+\midrule
+\textbf{Prospective Exp~117 HS3 (F6, unseen)} & HelpSteer3 & 7 & \textbf{+0.75} & \textbf{+0.70} & \textbf{+0.56} & \textbf{+0.53} & \checkmark \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Exp~117 (\prereg, unseen $K{=}7$ HelpSteer3-Preference, $T{=}480$ pairs / 1{,}440 votes, 6/6 frontier judges $>$ base rate, 45.50\% pooled / 35.50\% max-judge joint-win, $B{=}1{,}000\times 50$). Positive favors $\nRPS$ selection; verdict \textbf{INCONCLUSIVE} (0 reversal).}
+\label{tab:exp117}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Arm / Metric ($n{=}100$) & vs Comp.\ 1 [95\% CI] & vs Comp.\ 2 [95\% CI] & $p_{\text{Holm}}$ / Note \\
+\midrule
+\textbf{Primary as-is $\nRPS$ (Sp / Pe, sp)} & +0.70 [$-$0.25, +1.86] & +0.53 [$-$0.48, +1.59] & 0.3716 / 0.3716 \\
+Leak-free $\text{val\_skill}{>}0$ (0\% fb, Sp / Pe) & +0.70 [$-$0.25, +1.86] & +0.53 [$-$0.48, +1.59] & 0.0\% fallback \\
+Agreement selectors (\texttt{acc\_3way} / $\kappa_{\text{lin}}$ / $\kappa_{\text{quad}}$) & +1.64 [$-$0.01, +3.68] & +0.13 / $-$0.08 & $p_{\text{raw}}{=}0.054 / 0.83$ \\
+CV5 recal.\ 1p / 2p vs.\ Sp (60$\times$5, sp) & +0.57 [$-$2.35, +3.23] & +0.36 [$-$1.30, +2.74] & In$-$CV5 $+0.04$ \\
+\textbf{$K{=}7$ dispersion (\texttt{Full$-$Adj} / \texttt{Full$-$MaxEnt})} & \textbf{+23.38~sp} (6/6) & \textbf{+1.08~sp} (6/6) & Hi-disagree +25.93 \\
 \bottomrule
 \end{tabular}}
 \end{table}

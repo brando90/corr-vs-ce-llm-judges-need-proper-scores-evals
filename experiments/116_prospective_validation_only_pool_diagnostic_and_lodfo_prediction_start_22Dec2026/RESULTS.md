@@ -17,7 +17,7 @@ Directly answering the main methodological critique that the empirical phase bou
    - **vs. Pearson:** Spearman $r = 0.962$, Pearson $r = 0.994$, $\text{MAE} = 1.16\text{ sp}$, **`100.0%`** regime accuracy.
 3. **Minimax safety of `Always-Proper` selection:**
    - Across all `13/13` pools, **`0/13`** have an `Always-Proper` 95% confidence interval below `0` against either Spearman or Pearson.
-   - Mean held-out gain vs. Spearman is `+11.87 sp` for `Always-Proper` vs. `+11.56 sp` for gated selection ($\hat{\Delta}_{\text{oof}}^{\text{val}} > 0$), confirming that practitioners can safely default to proper-score selection everywhere while using $\hat{\Delta}_{\text{oof}}^{\text{val}}$ to diagnose whether a pool is in the gain regime before touching held-out data.
+   - Mean held-out gain vs. Spearman is `+11.87 sp` for `Always-Proper` vs. `+11.56 sp` for gated selection ($\hat{\Delta}_{\text{oof}}^{\text{val}} > +1.0\text{ sp}$), confirming that practitioners can safely default to proper-score selection everywhere while using $\hat{\Delta}_{\text{oof}}^{\text{val}}$ to diagnose whether a pool is in the gain regime before touching held-out data.
 
 ## Per-Pool Results ($n = 100$, `80 × 5` Cluster-Disjoint Splits)
 

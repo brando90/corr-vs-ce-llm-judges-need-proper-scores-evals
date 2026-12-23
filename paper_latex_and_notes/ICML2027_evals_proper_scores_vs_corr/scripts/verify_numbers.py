@@ -329,6 +329,56 @@ if e115b_p.exists():
     check_signed_in(by_ds_b["frank_cnndm_frontier6"]["by_n"]["100"]["cv1p_sp_gain"]["mean"], "Exp115B FRANK cv1p Sp")
     check_signed_in(by_ds_b["frank_cnndm_frontier6"]["by_n"]["100"]["cv2p_sp_gain"]["mean"], "Exp115B FRANK cv2p Sp")
 
+# Exp 116 prospective validation-only pool diagnostic
+e116_p = REPO / "experiments/116_prospective_validation_only_pool_diagnostic_and_lodfo_prediction_start_22Dec2026/results/exp116_results.json"
+if e116_p.exists():
+    e116 = json.loads(e116_p.read_text())
+    sp116 = e116["summary_vs_spearman"]["direct_val_oof_vs_test"]
+    pe116 = e116["summary_vs_pearson"]["direct_val_oof_vs_test"]
+    checks += 2
+    if sp116["n_correct_regime"] != 13 or pe116["n_correct_regime"] != 13:
+        errors.append("Exp116 regime accuracy not 13/13")
+    if e116["minimax_safety"]["n_always_proper_ci_below_0_sp"] != 0:
+        errors.append("Exp116 minimax safety CI<0 != 0")
+    check_in(f"{sp116['pearson_r']:.3f}", "Exp116 Sp Pearson r")
+    check_in(f"{pe116['pearson_r']:.3f}", "Exp116 Pe Pearson r")
+    check_in(f"{sp116['spearman_r']:.3f}", "Exp116 Sp Spearman r")
+    check_in(f"{sp116['mae_sp']:.2f}", "Exp116 Sp MAE")
+    check_in(f"{pe116['mae_sp']:.2f}", "Exp116 Pe MAE")
+
+# Exp 117 preregistered K=7 HelpSteer3-Preference & prospective Exp 116 test + Exp 101g
+e117_p = REPO / "experiments/117_preregistered_multi_frontier_helpsteer3_preference_and_prospective_diagnostic_start_22Dec2026/results/exp117_results.json"
+if e117_p.exists():
+    e117 = json.loads(e117_p.read_text())
+    checks += 3
+    if e117.get("headline_verdict_n100") != "INCONCLUSIVE":
+        errors.append(f"Exp117 unexpected verdict: {e117.get('headline_verdict_n100')}")
+    if not (e117["h117_prospective_exp116_test"]["prospective_regime_match_sp"] and e117["h117_prospective_exp116_test"]["prospective_regime_match_pe"]):
+        errors.append("Exp117 prospective regime match failed")
+    if e117["h117_dispersion_k7"]["n_judges_full_beats_adj"] != 6 or e117["h117_dispersion_k7"]["n_judges_full_beats_maxent"] != 6:
+        errors.append("Exp117 dispersion not 6/6")
+    p117 = e117["primary_n100"]
+    check_signed_in(p117["vs_spearman_nrps_sp"]["mean"], "Exp117 primary Sp mean")
+    check_signed_in(p117["vs_pearson_nrps_sp"]["mean"], "Exp117 primary Pe mean")
+    check_in(f"{p117['vs_spearman_nrps_sp']['p_holm']:.4f}", "Exp117 p_Holm")
+    check_in(f"{100.0 * e117['dominance']['pooled_any_judge_joint_win']:.2f}", "Exp117 pooled dominance")
+    check_in(f"{100.0 * e117['dominance']['max_single_judge_joint_win']:.2f}", "Exp117 max-judge dominance")
+    check_signed_in(e117["h117_prospective_exp116_test"]["val_only_oof_sp_gain_mean"], "Exp117 prospective OOF Sp")
+    check_signed_in(e117["h117_prospective_exp116_test"]["val_only_oof_pe_gain_mean"], "Exp117 prospective OOF Pe")
+    check_signed_in(e117["h117_dispersion_k7"]["mean_full_minus_adj_sp"], "Exp117 dispersion Full-Adj")
+    check_signed_in(e117["h117_dispersion_k7"]["mean_full_minus_maxent_sp"], "Exp117 dispersion Full-MaxEnt")
+
+e101g_p = REPO / "experiments/101_lodo_and_random_effects_meta_analysis_sixteen_sets_start_20Dec2026/results/meta_analysis_24sets_sensitivity.json"
+if e101g_p.exists():
+    e101g = json.loads(e101g_p.read_text())
+    for comp in ("spearman", "pearson"):
+        a24 = e101g["all_24"]["subgroups"][comp]["all_24"]
+        d20 = e101g["dedup_20_frontier"]["subgroups"][comp]["dedup_20_frontier"]
+        check_signed_in(a24["mu_re"], f"Exp101g all_24 {comp} DL")
+        check_in(f"{a24['p_hksj']:.4f}".lstrip("0"), f"Exp101g all_24 {comp} HKSJ p")
+        check_signed_in(d20["mu_re"], f"Exp101g dedup_20 {comp} DL")
+        check_in(f"{d20['p_hksj']:.4f}".lstrip("0"), f"Exp101g dedup_20 {comp} HKSJ p")
+
 # PDF + TeX anonymization & compliance checks
 pdf = PAPER / "main.pdf"
 txt = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)

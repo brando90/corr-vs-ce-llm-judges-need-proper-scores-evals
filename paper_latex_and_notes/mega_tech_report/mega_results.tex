@@ -12,6 +12,7 @@
 8 & 12-21-2026 & 112 & CONFIRMED (p\_Holm = 0.0040): +7.14 [+3.52, +11.28] sp vs Spearman and +4.76 [+2.17, +7.84] sp vs Pearson (leak-free val\_skill > 0: +5.49 / +4.14 sp); all 3 metrics agree. \\
 9 & 12-22-2026 & 113 & CONFIRMED on unseen FRANK CNN/DM (6/6 frontier judges > base rate, +26 to +37 sp): +4.42/+2.77 sp as-is (p\_Holm = 0.0040) and +3.78/+1.18 sp after 1-param logit-intercept recalibration (p\_Holm = 0.0040/0.0060). \\
 10 & 12-22-2026 & 114 & Exp 114 Arena 140k frontier returns REFUTED (+0.14/+0.12 sp, p\_Holm = 1.0, 4/4 > base, 70.25\% dom., 0 reversal; 3-co. 114b +0.15/+0.04 sp); Exp 115 proves 6/6 Lean 4 ordinal shape theorems (-81.82\% skill witness, 1/16 mean-recal LB), +24.9--25.9 sp real frontier dispersion skill, and 2p temp+tilt resolving FRANK. \\
+11 & 12-22-2026 & 116 & Exp 116 zero-tuning validation-only 5-fold OOF diagnostic achieves 13/13 (100\%) regime accuracy (r = 0.992/0.994, MAE 1.27/1.12 sp, 0/13 CI < 0) and prospectively predicts unseen K=7 HelpSteer3-Preference (Exp 117, INCONCLUSIVE +0.70/+0.53 sp, 6/6 > base) to 0.05/0.04 sp (14/14); all 6/6 frontier judges gain +23.38 sp over sharp collapse and +1.08 sp over max-entropy; 24-set DL +10.11/+6.61 sp (p = 0.0039/0.0155). \\
 \bottomrule
 \end{longtable}
 
@@ -64,3 +65,8 @@
 \section{Exps 114 and 115: Preregistered Arena 140k multi-frontier boundary (REFUTED at +0.14/+0.12 sp) and Lean 4 ordinal shape-blindness and nested CV recalibration phase diagram}
 \ResultMeta{10}{114}{12-22-2026 13:17}{114_preregistered_multi_frontier_arena_pairwise_preference_selection_start_22Dec2026}
 \input{results/114_115_arena_frontier_and_ordinal_shape_recal}
+
+\clearpage
+\section{Exps 116 and 117: Validation-only prospective pool diagnostic (14/14 regime accuracy) and preregistered K=7 HelpSteer3-Preference multi-frontier study}
+\ResultMeta{11}{116}{12-22-2026 20:20}{117_preregistered_multi_frontier_helpsteer3_preference_and_prospective_diagnostic_start_22Dec2026}
+\input{results/116_117_prospective_diagnostic_and_helpsteer3_frontier}

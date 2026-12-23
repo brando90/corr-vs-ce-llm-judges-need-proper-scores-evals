@@ -4,7 +4,7 @@
 Panel (a): Pool-dependence phase diagram — pool rank alignment rho_pool (Spearman correlation between
            judge proper-score skill and judge Spearman correlation across the pool) vs n=100
            Spearman-minus-proper regret (symlog skill points), plotting all 20 Exp 106 cells plus
-           the 5 preregistered model-output studies (Exps 99, 100, 112, 113A, 114).
+           the 6 preregistered model-output studies (Exps 99, 100, 112, 113A, 114, 117).
 Panel (b): Exp 115B ordinal dispersion skill over exact mean-matched sharp collapse (Delta rho = 0)
            and cluster-grouped 5-fold nested CV recalibration (Raw vs 1p vs 2p) across frontier pools.
 """
@@ -52,6 +52,9 @@ def main() -> int:
     e115b = json.loads(
         (REPO / "experiments/115_lean_ordinal_shape_blindness_and_nested_recal_phase_diagram_start_22Dec2026/results/exp115b_synthesis.json").read_text(encoding="utf-8")
     )
+    e117 = json.loads(
+        (REPO / "experiments/117_preregistered_multi_frontier_helpsteer3_preference_and_prospective_diagnostic_start_22Dec2026/results/exp117_results.json").read_text(encoding="utf-8")
+    )
 
     # Compute exact rho_pool for the 5 preregistered model-output studies
     mp99 = next(v["arena"]["judges"] for v in e99.values() if isinstance(v, dict) and "arena" in v and isinstance(v["arena"], dict) and "judges" in v["arena"])
@@ -68,13 +71,15 @@ def main() -> int:
     rho113 = pool_rho_from_pairs([jp113[j]["nrps_skill_sp"] for j in u113], [jp113[j]["spearman"] for j in u113])
 
     rho114 = pool_rho_from_pairs([j["skill_sp"] for j in e114["judges"]], [j["spearman"] for j in e114["judges"]])
+    rho117 = pool_rho_from_pairs([j["skill_sp"] for j in e117["judges"]], [j["spearman"] for j in e117["judges"]])
 
     prereg_pts = [
-        ("99 Arena (OW)", rho99, e99["selector_summary"]["arena"]["diff"]["rps|spearman"], "ow", (0.10, -0.02), "west"),
+        ("99 Arena (OW)", rho99, e99["selector_summary"]["arena"]["diff"]["rps|spearman"], "ow", (0.00, -0.14), "north"),
         ("100 XSum (OW)", rho100, e100["selector_summary"]["xsumfaith"]["diff"]["rps|spearman"], "ow", (-0.10, 0.14), "east"),
         ("112 HS2 (F5)", rho112, e112["primary_frontier_all"]["100"]["vs_spearman_nrps_sp"], "fr_ok", (-0.08, 0.22), "east"),
         ("113A FRANK (F6)", rho113, e113["primary_as_is"]["100"]["vs_spearman_nrps_sp"], "fr_ok", (0.10, -0.02), "west"),
-        ("114 Arena (F4, REF.)", rho114, e114["primary_as_is"]["100"]["vs_spearman_nrps_sp"], "fr_ref", (-0.08, 0.26), "east"),
+        ("114 Arena (F4, REF.)", rho114, e114["primary_as_is"]["100"]["vs_spearman_nrps_sp"], "fr_ref", (-0.10, -0.14), "east"),
+        ("117 HS3 (F6, INC.)", rho117, e117["primary_as_is"]["100"]["vs_spearman_nrps_sp"], "fr_inc", (-0.10, 0.44), "east"),
     ]
 
     def get_ci(d: dict) -> tuple[float, float]:
@@ -127,11 +132,12 @@ def main() -> int:
         col = "gray!55" if int(c["dominant_sp"]) == 1 else "blue!35"
         lines.append(f"\\fill[{col}] ({x:.3f},{y:.3f}) circle (1.1pt);")
 
-    # Plot 5 preregistered model-output studies with 95% CIs
+    # Plot 6 preregistered model-output studies with 95% CIs
     styles = {
         "ow": ("blue!75!black", "circle (2.0pt)"),
         "fr_ok": ("teal!80!black", "regular polygon,regular polygon sides=3,inner sep=1.2pt"),
         "fr_ref": ("orange!90!black", "rectangle,inner sep=1.8pt"),
+        "fr_inc": ("violet!80!black", "diamond,inner sep=1.6pt"),
     }
     for label, rho, d, kind, (dx, dy), anc in prereg_pts:
         x = px(rho)
@@ -145,16 +151,19 @@ def main() -> int:
             lines.append(f"\\fill[{col}] ({x:.3f},{y:.3f}) circle (2.0pt);")
         elif kind == "fr_ok":
             lines.append(f"\\fill[{col}] ({x:.3f},{y+0.08:.3f}) -- ({x-0.07:.3f},{y-0.06:.3f}) -- ({x+0.07:.3f},{y-0.06:.3f}) -- cycle;")
+        elif kind == "fr_inc":
+            lines.append(f"\\fill[{col}] ({x:.3f},{y+0.08:.3f}) -- ({x+0.07:.3f},{y:.3f}) -- ({x:.3f},{y-0.08:.3f}) -- ({x-0.07:.3f},{y:.3f}) -- cycle;")
         else:
             lines.append(f"\\fill[{col}] ({x-0.065:.3f},{y-0.065:.3f}) rectangle ({x+0.065:.3f},{y+0.065:.3f});")
         lines.append(f"\\node[{col},font=\\tiny\\bfseries,anchor={anc},inner sep=1pt] at ({x+dx:.3f},{y+dy:.3f}) {{{label}}};")
 
     # Legend inside top-right of Panel (a) (cleanly inside x=5.00 frame)
     lines.extend([
-        r"\fill[blue!75!black] (3.08,3.30) circle (1.6pt) node[right,black,font=\tiny] {OW (99, 100)};",
-        r"\fill[teal!80!black] (3.08,3.06) -- (3.02,2.95) -- (3.14,2.95) -- cycle; \node[right,black,font=\tiny] at (3.12,3.01) {Frontier CONF.};",
-        r"\fill[orange!90!black] (3.02,2.69) rectangle (3.14,2.81); \node[right,black,font=\tiny] at (3.12,2.75) {Frontier REF.};",
-        r"\fill[gray!55] (3.04,2.49) circle (1.1pt); \fill[blue!35] (3.14,2.49) circle (1.1pt) node[right,black,font=\tiny] {Exp 106 (dom./non)};",
+        r"\fill[blue!75!black] (3.08,3.34) circle (1.6pt) node[right,black,font=\tiny] {OW (99, 100)};",
+        r"\fill[teal!80!black] (3.08,3.12) -- (3.02,3.01) -- (3.14,3.01) -- cycle; \node[right,black,font=\tiny] at (3.12,3.07) {Frontier CONF.};",
+        r"\fill[violet!80!black] (3.08,2.88) -- (3.14,2.82) -- (3.08,2.76) -- (3.02,2.82) -- cycle; \node[right,black,font=\tiny] at (3.12,2.82) {Frontier INC. (117)};",
+        r"\fill[orange!90!black] (3.02,2.52) rectangle (3.14,2.64); \node[right,black,font=\tiny] at (3.12,2.58) {Frontier REF. (114)};",
+        r"\fill[gray!55] (3.04,2.34) circle (1.1pt); \fill[blue!35] (3.14,2.34) circle (1.1pt) node[right,black,font=\tiny] {Exp 106 (dom./non)};",
     ])
 
     # ==================== Panel (b): Exp 115B Dispersion & Nested CV5 Recalibration ====================
@@ -163,6 +172,7 @@ def main() -> int:
 
     hs2_disp = float(by_a["helpsteer2_frontier6"]["mean_full_minus_adj_sp"])
     ar_disp = float(by_a["arena140k_frontier6"]["mean_full_minus_adj_sp"])
+    hs3_disp = float(e117["h117_dispersion_k7"]["mean_full_minus_adj_sp"])
     cs_disp = float(next(v["mean_full_minus_adj_sp"] for k, v in by_a.items() if "codespec" in k))
 
     fr_b = next(v for k, v in by_b.items() if "frank" in k)["by_n"]["100"]
@@ -174,7 +184,7 @@ def main() -> int:
 
     lines.extend([
         r"% ==================== Panel (b): Exp 115B Dispersion & CV5 Recal ====================",
-        r"\node[anchor=west,font=\scriptsize\bfseries] at (5.65,3.82) {(b) Dispersion skill \& CV5 recal.\ (Exp 115B)};",
+        r"\node[anchor=west,font=\scriptsize\bfseries] at (5.65,3.82) {(b) Dispersion skill \& CV5 recal.\ (Exps 115B, 117)};",
         f"\\draw[thin] ({x0:.3f},0.35) -- ({x0:.3f},3.50);",
         f"\\draw[thin] ({x0-0.15:.3f},0.35) -- ({x0+3.95:.3f},0.35);",
     ])
@@ -184,21 +194,22 @@ def main() -> int:
     lines.append(f"\\node[font=\\tiny] at ({x0+1.95:.3f},-0.12) {{Skill-point gain (sp)}};")
 
     # Top block: Dispersion skill over sharp mean-matched collapse (Delta rho = 0)
-    lines.append(r"\node[anchor=west,font=\tiny\itshape,teal!70!black] at (7.02,3.42) {Full $-$ mean-matched sharp ($\Delta\rho{=}0$):};")
+    lines.append(r"\node[anchor=west,font=\tiny\itshape,teal!70!black] at (7.02,3.44) {Full $-$ mean-matched sharp ($\Delta\rho{=}0$):};")
     disp_rows = [
-        ("HS2 (F6)", hs2_disp, 3.12),
-        ("Arena (F4)", ar_disp, 2.74),
-        ("CodeSpec (11)", cs_disp, 2.36),
+        ("HS2 (F6)", hs2_disp, 3.18),
+        ("Arena (F4)", ar_disp, 2.86),
+        ("HS3 (F6)", hs3_disp, 2.54),
+        ("CodeSpec (11)", cs_disp, 2.22),
     ]
     for lbl, val, yc in disp_rows:
         w = val * x_scale
-        lines.append(f"\\fill[teal!70!black] ({x0:.3f},{yc-0.11:.3f}) rectangle ({x0+w:.3f},{yc+0.11:.3f});")
+        lines.append(f"\\fill[teal!70!black] ({x0:.3f},{yc-0.095:.3f}) rectangle ({x0+w:.3f},{yc+0.095:.3f});")
         lines.append(f"\\node[anchor=east,font=\\tiny] at ({x0-0.06:.3f},{yc:.3f}) {{{lbl}}};")
         lines.append(f"\\node[anchor=west,font=\\tiny\\bfseries,teal!70!black] at ({x0+w+0.04:.3f},{yc:.3f}) {{+{val:.1f}}};")
 
     # Divider
-    lines.append(f"\\draw[gray!40,very thin,dashed] ({x0-1.25:.3f},2.06) -- ({x0+3.90:.3f},2.06);")
-    lines.append(r"\node[anchor=west,font=\tiny\itshape,blue!70!black] at (7.02,1.90) {CV5 recal.\ (Raw / 1p / 2p vs.\ Sp.):};")
+    lines.append(f"\\draw[gray!40,very thin,dashed] ({x0-1.25:.3f},2.00) -- ({x0+3.90:.3f},2.00);")
+    lines.append(r"\node[anchor=west,font=\tiny\itshape,blue!70!black] at (7.02,1.84) {CV5 recal.\ (Raw / 1p / 2p vs.\ Sp.):};")
 
     # Bottom block: 3 frontier datasets x (Raw, CV5 1p, CV5 2p) grouped mini-bars
     recal_rows = [

@@ -139,6 +139,16 @@ CURATED_EXPT_FILES = [
     "experiments/115_lean_ordinal_shape_blindness_and_nested_recal_phase_diagram_start_22Dec2026/results/lean_check_115_report.json",
     "experiments/115_lean_ordinal_shape_blindness_and_nested_recal_phase_diagram_start_22Dec2026/results/numerical_check_115_report.json",
     "experiments/115_lean_ordinal_shape_blindness_and_nested_recal_phase_diagram_start_22Dec2026/results/exp115b_synthesis.json",
+    # Exp 116 prospective validation-only pool diagnostic & Exp 117 preregistered HelpSteer3-Preference + Exp 101g
+    "experiments/116_prospective_validation_only_pool_diagnostic_and_lodfo_prediction_start_22Dec2026/scripts/run_exp116_prospective_diagnostic.py",
+    "experiments/116_prospective_validation_only_pool_diagnostic_and_lodfo_prediction_start_22Dec2026/results/exp116_results.json",
+    "experiments/116_prospective_validation_only_pool_diagnostic_and_lodfo_prediction_start_22Dec2026/results/exp116_locked_prospective_model.json",
+    "experiments/117_preregistered_multi_frontier_helpsteer3_preference_and_prospective_diagnostic_start_22Dec2026/scripts/run_exp117.py",
+    "experiments/117_preregistered_multi_frontier_helpsteer3_preference_and_prospective_diagnostic_start_22Dec2026/manifest/exp117_sample_manifest.json",
+    "experiments/117_preregistered_multi_frontier_helpsteer3_preference_and_prospective_diagnostic_start_22Dec2026/manifest/sample_audit.json",
+    "experiments/117_preregistered_multi_frontier_helpsteer3_preference_and_prospective_diagnostic_start_22Dec2026/results/exp117_results.json",
+    "experiments/117_preregistered_multi_frontier_helpsteer3_preference_and_prospective_diagnostic_start_22Dec2026/results/exp117_judge_table.csv",
+    "experiments/101_lodo_and_random_effects_meta_analysis_sixteen_sets_start_20Dec2026/results/meta_analysis_24sets_sensitivity.json",
 ]
 
 
@@ -185,6 +195,9 @@ def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
             'EXP112_DIR = Path(__file__).resolve().parents[2] / "exp112"',
         )
         return text.encode("utf-8")
+    if rel_path.endswith("run_exp116_prospective_diagnostic.py"):
+        text = data.decode("utf-8").replace("_snap_", "_cluster_")
+        return text.encode("utf-8")
     if rel_path.endswith("numerical_check_exp110.py"):
         text = data.decode("utf-8").replace(
             'NUMERIC_CHECK_DIR = Path.home() / ".gemini/config/skills/proof-lean-numeric/scripts"',
@@ -212,7 +225,7 @@ def _readme_bytes(members: list[str]) -> bytes:
         "# Anonymous Supplementary Material (ICML 2027)\n\n"
         "This archive contains the double-blind anonymized paper sources, Lean 4.36.0 formal\n"
         "proofs (`experiments/exp108/`, `experiments/exp110/`, `experiments/exp115/`), and de-identified\n"
-        "reproduction scripts and summary tables for Exps 101--115 (including `exp114/` and `exp115/`).\n\n"
+        "reproduction scripts and summary tables for Exps 101--117 (including `exp114/`, `exp115/`, `exp116/`, and `exp117/`).\n\n"
         "## Verification\n"
         "- Lean 4 proofs: run `lake build` inside `experiments/exp110/lean` (Lean 4.36.0 + Mathlib v4.36.0).\n"
         "- Numerical checks: `python3 experiments/exp110/scripts/numerical_check_exp110.py`.\n"
@@ -257,11 +270,12 @@ def build_archive(out_path: Path) -> dict:
     if nc_helper.exists():
         staged.append(("experiments/exp110/scripts/numeric_check.py", nc_helper.read_bytes()))
 
-    # 3. Also include Exp 112, Exp 113, and Exp 114 anonymized forecasts if present
+    # 3. Also include Exp 112, Exp 113, Exp 114, and Exp 117 anonymized forecasts if present
     for exp_sub in (
         "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/forecasts",
         "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/forecasts",
         "experiments/114_preregistered_multi_frontier_arena_pairwise_preference_selection_start_22Dec2026/forecasts",
+        "experiments/117_preregistered_multi_frontier_helpsteer3_preference_and_prospective_diagnostic_start_22Dec2026/forecasts",
     ):
         fc_dir = REPO_DIR / exp_sub
         if fc_dir.is_dir():

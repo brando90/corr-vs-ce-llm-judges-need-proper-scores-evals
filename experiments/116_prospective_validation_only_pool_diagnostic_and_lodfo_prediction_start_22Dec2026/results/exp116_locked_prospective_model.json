@@ -1,0 +1,49 @@
+{
+  "schema_version": "exp116-locked-prospective-model-v1",
+  "triage_threshold_sp": 1.0,
+  "trained_on_pools": [
+    "exp94_dynasent_r1",
+    "exp94_dynasent_r2",
+    "exp94_humicroedit",
+    "exp94_sbic_offensive",
+    "exp96_dynasent_r1_codex",
+    "exp96_dynasent_r2_codex",
+    "exp96_humicroedit_codex",
+    "exp96_sbic_offensive_codex",
+    "exp112_helpsteer2_f5",
+    "exp112b_helpsteer2_f6",
+    "exp113a_frank_f6",
+    "exp114_arena_f4",
+    "exp114c_arena_f6"
+  ],
+  "trained_on_families": [
+    "Arena140k",
+    "DynaSent",
+    "FRANK_CNNDM",
+    "HelpSteer2",
+    "Humicroedit",
+    "SBIC"
+  ],
+  "vs_spearman": {
+    "locked_model_1feat": {
+      "w_oof": 0.9362641200980172,
+      "b": -0.18439250760473738
+    },
+    "locked_model_2feat": {
+      "w_oof": 0.9015892726664118,
+      "w_pdis": 5.149452568534605,
+      "b": -2.1249955810079206
+    }
+  },
+  "vs_pearson": {
+    "locked_model_1feat": {
+      "w_oof": 0.9457373053735938,
+      "b": -0.42027892194017324
+    },
+    "locked_model_2feat": {
+      "w_oof": 0.916492670274623,
+      "w_pdis": 3.4837332942809347,
+      "b": -1.3534924359675142
+    }
+  }
+}

@@ -13,6 +13,7 @@
 9 & 12-22-2026 & 113 & CONFIRMED on unseen FRANK CNN/DM (6/6 frontier judges > base rate, +26 to +37 sp): +4.42/+2.77 sp as-is (p\_Holm = 0.0040) and +3.78/+1.18 sp after 1-param logit-intercept recalibration (p\_Holm = 0.0040/0.0060). \\
 10 & 12-22-2026 & 114 & Exp 114 Arena 140k frontier returns REFUTED (+0.14/+0.12 sp, p\_Holm = 1.0, 4/4 > base, 70.25\% dom., 0 reversal; 3-co. 114b +0.15/+0.04 sp); Exp 115 proves 6/6 Lean 4 ordinal shape theorems (-81.82\% skill witness, 1/16 mean-recal LB), +24.9--25.9 sp real frontier dispersion skill, and 2p temp+tilt resolving FRANK. \\
 11 & 12-22-2026 & 116 & Exp 116 zero-tuning validation-only 5-fold OOF diagnostic achieves 13/13 (100\%) regime accuracy (r = 0.992/0.994, MAE 1.27/1.12 sp, 0/13 CI < 0) and prospectively predicts unseen K=7 HelpSteer3-Preference (Exp 117, INCONCLUSIVE +0.70/+0.53 sp, 6/6 > base) to 0.05/0.04 sp (14/14); all 6/6 frontier judges gain +23.38 sp over sharp collapse and +1.08 sp over max-entropy; 24-set DL +10.11/+6.61 sp (p = 0.0039/0.0155). \\
+12 & 12-23-2026 & 118 & Exp 118 confirms 0/12 Always-Proper CIs < 0 across n in {25..200} (1-split OOF SD 25.64 -> 11.49 sp), shows Top-2 Proper beats Top-2 Spearman/Pearson (+10.98/+9.23 sp, 0/12 CI < 0) and helps non-dominant pools (+4.89 OW, +0.55 frontier) but dilutes dominant pools (-15.24 sp vs Top-1 Proper), and quantifies paired OW-7 -> Frontier-6 compression (HS2 +21.80 -> +6.45, Arena +34.67 -> +0.15 sp); Exp 109 frozen pre-forecast (c1f0f88c / 730a2a9a, 7/7 token preflight pass) and queued on SNAP skampere2. \\
 \bottomrule
 \end{longtable}
 
@@ -70,3 +71,8 @@
 \section{Exps 116 and 117: Validation-only prospective pool diagnostic (14/14 regime accuracy) and preregistered K=7 HelpSteer3-Preference multi-frontier study}
 \ResultMeta{11}{116}{12-22-2026 20:20}{117_preregistered_multi_frontier_helpsteer3_preference_and_prospective_diagnostic_start_22Dec2026}
 \input{results/116_117_prospective_diagnostic_and_helpsteer3_frontier}
+
+\clearpage
+\section{Exp 118 (budget scaling, Top-2 proper simplex ensemble, paired tier transition) and Exp 109 pre-forecast freeze}
+\ResultMeta{12}{118}{12-23-2026 00:48}{118_paired_tier_transition_budget_curve_and_top2_proper_ensemble_start_23Dec2026}
+\input{results/118_budget_top2_ensemble_and_tier_transition}

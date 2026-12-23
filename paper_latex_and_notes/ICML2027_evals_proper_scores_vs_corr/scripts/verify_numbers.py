@@ -379,6 +379,28 @@ if e101g_p.exists():
         check_signed_in(d20["mu_re"], f"Exp101g dedup_20 {comp} DL")
         check_in(f"{d20['p_hksj']:.4f}".lstrip("0"), f"Exp101g dedup_20 {comp} HKSJ p")
 
+# Exp 118 validation-budget scaling, Top-2 proper simplex ensemble & paired tier-transition synthesis
+e118_p = REPO / "experiments/118_paired_tier_transition_budget_curve_and_top2_proper_ensemble_start_23Dec2026/results/exp118_results.json"
+if e118_p.exists():
+    e118 = json.loads(e118_p.read_text())
+    checks += 2
+    pa = e118["part_a_budget_curve"]
+    if any(pa[b]["n_ci_below_0_sp"] != 0 or pa[b]["n_ci_below_0_pe"] != 0 for b in ("25", "50", "100", "150", "200")):
+        errors.append("Exp118 Part A Always-Proper CI<0 != 0 at some budget")
+    pb = e118["part_b_top2_ensemble"]["summary"]
+    if pb["top2_pr_vs_top2_sp"]["all_n_ci_below_0"] != 0 or pb["top2_pr_vs_top2_pe"]["all_n_ci_below_0"] != 0:
+        errors.append("Exp118 Part B Top-2 Proper vs Top-2 Corr CI<0 != 0")
+    check_in(f"{pa['25']['mean_single_split_oof_sp_sd']:.2f}", "Exp118 Part A n=25 1-split SD")
+    check_in(f"{pa['200']['mean_single_split_oof_sp_sd']:.2f}", "Exp118 Part A n=200 1-split SD")
+    check_signed_in(pb["top2_pr_vs_top2_sp"]["all_mean"], "Exp118 Top-2 Pr vs Top-2 Sp")
+    check_signed_in(pb["top2_pr_vs_top2_pe"]["all_mean"], "Exp118 Top-2 Pr vs Top-2 Pe")
+    check_signed_in(pb["top2_pr_vs_top1_pr"]["frontier_mean"], "Exp118 Top-2 vs Top-1 Frontier")
+    check_signed_in(pb["top2_pr_vs_top1_pr"]["ow_mean"], "Exp118 Top-2 vs Top-1 OW")
+    check_signed_in(pb["top2_pr_vs_top1_pr"]["dom_mean"], "Exp118 Top-2 vs Top-1 Dom")
+    pc = {p["benchmark"]: p for p in e118["part_c_tier_transition"]["pairs"]}
+    check_signed_in(pc["HelpSteer2 (K=5, helpfulness)"]["delta_sp_frontier_minus_ow"], "Exp118 Part C HS2 delta Sp")
+    check_signed_in(pc["Arena 140k (K=3, pairwise preference)"]["delta_pe_frontier_minus_ow"], "Exp118 Part C Arena delta Pe")
+
 # PDF + TeX anonymization & compliance checks
 pdf = PAPER / "main.pdf"
 txt = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)

@@ -39,6 +39,10 @@ FORBIDDEN_TOKENS = [
     "valkyrie",
     "brando90",
     "skampere",
+    "queued on snap",
+    " on snap",
+    "c1f0f88",
+    "730a2a9",
     "mercury1",
     "mercury2",
     "veribench",
@@ -149,6 +153,9 @@ CURATED_EXPT_FILES = [
     "experiments/117_preregistered_multi_frontier_helpsteer3_preference_and_prospective_diagnostic_start_22Dec2026/results/exp117_results.json",
     "experiments/117_preregistered_multi_frontier_helpsteer3_preference_and_prospective_diagnostic_start_22Dec2026/results/exp117_judge_table.csv",
     "experiments/101_lodo_and_random_effects_meta_analysis_sixteen_sets_start_20Dec2026/results/meta_analysis_24sets_sensitivity.json",
+    # Exp 118 validation-budget scaling, Top-2 proper simplex ensemble & paired tier-transition synthesis
+    "experiments/118_paired_tier_transition_budget_curve_and_top2_proper_ensemble_start_23Dec2026/scripts/run_exp118.py",
+    "experiments/118_paired_tier_transition_budget_curve_and_top2_proper_ensemble_start_23Dec2026/results/exp118_results.json",
 ]
 
 
@@ -195,8 +202,12 @@ def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
             'EXP112_DIR = Path(__file__).resolve().parents[2] / "exp112"',
         )
         return text.encode("utf-8")
-    if rel_path.endswith("run_exp116_prospective_diagnostic.py"):
-        text = data.decode("utf-8").replace("_snap_", "_cluster_")
+    if rel_path.endswith("run_exp116_prospective_diagnostic.py") or rel_path.endswith("run_exp118.py") or rel_path.endswith("exp118_results.json"):
+        text = (
+            data.decode("utf-8")
+            .replace("_snap_", "_cluster_")
+            .replace("Exp 109 (OW-7; frozen c1f0f88c/730a2a9a, queued on SNAP)", "Exp 109 (OW-7; queued)")
+        )
         return text.encode("utf-8")
     if rel_path.endswith("numerical_check_exp110.py"):
         text = data.decode("utf-8").replace(
@@ -225,7 +236,7 @@ def _readme_bytes(members: list[str]) -> bytes:
         "# Anonymous Supplementary Material (ICML 2027)\n\n"
         "This archive contains the double-blind anonymized paper sources, Lean 4.36.0 formal\n"
         "proofs (`experiments/exp108/`, `experiments/exp110/`, `experiments/exp115/`), and de-identified\n"
-        "reproduction scripts and summary tables for Exps 101--117 (including `exp114/`, `exp115/`, `exp116/`, and `exp117/`).\n\n"
+        "reproduction scripts and summary tables for Exps 101--118 (including `exp114/`, `exp115/`, `exp116/`, `exp117/`, and `exp118/`).\n\n"
         "## Verification\n"
         "- Lean 4 proofs: run `lake build` inside `experiments/exp110/lean` (Lean 4.36.0 + Mathlib v4.36.0).\n"
         "- Numerical checks: `python3 experiments/exp110/scripts/numerical_check_exp110.py`.\n"

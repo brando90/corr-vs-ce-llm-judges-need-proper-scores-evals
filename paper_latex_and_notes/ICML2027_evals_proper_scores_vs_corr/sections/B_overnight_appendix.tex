@@ -1,4 +1,4 @@
-\section{Additional Stress Tests and Frontier Extensions (Exps~98--117)}
+\section{Additional Stress Tests and Frontier Extensions (Exps~98--118)}
 \label{app:stress}
 
 \subsection{Validation budget and 9-metric sweep (Exp~105, leak-free)}
@@ -305,6 +305,33 @@ Leak-free $\text{val\_skill}{>}0$ (0\% fb, Sp / Pe) & +0.70 [$-$0.25, +1.86] & +
 Agreement selectors (\texttt{acc\_3way} / $\kappa_{\text{lin}}$ / $\kappa_{\text{quad}}$) & +1.64 [$-$0.01, +3.68] & +0.13 / $-$0.08 & $p_{\text{raw}}{=}0.054 / 0.83$ \\
 CV5 recal.\ 1p / 2p vs.\ Sp (60$\times$5, sp) & +0.57 [$-$2.35, +3.23] & +0.36 [$-$1.30, +2.74] & In$-$CV5 $+0.04$ \\
 \textbf{$K{=}7$ dispersion (\texttt{Full$-$Adj} / \texttt{Full$-$MaxEnt})} & \textbf{+23.38~sp} (6/6) & \textbf{+1.08~sp} (6/6) & Hi-disagree +25.93 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Validation-budget scaling, leak-free Top-2 proper ensembling, and paired tier-transition synthesis (Exp~118)}
+\label{app:exp118}
+Exp~118 (\posthoc) evaluates three methodological extensions across the 12 self-contained Git-tracked item-level pools (6 families: Exp~94 $\times 4$, Exp~96 $\times 4$, Exp~112/112b sharing 480 HS2 items, Exp~113A, Exp~117; private-label Arena 140k Exps~114/114c are excluded from Parts~A--B and included in Part~C) (\cref{tab:exp118}). First, sweeping validation budgets $n\in\{25,50,100,150,200\}$ ($60\times 5$ cluster-disjoint splits; smaller pools cap at distinct validation items: Exp~96 $\approx 95$, HS2/HS3 $\approx 151$, FRANK $\approx 188$ at $n{=}200$) confirms \textbf{0/12} Always-Proper CIs $<0$ against both Spearman and Pearson at every budget, while single-split Spearman OOF SD drops $2.2\times$ ($25.64\to 11.49$~sp) and pool-level expected OOF correlation stays $r_{\text{Pe}}\in[0.988,0.999]$ vs.\ Spearman ($0.980\text{--}0.999$, regime acc.\ $75.0\text{--}100.0\%$ vs.\ Pearson). Second, at $n{=}100$ ($80\times 5$ splits), equal-weight \texttt{Top-2 Proper} simplex averaging $\tfrac{1}{2}(q_{\hat{j}_1}+q_{\hat{j}_2})$ beats \texttt{Top-2 Spearman} by \textbf{+10.98~sp} (10/12 pos, 0/12 CI$<0$) and \texttt{Top-2 Pearson} by \textbf{+9.23~sp} (12/12 pos, 0/12 CI$<0$); relative to \texttt{Top-1 Proper}, \texttt{Top-2 Proper} gains mainly on DynaSent (OW-4 mean $+4.89$~sp: DynaSent R1/R2 $+11.61/+15.07$ CIs $>0$, Humicroedit $-4.08$ CI $<0$; Frontier-4 mean $+0.55$~sp, 0/4 CIs $>0$) and hurts dominant-judge pools (\textbf{$-$15.24~sp}, 5/12 CIs $<0$, all-12 mean $-$3.27~sp), reinforcing \texttt{Top-1 Proper} as the minimax-safe default. Third, paired corpus comparisons (note different sample sizes $N{=}832\text{ vs }480$, $4{,}800\text{ vs }540$ and native logprobs vs.\ verbalized JSON, where Exp~107 showed verbalized JSON typically raises miscalibration) quantify regret compression from 7 open-weight judges to 6 frontier judges: HelpSteer2 ($+21.80/+18.69 \to +6.45/+4.66$~sp, remaining CONFIRMED) and Arena 140k ($+34.67/+32.82 \to +0.15/+0.04$~sp, collapsing into the rank-aligned REFUTED boundary).
+
+\begin{table}[ht]
+\centering
+\caption{Exp~118 (\posthoc): Part~A validation-budget scaling ($n\in\{25..200\}$, 12 Git-tracked pools / 6 families, excl.\ private-label Arena 140k, $60\times 5$ splits; at $n{=}200$ smaller pools cap at distinct validation items: Exp~96 $\approx 95$, HS2/HS3 $\approx 151$, FRANK $\approx 188$), Part~B leak-free \texttt{Top-2} simplex ensemble ($n{=}100$, $80\times 5$ splits), and Part~C paired corpus OW-7 vs.\ Frontier-6 tier transition.}
+\label{tab:exp118}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Analysis / Arm & Metric 1 & Metric 2 & Metric 3 & Frontier (4p) & OW (4p) & Dom.\ (4p) \\
+\midrule
+Part A: $n{=}25..200$ (vs.\ Sp) & $r_{\text{Pe}}$: .998/.999/.993/.988/.990 & 1-split SD: 25.64$\to$11.49 & CI$<0$ (Sp/Pe): \textbf{0/0} & \multicolumn{3}{c}{Reg.\ acc.\ 91.7--100\% Sp (75--100\% Pe)} \\
+\midrule
+Part B: \texttt{Top-2 Pr} vs \texttt{Top-2 Sp} & Mean \textbf{+10.98~sp} & Med.\ +4.24 & 10/12 pos (0 CI$<0$) & +3.48 & +19.66 & +9.80 \\
+Part B: \texttt{Top-2 Pr} vs \texttt{Top-2 Pe} & Mean \textbf{+9.23~sp} & Med.\ +2.98 & \textbf{12/12} pos (0 CI$<0$) & +2.26 & +17.38 & +8.06 \\
+Part B: \texttt{Top-2 Pr} vs \texttt{Top-1 Pr} & Mean $-$3.27~sp & Med.\ $-$1.55 & 4/12 pos (5 CI$<0$) & +0.55 (0/4 CI$>0$) & +4.89 (2/4 CI$>0$) & \textbf{$-$15.24} \\
+Part B: \texttt{Top-2 Pr} vs \texttt{Top-1 Sp / Pe} & +9.18 / +7.10~sp & +6.80 / +4.21 & 9/12 pos & +5.34 / +3.78 & +30.66 / +27.69 & $-$8.46 / $-$10.17 \\
+\midrule
+Part C: HelpSteer2 ($K{=}5$, OW$\to$F6) & OW +21.80 / +18.69 & F6 +6.45 / +4.66 & $\Delta$ $-$15.35 / $-$14.03 & \multicolumn{3}{c}{CONFIRMED (Exp~112 F5: +7.14/+4.76)} \\
+Part C: Arena 140k ($K{=}3$, OW$\to$F6) & OW +34.67 / +32.82 & F6 +0.15 / +0.04 & $\Delta$ $-$34.52 / $-$32.77 & \multicolumn{3}{c}{REFUTED (Exp~114 F4: +0.14/+0.12)} \\
 \bottomrule
 \end{tabular}}
 \end{table}

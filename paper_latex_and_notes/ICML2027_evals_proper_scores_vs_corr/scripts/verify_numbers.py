@@ -490,6 +490,69 @@ if e121_p.exists():
     check_signed_in(sa["event_brier_sp"]["mean"], "Exp121 event Brier Sp")
     check_signed_in(sb["sp_mean"], "Exp121 OOD Sp mean")
 
+# Exp 122A Lean 4.36.0 + Exp 122B/C Ordinal GRM, Kappa, Shrinkage
+e122_lean_p = REPO / "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/results/lean_check_122_report.json"
+e122_num_p = REPO / "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/results/numerical_check_122_report.json"
+if e122_lean_p.exists() and e122_num_p.exists():
+    e122_l = json.loads(e122_lean_p.read_text())
+    e122_n = json.loads(e122_num_p.read_text())
+    checks += 2
+    if e122_l.get("outcome") != "passed" or e122_l.get("problems"):
+        errors.append("Exp122A lean_check_122_report did not pass")
+    if e122_n.get("outcome") != "passed" or e122_n.get("argmin_bridge_violations", 1) != 0:
+        errors.append("Exp122A numerical_check_122_report did not pass")
+    for decl in (
+        "SimplexArgmin122.cdf_simplex_comb",
+        "SimplexArgmin122.ordinalRPS_j_simplex_ambiguity",
+        "SimplexArgmin122.ordinalRPS_j_simplex_jensen",
+        "SimplexArgmin122.ordinalRPS_self_uncertainty_eq",
+        "SimplexArgmin122.argmin_suboptimal_probs_valid",
+        "SimplexArgmin122.end_to_end_argmin_regret_bound",
+        "SimplexArgmin122.simplex_argmin_witness",
+    ):
+        checks += 1
+        if decl not in e122_l.get("axioms", {}) or not set(e122_l["axioms"][decl]).issubset(core_axioms):
+            errors.append(f"Exp122A axiom check failed for {decl}")
+
+e122_p = REPO / "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/results/exp122_results.json"
+if e122_p.exists():
+    e122 = json.loads(e122_p.read_text())
+    s122b = e122["part_b_summary_nrps_sp"]
+    s122c = e122["part_c_summary"]
+    checks += 2
+    if any(s122b[k]["all_12"]["n_ci_below_0"] != 0 for k in ("ordinal_grm_disc", "kappa_quad", "kappa_lin", "krippendorff_alpha", "reg_ce_1e2")):
+        errors.append("Exp122B nRPS CI<0 != 0")
+    if any(s122c[str(nb)]["shrink_vs_top1_pr"]["all12_n_ci_below_0"] != 0 for nb in (15, 25, 50, 100, 200)):
+        errors.append("Exp122C Simplex-J-Shrink CI<0 != 0")
+    s122b_w = e122["part_b_summary_w1_x100"]
+    for k in ("ordinal_grm_disc", "kappa_quad", "kappa_lin", "krippendorff_alpha", "reg_ce_1e2"):
+        check_signed_in(s122b[k]["all_12"]["mean"], f"Exp122B nRPS vs {k}")
+        check_signed_in(s122b[k]["dedup_11"]["mean"], f"Exp122B dedup11 vs {k}")
+        check_signed_in(s122b[k]["primary_7"]["mean"], f"Exp122B primary7 vs {k}")
+        check_signed_in(s122b_w[k]["all_12"]["mean"], f"Exp122B W1 vs {k}")
+    for nb in (15, 25, 50, 100, 200):
+        check_signed_in(s122c[str(nb)]["shrink_vs_top1_pr"]["all12_mean"], f"Exp122C n={nb} Shrink")
+
+# Exp 123 Crowd corruption & selective escalation AURC
+e123_p = REPO / "experiments/123_adversarial_rater_corruption_breakdown_and_uncertainty_selective_escalation_aurc_start_23Dec2026/results/exp123_results.json"
+if e123_p.exists():
+    e123 = json.loads(e123_p.read_text())
+    s123a = e123["part_a_summary"]
+    s123b = e123["part_b_summary"]
+    checks += 2
+    if any(s123a[m]["0.30"]["shrink_vs_sp"]["n_ci_below_0"] != 0 for m in ("uniform_spammer", "midpoint_clicker", "contrarian_flip")):
+        errors.append("Exp123A 30% Shrink CI<0 != 0")
+    if s123b["aurc_simplex_vs_sp"]["n_ci_above_0"] != 7 or s123b["aurc_pr_vs_sp"]["n_ci_below_0"] != 0:
+        errors.append("Exp123B AURC check failed")
+    check_signed_in(s123a["uniform_spammer"]["0.30"]["top1_pr_vs_sp"]["mean"], "Exp123A 30% spammer")
+    check_signed_in(s123a["midpoint_clicker"]["0.30"]["top1_pr_vs_sp"]["mean"], "Exp123A 30% midpoint")
+    check_signed_in(s123a["contrarian_flip"]["0.30"]["top1_pr_vs_sp"]["mean"], "Exp123A 30% contrarian Sp")
+    check_signed_in(s123a["contrarian_flip"]["0.30"]["top1_pr_vs_pe"]["mean"], "Exp123A 30% contrarian Pe")
+    check_signed_in(s123a["contrarian_flip"]["0.30"]["shrink_vs_sp"]["mean"], "Exp123A 30% contrarian Shrink")
+    check_signed_in(s123b["aurc_pr_vs_sp"]["mean"], "Exp123B AURC Top-1 vs Sp")
+    check_signed_in(s123b["aurc_simplex_vs_sp"]["mean"], "Exp123B AURC Simplex vs Sp")
+    check_signed_in(s123b["esc20_urps_vs_random_within_pr"]["mean"], "Exp123B U_RPS vs random")
+
 # PDF + TeX anonymization & compliance checks
 pdf = PAPER / "main.pdf"
 txt = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)

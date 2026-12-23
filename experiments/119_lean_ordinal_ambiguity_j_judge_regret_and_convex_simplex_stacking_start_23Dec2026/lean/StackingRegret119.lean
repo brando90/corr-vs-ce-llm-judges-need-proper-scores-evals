@@ -210,7 +210,7 @@ theorem multi_judge_regret_bound {m : ℕ} (hm : 1 ≤ m) {N w : ℝ} (hN : 0 < 
     · have h1 : Δ j * pw j ≤ τ * pw j := mul_le_mul_of_nonneg_right hle (hpw_nn j)
       have h2 : 0 ≤ w / (Real.sqrt (2 * Real.exp 1 * N) * (m : ℝ)) := by positivity
       linarith
-    · push_neg at hle
+    · have hle' : τ < Δ j := lt_of_not_ge hle
       have h1 : 0 ≤ τ * pw j := mul_nonneg hτ_nn (hpw_nn j)
       have ha : 0 < N / w ^ 2 := by positivity
       have hsplit :
@@ -222,7 +222,7 @@ theorem multi_judge_regret_bound {m : ℕ} (hm : 1 ≤ m) {N w : ℝ} (hN : 0 < 
       have hmul1 : Δ j * Real.exp (-(N / w ^ 2 * (Δ j) ^ 2)) ≤
           1 / Real.sqrt (2 * Real.exp 1 * (N / w ^ 2)) :=
         mul_exp_neg_sq_le ha (hΔ j)
-      have hsq_ge : τ ^ 2 ≤ (Δ j) ^ 2 := by nlinarith [hτ_nn, hle]
+      have hsq_ge : τ ^ 2 ≤ (Δ j) ^ 2 := by nlinarith [hτ_nn, hle']
       have hτ_sq : N / w ^ 2 * τ ^ 2 = Real.log (m : ℝ) := by
         rw [hτ_def, mul_pow, Real.sq_sqrt (div_nonneg hlog_nn hN.le)]
         field_simp [hw.ne', hN.ne']
@@ -281,9 +281,11 @@ theorem stacking_regret_witness :
     let q1 : Fin 3 → ℝ := ![1, 0, 0]
     let q2 : Fin 3 → ℝ := ![0, 0, 1]
     let p : Fin 3 → ℝ := ![1, 0, 0]
+    let Δw : Fin 2 → ℝ := ![1 / 2, 1 / 2]
+    let pww : Fin 2 → ℝ := ![1 / 10, 0]
     expectedRPS q1 p ≤ expectedRPS (affineMix (1 / 2) q1 q2) p ∧
-    (∑ j : Fin 2, (0 : ℝ) * (0 : ℝ) ≤
-      1 * (Real.sqrt (Real.log (2 : ℝ)) + 1 / Real.sqrt (2 * Real.exp 1)) / Real.sqrt 100) := by
+    (∑ j : Fin 2, Δw j * pww j ≤
+      1 * (Real.sqrt (Real.log (2 : ℝ)) + 1 / Real.sqrt (2 * Real.exp 1)) / Real.sqrt 1) := by
   constructor
   · apply ordinalRPS_dominant_no_dilution
     · simp [Fin.sum_univ_three]
@@ -291,10 +293,18 @@ theorem stacking_regret_witness :
     · norm_num
     · simp [expectedRPS, rpsSingle, cdfDistSq, cdf, indCdf, Fin.sum_univ_three, Fin.sum_univ_two]
   · apply multi_judge_regret_bound (hm := by norm_num) (hN := by norm_num) (hw := by norm_num)
-    · intro _; norm_num
-    · intro _; norm_num
-    · simp
-    · intro _; positivity
+    · intro j; fin_cases j <;> norm_num
+    · intro j; fin_cases j <;> norm_num
+    · simp [Fin.sum_univ_two]; norm_num
+    · intro j
+      fin_cases j
+      · have hexp := Real.add_one_le_exp (-(1 / 2 : ℝ))
+        have harg : -(2 * (1 : ℝ) * (1 / 2 : ℝ) ^ 2 / (1 : ℝ) ^ 2) = -(1 / 2 : ℝ) := by norm_num
+        change (1 / 10 : ℝ) ≤ Real.exp (-(2 * (1 : ℝ) * (1 / 2 : ℝ) ^ 2 / (1 : ℝ) ^ 2))
+        rw [harg]
+        linarith
+      · change (0 : ℝ) ≤ Real.exp (-(2 * (1 : ℝ) * (1 / 2 : ℝ) ^ 2 / (1 : ℝ) ^ 2))
+        positivity
 
 end
 

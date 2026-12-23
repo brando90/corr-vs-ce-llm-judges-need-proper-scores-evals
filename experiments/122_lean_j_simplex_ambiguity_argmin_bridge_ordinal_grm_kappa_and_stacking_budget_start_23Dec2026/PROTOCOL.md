@@ -1,0 +1,8 @@
+# Experiment 122: Lean 4.36.0 $J$-Simplex Ambiguity & Empirical-Risk `argmin` Bridge (122A), Ordinal GRM / Weighted-$\kappa_w$ / Krippendorff's $\alpha$ / Deduplicated-Pool Shootout (122B), and Stacking Sample-Complexity Curve (122C)
+
+- **Date started:** `2026-12-23`
+- **Status:** Exploratory theory + methodological stress test (`$0.00` cash spend; Mac CPU + Lean 4.36.0).
+- **Parts:**
+  1. **122A (Lean 4.36.0 + 25,000 Numerical Checks):** Prove `7` declarations in `lean/SimplexArgmin122.lean` (`0 sorry`, `0` warnings, core axioms only): general $J$-judge ordinal $\mathrm{nRPS}$ Krogh–Vedelsby ambiguity & Jensen convexity, exact Bayes self-expected ordinal uncertainty $\E_{Y\sim q}[\mathrm{nRPS}(q,Y)] = \frac{1}{K}\sum_{c<K} F_c(q)(1 - F_c(q))$, and the finite probability-space empirical-risk `argmin` bridge discharging all structural hypotheses of `multi_judge_regret_bound`.
+  2. **122B (Extended Ordinal Psychometrics, Cross-Proper-Rule & Deduplicated-Pool Shootout):** Across all `12` Git-tracked pools, `dedup_11` (dropping `exp112_helpsteer2_f5`), and `primary_7` (`7` strictly distinct full corpora; $n=100$, `80 × 5` cluster-disjoint splits), compare `Ordinal nRPS` against Cumulative Ordinal-Logit (Proportional-Odds / Samejima GRM) Discrimination, Quadratic/Linear-Weighted Cohen's $\kappa_w$, Krippendorff's interval $\alpha$, and Regularized Log-Score ($\varepsilon = 0.01$) on held-out $\mathrm{nRPS}$, normalized $W_1$, and Brier.
+  3. **122C (Stacking Sample-Complexity & Shrinkage Curve):** Sweep $n \in \{15, 25, 50, 100, 200\}$ (`50 × 5` splits across `12` pools) comparing `Top-1 Proper`, `Convex-Top2`, unregularized `Simplex-J`, and `Simplex-J-Shrink` ($\gamma_n = \min(0.5, 10 / n_{\text{used}})$).

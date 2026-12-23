@@ -1,6 +1,6 @@
 {
   "project": "experiments/119_lean_ordinal_ambiguity_j_judge_regret_and_convex_simplex_stacking_start_23Dec2026/lean",
-  "file": "experiments/119_lean_ordinal_ambiguity_j_judge_regret_and_convex_simplex_stacking_start_23Dec2026/lean/StackingRegret119.lean",
+  "file": "StackingRegret119.lean",
   "declarations": [
     "StackingRegret119.cdf_affine_comb",
     "StackingRegret119.ordinalRPS_ambiguity_decomp",
@@ -13,10 +13,10 @@
   "toolchain_pin": "leanprover/lean4:v4.36.0",
   "outcome": "passed",
   "problems": [],
-  "command": "lake env lean experiments/119_lean_ordinal_ambiguity_j_judge_regret_and_convex_simplex_stacking_start_23Dec2026/lean/StackingRegret119.lean  (copy with #print axioms appended)",
+  "command": "lake env lean StackingRegret119.lean  (copy with #print axioms appended)",
   "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
   "exit_code": 0,
-  "output_tail": "th `set_option linter.unusedVariables false`\n.proofcheck_32811_StackingRegret119.lean:213:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\n.proofcheck_32811_StackingRegret119.lean:285:7: warning: Variable name `j` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _j\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n<<<PROOFCHECK-REPORT>>>\n'StackingRegret119.cdf_affine_comb' depends on axioms: [propext, Classical.choice, Quot.sound]\n'StackingRegret119.ordinalRPS_ambiguity_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'StackingRegret119.ordinalRPS_jensen_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'StackingRegret119.ordinalRPS_dominant_no_dilution' depends on axioms: [propext, Classical.choice, Quot.sound]\n'StackingRegret119.ordinalRPS_equal_risk_half_gain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'StackingRegret119.multi_judge_regret_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'StackingRegret119.stacking_regret_witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "output_tail": ".proofcheck_12083_StackingRegret119.lean:132:39: warning: Variable name `hw0` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hw0\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n<<<PROOFCHECK-REPORT>>>\n'StackingRegret119.cdf_affine_comb' depends on axioms: [propext, Classical.choice, Quot.sound]\n'StackingRegret119.ordinalRPS_ambiguity_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'StackingRegret119.ordinalRPS_jensen_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'StackingRegret119.ordinalRPS_dominant_no_dilution' depends on axioms: [propext, Classical.choice, Quot.sound]\n'StackingRegret119.ordinalRPS_equal_risk_half_gain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'StackingRegret119.multi_judge_regret_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'StackingRegret119.stacking_regret_witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
   "axioms": {
     "StackingRegret119.cdf_affine_comb": [
       "Classical.choice",

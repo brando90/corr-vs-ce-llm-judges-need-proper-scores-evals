@@ -14,12 +14,12 @@ A practitioner with a small budget of single human ratings must pick one judge f
 The advantage is pool-dependent, and we state the caveats directly. (i)~Humicroedit (where all seven judges trail the base rate) supplies 76--84\% of the pooled Exp~94 gain. (ii)~Argmax accuracy selection ties proper selection on 3 of 4 sets, so much of correlation's failure reflects blindness to level/scale rather than full calibration. (iii)~18 of 28 judge--set cells have raw skill $<0$. Adding a dominant frontier judge (Codex) yields $\ge 97\%$ agreement on three sets (Humicroedit stays $+31$ vs.\ Spearman) and returns INCONCLUSIVE (Exp~96, \cref{sec:exp96}). After recalibration, most differences are not significant, though $\pm1$-point equivalence is rarely shown (\cref{sec:h3}). Exp~92 on 9 seen sets was underpowered; its higher-precision reruns are post hoc (\cref{sec:limits}).
 
 \paragraph{Contributions.}
-\begin{enumerate}
-\item A formal separation of what correlation identifies about a probabilistic judge, with all numbered propositions/remarks in \cref{sec:theory}, $K{\ge}3$ ordinal shape-blindness, and general $J$-judge regret/ordinal ambiguity stacking (Exps~90, 95, 108, 110, 115A, 119A) Lean~4 checked \citep{demoura2021lean4,mathlib2020}, 0 \texttt{sorry}.
-\item Eleven preregistered tests: six CONFIRMED (Exps~94, 99, 100, 109, 112, 113A), four INCONCLUSIVE (Exps~92, 96, 98, 117), and one REFUTED under the $+1$~sp margin (Exp~114), plus 16--25-set meta-analyses, prospective diagnostic (14/14; Exps~116--117), and convex stacking/psychometric/tail stress tests (Exps~118--121).
-\item An honest map of candidate conditions for the advantage: miscalibrated pools, low-agreement/contested items (H2 calibration cost in 7/9 sets; Exp~121 direct contested-item \& $\mathrm{CVaR}_{0.20}$ selection advantage), and unordered labels (Exp~97).
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item A formal separation of correlation vs.\ deployed proper risk, with all \cref{sec:theory} propositions/remarks, $K{\ge}3$ shape-blindness, and $J$-simplex/ERM \texttt{argmin} regret (Exps~90, 95, 108, 110, 115A, 119A, 122A) Lean~4 checked \citep{demoura2021lean4,mathlib2020}, 0 \texttt{sorry}.
+\item Eleven preregistered tests: six CONFIRMED (94, 99, 100, 109, 112, 113A), four INCONCLUSIVE (92, 96, 98, 117), and one REFUTED under $+1$~sp (114), plus 16--25-set meta-analyses, prospective diagnostic (14/14; 116--117), and stacking/psychometric/corruption/AURC audits (118--123).
+\item Candidate conditions for the advantage: miscalibrated pools, contested items (H2 in 7/9 sets; Exp~121 contested/$\mathrm{CVaR}_{0.20}$), and unordered labels (97).
 \end{enumerate}
-\Cref{tab:status} lists every analysis and whether it was preregistered (IDs 90--121 retain repository/preregistration numbering).
+\Cref{tab:status} lists every analysis and status (IDs 90--123 keep repository numbering).
 
 \begin{table}[t]
 \centering
@@ -53,8 +53,7 @@ Exp. & Data & Status & Outcome \\
 116 & 13 pools (6 fam.), val-only OOF & \posthoc & Zero-tuning OOF predicts test ($r{=}0.992/0.994$, MAE 1.27/1.12, 13/13 acc., 0/13 CI$<0$) \\
 117 & Unseen HS3-Pref ($K{=}7$, 480p), 6 fr. & \prereg & INCONCLUSIVE (+0.70/+0.53~sp, $p{=}0.3716$; 6/6$>$base); OOF +0.75/+0.56; disp.\ +23.38/+1.08 \\
 118 & 12 Git pools (excl.\ Arena) + OW/Fr. & \posthoc & Budget $n{\in}[25,200]$ (0/12 CI$<0$); Top-2 Pr.\ vs Sp/Pe (+10.98/+9.23), dom.\ ($-$15.24); 3/3 OW$\to$Fr.\ shifts \\
-119 & Lean $J$-regret/ambig.\ + 12p stack & Lean+\posthoc & 7/7 Lean decls (0 \texttt{sorry}); Simplex-J +3.98 vs Top-1 Pr.\ (0 CI$<0$), +14.64 vs Eq.-Top2 dom. \\
-120--121 & 12p psychom.\ \& 7p tail/OOD & \posthoc & Beats $\rho_c$ (+6.55), $\mathrm{ECE}_{10}$ (+5.03), log.\ disc.\ (+12.28), Brier (+2.37; $\approx$MSE +0.88); cont.\ +16.24, $\mathrm{CVaR}_{0.20}$ +24.41, OOD 6/6 \\
+119--123 & Lean $J$-stack/ERM + 12p/7p audits & Lean+\posthoc & 14 Lean decls (119A/122A); Simplex-J-Shrink +2.91..3.89 ($n{=}15..200$, 0 CI$<0$); beats cum.-logit (+10.24), $\kappa_q$ (+8.00), $\rho_c$ (+6.55), $\mathrm{ECE}_{10}$ (+5.03); $\le 30\%$ corruption \& AURC (+11.48/+14.59) \\
 \bottomrule
 \end{tabular}}
 \vspace{-6pt}

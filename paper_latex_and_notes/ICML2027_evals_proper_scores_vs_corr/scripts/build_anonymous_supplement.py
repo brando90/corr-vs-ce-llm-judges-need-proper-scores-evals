@@ -176,6 +176,17 @@ CURATED_EXPT_FILES = [
     "experiments/120_psychometric_and_calibration_selectors_concordance_ece_irt_brier_wasserstein_start_23Dec2026/results/exp120_results.json",
     "experiments/121_contested_item_subgroup_cvar_tail_risk_minority_dissent_and_cross_domain_transfer_start_23Dec2026/scripts/run_exp121.py",
     "experiments/121_contested_item_subgroup_cvar_tail_risk_minority_dissent_and_cross_domain_transfer_start_23Dec2026/results/exp121_results.json",
+    # Exp 122 Lean 4.36.0 J-simplex/argmin + ordinal GRM/kappa/shrinkage + Exp 123 corruption/selective AURC
+    "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/lean/lakefile.toml",
+    "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/lean/lean-toolchain",
+    "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/lean/SimplexArgmin122.lean",
+    "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/scripts/numerical_check_122.py",
+    "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/scripts/run_exp122.py",
+    "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/results/lean_check_122_report.json",
+    "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/results/numerical_check_122_report.json",
+    "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/results/exp122_results.json",
+    "experiments/123_adversarial_rater_corruption_breakdown_and_uncertainty_selective_escalation_aurc_start_23Dec2026/scripts/run_exp123.py",
+    "experiments/123_adversarial_rater_corruption_breakdown_and_uncertainty_selective_escalation_aurc_start_23Dec2026/results/exp123_results.json",
 ]
 
 
@@ -266,8 +277,8 @@ def _readme_bytes(members: list[str]) -> bytes:
     text = (
         "# Anonymous Supplementary Material (ICML 2027)\n\n"
         "This archive contains the double-blind anonymized paper sources, Lean 4.36.0 formal\n"
-        "proofs (`experiments/exp108/`, `experiments/exp110/`, `experiments/exp115/`, `experiments/exp119/`), and de-identified\n"
-        "reproduction scripts and summary tables for Exps 101--121.\n\n"
+        "proofs (`experiments/exp108/`, `experiments/exp110/`, `experiments/exp115/`, `experiments/exp119/`, `experiments/exp122/`), and de-identified\n"
+        "reproduction scripts and summary tables for Exps 101--123.\n\n"
         "## Verification\n"
         "- Lean 4 proofs: run `lake build` inside `experiments/exp110/lean` (Lean 4.36.0 + Mathlib v4.36.0).\n"
         "- Numerical checks: `python3 experiments/exp110/scripts/numerical_check_exp110.py`.\n"

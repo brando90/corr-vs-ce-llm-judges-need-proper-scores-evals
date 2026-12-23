@@ -1,0 +1,57 @@
+{
+  "project": "experiments/122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026/lean",
+  "file": "SimplexArgmin122.lean",
+  "declarations": [
+    "SimplexArgmin122.cdf_simplex_comb",
+    "SimplexArgmin122.ordinalRPS_j_simplex_ambiguity",
+    "SimplexArgmin122.ordinalRPS_j_simplex_jensen",
+    "SimplexArgmin122.ordinalRPS_self_uncertainty_eq",
+    "SimplexArgmin122.argmin_suboptimal_probs_valid",
+    "SimplexArgmin122.end_to_end_argmin_regret_bound",
+    "SimplexArgmin122.simplex_argmin_witness"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean SimplexArgmin122.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "exit_code": 0,
+  "output_tail": ".proofcheck_14366_SimplexArgmin122.lean:428:8: warning: Variable name `Rhat` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _Rhat\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n<<<PROOFCHECK-REPORT>>>\n'SimplexArgmin122.cdf_simplex_comb' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SimplexArgmin122.ordinalRPS_j_simplex_ambiguity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SimplexArgmin122.ordinalRPS_j_simplex_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SimplexArgmin122.ordinalRPS_self_uncertainty_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SimplexArgmin122.argmin_suboptimal_probs_valid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SimplexArgmin122.end_to_end_argmin_regret_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SimplexArgmin122.simplex_argmin_witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "axioms": {
+    "SimplexArgmin122.cdf_simplex_comb": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexArgmin122.ordinalRPS_j_simplex_ambiguity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexArgmin122.ordinalRPS_j_simplex_jensen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexArgmin122.ordinalRPS_self_uncertainty_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexArgmin122.argmin_suboptimal_probs_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexArgmin122.end_to_end_argmin_regret_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexArgmin122.simplex_argmin_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

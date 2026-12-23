@@ -16,6 +16,7 @@
 12 & 12-23-2026 & 118 & Exp 118 confirms 0/12 Always-Proper CIs < 0 across n in {25..200} (1-split OOF SD 25.64 -> 11.49 sp), shows Top-2 Proper beats Top-2 Spearman/Pearson (+10.98/+9.23 sp, 0/12 CI < 0) and helps non-dominant pools (+4.89 OW, +0.55 frontier) but dilutes dominant pools (-15.24 sp vs Top-1 Proper), and quantifies paired OW-7 -> Frontier-6 compression (HS2 +21.80 -> +6.45, Arena +34.67 -> +0.15 sp); Exp 109 frozen pre-forecast (c1f0f88c / 730a2a9a, 7/7 token preflight pass) and queued on SNAP skampere2. \\
 13 & 12-23-2026 & 109 & Exp 109 preregistered FRANK CNN/DM (7 OW judges, 990 summaries, 0.349 GPU-h) returns CONFIRMED on 4/4 primary Holm tests (as-is +21.24/+12.15 sp, recal +15.30/+7.84 sp, all p\_Holm = 0.0080; CE +2.433/+1.349 nats; ignore-GramE CONFIRMED +14.10/+6.87 sp); Exp 101h 25-set DL reaches +10.51/+6.79 sp (HKSJ p = 0.0022/0.0106, 0/25 CIs < 0). \\
 14 & 12-23-2026 & 119 & Exp 119 proves 7/7 Lean 4.36.0 theorems (ordinal nRPS ambiguity/non-dilution + J-judge O(w sqrt(log(J-1)/N)) regret) and shows Simplex-J stacking beats Top-1 Proper (+3.98 sp, 0/12 CI < 0) and eliminates dominant dilution (+14.64 sp vs Equal-Top2); Exp 120 beats std. logistic disc. (+12.28), Lin's rho\_c (+6.55), ECE\_10 (+5.03), and Brier (+2.37; matching Mean-MSE +0.88 sp) on nRPS \& W1 (0/12 CI < 0 on nRPS); Exp 121 protects contested items (+16.24/+12.94 sp), CVaR\_0.20 (+24.41/+17.28 sp), binary event Brier (+29.85/+26.89 sp, 7/7 pos), and OOD transfers (+0.84/+0.59, 6/6 pos Sp, 0/6 outer-bootstrap CI < 0). \\
+15 & 12-23-2026 & 122 & Exp 122 proves 7/7 Lean 4.36.0 theorems (general J-simplex ambiguity, Bayes self-uncertainty, and finite-space ERM argmin regret bridge; 25,000 numerical checks, 0 violations), beats cum.-logit GRM-style disc. (+10.24 sp), quadratic/linear kappa (+8.00/+7.70), reg-CE (+2.63), and Krippendorff alpha (+2.07; 0/12 CI < 0), and shows Simplex-J-Shrink keeps 0/12 CIs < 0 across n=15..200; Exp 123 holds 0/7 CIs < 0 up to 30\% spammer/midpoint corruption (Simplex-J-Shrink 0/7 across all 3 modes incl. 30\% contrarian) and wins selective human-escalation AURC (+11.48/+9.93 sp Top-1, +14.59 sp Simplex-J 7/7 CI > 0, +4.14 sp U\_RPS vs random escalation). \\
 \bottomrule
 \end{longtable}
 
@@ -88,3 +89,8 @@
 \section{Exps 119, 120, and 121: Lean 4 J-judge regret \& convex simplex stacking, psychometric/ECE/W1 shootout, and contested/CVaR/OOD stress tests}
 \ResultMeta{14}{119}{12-23-2026 10:02}{119_lean_ordinal_ambiguity_j_judge_regret_and_convex_simplex_stacking_start_23Dec2026}
 \input{results/119_120_121_lean_stacking_psychometrics_and_tail_ood}
+
+\clearpage
+\section{Exps 122 and 123: Lean 4 J-simplex ambiguity \& argmin bridge, ordinal GRM / weighted kappa / stacking shrinkage, crowd corruption breakdown, and selective escalation AURC}
+\ResultMeta{15}{122}{12-23-2026 11:56}{122_lean_j_simplex_ambiguity_argmin_bridge_ordinal_grm_kappa_and_stacking_budget_start_23Dec2026}
+\input{results/122_123_lean_grm_corruption_and_selective_aurc}

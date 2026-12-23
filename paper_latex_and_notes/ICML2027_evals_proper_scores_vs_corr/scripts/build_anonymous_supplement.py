@@ -14,12 +14,123 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import sys
+import re
+import subprocess
 import zipfile
+import zlib
 from pathlib import Path
 
 PAPER_DIR = Path(__file__).resolve().parents[1]
 REPO_DIR = PAPER_DIR.parents[1]
+
+ANONYMOUS_COMMIT_TOKEN = "anonymous_frozen_commit"
+HEX_RUN_BYTES_RE = re.compile(rb"(?i)[0-9a-f]{7,}")
+HEX_RUN_TEXT_RE = re.compile(r"(?i)[0-9a-f]{7,}")
+BINARY_SUFFIXES = {".pdf", ".png", ".jpg", ".jpeg", ".zip", ".gz", ".pyc", ".so", ".dylib"}
+
+
+def project_commit_ids(repo_dir: Path = REPO_DIR) -> list[str]:
+    """Return every reachable project commit; anonymization fails closed without Git history."""
+    try:
+        output = subprocess.check_output(
+            ["git", "-C", str(repo_dir), "rev-list", "--all"],
+            text=True,
+            stderr=subprocess.STDOUT,
+        )
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise RuntimeError(f"Cannot enumerate project commit IDs for anonymization: {exc}") from exc
+    ids = sorted({line.strip().lower() for line in output.splitlines() if re.fullmatch(r"[0-9a-f]{40}", line.strip())})
+    if not ids:
+        raise RuntimeError("Cannot enumerate project commit IDs: Git returned no commits")
+    return ids
+
+
+def project_commit_prefix_index(commit_ids: list[str]) -> dict[int, set[str]]:
+    return {length: {commit[:length] for commit in commit_ids} for length in range(7, 41)}
+
+
+def matching_project_commit_prefix(run: str, prefix_index: dict[int, set[str]]) -> str | None:
+    lowered = run.lower()
+    for length in range(min(40, len(lowered)), 6, -1):
+        if lowered[:length] in prefix_index[length]:
+            return lowered[:length]
+    return None
+
+
+def sanitize_project_commits_in_text(text: str, prefix_index: dict[int, set[str]]) -> tuple[str, int]:
+    """Replace full or abbreviated project commit IDs in any hexadecimal run."""
+    replacements = 0
+
+    def replace(match: re.Match[str]) -> str:
+        nonlocal replacements
+        if matching_project_commit_prefix(match.group(0), prefix_index) is not None:
+            replacements += 1
+            return ANONYMOUS_COMMIT_TOKEN
+        return match.group(0)
+
+    return HEX_RUN_TEXT_RE.sub(replace, text), replacements
+
+
+def decoded_pdf_streams(data: bytes) -> list[bytes]:
+    """Decode Flate streams so metadata/text checks are not limited to raw PDF bytes."""
+    decoded: list[bytes] = []
+    for match in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", data, flags=re.DOTALL):
+        stream = match.group(1)
+        try:
+            decoded.append(zlib.decompress(stream))
+        except zlib.error:
+            continue
+    return decoded
+
+
+def project_commit_leaks_in_bytes(
+    member: str,
+    data: bytes,
+    prefix_index: dict[int, set[str]],
+) -> list[dict]:
+    payloads = [("content", data)]
+    if member.lower().endswith(".pdf"):
+        payloads.extend((f"pdf-stream-{index}", stream) for index, stream in enumerate(decoded_pdf_streams(data)))
+    leaks: list[dict] = []
+    seen: set[tuple[str, str, str]] = set()
+    for where, payload in payloads:
+        for match in HEX_RUN_BYTES_RE.finditer(payload):
+            run = match.group(0).decode("ascii")
+            prefix = matching_project_commit_prefix(run, prefix_index)
+            if prefix is None:
+                continue
+            key = (where, prefix, run.lower())
+            if key in seen:
+                continue
+            seen.add(key)
+            leaks.append({"member": member, "where": where, "token": prefix, "kind": "project-commit"})
+    return leaks
+
+
+def sanitize_staged_project_commits(
+    staged: list[tuple[str, bytes]],
+    prefix_index: dict[int, set[str]],
+) -> tuple[list[tuple[str, bytes]], list[dict]]:
+    """Sanitize text; reject binary matches rather than corrupting binary documents."""
+    sanitized: list[tuple[str, bytes]] = []
+    report: list[dict] = []
+    for member, data in staged:
+        if Path(member).suffix.lower() in BINARY_SUFFIXES:
+            leaks = project_commit_leaks_in_bytes(member, data, prefix_index)
+            if leaks:
+                raise RuntimeError(f"Binary member {member} contains project commit IDs; rebuild or redact it: {leaks[:3]}")
+            sanitized.append((member, data))
+            continue
+        try:
+            text = data.decode("utf-8")
+        except UnicodeDecodeError as exc:
+            raise RuntimeError(f"Non-UTF-8 member {member} requires explicit binary review") from exc
+        clean_text, count = sanitize_project_commits_in_text(text, prefix_index)
+        if count:
+            report.append({"member": member, "replacements": count})
+            data = clean_text.encode("utf-8")
+        sanitized.append((member, data))
+    return sanitized, report
 
 # Case-insensitive forbidden tokens that must NEVER appear in any archived path or byte.
 FORBIDDEN_TOKENS = [
@@ -77,6 +188,8 @@ PAPER_ALLOWED_SUFFIXES = {".tex", ".bib", ".sty", ".bst", ".pdf", ".png", ".jpg"
 # Curated, double-blind-safe experiment artifacts to include (relative to REPO_DIR).
 # Excludes qa/, internal export scripts, raw absolute paths, and non-redistributable texts.
 CURATED_EXPT_FILES = [
+    # Required tracked numerical-check helper; archived beside the Exp 110 check.
+    "src/numeric_check.py",
     # Lean 4 formal proofs (Exps 108, 110)
     "experiments/108_lean_averaged_finite_n_regret_bound_and_exp90_audit_start_20Dec2026/lean/lakefile.toml",
     "experiments/108_lean_averaged_finite_n_regret_bound_and_exp90_audit_start_20Dec2026/lean/lake-manifest.json",
@@ -262,6 +375,8 @@ def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
 
 def _anonymized_arcname(rel_path: str) -> str:
     """Map repo-relative paths to clean, non-identifying archive paths."""
+    if rel_path == "src/numeric_check.py":
+        return "experiments/exp110/scripts/numeric_check.py"
     if rel_path.startswith("paper_latex_and_notes/ICML2027_evals_proper_scores_vs_corr/"):
         sub = rel_path.split("paper_latex_and_notes/ICML2027_evals_proper_scores_vs_corr/", 1)[1]
         return f"paper/{sub}"
@@ -290,8 +405,10 @@ def _readme_bytes(members: list[str]) -> bytes:
 
 
 def build_archive(out_path: Path) -> dict:
-    """Build the anonymized zip archive and verify zero identifying strings."""
+    """Build the anonymized zip archive and fail closed on any identifying string."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    commit_ids = project_commit_ids()
+    prefix_index = project_commit_prefix_index(commit_ids)
     staged: list[tuple[str, bytes]] = []
 
     # 1. Paper files
@@ -318,11 +435,6 @@ def build_archive(out_path: Path) -> dict:
         data = _sanitize_bytes(rel_repo, src.read_bytes())
         staged.append((arcname, data))
 
-    # Bundle helper numeric_check.py alongside Exp 110 script if available locally
-    nc_helper = Path.home() / ".gemini/config/skills/proof-lean-numeric/scripts/numeric_check.py"
-    if nc_helper.exists():
-        staged.append(("experiments/exp110/scripts/numeric_check.py", nc_helper.read_bytes()))
-
     # 3. Also include Exp 112, Exp 113, Exp 114, and Exp 117 anonymized forecasts if present
     for exp_sub in (
         "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/forecasts",
@@ -336,9 +448,10 @@ def build_archive(out_path: Path) -> dict:
                 rel_repo = fc.relative_to(REPO_DIR).as_posix()
                 staged.append((_anonymized_arcname(rel_repo), fc.read_bytes()))
 
-    # 4. README
+    # 4. README, then sanitize every staged text member and reject binary matches.
     readme = ("README_ANONYMOUS_SUPPLEMENT.md", _readme_bytes([a for a, _ in staged]))
     staged.insert(0, readme)
+    staged, sanitizations = sanitize_staged_project_commits(staged, prefix_index)
 
     # Write deterministic zip (fixed timestamp for reproducible sha256)
     with zipfile.ZipFile(out_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
@@ -347,7 +460,10 @@ def build_archive(out_path: Path) -> dict:
             zi.compress_type = zipfile.ZIP_DEFLATED
             zf.writestr(zi, data)
 
-    leaks = scan_archive(out_path)
+    leaks = scan_archive(out_path, prefix_index=prefix_index)
+    if leaks:
+        out_path.unlink(missing_ok=True)
+        raise RuntimeError(f"Anonymization scan failed closed with {len(leaks)} finding(s): {leaks[:5]}")
     sha256 = hashlib.sha256(out_path.read_bytes()).hexdigest()
     return {
         "out_path": str(out_path),
@@ -355,25 +471,47 @@ def build_archive(out_path: Path) -> dict:
         "size_bytes": out_path.stat().st_size,
         "sha256": sha256,
         "leaks": leaks,
+        "project_commit_ids_checked": len(commit_ids),
+        "project_commit_sanitizations": sanitizations,
     }
 
 
-def scan_archive(zip_path: Path) -> list[dict]:
-    """Scan every filename and every uncompressed byte stream in zip_path for forbidden tokens."""
+def scan_archive(
+    zip_path: Path,
+    forbidden_tokens: list[str] | None = None,
+    prefix_index: dict[int, set[str]] | None = None,
+) -> list[dict]:
+    """Scan filenames, raw bytes, and decoded PDF streams for identities and project commits."""
+    tokens = FORBIDDEN_TOKENS if forbidden_tokens is None else forbidden_tokens
+    if prefix_index is None:
+        prefix_index = project_commit_prefix_index(project_commit_ids())
     leaks: list[dict] = []
     with zipfile.ZipFile(zip_path, "r") as zf:
         for info in zf.infolist():
             name_low = info.filename.lower()
-            for tok in FORBIDDEN_TOKENS:
+            for tok in tokens:
                 if tok in name_low:
                     leaks.append({"member": info.filename, "where": "filename", "token": tok})
+            for finding in project_commit_leaks_in_bytes(info.filename, info.filename.encode("utf-8"), prefix_index):
+                finding["where"] = "filename"
+                leaks.append(finding)
             raw = zf.read(info.filename)
-            # Decode permissively for text/code/JSON/TeX/PDF metadata scan
-            text_low = raw.decode("latin-1").lower()
-            for tok in FORBIDDEN_TOKENS:
-                if tok in text_low:
-                    leaks.append({"member": info.filename, "where": "content", "token": tok})
-    return leaks
+            payloads = [("content", raw)]
+            if info.filename.lower().endswith(".pdf"):
+                payloads.extend(
+                    (f"pdf-stream-{index}", stream)
+                    for index, stream in enumerate(decoded_pdf_streams(raw))
+                )
+            for where, payload in payloads:
+                text_low = payload.decode("latin-1").lower()
+                for tok in tokens:
+                    if tok in text_low:
+                        leaks.append({"member": info.filename, "where": where, "token": tok})
+            leaks.extend(project_commit_leaks_in_bytes(info.filename, raw, prefix_index))
+    unique: dict[str, dict] = {}
+    for finding in leaks:
+        unique[json.dumps(finding, sort_keys=True)] = finding
+    return list(unique.values())
 
 
 def main() -> int:
@@ -383,12 +521,17 @@ def main() -> int:
         default="/tmp/icml2027_anonymous_supplement.zip",
         help="Output .zip path (default: /tmp/icml2027_anonymous_supplement.zip)",
     )
+    ap.add_argument("--receipt", help="Optional JSON build receipt path; absolute local paths are omitted")
     args = ap.parse_args()
     res = build_archive(Path(args.out))
+    if args.receipt:
+        receipt = {key: value for key, value in res.items() if key != "out_path"}
+        receipt["archive"] = Path(args.out).name
+        receipt["scan_scope"] = "all filenames/raw bytes/decoded PDF Flate streams; reachable project commit prefixes 7-40"
+        receipt_path = Path(args.receipt)
+        receipt_path.parent.mkdir(parents=True, exist_ok=True)
+        receipt_path.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(res, indent=2))
-    if res["leaks"]:
-        print(f"ERROR: Found {len(res['leaks'])} anonymization leak(s)!", file=sys.stderr)
-        return 1
     return 0
 
 

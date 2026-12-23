@@ -1,0 +1,15 @@
+Round 14 supplement deterministic verification (12-23-2026)
+
+Build command (run twice with different output paths):
+python3 paper_latex_and_notes/ICML2027_evals_proper_scores_vs_corr/scripts/build_anonymous_supplement.py --out /tmp/icml2027_anonymous_supplement_round14.zip
+python3 paper_latex_and_notes/ICML2027_evals_proper_scores_vs_corr/scripts/build_anonymous_supplement.py --out /tmp/icml2027_anonymous_supplement_round14_second.zip
+
+SHA-256 (both archives):
+e368168408646b26102c6ebd392dd65bb206b82033f47ffe0b9621cd48b82cc1
+
+cmp -s run 1 run 2: PASS (exit 0)
+Independent scanner: PASS (146 members, 642 commits, prefixes 7-40, 79 decoded PDF streams, 0 findings)
+pdfinfo + pdftotext independent scan: PASS (0 findings)
+Extracted experiments/exp110/scripts/numeric_check.py self-test: PASS
+Extracted experiments/exp110/scripts/numerical_check_exp110.py: PASS; two runs byte-identical (cmp exit 0)
+pytest tests/test_anonymous_supplement.py: 6 passed

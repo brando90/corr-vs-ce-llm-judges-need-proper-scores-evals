@@ -10,7 +10,7 @@
 
 | # | Check | Command (from the paper folder) | Result |
 |---|---|---|---|
-| 1 | Paper builds | `pdflatex`, `bibtex`, `pdflatex` ×2 (pdfTeX 1.40.25) | 29 pages; 0 undefined references, 0 undefined citations, 0 multiply defined labels, 0 overfull boxes, 0 BibTeX warnings; 2 font-shape warnings (appendix, cosmetic, present before this pass) |
+| 1 | Paper builds | `pdflatex`, `bibtex`, `pdflatex` ×2 (pdfTeX 1.40.25) | 29 pages; 0 undefined references, 0 undefined citations, 0 multiply defined labels, 0 overfull boxes, 0 BibTeX warnings, 0 font warnings |
 | 2 | Page limit | page check inside `scripts/verify_numbers.py` | Section 6 starts and ends on page 8; no body text on page 9; Impact Statement and AI Disclosure Statement on page 9 |
 | 3 | Numbers against result files | `python3 scripts/verify_numbers.py` | **565 checks, 0 errors** (539 before this pass, 26 new) |
 | 4 | Unit tests | `python3 -m pytest -q tests` | 8 passed |
@@ -25,7 +25,7 @@ The page check of `verify_numbers.py` read `main.aux`, a build output that is no
 
 ## 2. What the pass changed, and what stayed the same
 
-Smallest rendered text of each body float, before (commit `d59284b`) and after:
+Smallest rendered text of each body float, before (commit `d59284b`) and after (picture: `qa/before_after_round16_legibility_12-25-2026.png`):
 
 | Float | Before | After |
 |---|---|---|
@@ -57,9 +57,9 @@ Independent of the repository's own build records: a separate Lake project pinne
 1. **Fixed (major, format).** Five body floats were below a legible size; the ICML instructions ask for legible tables and figures. Fixed as in Section 2; guard checks now fail if a body float is scaled, uses `\tiny` or a `\fontsize` below 7 pt, or if negative `\vspace` returns.
 2. **Fixed (major, format).** The body used 6 negative `\vspace` commands; the ICML instructions forbid reducing vertical space. All removed.
 3. **Fixed (minor, layout).** All appendix tables were printed after the last page of appendix text. Each is now at or just after its paragraph.
-4. **Fixed (minor, format).** Section and subsection headings of the body were in sentence case; now title case. The 17 subsection titles of Appendix D are still in sentence case.
+4. **Fixed (minor, format).** Section and subsection headings were in sentence case; all are now in title case (13 in the body and the first two appendix sections, 17 in Appendix D). After the Appendix D change the PDF differs from the previous build only in the letter case of those 17 titles; pages 1–9 are identical.
 5. **Open (minor).** Two lists set `\itemsep` and `\parskip` to 0–1 pt. Default spacing costs about 6 body lines.
 6. **Open (owner decision).** The body is full to the last line of page 8. Moving item 5 of Section 4.6 (exploratory audits) to Appendix D would free about 30 lines.
-7. **Open (cosmetic).** Two font-shape warnings in the appendix (`\emph{... \posthoc ...}`).
+7. **Fixed (cosmetic).** Two font-shape warnings in the appendix (`\posthoc` inside `\emph`; Times has no italic small capitals). `\prereg` and `\posthoc` are now wrapped in `\textup`; the print is unchanged and the log has no font warning.
 8. **Fixed (minor, notation).** Section 2 used the Lean class index in one formula of a sentence written in the paper's index; fixed (Section 3 above).
 9. **Not done.** Review by a second model family.

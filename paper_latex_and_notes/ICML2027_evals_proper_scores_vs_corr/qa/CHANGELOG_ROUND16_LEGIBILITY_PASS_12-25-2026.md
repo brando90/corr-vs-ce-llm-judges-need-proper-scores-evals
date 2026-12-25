@@ -8,7 +8,7 @@ Paper: `paper_latex_and_notes/ICML2027_evals_proper_scores_vs_corr/main.pdf` (29
 4. Figure 1 (forest) and Figure 2 (pool alignment against gain) are drawn at final size with 7 pt text. The dispersion and recalibration bars are appendix Figure 3.
 5. Removed from the body: 6 `\resizebox` and 6 negative `\vspace` commands.
 6. Appendix tables now sit next to their text; the extra result tables have their own section (Appendix C); the stress-test appendix is D.
-7. Section and subsection headings of the body are in title case.
+7. Section and subsection headings are in title case (body and appendix).
 8. One Limitations sentence shortened (pointer to Table 1 and the ledger; caveat for Exps 122–123 and 125–128 kept).
 9. `scripts/verify_numbers.py`: 565 checks, 0 errors (26 new guard checks). New `scripts/audit_font_sizes.py`.
 10. Characters below 7 pt on pages 1–8: 5,288 before, 18 after (math subscripts and superscripts).
@@ -16,5 +16,6 @@ Paper: `paper_latex_and_notes/ICML2027_evals_proper_scores_vs_corr/main.pdf` (29
 12. Section 2: the two-rating sample space is written `{1, ..., K}^2` (was `(Fin(K+1))^2`, the Lean index, in a sentence that uses the paper's `K`).
 13. Appendix D: the sentence that calls the Spherical score strictly proper cites Gneiting and Raftery (2007); Lean checks properness only.
 14. `scripts/verify_numbers.py` passes on a fresh clone before any build (its page check reads the tracked PDF when `main.aux` is absent).
+15. The build log has no font warning (`\prereg` and `\posthoc` wrapped in `\textup`; the print is unchanged).
 
 No experiment was run. No number, verdict or evidence result changed.

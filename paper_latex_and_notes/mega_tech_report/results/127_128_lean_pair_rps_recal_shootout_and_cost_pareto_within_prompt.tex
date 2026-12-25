@@ -1,0 +1,26 @@
+%% title: Exps 127--128 (Lean 4.36.0 + post hoc exploratory): Single-rating unbiasedness, general-K pair-L1 RPS identity, matched-budget recalibration shootout, cost-Pareto routing, and within-cluster preference
+%% result-date: 12-25-2026
+%% result-time: 11:03
+%% experiment: 127_lean_single_rating_unbiasedness_pair_rps_and_recal_vs_stacking_crossover_start_25Dec2026
+%% headline: 7/7 Lean 4.36.0 decls (0 warnings, 25k checks) closing single-rating unbiasedness \& general-K pair-L1/1-rating impossibility; Exp 127B Shrink beats Sp+1p (+6.71..+12.58 sp, 0/12 CI<0) while 2p Sp+2p (+6.57 sp mean) overtakes 1p/as-is; Exp 128A Pareto AUCSC +10.16/+8.08 sp vs Sp/Pe (+3.01 rand, 0/8 CI<0); Exp 128B within-prompt pair acc Top-1 -0.07/Shrink +1.05 pp (0/3 CI<0)
+%% status: COMPLETE (Lean 4.36.0 kernel verified + post hoc exploratory audits)
+
+\subsection*{Exp 127A: Lean 4.36.0 Single-Rating Unbiasedness \& General-$K$ Pair-$L_1$ RPS Identity}
+\texttt{SingleRatingPairRPS127.lean} proves 7 declarations with zero warnings and core axioms \texttt{[propext, Classical.choice, Quot.sound]} only:
+\texttt{single\_rating\_emp\_risk\_unbiased} (closing \texttt{02\_theory.tex:10}),
+\texttt{abs\_sub\_eq\_sum\_indCdf\_xor},
+\texttt{pair\_l1\_gap\_unbiased\_for\_self\_uncertainty} ($\mathbb{E}[|Y_1-Y_2|/(2K)]=U_{\mathrm{RPS}}(p)$ for all $K\ge 1$),
+\texttt{pair\_l1\_eq\_two\_rater\_bessel} ($|y_1-y_2|/(2K)=2\,U_{\mathrm{RPS}}(\hat H_2)$ pointwise),
+\texttt{single\_rating\_expectation\_affine},
+\texttt{no\_single\_rating\_unbiased\_rps\_uncertainty} ($R\ge 2$ necessary and sufficient for every $K\ge 1$), and
+\texttt{pair\_rps\_witness\_k4}. Standalone \texttt{numerical\_check\_127.py} passes 25{,}000/25{,}000 checks with 0 violations (max error $2.78\times 10^{-16}$).
+
+\subsection*{Exp 127B: Matched-Budget ($n\in\{25,50,100,200\}$) Select vs.\ Recalibrate vs.\ Stacking Shootout}
+Across all 12 pools ($80\times 5$ splits) observing the exact same $n$ single validation ratings:
+\texttt{Simplex-J-Shrink} deployed as-is beats \texttt{Spearman+1p} cumulative-logit shift at every budget ($+12.58$, $+9.68$, $+6.98$, $+6.71$~sp; 0/12 CI$<0$; \texttt{primary\_7} $+9.67$ to $+10.50$~sp), and splitting $n$ into $n/2$ select + $n/2$ recal (\texttt{SpSplit}) hurts by $3.4\text{--}6.9$~sp. Conversely, monotone 2-parameter temperature+shift recalibration (\texttt{Sp+2p}) leads 1p-only \texttt{Pr+1p} by $+6.57$~sp mean at $n=100$ (3/12 CI$>0$, 0/12 CI$<0$, median $-0.02$~sp), illustrating Section~2's distinction between as-is/shift-only and scale-recalibrated deployment.
+
+\subsection*{Exp 128A--B: Full $\alpha\in[0,1]$ Cost-Pareto Routing \& Within-Cluster Multi-Response Preference}
+\begin{itemize}
+  \item \textbf{Exp 128A (8 multi-tier pools, $\alpha\in[0,1]$):} \texttt{Proper+$U_{\mathrm{RPS}}$} achieves trapezoidal Area Under the Cost-Skill Curve (\texttt{AUCSC}) \textbf{+27.13~sp}, beating \texttt{Spearman+$U_{\mathrm{RPS}}$} (\textbf{+10.16~sp}), \texttt{Pearson+$U_{\mathrm{RPS}}$} (\textbf{+8.08~sp}), and \texttt{Exact Random} (\textbf{+3.01~sp}, all 0/8 CI$<0$), while $U_{\mathrm{RPS}}$, Shannon entropy ($+27.11$), and least-confidence ($+27.11$) tie within $0.02$~sp.
+  \item \textbf{Exp 128B (3 distinct Git-tracked multi-response benchmarks: FRANK F6, HelpSteer2 F6, clean CodeSpec All-11):} \texttt{Top-1 Proper} preserves within-cluster pairwise preference accuracy ($-0.07$~pp, 0/3 CI$<0$) and Best-of-$k$ regret ($+0.04\%$) while cutting calibration RMSE ($+2.31\%$) and gaining $+8.46$~sp $\mathrm{nRPS}$; \texttt{Simplex-J-Shrink} beats Spearman on \textbf{3/3 benchmarks on every metric} ($+1.05$~pp pairwise acc., $+0.19\%$ BoK regret red., $+2.60\%$ cal.\ RMSE red., $+9.33$~sp $\mathrm{nRPS}$).
+\end{itemize}

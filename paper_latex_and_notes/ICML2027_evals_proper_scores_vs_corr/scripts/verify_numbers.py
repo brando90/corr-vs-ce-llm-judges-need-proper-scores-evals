@@ -6,7 +6,7 @@ from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
 REPO = Path(os.environ.get("VERIFY_NUMBERS_REPO", str(PAPER.parents[1])))
-EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "475"))
+EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "539"))
 
 tex_files = [
     PAPER / "main.tex",
@@ -81,6 +81,12 @@ REQUIRED_ARTIFACTS = [
     "experiments/96_frontier_judge_confirmatory_extension_cli_verbalized_and_base_rate_restricted_start_14Dec2026/results_h4f_ow7_codex/hypotheses.json",
     "experiments/98_confirmatory_h4_model_output_grading_sets_open_weight_judges_snap_start_14Dec2026/primary_cpu/results_12-17-2026/primary_results.json",
     "experiments/103_recalibration_under_distribution_shift_start_20Dec2026/results/shift_recal_exp103.json",
+    "experiments/124_validation_fitted_skill_and_single_rating_escalation_start_23Dec2026/REGISTRATION.json",
+    "experiments/124_validation_fitted_skill_and_single_rating_escalation_start_23Dec2026/results/exp124_results.json",
+    "experiments/127_lean_single_rating_unbiasedness_pair_rps_and_recal_vs_stacking_crossover_start_25Dec2026/results/lean_check_127_report.json",
+    "experiments/127_lean_single_rating_unbiasedness_pair_rps_and_recal_vs_stacking_crossover_start_25Dec2026/results/numerical_check_127.json",
+    "experiments/127_lean_single_rating_unbiasedness_pair_rps_and_recal_vs_stacking_crossover_start_25Dec2026/results/exp127_summary.json",
+    "experiments/128_cost_pareto_routing_curve_and_paired_prompt_preference_accuracy_start_25Dec2026/results/exp128_summary.json",
 ]
 missing_artifacts = [rel for rel in REQUIRED_ARTIFACTS if not (REPO / rel).is_file()]
 if missing_artifacts:
@@ -865,6 +871,82 @@ _scoped(f"skill ${_w115['skill_Qpt_exact']}\\approx-{-_w115['skill_Qpt_pct']:.2f
 _d113 = _load_one("experiments/113_*/results/exp113a_results.json")["dominance_gate"]
 _scoped(f"the largest single-judge joint-win share is only {100 * _d113['top_joint_share']:.1f}\\% "
         f"(pooled over judges: {100 * sum(_d113['joint_share']):.2f}\\%)", "Exp113A joint-win shares", _APP_B, "sections/B_overnight_appendix.tex")
+
+# Exp 124 Preregistered fixed-split CR1 reanalysis & with-replacement 1-vote escalation
+e124 = json.loads((REPO / "experiments/124_validation_fitted_skill_and_single_rating_escalation_start_23Dec2026/results/exp124_results.json").read_text())
+p124 = e124["analysis"]["primary"]
+checks += 1
+if p124["supported_cells"] != 8 or p124["holm_family_size"] != 14 or p124["significant_negative_cells"] != 0 or p124["inconclusive_cells"] != 4:
+    errors.append(f"Exp124 primary counts mismatch: {p124}")
+unique_test_124 = sum(e["n_test_items"] for e in e124["escalation_cells"])
+checks += 1
+if unique_test_124 != 6480:
+    errors.append(f"Exp124 unique test items mismatch: {unique_test_124}")
+check_in("6{,}480", "Exp124 unique test items")
+for cell in e124["primary_cells"]:
+    if cell["pool"] in ("exp94_humicroedit", "exp94_sbic_offensive", "exp94_dynasent_r1", "exp112b_helpsteer2_f6", "exp117_helpsteer3_f6"):
+        check_signed_in(cell["skill_points"], f"Exp124 {cell['pool']} {cell['comparator']}")
+esc124 = e124["escalation_cells"]
+mean_aurc124 = sum(e["aurc_skill"] for e in esc124) / len(esc124)
+r20_124 = [next(r for r in e["rows"] if abs(r["alpha"] - 0.2) < 1e-9) for e in esc124]
+mean_r20_124 = sum(r["skill_difference"] for r in r20_124) / len(r20_124)
+checks += 1
+if sum(1 for r in r20_124 if r["boot_hi"] < 0.0) != 0:
+    errors.append("Exp124 1-vote escalation alpha=0.20 CI<0 != 0")
+check_signed_in(mean_aurc124, "Exp124 1-vote AURC mean")
+check_signed_in(mean_r20_124, "Exp124 1-vote alpha=0.20 mean")
+
+# Exp 127A Lean + numerical checks
+e127_l = json.loads((REPO / "experiments/127_lean_single_rating_unbiasedness_pair_rps_and_recal_vs_stacking_crossover_start_25Dec2026/results/lean_check_127_report.json").read_text())
+e127_n = json.loads((REPO / "experiments/127_lean_single_rating_unbiasedness_pair_rps_and_recal_vs_stacking_crossover_start_25Dec2026/results/numerical_check_127.json").read_text())
+checks += 2
+if e127_l.get("outcome") != "passed" or e127_l.get("problems") or "warning:" in e127_l.get("output_tail", "").lower():
+    errors.append("Exp127A Lean check failed or had warnings")
+if not e127_n.get("all_passed") or e127_n.get("total_checks") != 25000 or e127_n.get("violations") != 0:
+    errors.append("Exp127A numerical check failed")
+for decl in (
+    "SingleRatingPairRPS127.single_rating_emp_risk_unbiased",
+    "SingleRatingPairRPS127.abs_sub_eq_sum_indCdf_xor",
+    "SingleRatingPairRPS127.pair_l1_gap_unbiased_for_self_uncertainty",
+    "SingleRatingPairRPS127.pair_l1_eq_two_rater_bessel",
+    "SingleRatingPairRPS127.single_rating_expectation_affine",
+    "SingleRatingPairRPS127.no_single_rating_unbiased_rps_uncertainty",
+    "SingleRatingPairRPS127.pair_rps_witness_k4",
+):
+    checks += 1
+    if decl not in e127_l.get("axioms", {}) or not set(e127_l["axioms"][decl]).issubset(core_axioms):
+        errors.append(f"Exp127A axiom check failed for {decl}")
+
+# Exp 127B Matched-budget shootout
+e127 = json.loads((REPO / "experiments/127_lean_single_rating_unbiasedness_pair_rps_and_recal_vs_stacking_crossover_start_25Dec2026/results/exp127_summary.json").read_text())
+for nb in ("25", "50", "100", "200"):
+    d_sh = e127["all_12"][nb]["diffs"]["simplex_j_shrink_asis_minus_spearman_insample_1p"]
+    d_2p = e127["all_12"][nb]["diffs"]["proper_insample_1p_minus_spearman_insample_2p"]
+    checks += 1
+    if d_sh["ci_lt0_pools"] != 0:
+        errors.append(f"Exp127B n={nb} Shrink vs Sp+1p CI<0 != 0")
+    check_signed_in(d_sh["mean"], f"Exp127B n={nb} Shrink-Sp1p")
+    check_signed_in(d_2p["mean"], f"Exp127B n={nb} Pr1p-Sp2p")
+
+# Exp 128A-B Full Pareto routing & within-cluster preference
+e128 = json.loads((REPO / "experiments/128_cost_pareto_routing_curve_and_paired_prompt_preference_accuracy_start_25Dec2026/results/exp128_summary.json").read_text())
+a128 = e128["part_a_pareto_routing"]
+checks += 1
+if any(a128["aucsc_diffs_across_8"][k]["ci_lt0_pools"] != 0 for k in ("proper_urps_minus_spearman_urps", "proper_urps_minus_pearson_urps", "proper_urps_minus_proper_exact_random")):
+    errors.append("Exp128A Pareto AUCSC CI<0 != 0")
+check_signed_in(a128["aucsc_mean_across_8"]["proper_urps"]["mean"], "Exp128A Proper+U_RPS AUCSC")
+for k in ("proper_urps_minus_spearman_urps", "proper_urps_minus_pearson_urps", "proper_urps_minus_proper_exact_random", "proper_urps_minus_proper_entropy"):
+    check_signed_in(a128["aucsc_diffs_across_8"][k]["mean"], f"Exp128A {k}")
+
+b128 = e128["part_b_within_cluster_preference"]["aggregate_3"]
+checks += 1
+if b128["pair_acc_diff_pr_vs_sp"]["ci_lt0_pools"] != 0 or b128["pair_acc_diff_shr_vs_sp"]["ci_lt0_pools"] != 0:
+    errors.append("Exp128B within-cluster pair acc CI<0 != 0")
+for k in ("pair_acc_diff_pr_vs_sp", "pair_acc_diff_shr_vs_sp", "bok_reg_red_pr_vs_sp", "bok_reg_red_shr_vs_sp", "cal_rmse_red_pr_vs_sp", "cal_rmse_red_shr_vs_sp", "nrps_gain_pr_vs_sp", "nrps_gain_shr_vs_sp"):
+    check_signed_in(b128[k]["mean"], f"Exp128B {k}")
+for row_b in e128["part_b_within_cluster_preference"]["per_pool"]:
+    for k in ("pair_acc_diff_pr_vs_sp", "pair_acc_diff_shr_vs_sp", "nrps_gain_pr_vs_sp", "nrps_gain_shr_vs_sp"):
+        check_signed_in(row_b["metrics"][k]["mean"], f"Exp128B {row_b['pool']} {k}")
 # ---------------------------------------------------------------------------
 
 

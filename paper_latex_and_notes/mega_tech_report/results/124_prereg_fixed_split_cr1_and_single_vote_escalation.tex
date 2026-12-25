@@ -1,0 +1,21 @@
+%% title: Exp 124 (preregistered reanalysis, prior exposure): Fixed-split CR1 confirmatory inference and real single-human-vote escalation across 7 deduplicated corpora
+%% result-date: 12-25-2026
+%% result-time: 10:56
+%% experiment: 124_validation_fitted_skill_and_single_rating_escalation_start_23Dec2026
+%% headline: Two-step Git freeze (b121acb -> 5ebdcf7); fixed-split CR1 Holm-14 supports 8/14 cells (8/10 non-tied, 0/14 sig. neg.; HS2 +6.28 sp p_Holm=0.0671; 4 exact ties); real 1-human-vote escalation AURC +4.08 sp (20\% +3.87 sp, 0/7 CI<0)
+%% status: COMPLETE (preregistered reanalysis on 7 prior-exposed corpora; 64/64 pytest)
+
+\subsection*{Overview}
+Experiment~124 executes the two-step Git-frozen preregistered reanalysis (\texttt{PROTOCOL\_COMMIT} \texttt{b121acb}, \texttt{REGISTRATION.json} \texttt{5ebdcf7}, 64/64 pre-outcome pytest, 7/7 input fingerprints matched, \$0.00 offline) across the seven deduplicated corpora (6{,}480 unique held-out test items / 12{,}960 item--comparator rows). All seven corpora had prior exposure in earlier analyses; this is a preregistered reanalysis, not a new unseen-corpus replication.
+
+\subsection*{Primary Confirmatory CR1 Fixed-Split Results}
+Using one deterministic cluster-disjoint half/half permutation per corpus ($n_{\mathrm{val}}=100$ actual frozen votes), two-sided Cameron--Miller (2015) CR1 cluster-robust $t$-tests ($\mathrm{df}=G-1$, Holm-14), and 1{,}000 whole-cluster bootstrap CIs:
+\begin{itemize}
+  \item \textbf{8/14 SUPPORTED} (8/10 non-tied): Humicroedit ($+124.10/+89.22$~sp), SBIC ($+27.98/+14.40$~sp), DynaSent R1 ($+10.62/+10.62$~sp, $p_{\mathrm{Holm}}=0.0022$), and HelpSteer3 F6 ($+8.21/+8.21$~sp, $p_{\mathrm{Holm}}=0.0024$).
+  \item \textbf{2/14 NOT\_SUPPORTED (positive, $p=0.0336$, CI$>0$):} HelpSteer2 F6 ($+6.28/+6.28$~sp, $p_{\mathrm{Holm}}=0.0671$).
+  \item \textbf{4/14 INCONCLUSIVE\_TEST:} DynaSent R2 and FRANK F6 (exact zero difference $d_i\equiv 0$ when both selectors choose the same judge).
+  \item \textbf{0/14 significant negative reversals;} 7/7 secondary 1{,}000-replicate pools achieve 1{,}000/1{,}000 valid replicates.
+\end{itemize}
+
+\subsection*{With-Replacement Single-Vote Escalation (Secondary Descriptive)}
+Escalating top-$\lfloor \alpha m \rfloor$ highest-$U_{\mathrm{RPS}}$ items to a with-replacement empirical-histogram vote from $\hat H_i$ (one-hot forecast) scored against an independent with-replacement draw from $\hat H_i$ ($1/R_i$ same-vote collision probability) vs.\ exact random-$k$-subset expectation achieves 6-endpoint AURC mean \textbf{+4.08~sp} (5/7 positive) and $\alpha=0.20$ mean \textbf{+3.87~sp} (6/7 positive, 3/7 CI$>0$, \textbf{0/7 CI$<0$}).

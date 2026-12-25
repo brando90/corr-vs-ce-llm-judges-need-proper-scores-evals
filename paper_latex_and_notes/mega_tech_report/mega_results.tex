@@ -18,6 +18,8 @@
 14 & 12-23-2026 & 119 & Exp 119 proves 7/7 Lean 4.36.0 theorems (ordinal nRPS ambiguity/non-dilution + J-judge O(w sqrt(log(J-1)/N)) regret) and shows Simplex-J stacking beats Top-1 Proper (+3.98 sp, 0/12 CI < 0) and eliminates dominant dilution (+14.64 sp vs Equal-Top2); Exp 120 beats std. logistic disc. (+12.28), Lin's rho\_c (+6.55), ECE\_10 (+5.03), and Brier (+2.37; matching Mean-MSE +0.88 sp) on nRPS \& W1 (0/12 CI < 0 on nRPS); Exp 121 reports contested-item (+16.24/+12.94 sp), CVaR\_0.20 (+24.41/+17.28 sp), and event-Brier (+29.85/+26.89 sp) gains, plus directionally positive OOD transfers (+0.84/+0.59) whose six outer-bootstrap CIs all include zero. \\
 15 & 12-23-2026 & 122 & Exp 122--123 are post hoc, exploratory (80 outer replicate means, prior exposure). Exp 122 proves 7/7 Lean theorems under the stated pairwise-tail hypothesis; the numerical regret bound covers the 249/5,000 hpair-satisfying argmin cases, and ERM alone does not prove hpair. nRPS gains on nRPS coexist with reg-CE leading on order-blind Brier (alternative minus nRPS = -0.69 all-12 / -1.20 primary-7 sp); only Simplex-J-Shrink keeps 0/12 CIs < 0 across n=15..200. At 30\% contrarian corruption Top-1 Proper has 1/7 negative CI vs both Spearman and Pearson; only Shrink retains 0/7 vs Spearman. AURC is comparator-specific (+11.48/+9.93 Top-1 vs Sp/Pe, +14.59 Simplex-J vs Sp, +4.14 within-Top-1 uncertainty vs random 20\%) and reflects oracle plug-in sensitivity, not realized human escalation. \\
 16 & 12-23-2026 & 125 & Exps 125--126 (post hoc, exploratory; 80x5 splits; ID 124 reserved). Exp 125A proves 7/7 Lean 4.36.0 decls (0 warnings, 25k numeric checks): exact 2-rater and binomial-moment general-R Bessel unbiasedness plus Spherical properness and 3-class order-blindness witness. Exp 125B beats L2-penalized GRM MLE (+10.53), 1D SVD IRT proxy (+32.54), median-kappa (+6.53), and Spherical (+0.61; adverse Brier -0.07; 0/12 CI<0 on nRPS); Exp 125C Bessel-unbiased AURC stays positive (+11.66/+10.14 Top-1, +14.77 Simplex-J 7/7 CI>0, +3.65 U\_RPS vs exact rand 20\%, simulated on same panel). Exp 126A cuts 4-benchmark cohort mean/pass RMSE vs Sp (+2.64\%/+2.58 pp, 0/4 CI<0; vs Pe +1.35\%/+1.30 pp) preserving order (+0.01 pp); Exp 126B 20\% fast->flagship cascade beats Sp/Pe (+16.18/+13.32 sp, U\_RPS +2.86 sp, 0/8 CI<0, 32.4\% flagship gain on 6/8 pos.-gap pools). \\
+17 & 12-25-2026 & 124 & Exp 124 (preregistered reanalysis on 7 prior-exposed corpora; 2-step freeze b121acb -> 5ebdcf7; 64/64 pytest; 6,480 test items): fixed-split CR1 active-10 Holm supports 8/14 cells (8/10 non-tied, 0/14 sig. neg.; HS2 +6.28 sp p\_Holm=0.0671; 4 exact ties); with-replacement 1-vote escalation AURC +4.08 sp (20\% +3.87 sp, 0/7 CI<0). \\
+18 & 12-25-2026 & 127 & Exps 127--128 (Lean 4.36.0 + post hoc exploratory): 7/7 Lean decls (0 warnings, 25k checks) closing single-rating unbiasedness \& general-K pair-L1/1-rating impossibility; Exp 127B Shrink beats Sp+1p (+6.71..+12.58 sp, 0/12 CI<0) while 2p Sp+2p (+6.57 sp mean at n=100, 3/12 CI>0) overtakes 1p/as-is; Exp 128A Pareto AUCSC +10.16/+8.08 sp vs Sp/Pe (+3.01 rand, 0/8 CI<0; U\_RPS approx entropy); Exp 128B within-prompt pair acc vs Sp Top-1 -0.07/Shrink +1.05 pp (0/3 CI<0, +8.46/+9.33 sp nRPS). \\
 \bottomrule
 \end{longtable}
 
@@ -100,3 +102,13 @@
 \section{Exps 125 and 126 (post hoc, exploratory): Lean 4 Bessel-unbiased uncertainty \& Spherical score, L2-penalized GRM MLE, 1D SVD IRT proxy, leaderboard calibration, and 20\%-budget fast-to-flagship cascades}
 \ResultMeta{16}{125}{12-23-2026 13:15}{125_lean_bessel_unbiased_uncertainty_exact_grm_mle_latent_irt_and_spherical_score_start_23Dec2026}
 \input{results/125_126_bessel_exact_grm_spherical_leaderboard_and_cascade}
+
+\clearpage
+\section{Exp 124 (preregistered reanalysis, prior exposure): Fixed-split CR1 confirmatory inference and real single-human-vote escalation across 7 deduplicated corpora}
+\ResultMeta{17}{124}{12-25-2026 10:56}{124_validation_fitted_skill_and_single_rating_escalation_start_23Dec2026}
+\input{results/124_prereg_fixed_split_cr1_and_single_vote_escalation}
+
+\clearpage
+\section{Exps 127 and 128 (Lean 4.36.0 + post hoc exploratory): Single-rating unbiasedness, general-K pair-L1 RPS identity, matched-budget recalibration shootout, cost-Pareto routing, and within-cluster preference}
+\ResultMeta{18}{127}{12-25-2026 11:03}{127_lean_single_rating_unbiasedness_pair_rps_and_recal_vs_stacking_crossover_start_25Dec2026}
+\input{results/127_128_lean_pair_rps_recal_shootout_and_cost_pareto_within_prompt}

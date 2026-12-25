@@ -352,6 +352,39 @@ CURATED_EXPT_FILES = [
     "experiments/126_cost_aware_pareto_frontier_judge_routing_and_leaderboard_system_ranking_regret_start_23Dec2026/results/exp126_results.json",
     "experiments/126_cost_aware_pareto_frontier_judge_routing_and_leaderboard_system_ranking_regret_start_23Dec2026/PROTOCOL.md",
     "experiments/126_cost_aware_pareto_frontier_judge_routing_and_leaderboard_system_ranking_regret_start_23Dec2026/RESULTS.md",
+    # Exp 124 preregistered fixed-split CR1 reanalysis & real single-human-vote escalation
+    "experiments/124_validation_fitted_skill_and_single_rating_escalation_start_23Dec2026/PROTOCOL.md",
+    "experiments/124_validation_fitted_skill_and_single_rating_escalation_start_23Dec2026/REGISTRATION.json",
+    "experiments/124_validation_fitted_skill_and_single_rating_escalation_start_23Dec2026/results.md",
+    "experiments/124_validation_fitted_skill_and_single_rating_escalation_start_23Dec2026/manifest/input_manifest.json",
+    "experiments/124_validation_fitted_skill_and_single_rating_escalation_start_23Dec2026/scripts/pool_io.py",
+    "experiments/124_validation_fitted_skill_and_single_rating_escalation_start_23Dec2026/scripts/preflight_inputs.py",
+    "experiments/124_validation_fitted_skill_and_single_rating_escalation_start_23Dec2026/scripts/run_exp124.py",
+    "experiments/124_validation_fitted_skill_and_single_rating_escalation_start_23Dec2026/tests/test_exp124.py",
+    "experiments/124_validation_fitted_skill_and_single_rating_escalation_start_23Dec2026/results/exp124_results.json",
+    "experiments/124_validation_fitted_skill_and_single_rating_escalation_start_23Dec2026/results/escalation_fixed_split.csv",
+    # Exp 127 Lean 4 single-rating & pair-L1 RPS + matched-budget shootout
+    "experiments/127_lean_single_rating_unbiasedness_pair_rps_and_recal_vs_stacking_crossover_start_25Dec2026/README.md",
+    "experiments/127_lean_single_rating_unbiasedness_pair_rps_and_recal_vs_stacking_crossover_start_25Dec2026/RESULTS.md",
+    "experiments/127_lean_single_rating_unbiasedness_pair_rps_and_recal_vs_stacking_crossover_start_25Dec2026/lean/lakefile.toml",
+    "experiments/127_lean_single_rating_unbiasedness_pair_rps_and_recal_vs_stacking_crossover_start_25Dec2026/lean/lake-manifest.json",
+    "experiments/127_lean_single_rating_unbiasedness_pair_rps_and_recal_vs_stacking_crossover_start_25Dec2026/lean/lean-toolchain",
+    "experiments/127_lean_single_rating_unbiasedness_pair_rps_and_recal_vs_stacking_crossover_start_25Dec2026/lean/SingleRatingPairRPS127.lean",
+    "experiments/127_lean_single_rating_unbiasedness_pair_rps_and_recal_vs_stacking_crossover_start_25Dec2026/scripts/numerical_check_127.py",
+    "experiments/127_lean_single_rating_unbiasedness_pair_rps_and_recal_vs_stacking_crossover_start_25Dec2026/scripts/run_exp127.py",
+    "experiments/127_lean_single_rating_unbiasedness_pair_rps_and_recal_vs_stacking_crossover_start_25Dec2026/tests/test_exp127_guards.py",
+    "experiments/127_lean_single_rating_unbiasedness_pair_rps_and_recal_vs_stacking_crossover_start_25Dec2026/results/lean_check_127_report.json",
+    "experiments/127_lean_single_rating_unbiasedness_pair_rps_and_recal_vs_stacking_crossover_start_25Dec2026/results/numerical_check_127.json",
+    "experiments/127_lean_single_rating_unbiasedness_pair_rps_and_recal_vs_stacking_crossover_start_25Dec2026/results/exp127_summary.json",
+    "experiments/127_lean_single_rating_unbiasedness_pair_rps_and_recal_vs_stacking_crossover_start_25Dec2026/results/exp127_per_pool.csv",
+    # Exp 128 full cost-Pareto routing curve & within-cluster multi-response preference
+    "experiments/128_cost_pareto_routing_curve_and_paired_prompt_preference_accuracy_start_25Dec2026/README.md",
+    "experiments/128_cost_pareto_routing_curve_and_paired_prompt_preference_accuracy_start_25Dec2026/RESULTS.md",
+    "experiments/128_cost_pareto_routing_curve_and_paired_prompt_preference_accuracy_start_25Dec2026/scripts/run_exp128.py",
+    "experiments/128_cost_pareto_routing_curve_and_paired_prompt_preference_accuracy_start_25Dec2026/tests/test_exp128_guards.py",
+    "experiments/128_cost_pareto_routing_curve_and_paired_prompt_preference_accuracy_start_25Dec2026/results/exp128_summary.json",
+    "experiments/128_cost_pareto_routing_curve_and_paired_prompt_preference_accuracy_start_25Dec2026/results/exp128a_pareto_per_pool.csv",
+    "experiments/128_cost_pareto_routing_curve_and_paired_prompt_preference_accuracy_start_25Dec2026/results/exp128b_within_cluster_per_pool.csv",
 ]
 
 
@@ -421,6 +454,12 @@ def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
         if "registration_commit" in obj:
             obj["registration_commit"] = "anonymous_frozen_commit"
         return (json.dumps(obj, indent=2) + "\n").encode("utf-8")
+    if "124_validation_fitted_skill_and_single_rating_escalation_" in rel_path and rel_path.endswith((".json", ".py", ".md")):
+        return data.decode("utf-8").replace("_snap_", "_cluster_").encode("utf-8")
+    if rel_path.endswith("lean_check_127_report.json"):
+        obj = json.loads(data.decode("utf-8"))
+        obj["project"] = "code/exp127_lean"
+        return (json.dumps(obj, indent=2) + "\n").encode("utf-8")
     if rel_path.endswith("numerical_check_exp110.py"):
         text = data.decode("utf-8").replace(
             'NUMERIC_CHECK_DIR = Path.home() / ".gemini/config/skills/proof-lean-numeric/scripts"',
@@ -450,8 +489,8 @@ def _readme_bytes(members: list[str]) -> bytes:
         "# Anonymous Supplementary Material (ICML 2027)\n\n"
         "This archive contains the double-blind anonymized paper sources, Lean 4.36.0 formal\n"
         "proofs (`experiments/exp90/`, `experiments/exp95/`, `experiments/exp108/`, `experiments/exp110/`,\n"
-        "`experiments/exp115/`, `experiments/exp119/`, `experiments/exp122/`, `experiments/exp125/`), and de-identified\n"
-        "reproduction scripts and summary tables for the central Exps 90--126 evidence (ID 124 reserved).\n\n"
+        "`experiments/exp115/`, `experiments/exp119/`, `experiments/exp122/`, `experiments/exp125/`, `experiments/exp127/`), and de-identified\n"
+        "reproduction scripts and summary tables for the central Exps 90--128 evidence.\n\n"
         "## Verification\n"
         "- Lean 4 proofs: run `lake build` inside `experiments/exp90/lean` and `experiments/exp110/lean`\n"
         "  (Lean 4.36.0 + Mathlib v4.36.0); from `exp90/lean`, check Exp 95 with\n"

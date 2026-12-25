@@ -485,7 +485,7 @@ Within-Judge $U_{\text{RPS}}$ vs.\ Random 20\% Esc.\ (\texttt{Top-1 Pr}) & \text
 
 \subsection{Bessel-unbiased uncertainty, $L_2$-penalized ordered-threshold GRM MLE, 1D SVD IRT proxy, Spherical score (Exp~125), leaderboard calibration, and two-stage cascades (Exp~126)}
 \label{app:exp125_126}
-\Cref{tab:exp125,tab:exp126} close the final Reviewer-2 and deployment questions (ID~124 is reserved in the repository for a separate unfrozen reanalysis). \emph{All empirical arms of Exps~125--126 are \posthoc\ exploratory} (80 outer replicate means, below the 1{,}000-draw confirmatory standard, with prior exposure). First, Exp~125B ($n{=}100$, $80\times 5$ splits across all 12 pools, \texttt{dedup\_11}, and \texttt{primary\_7}) replaces Exp~122B's pooled cumulative-logit proxy with an $L_2$-penalized ($\lambda{=}0.05$) ordered-threshold Samejima GRM / McCullagh proportional-odds category-likelihood MLE (softplus-ordered thresholds $\tau_0 < \dots < \tau_{K-2}$, exact analytic gradient), and adds a strictly validation-only 1D SVD linear factor-loading proxy (IRT-style consensus across the $J$ judges plus human votes, oriented positively with human votes), Bayes-$L_1$ predictive-median linear-weighted $\kappa_{\text{lin}}$, and bounded strictly proper Spherical Score ($q_y / \|q\|_2$). \texttt{Ordinal nRPS} beats every comparator on held-out $\nRPS$ with \textbf{0/12 CIs $<0$} (\cref{tab:exp125}): $L_2$-penalized GRM MLE $+10.53$~sp (primary-7 $+14.07$), 1D SVD IRT proxy $+32.54$~sp (shared judge consensus reflects miscalibrated inter-judge agreement rather than human calibration), predictive-median $\kappa_{\text{lin}}$ $+6.53$~sp ($1/12$ CI $<0$ on $100\times W_1$), and Spherical $+0.61$~sp (primary-7 $+0.99$; \emph{adverse}: Spherical edges order-blind Brier by $-0.07$~sp). Second, Exp~125C verifies $R_i \ge 2$ on 100\% of items across all 7 primary corpora and replaces Exp~123B's plug-in oracle floor with Lean-proved Bessel-unbiased $\widehat{U}_{\text{Bessel}}(\hat H_i) = \frac{R_i}{R_i - 1} U_{\text{RPS}}(\hat H_i)$ (Exp~125A; kept unclipped even when pointwise $> \nRPS(q_i,\hat H_i)$ at small $R_i$ to preserve exact unbiasedness over label-independent escalation sets) and exact $\lfloor 0.20 M \rfloor / M$ random escalation: selective AURC gains stay strongly positive (\texttt{Top-1 Pr} $+11.66/+10.14$~sp, \texttt{Simplex-J} $+14.77$~sp with 7/7 CI$>0$, within-judge $U_{\text{RPS}}$ vs.\ exact random $+3.65$~sp vs.\ plug-in $+4.03$~sp; still simulated on the same finite panel, not live human deployment). Third, Exp~126A audits multi-system/exogenous cohort calibration across 4 real LLM-output benchmarks (FRANK F6 5 summarization systems, HelpSteer3 F6 4 domain$\times$length cohorts, clean CodeSpec All-11 $N{=}159$ matching Exp~111's \texttt{non\_placeholder}$=$1 \& \texttt{valid\_mask} filter across 2 cohorts, HelpSteer2 F6 4 response-slot$\times$prompt-length cohorts; \cref{tab:exp126}): vs.\ Spearman, \texttt{Top-1 Proper} cuts cohort mean-score RMSE by \textbf{+2.64\%} of scale and pass-rate RMSE by \textbf{+2.58~pp} (0/4 CI$<0$) while preserving pairwise ordering ($+0.01$~pp; \texttt{Simplex-J-Shrink} $+2.34\%$ / $+2.41$~pp / $+0.12$~pp; vs.\ Pearson: \texttt{Top-1 Proper} $+1.35\%$ / $+1.30$~pp / $-0.14$~pp, 0/4 CI$<0$). Fourth, Exp~126B evaluates compute-matched 20\%-budget fast$\to$flagship LLM judge cascades across 8 multi-tier pools: Proper 20\%-Cascade beats Spearman/Pearson 20\%-Cascade by \textbf{+16.18/+13.32~sp} (0/8 CI$<0$), within-Proper $U_{\text{RPS}}$ routing beats exact random 20\% routing by \textbf{+2.86~sp} (0/8 CI$<0$), and spending 20\% flagship budget recovers \textbf{32.4\%} of 100\%-flagship gain across the 6/8 positive-gap pools (up to 62.3\% on clean CodeSpec All-11; on HS2 F6 and FRANK F6 the lighter frontier tier slightly edges the heavyweight tier).
+\Cref{tab:exp125,tab:exp126} close additional Reviewer-2 and deployment questions. \emph{All empirical arms of Exps~125--126 are \posthoc\ exploratory} (80 outer replicate means, below the 1{,}000-draw confirmatory standard, with prior exposure). First, Exp~125B ($n{=}100$, $80\times 5$ splits across all 12 pools, \texttt{dedup\_11}, and \texttt{primary\_7}) replaces Exp~122B's pooled cumulative-logit proxy with an $L_2$-penalized ($\lambda{=}0.05$) ordered-threshold Samejima GRM / McCullagh proportional-odds category-likelihood MLE (softplus-ordered thresholds $\tau_0 < \dots < \tau_{K-2}$, exact analytic gradient), and adds a strictly validation-only 1D SVD linear factor-loading proxy (IRT-style consensus across the $J$ judges plus human votes, oriented positively with human votes), Bayes-$L_1$ predictive-median linear-weighted $\kappa_{\text{lin}}$, and bounded strictly proper Spherical Score ($q_y / \|q\|_2$). \texttt{Ordinal nRPS} beats every comparator on held-out $\nRPS$ with \textbf{0/12 CIs $<0$} (\cref{tab:exp125}): $L_2$-penalized GRM MLE $+10.53$~sp (primary-7 $+14.07$), 1D SVD IRT proxy $+32.54$~sp (shared judge consensus reflects miscalibrated inter-judge agreement rather than human calibration), predictive-median $\kappa_{\text{lin}}$ $+6.53$~sp ($1/12$ CI $<0$ on $100\times W_1$), and Spherical $+0.61$~sp (primary-7 $+0.99$; \emph{adverse}: Spherical edges order-blind Brier by $-0.07$~sp). Second, Exp~125C verifies $R_i \ge 2$ on 100\% of items across all 7 primary corpora and replaces Exp~123B's plug-in oracle floor with Lean-proved Bessel-unbiased $\widehat{U}_{\text{Bessel}}(\hat H_i) = \frac{R_i}{R_i - 1} U_{\text{RPS}}(\hat H_i)$ (Exp~125A; kept unclipped even when pointwise $> \nRPS(q_i,\hat H_i)$ at small $R_i$ to preserve exact unbiasedness over label-independent escalation sets) and exact $\lfloor 0.20 M \rfloor / M$ random escalation: selective AURC gains stay strongly positive (\texttt{Top-1 Pr} $+11.66/+10.14$~sp, \texttt{Simplex-J} $+14.77$~sp with 7/7 CI$>0$, within-judge $U_{\text{RPS}}$ vs.\ exact random $+3.65$~sp vs.\ plug-in $+4.03$~sp; still simulated on the same finite panel, not live human deployment). Third, Exp~126A audits multi-system/exogenous cohort calibration across 4 real LLM-output benchmarks (FRANK F6 5 summarization systems, HelpSteer3 F6 4 domain$\times$length cohorts, clean CodeSpec All-11 $N{=}159$ matching Exp~111's \texttt{non\_placeholder}$=$1 \& \texttt{valid\_mask} filter across 2 cohorts, HelpSteer2 F6 4 response-slot$\times$prompt-length cohorts; \cref{tab:exp126}): vs.\ Spearman, \texttt{Top-1 Proper} cuts cohort mean-score RMSE by \textbf{+2.64\%} of scale and pass-rate RMSE by \textbf{+2.58~pp} (0/4 CI$<0$) while preserving pairwise ordering ($+0.01$~pp; \texttt{Simplex-J-Shrink} $+2.34\%$ / $+2.41$~pp / $+0.12$~pp; vs.\ Pearson: \texttt{Top-1 Proper} $+1.35\%$ / $+1.30$~pp / $-0.14$~pp, 0/4 CI$<0$). Fourth, Exp~126B evaluates compute-matched 20\%-budget fast$\to$flagship LLM judge cascades across 8 multi-tier pools: Proper 20\%-Cascade beats Spearman/Pearson 20\%-Cascade by \textbf{+16.18/+13.32~sp} (0/8 CI$<0$), within-Proper $U_{\text{RPS}}$ routing beats exact random 20\% routing by \textbf{+2.86~sp} (0/8 CI$<0$), and spending 20\% flagship budget recovers \textbf{32.4\%} of 100\%-flagship gain across the 6/8 positive-gap pools (up to 62.3\% on clean CodeSpec All-11; on HS2 F6 and FRANK F6 the lighter frontier tier slightly edges the heavyweight tier).
 
 \begin{table}[ht]
 \centering
@@ -532,6 +532,78 @@ Part B: 20\%-Budget Fast$\to$Flagship Cascade (8p) & C20 Pr vs.\ Sp (sp) & C20 P
 Exp~96 OW-7$\to$Flagship (4p) + CodeSpec (7$\to$4) & +23.07 & +19.54 & +4.61 & 22.8--62.3\% \\
 Frontier-6 Lighter$\to$Heavy (HS2, FRANK, HS3)     & +4.70  & +2.97  & $-$0.07 & 20.1\% (HS3) \\
 \textbf{Mean across all 8 multi-tier pools}        & \textbf{+16.18} (0 CI$<0$) & \textbf{+13.32} (0 CI$<0$) & \textbf{+2.86} (0 CI$<0$) & \textbf{32.4\%} (6/8p) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Preregistered fixed-split CR1 reanalysis \& single-vote escalation (Exp~124), matched-budget recalibration vs.\ stacking (Exp~127B), cost-Pareto routing \& within-cluster preference (Exp~128)}
+\label{app:exp124_127_128}
+\paragraph{Exp~124 (\prereg\ reanalysis on 7 prior-exposed corpora; \cref{tab:exp124}).} Frozen via two-step Git registration before outcome execution (64/64 pre-outcome unit tests, 7/7 pool fingerprints verified; strict complete-case filtering yields 576/594 items on FRANK F6 and 474/480 on HelpSteer3 F6), Exp~124 replaces repeated bootstrap splits with a single deterministic cluster-disjoint half/half split per corpus ($n_{\text{val}}{=}100$ actual frozen votes; \textbf{6{,}480 unique held-out test items} across 6{,}172 test clusters, yielding 12{,}960 item--comparator rows), two-sided \citet{cameron2015practitioner} CR1 cluster-robust $t$-tests ($\mathrm{df}{=}G{-}1$), Holm step-down, and 1{,}000 whole-cluster bootstrap CIs. Frozen \texttt{holm\_adjust} steps down over the $m{=}10$ active non-tied cells in the 14-cell family; assigning $p{=}1$ to the 4 exact-zero ties under unconditional 14-cell Holm leaves all \textbf{8/14 SUPPORTED} verdicts unchanged ($\max p_{\text{Holm}}{=}0.0047$, HelpSteer2 F6 $p_{\text{Holm}}{=}0.2013$). Specifically, \textbf{8/14} cells are \textbf{SUPPORTED} ($p_{\text{Holm}}{<}0.05$ and CI$>0$; 8/10 non-tied), 2/14 are positive but \texttt{NOT\_SUPPORTED} (HelpSteer2 F6 $+6.28$~sp, raw $p{=}0.0336$, CI$>0$, active-10 $p_{\text{Holm}}{=}0.0671$), 4/14 are \texttt{INCONCLUSIVE\_TEST} (exact zero difference $d_i{\equiv}0$ on DynaSent R2 and FRANK F6), and \textbf{0/14} are significant negative reversals. On the same fixed test sets, with-replacement single-vote empirical-histogram escalation (drawing one escalation vote and one test vote independently from $\hat H_i{=}c_i/R_i$, which carries a $1/R_i$ same-vote collision probability, vs.\ exact random-$k$-subset expectation) achieves mean 6-endpoint AURC \textbf{+4.08~sp} (5/7 positive; Humicroedit $-3.74$~sp has negative CIs at $\alpha{\in}\{0.10,0.30,0.40\}$) and $\alpha{=}0.20$ gain \textbf{+3.87~sp} (6/7 positive, 3/7 CI$>0$, \textbf{0/7 CI$<0$}).
+
+\begin{table}[ht]
+\centering
+\caption{Exp~124 (\prereg\ fixed-split CR1 reanalysis on 7 prior-exposed corpora; 6{,}480 unique held-out test items / 12{,}960 item--comparator rows, active-10 Holm in 14-cell family, 1{,}000 whole-cluster bootstrap draws): primary confirmatory cells (top) and with-replacement single-vote empirical-histogram escalation (bottom; secondary descriptive).}
+\label{tab:exp124}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Corpus (Test $m$ / $G$) & Sp $\Delta$ (sp) & Sp $p_{\text{Holm}}$ (Verdict) & Pe $\Delta$ (sp) & Pe $p_{\text{Holm}}$ (Verdict) & 1-Vote AURC (sp) & 1-Vote $\alpha{=}0.20$ (sp) \\
+\midrule
+Humicroedit (1512/1512) & \textbf{+124.10} & $6.2{\times}10^{-152}$ (SUPP) & \textbf{+89.22} & $2.3{\times}10^{-105}$ (SUPP) & $-$3.74 & $-$2.94 \\
+SBIC (2044/2044)        & \textbf{+27.98}  & $1.9{\times}10^{-58}$ (SUPP)  & \textbf{+14.40} & $7.8{\times}10^{-19}$ (SUPP)  & +8.92   & \textbf{+7.96} \\
+DynaSent R1 (1800/1800) & \textbf{+10.62}  & 0.0022 (SUPP)                 & \textbf{+10.62} & 0.0022 (SUPP)                 & +6.40   & \textbf{+6.17} \\
+DynaSent R2 (360/360)   & 0.00             & n/a (INCONC\_TIE)             & 0.00            & n/a (INCONC\_TIE)             & +8.82   & \textbf{+6.57} \\
+HelpSteer2 F6 (239/120) & +6.28            & 0.0671 (NOT\_SUPP)            & +6.28           & 0.0671 (NOT\_SUPP)            & +5.07   & +6.25 \\
+FRANK F6 (288/99)       & 0.00             & n/a (INCONC\_TIE)             & 0.00            & n/a (INCONC\_TIE)             & $-$0.01 & +1.43 \\
+HelpSteer3 F6 (237/237) & \textbf{+8.21}   & 0.0024 (SUPP)                 & \textbf{+8.21}  & 0.0024 (SUPP)                 & +3.13   & +1.66 \\
+\midrule
+\textbf{Summary (7p / 14 cells)} & \multicolumn{4}{c}{\textbf{8/14 SUPPORTED} (8/10 non-tied), \textbf{0/14 sig.\ neg.}, 4 ties, 2 $p_{\text{Holm}}{=}0.0671$} & \textbf{+4.08} (5/7 pos) & \textbf{+3.87} (0/7 CI$<0$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Exp~127B (\posthoc, exploratory; \cref{tab:exp127}) \& Exp~128 (\posthoc, exploratory; \cref{tab:exp128}).} Across all 12 pools and strictly matched nominal single-rating validation budgets $n{\in}\{25,50,100,200\}$ (capped at $|\text{val}|$; $80\times 5$ splits; \cref{tab:exp127}), \texttt{Simplex-J-Shrink} deployed \emph{as-is} beats \texttt{Spearman+1p} cumulative-logit shift at every budget ($+12.58$ to $+6.71$~sp, 0/12 CI$<0$; \texttt{primary\_7} $+9.45$ to $+10.50$~sp), and splitting $n$ into $n/2$ select + $n/2$ recal (\texttt{SpSplit}) hurts by $3.4\text{--}6.9$~sp; conversely, deploying monotone 2-parameter temperature+shift recalibration (\texttt{Sp+2p}) overtakes as-is \texttt{Shrink} and 1p-only \texttt{Pr+1p} on mean skill ($+6.65/+6.57$~sp at $n{=}100$; for \texttt{Sp+2p}$-$\texttt{Pr+1p}, 3/12 CI$>0$ and 0/12 CI$<0$, median $-0.02$~sp), illustrating \cref{sec:theory}'s distinction between as-is/shift-only deployment and scale-recalibrated deployment (note \texttt{Pr+2p} is not included in this grid). In Exp~128A (\cref{tab:exp128}, top; 8 multi-tier pools, $\alpha{\in}[0,1]$), \texttt{Proper+$U_{\text{RPS}}$} achieves Area Under the Cost-Skill Curve (\texttt{AUCSC}) \textbf{+27.13~sp}, beating \texttt{Spearman+$U_{\text{RPS}}$} (\textbf{+10.16~sp}), \texttt{Pearson+$U_{\text{RPS}}$} (\textbf{+8.08~sp}), and \texttt{Exact Random} (\textbf{+3.01~sp}, all 0/8 CI$<0$), while $U_{\text{RPS}}$, Shannon entropy ($+27.11$), and least-confidence ($+27.11$) tie within $0.02$~sp. In Exp~128B (\cref{tab:exp128}, bottom; 3 distinct Git-tracked multi-response benchmarks, item-mean RMSE $\|\E_q[Y]{-}\E_{\hat H}[Y]\|_2/(K{-}1)$), \texttt{Top-1 Proper} preserves within-cluster pairwise preference vs.\ Spearman ($-0.07$~pp, 0/3 CI$<0$) and Best-of-$k$ regret ($+0.04\%$) while cutting item-mean RMSE ($+2.31\%$) and gaining $+8.46$~sp $\nRPS$, and \texttt{Simplex-J-Shrink} beats Spearman in point estimates on all 3/3 benchmarks on every metric ($+1.05$~pp pairwise acc.\ [0/3 CI$>0$/$<0$], $+0.19\%$ BoK regret red.\ [0/3 CI$>0$/$<0$], $+2.60\%$ item-mean RMSE red.\ [2/3 CI$>0$], $+9.33$~sp $\nRPS$ [2/3 CI$>0$]).
+
+\begin{table}[ht]
+\centering
+\caption{Exp~127B (\posthoc, exploratory; 12 pools, $80\times 5$ splits): matched nominal validation budget $n{\in}\{25,50,100,200\}$ (capped at $|\text{val}|$) deployed $\nRPS$ skill (sp) across 7 end-to-end pipelines using ONLY the same $n_{\text{use}}$ single ratings.}
+\label{tab:exp127}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+Budget $n$ & Top-1 Pr & \texttt{Shrink} & Pr+1p & Sp+1p & SpSplit & Sp+2p & Top-1 Sp & \texttt{Shrink}$-$Sp+1p (CI$<0$) & Pr+1p$-$Sp+2p (CI$<0$) \\
+\midrule
+25  & +17.65 & +20.96 & +20.24 & +8.38  & +1.50  & +23.34 & $-$0.88 & \textbf{+12.58} (0/12) & $-$3.10 (2/12) \\
+50  & +19.31 & +22.97 & +22.77 & +13.29 & +8.25  & +28.15 & +4.03   & \textbf{+9.68} (0/12)  & $-$5.38 (3/12) \\
+100 & +19.98 & +23.87 & +23.95 & +16.89 & +13.06 & +30.52 & +7.83   & \textbf{+6.98} (0/12)  & $-$6.57 (3/12) \\
+200 & +20.24 & +24.26 & +24.38 & +17.55 & +14.19 & +31.05 & +8.02   & \textbf{+6.71} (0/12)  & $-$6.68 (3/12) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Exp~128 (\posthoc, exploratory; $n{=}100$, $80\times 5$ splits): Part~A 8-pool full $\alpha{\in}[0,1]$ fast$\to$flagship Pareto \texttt{AUCSC} (sp) and uncertainty ablations; Part~B 3-benchmark within-cluster multi-response pairwise preference accuracy, Best-of-$k$ regret reduction, item-mean RMSE reduction, and $\nRPS$ gain.}
+\label{tab:exp128}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Part A: 8-Pool Pareto Routing ($\alpha{\in}[0,1]$) & Mean \texttt{AUCSC} (sp) & Diff vs.\ \texttt{Pr+$U_{\text{RPS}}$} & Pos / 8 & CI$>0$ / $<0$ \\
+\midrule
+\texttt{Proper + $U_{\text{RPS}}$} vs.\ \texttt{Spearman + $U_{\text{RPS}}$} & \textbf{+27.13} vs.\ +16.97 & \textbf{+10.16} & 7/8 & 4 / \textbf{0} \\
+\texttt{Proper + $U_{\text{RPS}}$} vs.\ \texttt{Pearson + $U_{\text{RPS}}$}  & \textbf{+27.13} vs.\ +19.05 & \textbf{+8.08}  & 7/8 & 2 / \textbf{0} \\
+\texttt{Proper + $U_{\text{RPS}}$} vs.\ \texttt{Exact Random}                & \textbf{+27.13} vs.\ +24.12 & \textbf{+3.01}  & 6/8 & 4 / \textbf{0} \\
+\texttt{Proper + $U_{\text{RPS}}$} vs.\ \texttt{Entropy} / \texttt{Least-Conf} & +27.13 vs.\ +27.11 / +27.11 & +0.02 / +0.02 & 4, 5/8 & 0 / 0, 1 \\
+\midrule
+Part B: Within-Cluster Preference (3p) & Pair Acc.\ Pr$-$Sp / Shr$-$Sp & BoK Reg.\ Red.\ Pr/Shr & Item-Mean RMSE Red. & $\nRPS$ Gain Pr/Shr \\
+\midrule
+FRANK F6 (198a)      & $-$0.78 / +0.12~pp & $-$0.22 / +0.01\% & +2.10 / +2.57\% & +4.69 / +5.70~sp \\
+HelpSteer2 F6 (240p) & $-$1.06 / +0.45~pp & $-$0.39 / +0.08\% & +1.72 / +1.92\% & +6.02 / +6.75~sp \\
+CodeSpec All-11 (45t)& +1.63 / +2.58~pp   & +0.74 / +0.50\%   & +3.11 / +3.31\% & +14.67 / +15.54~sp \\
+\textbf{3-Benchmark Mean (0/3 CI$<0$)} & \textbf{$-$0.07 / +1.05~pp} & \textbf{+0.04 / +0.19\%} & \textbf{+2.31 / +2.60\%} & \textbf{+8.46 / +9.33~sp} \\
 \bottomrule
 \end{tabular}}
 \end{table}

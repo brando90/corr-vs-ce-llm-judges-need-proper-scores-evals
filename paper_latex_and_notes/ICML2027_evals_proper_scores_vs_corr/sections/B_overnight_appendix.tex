@@ -1,8 +1,35 @@
-\section{Additional Stress Tests and Frontier Extensions (Exps~98--126)}
+\section{Additional Stress Tests and Frontier Extensions (Exps~98--128)}
 \label{app:stress}
 
 \subsection{Additional values for \cref{sec:meta,sec:stress} (Exps~98, 101, 102, 104--106)}
 \label{app:stress_detail}
+\Cref{tab:meta16full} repeats \cref{tab:meta16} with the equal-weight mean, the median and the number of positive sets.
+
+\begin{table}[ht]
+\centering
+\caption{Exp~101 meta-analysis (16 sets, Exps~93/94/98; nominal $n{=}100$, skill points) and descriptive 18-set sensitivity (+Exps~99--100). Removing Humicroedit \emph{tightens} HKSJ intervals.}
+\label{tab:meta16full}
+\fontsize{8}{9.5}\selectfont
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Subset ($k$) & Comp. & Eq.\ Mean & Med. & DL [95\% CI] & HKSJ 95\% CI ($p$) & Pos \\
+\midrule
+All 16 sets & Sp. & +12.86 & +6.68 & +10.87 [6.54, 15.19] & [1.84, 19.89] (.0215) & 14/16 \\
+Excl.\ Humicroedit (15) & Sp. & +8.77 & +6.58 & +7.25 [3.87, 10.63] & [2.80, 11.70] (.0036) & 13/15 \\
+Excl.\ Hum.\&Summ.\ (14) & Sp. & +7.09 & +5.59 & +6.76 [3.40, 10.13] & [2.57, 10.96] (.0041) & 12/14 \\
+12 Analytic Families & Sp. & +15.64 & +8.94 & +13.82 [7.74, 19.91] & [1.30, 26.35] (.0334) & --- \\
+Exp~93 Frontier (9) & Sp. & +5.42 & +4.60 & +4.23 [1.80, 6.65] & [0.63, 7.83] (.0267) & 8/9 \\
+\midrule
+All 16 sets & Pe. & +9.07 & +4.31 & +7.06 [4.17, 9.96] & [$-$0.40, 14.52] (.0619) & 15/16 \\
+Excl.\ Humicroedit (15) & Pe. & +4.88 & +3.85 & +4.35 [2.30, 6.40] & [1.46, 7.23] (.0060) & 14/15 \\
+Excl.\ Hum.\&Summ.\ (14) & Pe. & +4.85 & +3.36 & +4.32 [2.23, 6.41] & [1.26, 7.38] (.0093) & 13/14 \\
+\midrule
+All 18 sets (+99, 100) & Sp. & +16.30 & +8.47 & +13.13 [8.48, 17.78] & [4.08, 22.18] (.0071) & 16/18 \\
+All 18 sets (+99, 100) & Pe. & +11.60 & +4.86 & +9.17 [5.99, 12.35] & [1.46, 16.88] (.0226) & 17/18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \paragraph{Downstream decisions (Exp~102).} Entries are the held-out error of the correlation-selected judge minus that of the $\nRPS$-selected judge (Spearman/Pearson; positive favors proper selection). Mean-score error: $+23.14/+22.90$~pp on Humicroedit and $+3.33/+1.40$ on SBIC. Pass-rate error: $+47.65/+47.26$ and $+5.90/+4.61$. Cost-sensitive cost: $+15.05/+14.79$ and $+3.33/+2.49$. Abstention AURC: $+9.60/+9.42$ on Humicroedit (SBIC $+2.36/+2.34$, $p_{\text{Holm}}{=}0.096$). Argmax error: $+8.11/+7.97$ and $+5.67/+4.90$. All 18 Holm-significant wins have $p_{\text{Holm}}{=}0.016$; the 12 negative estimates are on DynaSent ($-1.25$ to $-0.02$, $p_{\text{Holm}}\ge 0.826$).
 
 \paragraph{Single-rater noise (Exp~104) and budget sweep (Exp~105).} At $k{=}1$ the 95\% CIs against Spearman are $[51.85,97.20]$ (Humicroedit), $[12.57,26.33]$ (SBIC), $[0.00,12.10]$ (DynaSent R1) and $[-3.97,4.49]$ (R2); $k{=}5$ uses $\min(k,\text{available})$ raters (SBIC mean 3.61), and unbiased and plug-in $\nRPS$ give identical selections (\cref{tab:exp104}). In the budget sweep DynaSent R2 caps at $n{=}360$; at $n{=}400$ the regrets are Spearman $24.85$, Pearson $19.45$, Kendall $\tau$ $24.93$, $\kappa$ $16.68$ and Cram\'er's $V$ $25.32$~sp, and CE with $\varepsilon{=}10^{-6}$ stays at $18.29$--$19.00$~sp across budgets (\cref{tab:exp105}).
@@ -249,6 +276,13 @@ Exp~114c (\posthoc, F6) & 3-company Frontier-6 as-is (Sp / Pe, sp) & +0.15 [$-$0
 \bottomrule
 \end{tabular}}
 \end{table}
+
+\begin{figure}[ht]
+\centering
+\input{figures/fig_dispersion_recal.tex}
+\caption{Exp~115B and Exp~117 (\posthoc, $n{=}100$), in skill points. Top: frontier dispersion skill, the $\nRPS$ skill of the full forecast minus that of its mean-matched sharp collapse ($\Delta\rho{=}0$). Bottom: held-out regret of the Spearman-selected judge minus that of the $\nRPS$-selected judge as is (Raw) and after cluster-grouped 5-fold cross-validated recalibration with one (1p) or two (2p) parameters; positive favors $\nRPS$. Values: \cref{tab:exp115}.}
+\label{fig:dispersion}
+\end{figure}
 
 \begin{table}[ht]
 \centering

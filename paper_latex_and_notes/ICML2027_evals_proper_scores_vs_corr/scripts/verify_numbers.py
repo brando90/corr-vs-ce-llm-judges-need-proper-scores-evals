@@ -6,7 +6,7 @@ from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
 REPO = Path(os.environ.get("VERIFY_NUMBERS_REPO", str(PAPER.parents[1])))
-EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "539"))
+EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "565"))
 
 tex_files = [
     PAPER / "main.tex",
@@ -947,6 +947,49 @@ for k in ("pair_acc_diff_pr_vs_sp", "pair_acc_diff_shr_vs_sp", "bok_reg_red_pr_v
 for row_b in e128["part_b_within_cluster_preference"]["per_pool"]:
     for k in ("pair_acc_diff_pr_vs_sp", "pair_acc_diff_shr_vs_sp", "nrps_gain_pr_vs_sp", "nrps_gain_shr_vs_sp"):
         check_signed_in(row_b["metrics"][k]["mean"], f"Exp128B {row_b['pool']} {k}")
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Legibility pass (12-25-2026). ICML asks for legible tables and figures and forbids compressing the format.
+# Before this pass the body floats were scaled to 2.3-5.4 pt by \resizebox. Rules now checked:
+#   1. No body section and no body figure scales a float (\resizebox, \scalebox), uses \tiny,
+#      a \fontsize below 7 pt, or a negative \vspace.
+#   2. Table 1 (generated/tab_prereg.tex, written by scripts/make_tables.py) has one row per
+#      preregistered test, with the verdict stored in that test's result file.
+#   3. The full status ledger (tab:status) and the full Exp 94 / Exp 96 / Exp 101 tables stay in the appendix.
+# If a float no longer fits: shorten it or move rows and columns to the appendix. Do not shrink it.
+# For a rendered check of the PDF run scripts/audit_font_sizes.py (needs pdfplumber).
+# ---------------------------------------------------------------------------
+import re
+
+_BODY_FILES = sorted(k for k in TEX_SOURCES if re.match(r"sections/0\d", k))
+_BODY_FIGURES = ["figures/fig_forest_h4.tex", "figures/fig_phase_diagram.tex"]
+_FORBIDDEN_IN_BODY = [(r"\\resizebox\b", r"\resizebox"), (r"\\scalebox\b", r"\scalebox"), (r"\\tiny\b", r"\tiny"),
+                      (r"\\vspace\*?\{\s*-", "negative \\vspace")]
+for _name in _BODY_FILES + _BODY_FIGURES:
+    _src = TEX_SOURCES[_name] if _name in TEX_SOURCES else (PAPER / _name).read_text()
+    _code = "\n".join(re.sub(r"(?<!\\)%.*", "", l) for l in _src.splitlines())
+    _bad = [shown for pat, shown in _FORBIDDEN_IN_BODY if re.search(pat, _code)]
+    _bad += [f"\\fontsize{{{m}}}" for m in re.findall(r"\\fontsize\{([0-9.]+)", _code) if float(m) < 7.0]
+    checks += 1
+    if _bad:
+        errors.append(f"ILLEGIBLE OR COMPRESSED FLOAT in {_name}: {_bad}. Body floats are set at 7 pt or larger and "
+                      "are not scaled; shorten the float or move rows and columns to the appendix")
+
+_PREREG_ROWS = [l for l in TEX_SOURCES["generated/tab_prereg.tex"].splitlines() if l.strip()]
+checks += 1
+if len(_PREREG_ROWS) != _n:
+    errors.append(f"Table 1 has {len(_PREREG_ROWS)} rows for {_n} preregistered tests; rerun scripts/make_tables.py")
+for _exp, _verdict in PREREG_VERDICTS.items():
+    _word = _verdict.split()[0].capitalize()
+    checks += 1
+    if not any(re.match(rf"{re.escape(_exp)} & [^&]+ & {_word} & ", l) for l in _PREREG_ROWS):
+        errors.append(f"Table 1 row for Exp {_exp} does not show its stored verdict {_word!r}; rerun scripts/make_tables.py")
+_scoped("\\tabinput{generated/tab_prereg.tex}", "Table 1 input (preregistered tests)", _INTRO, "sections/01_intro.tex")
+_scoped("\\label{tab:status}", "full status ledger (appendix)", _APP_A, "sections/A_appendix.tex")
+_scoped("\\label{tab:exp94full}", "full Exp 94 table (appendix)", _APP_A, "sections/A_appendix.tex")
+_scoped("\\label{tab:exp96full}", "full Exp 96 table (appendix)", _APP_A, "sections/A_appendix.tex")
+_scoped("\\label{tab:meta16full}", "full Exp 101 meta-analysis table (appendix)", _APP_B, "sections/B_overnight_appendix.tex")
 # ---------------------------------------------------------------------------
 
 

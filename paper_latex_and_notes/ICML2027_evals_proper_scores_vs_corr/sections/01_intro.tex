@@ -8,7 +8,7 @@ This paper asks two separate questions and keeps the evidence for each apart.
 We argue no, and give both theory and a descriptive check. Correlation is invariant to transformations that change what a forecaster asserts: a judge whose expected rating is an increasing affine function of the human mean has perfect Pearson correlation regardless of its level or scale. For scalar forecasts under squared error, Pearson orders judges by their excess risk \emph{after} the best affine recalibration, $V_p(1-\rho^2)$ (where $V_p$ is the variance of the target $p^*$ over items), rather than by their risk as deployed (\cref{sec:theory}; the identity is Lean-checked). On 9 multi-rater sets with 5 frontier judges, judges with Spearman $\ge 0.5$ are worse than a constant human-base-rate predictor in 3 sets (\cref{sec:h1}). This part is descriptive: those cells were inspected before any preregistration.
 
 \paragraph{Q2: does selecting a judge by a proper score beat selecting by correlation?}
-A practitioner with a small budget of single human ratings must pick one judge from several candidates and then deploy it as is. We compare picking by an item-level strictly proper score (the ranked probability score for ordinal labels) against picking by Spearman or Pearson correlation, measuring held-out regret relative to the best judge. Our main evidence is a preregistered confirmatory test (Exp~94) on four rating sets the project had never used (Humicroedit, Social Bias Inference Corpus (SBIC), and two DynaSent rounds), with seven open-weight judges. The verdict under the frozen rule is CONFIRMED for as-is selection in this miscalibrated pool: proper-score selection is better in 3 of 4 sets, covering all 3 families, against both correlations (\cref{sec:exp94}). The data were unused, but the design (50 splits, the all-families bar, the calibrator) was informed by our earlier post hoc analyses of seen data (Exp~92/93), and two amendments were filed after elicitation began and before any forecast was scored. Ten other preregistered tests bound this result: across all eleven, the frozen rules return CONFIRMED six times, INCONCLUSIVE four times and REFUTED once (\cref{tab:status}). Two confirmations use pools of frontier judges. The refutation is a frontier pool in which one judge is best on every selection metric in 70\% of resamples, so the selectors usually agree and the gain is $+0.14$ skill points (\cref{sec:stress}).
+A practitioner with a small budget of single human ratings must pick one judge from several candidates and then deploy it as is. We compare picking by an item-level strictly proper score (the ranked probability score for ordinal labels) against picking by Spearman or Pearson correlation, measuring held-out regret relative to the best judge. Our main evidence is a preregistered confirmatory test (Exp~94) on four rating sets the project had never used (Humicroedit, Social Bias Inference Corpus (SBIC), and two DynaSent rounds), with seven open-weight judges. The verdict under the frozen rule is CONFIRMED for as-is selection in this miscalibrated pool: proper-score selection is better in 3 of 4 sets, covering all 3 families, against both correlations (\cref{sec:exp94}). The data were unused, but the design (50 splits, the all-families bar, the calibrator) was informed by our earlier post hoc analyses of seen data (Exp~92/93), and two amendments were filed after elicitation began and before any forecast was scored. Ten other preregistered tests bound this result: across all eleven, the frozen rules return CONFIRMED six times, INCONCLUSIVE four times and REFUTED once (\cref{tab:prereg}). Two confirmations use pools of frontier judges. The refutation is a frontier pool in which one judge is best on every selection metric in 70\% of resamples, so the selectors usually agree and the gain is $+0.14$ skill points (\cref{sec:stress}).
 
 \paragraph{What the evidence does not show.}
 The advantage depends strongly on the judge pool. (i) Humicroedit, where all seven judges are worse than the base rate, supplies 76--84\% of the pooled Exp~94 gain. (ii) Argmax accuracy selection, an improper hard-label rule, is not significantly distinguishable from proper selection on 3 of 4 sets, so much of correlation's failure is consistent with blindness to level and scale rather than lack of full calibration. (iii) 18 of the 28 judge--set cells have raw skill below 0, and when a frontier judge that is best on every set is added, the same frozen rule returns INCONCLUSIVE (Exp~96, \cref{sec:exp96}). After recalibration most differences are not significant, although equivalence within $\pm1$ point is rarely shown (\cref{sec:h3}).
@@ -19,43 +19,23 @@ The advantage depends strongly on the judge pool. (i) Humicroedit, where all sev
 \item Eleven preregistered tests: six CONFIRMED (94, 99, 100, 109, 112, 113A), four INCONCLUSIVE (92, 96, 98, 117), and one REFUTED under $+1$~sp (114), plus a preregistered fixed-split CR1 reanalysis (124: 8/14 SUPP, 0/14 neg.), 16--25-set meta-analyses, prospective diagnostic (13+1; 116--117), and exploratory audits (118--123, 125--128).
 \item Candidate conditions for the advantage: miscalibrated pools, contested items (H2 in 7/9 sets; Exp~121 contested/$\mathrm{CVaR}_{0.20}$), and unordered labels (97).
 \end{enumerate}
-\Cref{tab:status} lists every analysis and status (IDs 90--128 keep repository numbering).
+\Cref{tab:prereg} lists the preregistered tests; \cref{tab:status} in \cref{app:details} lists every analysis and status (IDs 90--128 keep repository numbering).
 
+% Table 1 lists the preregistered tests only. Its rows are generated by scripts/make_tables.py from the verdict
+% field of each result file (generated/tab_prereg.tex); do not type them by hand. The status ledger of every
+% analysis is \cref{tab:status} in sections/A_appendix.tex: add new ledger rows THERE. Body tables are set at
+% 7 pt or larger without \resizebox (scripts/verify_numbers.py checks this).
 \begin{table}[t]
 \centering
-\caption{Status of each analysis (\prereg: frozen before scoring; \posthoc: reruns/sensitivities). sp: skill points (\cref{sec:methods}); DL and HKSJ: random-effects estimate and test (\cref{sec:meta}); OW: open-weight; Sp/Pe: Spearman/Pearson.}
-\label{tab:status}
-\scriptsize
-\setlength{\tabcolsep}{2.5pt}
-\renewcommand{\arraystretch}{0.88}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}lllp{6.3cm}@{}}
+\caption{The eleven preregistered tests ($n{=}100$ single human ratings). Result: held-out regret of the Spearman- / Pearson-selected judge minus that of the $\nRPS$-selected judge, in skill points (positive favors $\nRPS$); for multi-dataset tests, the datasets whose gain is Holm-significant against both correlations (Exp~92: Spearman only; Exp~98: dataset--comparator cells). OW: open-weight.}
+\label{tab:prereg}
+\fontsize{8}{9.5}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
 \toprule
-Exp. & Data & Status & Outcome \\
+Exp. & Data; judge pool & Verdict & Result \\
 \midrule
-90, 95, 108, 110 & toy + theory & Lean (0 \texttt{sorry}) & [L]-tagged steps of \cref{sec:theory}: identities, label-noise scaling lemmas, invariance + $[0,1]$ witness, rational recal., Hoeffding, regret \\
-92 & 9 seen sets, 5 frontier judges & \prereg & H4 INCONCLUSIVE (0 of 9 sets); H2 supported (8 of 9 by point direction, the preregistered rule; 7 of 9 Holm) \\
-92 A02, 93 & same & \posthoc & H4 vs Spearman 3 of 9, vs Pearson 1 of 9 (two-sided Holm); H3 not distinguishable \\
-94 & 4 unused sets, 7 open-weight judges & \prereg\ (2 amendments, pre-scoring) & H4 CONFIRMED vs Spearman and Pearson (3 of 4 sets, 3 of 3 families) \\
-96 & 4$\times$300 items + Codex & \prereg\ (amended pre-scoring) & H4f INCONCLUSIVE (dominant judge); secondary, descriptive: at $n{=}25$, 4 of 4 vs Spearman, 2 of 4 vs Pearson \\
-96 Part D & Exp~94 data, judges above base rate & \posthoc, descriptive & DynaSent R1 +4.48, R2 null \\
-97 & DynaSent, Exp~94 data & \posthoc, descriptive & Cram\'er's $V$ and 4-class Brier checks \\
-98 & 3 LLM-output sets, 7 OW & \prereg & H4 INCONCLUSIVE (6/6 positive, 3/6 Holm pass) \\
-99 & Arena 140k (4{,}800), 7 OW & \prereg & H4 CONFIRMED (+34.67/+32.82~sp); all judges $<$ base rate \\
-100 & XSumFaith flagged (1{,}494), 7 OW & \prereg & H4 CONFIRMED (+53.04/+30.76~sp); $<$ base rate; recal +18.80/+15.97, AUC favors corr. \\
-109 & Unseen FRANK CNN/DM (990s), 7 OW & \prereg & H4 CONFIRMED 4/4 (as-is +21.24/+12.15, recal +15.30/+7.84~sp, $p_{\text{Holm}}{=}.0080$); $<$ base \\
-101--107 & Exps~93/94/98 (101b--h: +99--117) & \posthoc & Meta-analysis (16--25 sets) \& 6 leak-free stress tests \\
-111 & CodeSpec-A/B (45t/160i), 11 judges (4 frontier) & \posthoc & \texttt{All-11} +11.56~sp (\texttt{S45}), oracle skill$>0$ +4.27/+5.71, Frontier-4 null ($-4.19$..$+3.64$); 20-set DL +13.25/+8.98 ($p{=}.0039/.0161$) \\
-112 & HelpSteer2 (240p/480i), 5 frontier (3 cos.) & \prereg & H4 CONFIRMED (+7.14/+4.76~sp, $p_{\text{Holm}}{=}.0040$; leak-free $\text{val\_skill}{>}0$: +5.49/+4.14~sp; 3/5 $>$ base rate) \\
-113A & Unseen FRANK CNN/DM (198a/594s), 6 frontier & \prereg & H4 CONFIRMED (+4.42/+2.77~sp, $p_{\text{Holm}}{=}.0040$; recal.\ +3.78/+1.18~sp, $p_{\text{Holm}}{=}.0040/.0060$; 6/6 $>$ base) \\
-114 & Arena 140k (540b), 4 frontier (2 cos.; 114b/c: 5--6/3 cos.) & \prereg\ (b/c \posthoc) & H4 REFUTED (+0.14/+0.12~sp, $p_{\text{Holm}}{=}1.0$; 4/4 $>$ base, 70.25\% pooled / 48.95\% max-judge dom.; 114b/c: +0.15/+0.04~sp) \\
-115 & Lean $K{\ge}3$ ordinal + 7-set dispersion \& CV recal. & Lean + \posthoc & 7/7 Lean decls (0 \texttt{sorry}); frontier +24.9--25.9~sp vs sharp; 2p recal.\ reduces FRANK ($-$0.00/+0.12) \\
-116 & 13 pools (6 fam.), val-only OOF & \posthoc & Zero-tuning OOF predicts test ($r{=}0.992/0.994$, MAE 1.27/1.12, 13/13 acc., 0/13 CI$<0$) \\
-117 & Unseen HS3-Pref ($K{=}7$, 480p), 6 fr. & \prereg & INCONCLUSIVE (+0.70/+0.53~sp, $p{=}0.3716$; 6/6$>$base); OOF +0.75/+0.56; disp.\ +23.38/+1.08 \\
-118 & 12 Git pools (excl.\ Arena) + OW/Fr. & \posthoc & Budget $n{\in}[25,200]$ (0/12 CI$<0$); Top-2 Pr.\ vs Sp/Pe (+10.98/+9.23), dom.\ ($-$15.24); 3/3 OW$\to$Fr.\ shifts \\
-119--123, 125--128 & Lean + 12p/7p/3p/8p & Lean+\posthoc & 28 Lean decls (119A/122A/125A/127A); \texttt{Shrink} +2.91..3.89, beats \texttt{Sp+1p} (+6.71..12.58; 2p \texttt{Sp+2p} +6.57); beats GRM MLE (+10.53), SVD IRT (+32.54), Spherical (+0.61); Bessel AURC (+11.66/+14.77), cohort RMSE (+2.64\%/+2.58~pp), AUCSC (+10.16/+8.08), pair acc (\texttt{Shrink} +1.05~pp) \\
-124 & 7 prior-exposed corpora & \prereg\ reanalysis & Fixed-split CR1 Holm: \textbf{8/14 SUPP} (0/14 neg., HS2 +6.28 $p_{\text{Holm}}{=}.067$); 1-vote AURC +4.08~sp (20\% +3.87, 0/7 CI$<0$) \\
+\tabinput{generated/tab_prereg.tex}
 \bottomrule
-\end{tabular}}
-\vspace{-6pt}
+\end{tabular}
 \end{table}

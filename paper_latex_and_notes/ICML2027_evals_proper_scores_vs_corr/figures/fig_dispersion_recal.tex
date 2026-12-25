@@ -1,0 +1,43 @@
+\begin{tikzpicture}[font=\scriptsize,x=1.3cm,y=1.3cm]
+% ==================== Panel (b): Exp 115B Dispersion & CV5 Recal ====================
+\draw[thin] (6.950,0.35) -- (6.950,3.50);
+\draw[thin] (6.800,0.35) -- (10.900,0.35);
+\draw[thin] (6.950,0.35) -- (6.950,0.28) node[below,inner sep=1pt] {0};
+\draw[thin] (8.250,0.35) -- (8.250,0.28) node[below,inner sep=1pt] {10};
+\draw[thin] (9.550,0.35) -- (9.550,0.28) node[below,inner sep=1pt] {20};
+\draw[thin] (10.850,0.35) -- (10.850,0.28) node[below,inner sep=1pt] {30};
+\node[font=\scriptsize] at (8.900,-0.12) {Skill-point gain (sp)};
+\node[anchor=west,font=\scriptsize\itshape,teal!70!black] at (7.02,3.44) {Full $-$ mean-matched sharp ($\Delta\rho{=}0$):};
+\fill[teal!70!black] (6.950,3.085) rectangle (10.311,3.275);
+\node[anchor=east,font=\scriptsize] at (6.890,3.180) {HS2 (F6)};
+\node[anchor=west,font=\scriptsize\bfseries,teal!70!black] at (10.351,3.180) {+25.9};
+\fill[teal!70!black] (6.950,2.765) rectangle (10.190,2.955);
+\node[anchor=east,font=\scriptsize] at (6.890,2.860) {Arena (F4)};
+\node[anchor=west,font=\scriptsize\bfseries,teal!70!black] at (10.230,2.860) {+24.9};
+\fill[teal!70!black] (6.950,2.445) rectangle (9.990,2.635);
+\node[anchor=east,font=\scriptsize] at (6.890,2.540) {HS3 (F6)};
+\node[anchor=west,font=\scriptsize\bfseries,teal!70!black] at (10.030,2.540) {+23.4};
+\fill[teal!70!black] (6.950,2.125) rectangle (7.682,2.315);
+\node[anchor=east,font=\scriptsize] at (6.890,2.220) {CodeSpec (11)};
+\node[anchor=west,font=\scriptsize\bfseries,teal!70!black] at (7.722,2.220) {+5.6};
+\draw[gray!40,very thin,dashed] (5.700,2.00) -- (10.850,2.00);
+\node[anchor=west,font=\scriptsize\itshape,blue!70!black] at (7.02,1.84) {CV5 recal.\ (Raw / 1p / 2p vs.\ Sp.):};
+\node[anchor=east,font=\scriptsize] at (6.890,1.500) {HS2 (F6)};
+\fill[blue!75!black] (6.950,1.558) rectangle (7.865,1.642);
+\fill[cyan!70!black] (6.950,1.458) rectangle (7.069,1.542);
+\fill[orange!85!black] (6.950,1.358) rectangle (7.015,1.442);
+\node[anchor=west,font=\scriptsize] at (7.925,1.500) {+7.0 / +0.9 / +0.5};
+\node[anchor=east,font=\scriptsize] at (6.890,1.040) {FRANK (F6)};
+\fill[blue!75!black] (6.950,1.098) rectangle (7.462,1.182);
+\fill[cyan!70!black] (6.950,0.998) rectangle (7.403,1.082);
+\fill[orange!85!black] (6.930,0.898) rectangle (6.950,0.982);
+\node[anchor=west,font=\scriptsize] at (7.522,1.040) {+3.9 / +3.5 / 0.0};
+\node[anchor=east,font=\scriptsize] at (6.890,0.580) {Arena (F4)};
+\fill[blue!75!black] (6.950,0.638) rectangle (6.970,0.722);
+\fill[cyan!70!black] (6.950,0.538) rectangle (6.970,0.622);
+\fill[orange!85!black] (6.930,0.438) rectangle (6.950,0.522);
+\node[anchor=west,font=\scriptsize] at (7.029,0.580) {+0.1 / +0.1 / -0.1};
+\fill[blue!75!black] (9.60,0.92) rectangle (9.76,1.02); \node[right,font=\scriptsize] at (9.78,0.97) {Raw};
+\fill[cyan!70!black] (9.60,0.72) rectangle (9.76,0.82); \node[right,font=\scriptsize] at (9.78,0.77) {CV5 1p};
+\fill[orange!85!black] (9.60,0.52) rectangle (9.76,0.62); \node[right,font=\scriptsize] at (9.78,0.57) {CV5 2p};
+\end{tikzpicture}

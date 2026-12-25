@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Generate camera-ready vector TikZ Figure 2 (figures/fig_phase_diagram.tex) directly from verified JSON results.
+"""Generate the two pool-dependence TikZ figures directly from verified JSON results.
 
-Panel (a): Pool-dependence phase diagram — pool rank alignment rho_pool (Spearman correlation between
-           judge proper-score skill and judge Spearman correlation across the pool) vs n=100
-           Spearman-minus-proper regret (symlog skill points), plotting all 20 Exp 106 cells plus
-           the 6 preregistered model-output studies (Exps 99, 100, 112, 113A, 114, 117).
-Panel (b): Exp 115B ordinal dispersion skill over exact mean-matched sharp collapse (Delta rho = 0)
-           and cluster-grouped 5-fold nested CV recalibration (Raw vs 1p vs 2p) across frontier pools.
+figures/fig_phase_diagram.tex (main text, Figure 2), drawn at its final one-column size (8.25 cm, 7 pt text;
+           the paper inputs it without \\resizebox so that the labels print at 7 pt):
+           pool rank alignment rho_pool (Spearman correlation between judge proper-score skill and judge
+           Spearman correlation across the pool) vs n=100 Spearman-minus-proper regret (symlog skill points),
+           plotting all 20 Exp 106 cells plus the 6 preregistered model-output studies (Exps 99, 100, 112,
+           113A, 114, 117), each labelled by its experiment ID.
+figures/fig_dispersion_recal.tex (appendix): Exp 115B ordinal dispersion skill over exact mean-matched sharp
+           collapse (Delta rho = 0) and cluster-grouped 5-fold nested CV recalibration (Raw vs 1p vs 2p)
+           across frontier pools.
 """
 from __future__ import annotations
 
@@ -19,6 +22,7 @@ from scipy.stats import spearmanr
 PAPER = Path(__file__).resolve().parents[1]
 REPO = PAPER.parents[1]
 OUT_TEX = PAPER / "figures/fig_phase_diagram.tex"
+OUT_TEX_B = PAPER / "figures/fig_dispersion_recal.tex"
 
 
 def symlog(v: float, linthresh: float = 2.0) -> float:
@@ -73,13 +77,14 @@ def main() -> int:
     rho114 = pool_rho_from_pairs([j["skill_sp"] for j in e114["judges"]], [j["spearman"] for j in e114["judges"]])
     rho117 = pool_rho_from_pairs([j["skill_sp"] for j in e117["judges"]], [j["spearman"] for j in e117["judges"]])
 
+    # (label, rho_pool, regret summary, marker kind, label offset in cm, label anchor)
     prereg_pts = [
-        ("99 Arena (OW)", rho99, e99["selector_summary"]["arena"]["diff"]["rps|spearman"], "ow", (0.00, -0.14), "north"),
-        ("100 XSum (OW)", rho100, e100["selector_summary"]["xsumfaith"]["diff"]["rps|spearman"], "ow", (-0.10, 0.14), "east"),
-        ("112 HS2 (F5)", rho112, e112["primary_frontier_all"]["100"]["vs_spearman_nrps_sp"], "fr_ok", (-0.08, 0.22), "east"),
-        ("113A FRANK (F6)", rho113, e113["primary_as_is"]["100"]["vs_spearman_nrps_sp"], "fr_ok", (0.10, -0.02), "west"),
-        ("114 Arena (F4, REF.)", rho114, e114["primary_as_is"]["100"]["vs_spearman_nrps_sp"], "fr_ref", (-0.10, -0.14), "east"),
-        ("117 HS3 (F6, INC.)", rho117, e117["primary_as_is"]["100"]["vs_spearman_nrps_sp"], "fr_inc", (-0.10, 0.44), "east"),
+        ("99", rho99, e99["selector_summary"]["arena"]["diff"]["rps|spearman"], "ow", (-0.12, 0.0), "east"),
+        ("100", rho100, e100["selector_summary"]["xsumfaith"]["diff"]["rps|spearman"], "ow", (0.12, 0.0), "west"),
+        ("112", rho112, e112["primary_frontier_all"]["100"]["vs_spearman_nrps_sp"], "fr_ok", (-0.13, 0.0), "east"),
+        ("113A", rho113, e113["primary_as_is"]["100"]["vs_spearman_nrps_sp"], "fr_ok", (0.13, 0.0), "west"),
+        ("114", rho114, e114["primary_as_is"]["100"]["vs_spearman_nrps_sp"], "fr_ref", (-0.13, -0.13), "east"),
+        ("117", rho117, e117["primary_as_is"]["100"]["vs_spearman_nrps_sp"], "fr_inc", (-0.06, 0.30), "south east"),
     ]
 
     def get_ci(d: dict) -> tuple[float, float]:
@@ -91,80 +96,63 @@ def main() -> int:
         lo, hi = get_ci(d)
         print(f"Panel(a) {name:20s}: rho_pool={rho:+.3f}, sp={d['mean']:+.2f} [{lo:+.2f}, {hi:+.2f}]")
 
-    # Panel (a) coordinate transforms: x in [0, 5.2] maps rho in [-1.0, 1.0]; y in [0, 3.6] maps symlog(v) in [-0.7, 3.8]
-    def px(rho: float) -> float:
-        return 2.60 + 2.40 * rho  # rho=-1 -> 0.20, rho=0 -> 2.60, rho=+1 -> 5.00
+    # Main-text figure, final size: frame 6.95 cm x 3.05 cm, 7 pt text
+    X0, X1, Y0, Y1 = 1.15, 8.10, 0.85, 3.90
+
+    def px(rho: float) -> float:  # the axis runs from -1.07 to 1.07 so that a marker at rho = 1 is inside the frame
+        return X0 + (rho + 1.07) / 2.14 * (X1 - X0)
 
     y_min_s, y_max_s = symlog(-1.5), symlog(105.0)
 
     def py(v: float) -> float:
-        s = symlog(v)
-        return 0.35 + 3.15 * (s - y_min_s) / (y_max_s - y_min_s)
+        return Y0 + (Y1 - Y0) * (symlog(v) - y_min_s) / (y_max_s - y_min_s)
 
-    lines = [
+    A = [
         r"\begin{tikzpicture}[font=\scriptsize]",
-        r"% ==================== Panel (a): Pool-Dependence Phase Boundary ====================",
-        r"\node[anchor=west,font=\scriptsize\bfseries] at (-0.15,3.82) {(a) Pool alignment vs.\ proper-score gain ($n{=}100$)};",
-        # Practical-absence band [0, +1] sp
-        f"\\fill[orange!12] ({px(-1.0):.3f},{py(0.0):.3f}) rectangle ({px(1.0):.3f},{py(1.0):.3f});",
-        # Axes & gridlines
-        f"\\draw[gray!35,very thin,dashed] ({px(-1.0):.3f},{py(0.0):.3f}) -- ({px(1.0):.3f},{py(0.0):.3f});",
-        f"\\draw[orange!70!black,very thin,dotted] ({px(-1.0):.3f},{py(1.0):.3f}) -- ({px(1.0):.3f},{py(1.0):.3f});",
-        f"\\draw[gray!25,very thin] ({px(0.0):.3f},{py(-1.5):.3f}) -- ({px(0.0):.3f},{py(105.0):.3f});",
-        f"\\draw[thin] ({px(-1.0):.3f},{py(-1.5):.3f}) rectangle ({px(1.0):.3f},{py(105.0):.3f});",
+        r"% Pool alignment vs. proper-score gain (n = 100); generated by scripts/make_phase_figure.py",
+        f"\\fill[orange!12] ({X0:.3f},{py(0.0):.3f}) rectangle ({X1:.3f},{py(1.0):.3f});",
     ]
-    # X ticks
+    for tick in (-1.0, -0.5, 0.0, 0.5, 1.0):  # gridlines at every tick
+        A.append(f"\\draw[gray!30,very thin] ({px(tick):.3f},{Y0:.3f}) -- ({px(tick):.3f},{Y1:.3f});")
+    for tick in (1, 5, 15, 50, 100):
+        A.append(f"\\draw[gray!30,very thin] ({X0:.3f},{py(tick):.3f}) -- ({X1:.3f},{py(tick):.3f});")
+    A.append(f"\\draw[gray!70,thin,dashed] ({X0:.3f},{py(0.0):.3f}) -- ({X1:.3f},{py(0.0):.3f});")
+    A.append(f"\\draw[thin] ({X0:.3f},{Y0:.3f}) rectangle ({X1:.3f},{Y1:.3f});")
     for tick in (-1.0, -0.5, 0.0, 0.5, 1.0):
-        x = px(tick)
-        lines.append(f"\\draw[thin] ({x:.3f},{py(-1.5):.3f}) -- ({x:.3f},{py(-1.5)-0.07:.3f}) node[below,inner sep=1pt] {{{tick:g}}};")
-    lines.append(f"\\node[font=\\tiny] at ({px(0.0):.3f},-0.12) {{Pool rank alignment $\\rho_{{\\mathrm{{pool}}}}$ (skill vs.\\ Spearman)}};")
-
-    # Y ticks
+        A.append(f"\\draw[thin] ({px(tick):.3f},{Y0:.3f}) -- ({px(tick):.3f},{Y0-0.06:.3f}) node[below,inner sep=1.5pt] {{{tick:g}}};")
+    A.append(f"\\node[anchor=north,inner sep=0pt] at ({0.5*(X0+X1):.3f},{Y0-0.42:.3f}) "
+             r"{Pool rank alignment $\rho_{\mathrm{pool}}$ (judge skill vs.\ judge Spearman)};")
     for tick in (0, 1, 5, 15, 50, 100):
-        y = py(tick)
-        lines.append(f"\\draw[thin] ({px(-1.0):.3f},{y:.3f}) -- ({px(-1.0)-0.07:.3f},{y:.3f}) node[left,inner sep=1pt] {{{tick}}};")
-    lines.append(f"\\node[rotate=90,font=\\tiny] at (-0.42,{0.5*(py(-1.5)+py(105.0)):.3f}) {{Sp.\\ $-$ $\\nRPS$ regret (sp, symlog)}};")
+        A.append(f"\\draw[thin] ({X0:.3f},{py(tick):.3f}) -- ({X0-0.06:.3f},{py(tick):.3f}) node[left,inner sep=1.5pt] {{{tick}}};")
+    A.append(f"\\node[rotate=90,anchor=south,inner sep=0pt] at ({X0-0.66:.3f},{0.5*(Y0+Y1):.3f}) "
+             r"{Held-out regret, Sp.\ $-$ $\nRPS$ (sp)};")
 
-    # Plot 20 Exp 106 background cells
+    # 20 post hoc Exp 106 cells (background)
     for c in e106["cells"]:
-        x = px(float(c["rho_pool_sp"]))
-        y = py(float(c["obs_regret_sp"]))
-        col = "gray!55" if int(c["dominant_sp"]) == 1 else "blue!35"
-        lines.append(f"\\fill[{col}] ({x:.3f},{y:.3f}) circle (1.1pt);")
+        colr = "gray!60" if int(c["dominant_sp"]) == 1 else "blue!35"
+        A.append(f"\\fill[{colr}] ({px(float(c['rho_pool_sp'])):.3f},{py(float(c['obs_regret_sp'])):.3f}) circle (1.3pt);")
 
-    # Plot 6 preregistered model-output studies with 95% CIs
-    styles = {
-        "ow": ("blue!75!black", "circle (2.0pt)"),
-        "fr_ok": ("teal!80!black", "regular polygon,regular polygon sides=3,inner sep=1.2pt"),
-        "fr_ref": ("orange!90!black", "rectangle,inner sep=1.8pt"),
-        "fr_inc": ("violet!80!black", "diamond,inner sep=1.6pt"),
-    }
+    # 6 preregistered model-output studies with 95% CIs, labelled by experiment ID
+    colors = {"ow": "blue!75!black", "fr_ok": "teal!80!black", "fr_ref": "orange!90!black", "fr_inc": "violet!80!black"}
     for label, rho, d, kind, (dx, dy), anc in prereg_pts:
-        x = px(rho)
-        y = py(float(d["mean"]))
+        x, y = px(rho), py(float(d["mean"]))
         lo_v, hi_v = get_ci(d)
-        ylo = py(max(-1.45, lo_v))
-        yhi = py(min(104.0, hi_v))
-        col, _ = styles[kind]
-        lines.append(f"\\draw[{col},semithick] ({x:.3f},{ylo:.3f}) -- ({x:.3f},{yhi:.3f});")
+        colr = colors[kind]
+        A.append(f"\\draw[{colr},semithick] ({x:.3f},{py(max(-1.45, lo_v)):.3f}) -- ({x:.3f},{py(min(104.0, hi_v)):.3f});")
         if kind == "ow":
-            lines.append(f"\\fill[{col}] ({x:.3f},{y:.3f}) circle (2.0pt);")
+            A.append(f"\\fill[{colr}] ({x:.3f},{y:.3f}) circle (2.2pt);")
         elif kind == "fr_ok":
-            lines.append(f"\\fill[{col}] ({x:.3f},{y+0.08:.3f}) -- ({x-0.07:.3f},{y-0.06:.3f}) -- ({x+0.07:.3f},{y-0.06:.3f}) -- cycle;")
+            A.append(f"\\fill[{colr}] ({x:.3f},{y+0.10:.3f}) -- ({x-0.09:.3f},{y-0.07:.3f}) -- ({x+0.09:.3f},{y-0.07:.3f}) -- cycle;")
         elif kind == "fr_inc":
-            lines.append(f"\\fill[{col}] ({x:.3f},{y+0.08:.3f}) -- ({x+0.07:.3f},{y:.3f}) -- ({x:.3f},{y-0.08:.3f}) -- ({x-0.07:.3f},{y:.3f}) -- cycle;")
+            A.append(f"\\fill[{colr}] ({x:.3f},{y+0.10:.3f}) -- ({x+0.085:.3f},{y:.3f}) -- ({x:.3f},{y-0.10:.3f}) -- ({x-0.085:.3f},{y:.3f}) -- cycle;")
         else:
-            lines.append(f"\\fill[{col}] ({x-0.065:.3f},{y-0.065:.3f}) rectangle ({x+0.065:.3f},{y+0.065:.3f});")
-        lines.append(f"\\node[{col},font=\\tiny\\bfseries,anchor={anc},inner sep=1pt] at ({x+dx:.3f},{y+dy:.3f}) {{{label}}};")
+            A.append(f"\\fill[{colr}] ({x-0.075:.3f},{y-0.075:.3f}) rectangle ({x+0.075:.3f},{y+0.075:.3f});")
+        A.append(f"\\node[{colr},font=\\scriptsize\\bfseries,anchor={anc},inner sep=1pt] at ({x+dx:.3f},{y+dy:.3f}) {{{label}}};")
+    A.append(r"\end{tikzpicture}")
+    OUT_TEX.write_text("\n".join(A) + "\n", encoding="utf-8")
+    print(f"Wrote {OUT_TEX} ({len(A)} lines)")
 
-    # Legend inside top-right of Panel (a) (cleanly inside x=5.00 frame)
-    lines.extend([
-        r"\fill[blue!75!black] (3.08,3.34) circle (1.6pt) node[right,black,font=\tiny] {OW (99, 100)};",
-        r"\fill[teal!80!black] (3.08,3.12) -- (3.02,3.01) -- (3.14,3.01) -- cycle; \node[right,black,font=\tiny] at (3.12,3.07) {Frontier CONF.};",
-        r"\fill[violet!80!black] (3.08,2.88) -- (3.14,2.82) -- (3.08,2.76) -- (3.02,2.82) -- cycle; \node[right,black,font=\tiny] at (3.12,2.82) {Frontier INC. (117)};",
-        r"\fill[orange!90!black] (3.02,2.52) rectangle (3.14,2.64); \node[right,black,font=\tiny] at (3.12,2.58) {Frontier REF. (114)};",
-        r"\fill[gray!55] (3.04,2.34) circle (1.1pt); \fill[blue!35] (3.14,2.34) circle (1.1pt) node[right,black,font=\tiny] {Exp 106 (dom./non)};",
-    ])
+    lines = [r"\begin{tikzpicture}[font=\scriptsize,x=1.3cm,y=1.3cm]"]
 
     # ==================== Panel (b): Exp 115B Dispersion & Nested CV5 Recalibration ====================
     by_a = {r["dataset"]: r for r in e115b["audit_a_dispersion"]}
@@ -184,17 +172,16 @@ def main() -> int:
 
     lines.extend([
         r"% ==================== Panel (b): Exp 115B Dispersion & CV5 Recal ====================",
-        r"\node[anchor=west,font=\scriptsize\bfseries] at (5.65,3.82) {(b) Dispersion skill \& CV5 recal.\ (Exps 115B, 117)};",
         f"\\draw[thin] ({x0:.3f},0.35) -- ({x0:.3f},3.50);",
         f"\\draw[thin] ({x0-0.15:.3f},0.35) -- ({x0+3.95:.3f},0.35);",
     ])
     for tick in (0, 10, 20, 30):
         xt = x0 + tick * x_scale
         lines.append(f"\\draw[thin] ({xt:.3f},0.35) -- ({xt:.3f},0.28) node[below,inner sep=1pt] {{{tick}}};")
-    lines.append(f"\\node[font=\\tiny] at ({x0+1.95:.3f},-0.12) {{Skill-point gain (sp)}};")
+    lines.append(f"\\node[font=\\scriptsize] at ({x0+1.95:.3f},-0.12) {{Skill-point gain (sp)}};")
 
     # Top block: Dispersion skill over sharp mean-matched collapse (Delta rho = 0)
-    lines.append(r"\node[anchor=west,font=\tiny\itshape,teal!70!black] at (7.02,3.44) {Full $-$ mean-matched sharp ($\Delta\rho{=}0$):};")
+    lines.append(r"\node[anchor=west,font=\scriptsize\itshape,teal!70!black] at (7.02,3.44) {Full $-$ mean-matched sharp ($\Delta\rho{=}0$):};")
     disp_rows = [
         ("HS2 (F6)", hs2_disp, 3.18),
         ("Arena (F4)", ar_disp, 2.86),
@@ -204,12 +191,12 @@ def main() -> int:
     for lbl, val, yc in disp_rows:
         w = val * x_scale
         lines.append(f"\\fill[teal!70!black] ({x0:.3f},{yc-0.095:.3f}) rectangle ({x0+w:.3f},{yc+0.095:.3f});")
-        lines.append(f"\\node[anchor=east,font=\\tiny] at ({x0-0.06:.3f},{yc:.3f}) {{{lbl}}};")
-        lines.append(f"\\node[anchor=west,font=\\tiny\\bfseries,teal!70!black] at ({x0+w+0.04:.3f},{yc:.3f}) {{+{val:.1f}}};")
+        lines.append(f"\\node[anchor=east,font=\\scriptsize] at ({x0-0.06:.3f},{yc:.3f}) {{{lbl}}};")
+        lines.append(f"\\node[anchor=west,font=\\scriptsize\\bfseries,teal!70!black] at ({x0+w+0.04:.3f},{yc:.3f}) {{+{val:.1f}}};")
 
     # Divider
     lines.append(f"\\draw[gray!40,very thin,dashed] ({x0-1.25:.3f},2.00) -- ({x0+3.90:.3f},2.00);")
-    lines.append(r"\node[anchor=west,font=\tiny\itshape,blue!70!black] at (7.02,1.84) {CV5 recal.\ (Raw / 1p / 2p vs.\ Sp.):};")
+    lines.append(r"\node[anchor=west,font=\scriptsize\itshape,blue!70!black] at (7.02,1.84) {CV5 recal.\ (Raw / 1p / 2p vs.\ Sp.):};")
 
     # Bottom block: 3 frontier datasets x (Raw, CV5 1p, CV5 2p) grouped mini-bars
     recal_rows = [
@@ -218,7 +205,7 @@ def main() -> int:
         ("Arena (F4)", ar_b["raw_sp_gain"]["mean"], ar_b["cv1p_sp_gain"]["mean"], ar_b["cv2p_sp_gain"]["mean"], 0.58),
     ]
     for lbl, r0, r1, r2, yc in recal_rows:
-        lines.append(f"\\node[anchor=east,font=\\tiny] at ({x0-0.06:.3f},{yc:.3f}) {{{lbl}}};")
+        lines.append(f"\\node[anchor=east,font=\\scriptsize] at ({x0-0.06:.3f},{yc:.3f}) {{{lbl}}};")
         for off, val, col in ((0.10, r0, "blue!75!black"), (0.0, r1, "cyan!70!black"), (-0.10, r2, "orange!85!black")):
             x1 = x0
             x2 = x0 + val * x_scale
@@ -231,20 +218,20 @@ def main() -> int:
             lines.append(f"\\fill[{col}] ({xa:.3f},{yc+off-0.042:.3f}) rectangle ({xb:.3f},{yc+off+0.042:.3f});")
         fmt = lambda v: "0.0" if abs(v) < 0.05 else f"{v:+.1f}"
         lines.append(
-            f"\\node[anchor=west,font=\\tiny] at ({x0+max(r0,r1,r2,0)*x_scale+0.06:.3f},{yc:.3f}) "
+            f"\\node[anchor=west,font=\\scriptsize] at ({x0+max(r0,r1,r2,0)*x_scale+0.06:.3f},{yc:.3f}) "
             f"{{{fmt(r0)} / {fmt(r1)} / {fmt(r2)}}};"
         )
 
     # Mini legend for Panel (b) bottom-right (clean open whitespace below HS2/FRANK values)
     lines.extend([
-        r"\fill[blue!75!black] (9.60,0.92) rectangle (9.76,1.02); \node[right,font=\tiny] at (9.78,0.97) {Raw};",
-        r"\fill[cyan!70!black] (9.60,0.72) rectangle (9.76,0.82); \node[right,font=\tiny] at (9.78,0.77) {CV5 1p};",
-        r"\fill[orange!85!black] (9.60,0.52) rectangle (9.76,0.62); \node[right,font=\tiny] at (9.78,0.57) {CV5 2p};",
+        r"\fill[blue!75!black] (9.60,0.92) rectangle (9.76,1.02); \node[right,font=\scriptsize] at (9.78,0.97) {Raw};",
+        r"\fill[cyan!70!black] (9.60,0.72) rectangle (9.76,0.82); \node[right,font=\scriptsize] at (9.78,0.77) {CV5 1p};",
+        r"\fill[orange!85!black] (9.60,0.52) rectangle (9.76,0.62); \node[right,font=\scriptsize] at (9.78,0.57) {CV5 2p};",
         r"\end{tikzpicture}",
     ])
 
-    OUT_TEX.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"Wrote {OUT_TEX} ({len(lines)} lines)")
+    OUT_TEX_B.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Wrote {OUT_TEX_B} ({len(lines)} lines)")
     return 0
 
 

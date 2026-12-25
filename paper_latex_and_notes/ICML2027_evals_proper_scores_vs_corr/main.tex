@@ -3,6 +3,7 @@
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{tikz}
 \usepackage{xcolor}
@@ -103,6 +104,12 @@ AI coding and writing assistants (large language model agents) were used through
 \newpage
 \appendix
 \onecolumn
+% Appendix floats only (the main body keeps the style's settings). With LaTeX's default limits a table taller
+% than 70% of the page cannot be placed by [ht]; it waits for the end of the document and holds back every later
+% table, so all appendix tables were printed after the last page of text. These limits let each table be placed
+% at or just after the paragraph that discusses it.
+\renewcommand{\topfraction}{1}\renewcommand{\bottomfraction}{1}\renewcommand{\textfraction}{0}
+\renewcommand{\floatpagefraction}{0.9}\setcounter{topnumber}{6}\setcounter{bottomnumber}{6}\setcounter{totalnumber}{12}
 \input{sections/A_appendix}
 \input{sections/B_overnight_appendix}
 \end{document}

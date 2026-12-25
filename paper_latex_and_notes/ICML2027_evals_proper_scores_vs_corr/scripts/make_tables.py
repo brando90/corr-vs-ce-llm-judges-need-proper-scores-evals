@@ -90,6 +90,50 @@ for d, lab in (("results_3way_with_V", "3-class nRPS"), ("results_4way_brier_wit
         v = s97[d]["n100"][k]
         rows.append(f"{lab} & {sl} & {ci(*v['dynasent_r1'][:3], sig=v['dynasent_r1'][3] < 0.05)} & {v['dynasent_r1'][3]:.3f} & {ci(*v['dynasent_r2'][:3], sig=v['dynasent_r2'][3] < 0.05)} & {v['dynasent_r2'][3]:.3f} \\\\")
 open(OUT / "tab_exp97.tex", "w").write("\n".join(rows) + "\n")
+# ---------------- Body tables set at a readable size (12-25-2026). The full tables (all columns) are in the appendix.
+def g1(pat):
+    hits = sorted(glob.glob(str(EX / pat))); assert len(hits) == 1, (pat, hits); return json.load(open(hits[0]))
+rows = []
+for s in S4:  # Exp 94, primary cells only: regret vs Spearman and vs Pearson
+    sp, pe = P94["vs_spearman"], P94["vs_pearson"]
+    rows.append(f"{NAME[s]} & {ci(*sp['per_set_points'][s], sig=s in sp['holm_sig_proper_better'])} & {ci(*pe['per_set_points'][s], sig=s in pe['holm_sig_proper_better'])} \\\\")
+open(OUT / "tab_exp94_main.tex", "w").write("\n".join(rows) + "\n")
+rows = []
+for s in S4:  # Exp 96, primary pool (7 open-weight + Codex)
+    A = hf["H4_primary"]["vs_spearman"]; B = hf["H4_primary"]["vs_pearson"]
+    rows.append(f"{NAME[s]} & {ci(*A['per_set_points'][s], sig=s in A['holm_sig_proper_better'])} & {ci(*B['per_set_points'][s], sig=s in B['holm_sig_proper_better'])} \\\\")
+open(OUT / "tab_exp96_main.tex", "w").write("\n".join(rows) + "\n")
+# Table 1: every preregistered test of proper-score selection, verdict read from its result file.
+e98 = g1("98_*/primary_cpu/results_12-17-2026/primary_results.json")
+e99 = g1("99_*/primary_analysis/primary_results.json"); e100 = g1("100_*/primary_analysis/primary_results.json")
+e109 = g1("109_*/results/primary_results.json"); e112 = g1("112_*/results/exp112_results.json")
+e113a = g1("113_*/results/exp113a_results.json"); e114 = g1("114_*/results/exp114_results.json"); e117 = g1("117_*/results/exp117_results.json")
+WORD = {"CONFIRMED": "Confirmed", "INCONCLUSIVE": "Inconclusive", "REFUTED": "Refuted"}
+def verdict(v): return WORD[v.split()[0]]
+def pair(a, b): return f"{f(a)} / {f(b)}"
+def both(v): return len(set(v["vs_spearman"]["holm_sig_proper_better"]) & set(v["vs_pearson"]["holm_sig_proper_better"]))
+def npool(xs): return len({x["judge"] for x in xs})
+p98 = e98["decision"]["holm_adjusted_p"]
+d99 = e99["selector_summary"]["arena"]["diff"]; d100 = e100["selector_summary"]["xsumfaith"]["diff"]
+h4_109 = e109["primary_4test_holm"]
+def fr(e, arm): return pair(e[arm]["100"]["vs_spearman_nrps_sp"]["mean"], e[arm]["100"]["vs_pearson_nrps_sp"]["mean"])
+assert npool(cells92) == 5 and npool(c94) == 7 and npool(c96) == 8 and len(e99["judges"]) == 7 and len(e100["judges"]) == 7
+assert len(e112["usable_judges"]) == 5 and len(e113a["usable_judges"]) == 6 and len(e114["judges"]) == 4 and len(e117["judges"]) == 6
+PREREG = [  # (experiment, data and judge pool, verdict string from the result file, result)
+    ("92", "9 seen sets; 5 frontier", h92["main_verdict"], f"{len(h92['H4']['holm_sig_proper_better'])} of {len(h92['H4']['per_set'])} sets"),
+    ("94", "4 unused sets; 7 OW", P94["verdict"], f"{both(P94)} of {len(S4)} sets"),
+    ("96", "Exp~94 sets; 7 OW + Codex", hf["H4_primary"]["verdict"], f"{both(hf['H4_primary'])} of {len(S4)} sets"),
+    ("98", "3 LLM-output sets; 7 OW", e98["decision"]["verdict"], f"{sum(v < 0.05 for v in p98.values())} of {len(p98)} cells"),
+    ("99", "Arena 140k; 7 OW", e99["decision"]["verdict"], pair(d99["rps|spearman"]["mean"], d99["rps|pearson"]["mean"])),
+    ("100", "XSumFaith; 7 OW", e100["decision"]["verdict"], pair(d100["rps|spearman"]["mean"], d100["rps|pearson"]["mean"])),
+    ("109", "FRANK; 7 OW", e109["verdict"], pair(h4_109["as_is|spearman"]["mean"], h4_109["as_is|pearson"]["mean"])),
+    ("112", "HelpSteer2; 5 frontier", e112["headline_verdict_n100"], fr(e112, "primary_frontier_all")),
+    ("113A", "FRANK; 6 frontier", e113a["headline_verdict_n100"], fr(e113a, "primary_as_is")),
+    ("114", "Arena 140k; 4 frontier", e114["headline_verdict_n100"], fr(e114, "primary_as_is")),
+    ("117", "HelpSteer3-Pref; 6 frontier", e117["headline_verdict_n100"], fr(e117, "primary_as_is")),
+]
+open(OUT / "tab_prereg.tex", "w").write("\n".join(f"{a} & {b} & {verdict(c)} & {d} \\\\" for a, b, c, d in PREREG) + "\n")
+nums["prereg_verdicts"] = {a: c.split()[0] for a, _, c, _ in PREREG}
 # ---------------- figure: Exp 93 (seen), Exp 94 (confirmatory), Exp 96 (frontier) vs Spearman at n = 100
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 items = []
@@ -109,28 +153,42 @@ fig.tight_layout(); fig.savefig(HERE / "figures" / "fig_forest_h4.pdf")
 
 print(json.dumps(nums, indent=0, default=float)[:6000])
 
-# ---------------- TikZ version of the same figure (text file, compiles with plain tikz)
+# ---------------- TikZ version of the same figure, drawn at its final size for one column (8.25 cm):
+# 7 pt text and no \resizebox in the paper, so the labels print at 7 pt. Rows are grouped by experiment.
 import math
 def T(x):
     return x / 10 if abs(x) <= 10 else math.copysign(1 + math.log10(abs(x) / 10), x)
-U, H = 2.3, 0.33
-col = {"tab:gray": "gray", "tab:blue": "blue!70!black", "tab:orange": "orange!90!black"}
+U, H, GAP = 1.86, 0.25, 0.10
+col = {"tab:gray": "black!55", "tab:blue": "blue!70!black", "tab:orange": "orange!85!black"}
+GROUPS = [("Exp 93 (seen)", "tab:gray"), ("Exp 94", "tab:blue"), ("Exp 96", "tab:orange")]
+lo_all = min(lo for _, _, lo, _, _ in items); assert lo_all > -5, lo_all
+TICKS = (-5, 0, 5, 10, 30, 100)
+xmin, xmax = T(-5), T(110)
+ys, y = [], 0.0
+for i, it in enumerate(items):  # top to bottom; a small gap between experiments
+    if i and it[4] != items[i - 1][4]: y -= GAP
+    ys.append(y); y -= H
+ytop, ybot = 0.5 * H, ys[-1] - 0.5 * H
 L = [r"\begin{tikzpicture}[font=\scriptsize]"]
-n = len(items); xmin, xmax = T(-10), T(110)
-TICKS = (-10, -5, 0, 5, 10, 30, 100)
 for t in TICKS:  # gridlines at every tick (numeric axes carry gridlines)
-    if t != 0: L.append(rf"\draw[gray!30,very thin] ({T(t)*U:.3f},-0.35) -- ({T(t)*U:.3f},{(n-1)*H+0.2:.3f});")
-L.append(rf"\draw[thin] ({T(0)*U:.3f},-0.35) -- ({T(0)*U:.3f},{(n-1)*H+0.2:.3f});")
-for i, (lab, m, lo, hi, c) in enumerate(items):
-    y = (n - 1 - i) * H; cc = col[c]
-    L.append(rf"\draw[{cc}] ({T(lo)*U:.3f},{y:.3f}) -- ({T(hi)*U:.3f},{y:.3f});")
-    L.append(rf"\fill[{cc}] ({T(m)*U:.3f},{y:.3f}) circle (1.4pt);")
-    lab = lab.replace("alpha", r"$\alpha$")
-    L.append(rf"\node[anchor=east] at ({xmin*U-0.1:.3f},{y:.3f}) {{{lab}}};")
-L.append(rf"\draw ({xmin*U:.3f},-0.35) -- ({xmax*U:.3f},-0.35);")
+    if t != 0: L.append(rf"\draw[gray!30,very thin] ({T(t)*U:.3f},{ybot:.3f}) -- ({T(t)*U:.3f},{ytop:.3f});")
+L.append(rf"\draw[thin] ({T(0)*U:.3f},{ybot:.3f}) -- ({T(0)*U:.3f},{ytop:.3f});")
+xlab = xmin * U - 0.08
+for (lab, m, lo, hi, c), yy in zip(items, ys):
+    cc = col[c]; name = lab.split(": ", 1)[1].replace("alpha", r"$\alpha$")
+    L.append(rf"\draw[{cc},semithick] ({T(lo)*U:.3f},{yy:.3f}) -- ({T(hi)*U:.3f},{yy:.3f});")
+    L.append(rf"\fill[{cc}] ({T(m)*U:.3f},{yy:.3f}) circle (1.5pt);")
+    L.append(rf"\node[anchor=east,inner sep=0pt] at ({xlab:.3f},{yy:.3f}) {{{name}}};")
+xgrp = xlab - 2.42
+for glab, c in GROUPS:  # rotated experiment label and bracket beside each block of rows
+    g = [yy for it, yy in zip(items, ys) if it[4] == c]; cc = col[c]
+    L.append(rf"\draw[{cc},thick] ({xgrp:.3f},{g[0]+0.4*H:.3f}) -- ({xgrp:.3f},{g[-1]-0.4*H:.3f});")
+    L.append(rf"\node[{cc},rotate=90,anchor=south,inner sep=1.5pt,font=\scriptsize\bfseries] at ({xgrp:.3f},{(g[0]+g[-1])/2:.3f}) {{{glab}}};")
+L.append(rf"\draw ({xmin*U:.3f},{ybot:.3f}) -- ({xmax*U:.3f},{ybot:.3f});")
 for t in TICKS:
-    L.append(rf"\draw ({T(t)*U:.3f},-0.35) -- ({T(t)*U:.3f},-0.43) node[below] {{{t}}};")
-L.append(rf"\node at ({(xmin+xmax)/2*U:.3f},-0.95) {{correlation-selected minus proper-selected regret (skill points, $n=100$; symmetric-log axis)}};")
+    L.append(rf"\draw ({T(t)*U:.3f},{ybot:.3f}) -- ({T(t)*U:.3f},{ybot-0.06:.3f}) node[below,inner sep=1.5pt] {{{t}}};")
+L.append(rf"\node[anchor=north,inner sep=0pt] at ({(xgrp+xmax*U)/2:.3f},{ybot-0.40:.3f}) "
+         r"{Held-out regret, Spearman- minus proper-score-selected judge (sp)};")
 L.append(r"\end{tikzpicture}")
 open(HERE / "figures" / "fig_forest_h4.tex", "w").write("\n".join(L) + "\n")
 

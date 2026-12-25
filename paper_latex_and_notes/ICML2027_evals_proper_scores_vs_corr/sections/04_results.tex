@@ -7,22 +7,25 @@ On the 9 seen sets (Exp~92, 5 frontier judges), 3 sets (DICES-350, DICES-990, Wi
 
 \subsection{Primary evidence: preregistered confirmatory test (Exp~94)}
 \label{sec:exp94}
-\Cref{tab:exp94} reports the preregistered primary test. Proper selection C has Holm-significantly lower regret than both Spearman and Pearson on Humicroedit, SBIC, and DynaSent R1 ($p_{\text{Holm}}=0.008$, covering all 3 families; \cref{fig:forest}), while DynaSent R2 (smallest set, 720 items, near-tied judges) is null and no set favors correlation. The preregistered verdict is \textbf{CONFIRMED} against both correlations for as-is selection (informed by post hoc seen-data results; \cref{sec:limits}). The same 3 sets pass at $n=25$, and all 3 agree in sign on the non-circular TVD target ($100\times\TVD$ units).
+\Cref{tab:exp94} reports the preregistered primary test. Proper selection C has Holm-significantly lower regret than both Spearman and Pearson on Humicroedit, SBIC, and DynaSent R1 ($p_{\text{Holm}}=0.008$, covering all 3 families; \cref{fig:forest}), while DynaSent R2 (smallest set, 720 items, near-tied judges) is null and no set favors correlation. The preregistered verdict is \textbf{CONFIRMED} against both correlations for as-is selection (informed by post hoc seen-data results; \cref{sec:limits}). The same 3 sets pass at $n=25$, and all 3 agree in sign on the non-circular TVD target ($100\times\TVD$ units; \cref{tab:exp94full}).
 
 \begin{table}[t]
 \centering
-\caption{Exp~94, preregistered. Regret of correlation-selected minus raw-proper-selected judge at $n=100$, in skill points with 95\% item-clustered CIs (1{,}000 replicates $\times$ 50 splits); positive favors proper selection. Bold: Holm-significant (two-sided, 4 sets). Last three columns are secondary: Spearman at $n=25$, Spearman on TVD ($100\times\TVD$), and argmax-accuracy minus proper selection.}
-\label{tab:exp94}
-\scriptsize
-\setlength{\tabcolsep}{3.5pt}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}lcccccccc@{}}
+\caption{Preregistered Exp~94 and Exp~96 at $n{=}100$: held-out regret of the correlation-selected judge minus that of the raw-proper-selected judge (skill points, 95\% item-clustered CIs; positive favors proper selection). Bold: Holm-significant (two-sided, 4 sets). All columns: \cref{tab:exp94full,tab:exp96full}.}
+\label{tab:exp94}\label{tab:exp96}
+\fontsize{8}{9.5}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcc@{}}
 \toprule
-set & vs Spearman & $p_{\text{Holm}}$ & vs Pearson & $p_{\text{Holm}}$ & Sp., $n{=}25$ & Sp., TVD & Acc vs C \\
+Set & vs.\ Spearman & vs.\ Pearson \\
 \midrule
-\tabinput{generated/tab_exp94.tex}
+\multicolumn{3}{@{}l}{\emph{Exp~94: 7 open-weight judges}} \\
+\tabinput{generated/tab_exp94_main.tex}
+\midrule
+\multicolumn{3}{@{}l}{\emph{Exp~96: 300-item subsets, 7 open-weight judges + Codex}} \\
+\tabinput{generated/tab_exp96_main.tex}
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}
 
 \paragraph{Caveats bounding the claim.} Family-weighted pooled gains are +32.4 $[+28.6,+36.0]$ (Spearman) and +28.6 $[+25.0,+32.3]$ (Pearson), of which Humicroedit supplies 76\% and 84\%; excluding it, significant effects span +4.96 (DynaSent R1, Pearson) to +19.92 (SBIC, Spearman). Of the 28 judge--set cells, 18 have raw skill $<0$ and only 5 have CIs wholly $>0$. Accuracy selection is Holm-worse than proper selection only on Humicroedit and not significantly different on the other 3 sets, so much of correlation's loss reflects level and scale blindness (\cref{rem:invariance}). The pool spans 1.5B--27B parameters; \cref{sec:exp96,sec:stress} add frontier judges.
@@ -31,23 +34,7 @@ set & vs Spearman & $p_{\text{Holm}}$ & vs Pearson & $p_{\text{Holm}}$ & Sp., $n
 \label{sec:exp96}
 Exp~96 applies the frozen Exp~94 rule to 300-item subsets of each Exp~94 set, adding Codex (\texttt{gpt-6.3-astra}, verbalized distributions; \cref{app:details}) as an eighth judge. Two pre-scoring amendments fixed the mixed-elicitation estimand and the primary 8-judge pool; the realized budget is $\ge 85$ distinct items.
 
-\begin{table}[t]
-\centering
-\caption{Exp~96 at $n=100$ (realized $n\ge85$). Cols.\ 2--3: primary pool (7 OW + Codex). Col.\ 4: OW-only on the same subset. Col.\ 5: Codex raw $\nRPS$ skill. Col.\ 6: share of draws where Spearman picks the test-best judge (SBIC: 99.996\%); proper selection picks it in nearly all draws.}
-\label{tab:exp96}
-\scriptsize
-\setlength{\tabcolsep}{3.5pt}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}lccccc@{}}
-\toprule
-set & vs Spearman & vs Pearson & open-weight only, vs Spearman & Codex skill & Spearman picks best \\
-\midrule
-\tabinput{generated/tab_exp96.tex}
-\bottomrule
-\end{tabular}}
-\end{table}
-
-The verdict is \textbf{INCONCLUSIVE} against both correlations (\cref{tab:exp96}): only Humicroedit is significant (+31.37). Codex dominates every set on both raw skill and correlation (Spearman 0.52 on Humicroedit, 0.86--0.91 elsewhere), so on SBIC and DynaSent Spearman picks Codex in 97--100\% of draws, leaving a regret difference of at most $+1.38$~sp. On Humicroedit, low noisy correlations cause Spearman to pick Codex only 78\% of the time while proper scoring picks it nearly always. No set favors correlation. The OW-only arm on 300 items is also inconclusive (2/4 significant); at $n=25$ (secondary), proper selection beats Spearman on 4/4 sets and Pearson on 2/4.
+The verdict is \textbf{INCONCLUSIVE} against both correlations (\cref{tab:exp96}): only Humicroedit is significant (+31.37). Codex dominates every set on both raw skill and correlation (Spearman 0.52 on Humicroedit, 0.86--0.91 elsewhere), so on SBIC and DynaSent Spearman picks Codex in 97--100\% of draws, leaving a regret difference of at most $+1.38$~sp. On Humicroedit, low noisy correlations cause Spearman to pick Codex only 78\% of the time while proper scoring picks it nearly always. No set favors correlation. The OW-only arm on 300 items is also inconclusive (2/4 significant; \cref{tab:exp96full}); at $n=25$ (secondary), proper selection beats Spearman on 4/4 sets and Pearson on 2/4.
 
 \paragraph{Above-base-rate judges (Part D, post hoc).} Restricting Exp~94's full DynaSent sets to judges with raw skill $>0$ (5 on R1, 4 on R2) preserves significance on R1 (+4.48 $[+2.26,+6.82]$ vs Spearman, +3.71 $[+1.71,+5.67]$ vs Pearson, $p_{\text{Holm}}=0.004$), while R2 remains null ($-0.77$, $-0.52$).
 
@@ -61,7 +48,7 @@ The verdict is \textbf{INCONCLUSIVE} against both correlations (\cref{tab:exp96}
 
 \begin{figure}[t]
 \centering
-\resizebox{0.94\columnwidth}{!}{\input{figures/fig_forest_h4.tex}}
-\caption{Spearman-selected minus proper-selected regret at $n=100$ with 95\% CIs (symlog axis). Grey: seen sets (Exp~93). Blue: preregistered test (Exp~94). Orange: Exp~96 with Codex added.}
+\input{figures/fig_forest_h4.tex}
+\caption{Held-out regret of the Spearman-selected judge minus that of the proper-score-selected judge at $n=100$, 95\% CIs (symmetric-log axis; right of 0 favors proper selection). Exp~93: seen sets, \posthoc; Exp~94: preregistered; Exp~96: Exp~94 sets plus Codex.}
 \label{fig:forest}
 \end{figure}

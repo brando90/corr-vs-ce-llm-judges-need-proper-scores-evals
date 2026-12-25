@@ -16,6 +16,45 @@
 
 \paragraph{Data licences.} Humicroedit (SemEval-2020 Task~7 release; \citealp{hossain2020semeval}), SBIC and DynaSent are released under CC BY 4.0; our frozen derived files carry an attribution notice and SHA-256 checksums. For the model-output sets, the dataset cards state CC BY 4.0 for HelpSteer2, the MT-Bench human judgments and the Arena 140k user prompts (model outputs remain under each provider's terms), and the FRANK repository is MIT-licensed. The SummEval annotation file states no licence, and we did not re-verify the licence of the XSumFaith annotations or the rights to the underlying news articles; the supplement is therefore built to contain forecasts and aggregate results for these sets and no article, summary or reply text.
 
+\paragraph{Status of every analysis.} \Cref{tab:status} lists every analysis in this paper with its status and outcome; \cref{tab:prereg} lists the preregistered tests alone.
+
+% Status ledger of every analysis (moved here from the introduction, rows unchanged). Add new rows here.
+\begin{table}[ht]
+\centering
+\caption{Status of each analysis (\prereg: frozen before scoring; \posthoc: reruns/sensitivities). sp: skill points (\cref{sec:methods}); DL and HKSJ: random-effects estimate and test (\cref{sec:meta}); OW: open-weight; Sp/Pe: Spearman/Pearson.}
+\label{tab:status}
+\fontsize{8}{9.5}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{7.2cm}@{}}
+\toprule
+Exp. & Data & Status & Outcome \\
+\midrule
+90, 95, 108, 110 & toy + theory & Lean (0 \texttt{sorry}) & [L]-tagged steps of \cref{sec:theory}: identities, label-noise scaling lemmas, invariance + $[0,1]$ witness, rational recal., Hoeffding, regret \\
+92 & 9 seen sets, 5 frontier judges & \prereg & H4 INCONCLUSIVE (0 of 9 sets); H2 supported (8 of 9 by point direction, the preregistered rule; 7 of 9 Holm) \\
+92 A02, 93 & same & \posthoc & H4 vs Spearman 3 of 9, vs Pearson 1 of 9 (two-sided Holm); H3 not distinguishable \\
+94 & 4 unused sets, 7 open-weight judges & \prereg\ (2 amendments, pre-scoring) & H4 CONFIRMED vs Spearman and Pearson (3 of 4 sets, 3 of 3 families) \\
+96 & 4$\times$300 items + Codex & \prereg\ (amended pre-scoring) & H4f INCONCLUSIVE (dominant judge); secondary, descriptive: at $n{=}25$, 4 of 4 vs Spearman, 2 of 4 vs Pearson \\
+96 Part D & Exp~94 data, judges above base rate & \posthoc, descriptive & DynaSent R1 +4.48, R2 null \\
+97 & DynaSent, Exp~94 data & \posthoc, descriptive & Cram\'er's $V$ and 4-class Brier checks \\
+98 & 3 LLM-output sets, 7 OW & \prereg & H4 INCONCLUSIVE (6/6 positive, 3/6 Holm pass) \\
+99 & Arena 140k (4{,}800), 7 OW & \prereg & H4 CONFIRMED (+34.67/+32.82~sp); all judges $<$ base rate \\
+100 & XSumFaith flagged (1{,}494), 7 OW & \prereg & H4 CONFIRMED (+53.04/+30.76~sp); $<$ base rate; recal +18.80/+15.97, AUC favors corr. \\
+109 & Unseen FRANK CNN/DM (990s), 7 OW & \prereg & H4 CONFIRMED 4/4 (as-is +21.24/+12.15, recal +15.30/+7.84~sp, $p_{\text{Holm}}{=}.0080$); $<$ base \\
+101--107 & Exps~93/94/98 (101b--h: +99--117) & \posthoc & Meta-analysis (16--25 sets) \& 6 leak-free stress tests \\
+111 & CodeSpec-A/B (45t/160i), 11 judges (4 frontier) & \posthoc & \texttt{All-11} +11.56~sp (\texttt{S45}), oracle skill$>0$ +4.27/+5.71, Frontier-4 null ($-4.19$..$+3.64$); 20-set DL +13.25/+8.98 ($p{=}.0039/.0161$) \\
+112 & HelpSteer2 (240p/480i), 5 frontier (3 cos.) & \prereg & H4 CONFIRMED (+7.14/+4.76~sp, $p_{\text{Holm}}{=}.0040$; leak-free $\text{val\_skill}{>}0$: +5.49/+4.14~sp; 3/5 $>$ base rate) \\
+113A & Unseen FRANK CNN/DM (198a/594s), 6 frontier & \prereg & H4 CONFIRMED (+4.42/+2.77~sp, $p_{\text{Holm}}{=}.0040$; recal.\ +3.78/+1.18~sp, $p_{\text{Holm}}{=}.0040/.0060$; 6/6 $>$ base) \\
+114 & Arena 140k (540b), 4 frontier (2 cos.; 114b/c: 5--6/3 cos.) & \prereg\ (b/c \posthoc) & H4 REFUTED (+0.14/+0.12~sp, $p_{\text{Holm}}{=}1.0$; 4/4 $>$ base, 70.25\% pooled / 48.95\% max-judge dom.; 114b/c: +0.15/+0.04~sp) \\
+115 & Lean $K{\ge}3$ ordinal + 7-set dispersion \& CV recal. & Lean + \posthoc & 7/7 Lean decls (0 \texttt{sorry}); frontier +24.9--25.9~sp vs sharp; 2p recal.\ reduces FRANK ($-$0.00/+0.12) \\
+116 & 13 pools (6 fam.), val-only OOF & \posthoc & Zero-tuning OOF predicts test ($r{=}0.992/0.994$, MAE 1.27/1.12, 13/13 acc., 0/13 CI$<0$) \\
+117 & Unseen HS3-Pref ($K{=}7$, 480p), 6 fr. & \prereg & INCONCLUSIVE (+0.70/+0.53~sp, $p{=}0.3716$; 6/6$>$base); OOF +0.75/+0.56; disp.\ +23.38/+1.08 \\
+118 & 12 Git pools (excl.\ Arena) + OW/Fr. & \posthoc & Budget $n{\in}[25,200]$ (0/12 CI$<0$); Top-2 Pr.\ vs Sp/Pe (+10.98/+9.23), dom.\ ($-$15.24); 3/3 OW$\to$Fr.\ shifts \\
+119--123, 125--128 & Lean + 12p/7p/3p/8p & Lean+\posthoc & 28 Lean decls (119A/122A/125A/127A); \texttt{Shrink} +2.91..3.89, beats \texttt{Sp+1p} (+6.71..12.58; 2p \texttt{Sp+2p} +6.57); beats GRM MLE (+10.53), SVD IRT (+32.54), Spherical (+0.61); Bessel AURC (+11.66/+14.77), cohort RMSE (+2.64\%/+2.58~pp), AUCSC (+10.16/+8.08), pair acc (\texttt{Shrink} +1.05~pp) \\
+124 & 7 prior-exposed corpora & \prereg\ reanalysis & Fixed-split CR1 Holm: \textbf{8/14 SUPP} (0/14 neg., HS2 +6.28 $p_{\text{Holm}}{=}.067$); 1-vote AURC +4.08~sp (20\% +3.87, 0/7 CI$<0$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Lean statements}
 \label{app:lean}
 \begin{table}[h]
@@ -53,6 +92,8 @@ Lean name & Statement \\
 \paragraph{Numerical check of \cref{prop:regret} [N].} In simulation with $w=2$ and $\Delta\sim U[0,0.5]$, mean regret is 0.0297, 0.0081, 0.0021 and 0.0004 at $N=16,64,256,1024$ against bounds 0.125, 0.031, 0.0078 and 0.0020.
 
 
+\section{Additional Results for the Main Experiments (Exps~92--97)}
+\label{app:results}
 \begin{table}[h]
 \centering
 \caption{H3 on Exp~94 data, $n=100$: correlation-then-recalibrate minus cross-validated calibrated proper selection (B), skill points. Bold: Holm-significant.}
@@ -63,6 +104,36 @@ Lean name & Statement \\
 set & Spearman then recalibrate & Pearson then recalibrate \\
 \midrule
 \tabinput{generated/tab_exp94_h3.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Full Exp~94 and Exp~96 tables.} \Cref{tab:exp94full,tab:exp96full} give every column of the two tables whose primary cells are in \cref{tab:exp94}.
+
+\begin{table}[ht]
+\centering
+\caption{Exp~94, preregistered. Regret of correlation-selected minus raw-proper-selected judge at $n=100$, in skill points with 95\% item-clustered CIs (1{,}000 replicates $\times$ 50 splits); positive favors proper selection. Bold: Holm-significant (two-sided, 4 sets). Last three columns are secondary: Spearman at $n=25$, Spearman on TVD ($100\times\TVD$), and argmax-accuracy minus proper selection.}
+\label{tab:exp94full}
+\fontsize{8}{9.5}\selectfont
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+set & vs Spearman & $p_{\text{Holm}}$ & vs Pearson & $p_{\text{Holm}}$ & Sp., $n{=}25$ & Sp., TVD & Acc vs C \\
+\midrule
+\tabinput{generated/tab_exp94.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Exp~96 at $n=100$ (realized $n\ge85$). Cols.\ 2--3: primary pool (7 OW + Codex). Col.\ 4: OW-only on the same subset. Col.\ 5: Codex raw $\nRPS$ skill. Col.\ 6: share of draws where Spearman picks the test-best judge (SBIC: 99.996\%); proper selection picks it in nearly all draws.}
+\label{tab:exp96full}
+\fontsize{8}{9.5}\selectfont
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+set & vs Spearman & vs Pearson & open-weight only, vs Spearman & Codex skill & Spearman picks best \\
+\midrule
+\tabinput{generated/tab_exp96.tex}
 \bottomrule
 \end{tabular}
 \end{table}

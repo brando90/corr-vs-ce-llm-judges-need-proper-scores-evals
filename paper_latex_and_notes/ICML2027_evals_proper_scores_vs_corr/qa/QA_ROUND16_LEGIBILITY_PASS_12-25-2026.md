@@ -2,7 +2,7 @@
 
 **Verdict.** The legibility pass is complete and checked by scripts. It was **not** reviewed by a second model family. The **DO NOT SUBMIT** hold in `STATUS.md` still stands for the reasons listed there.
 
-**Scope.** Tables and figures of the ICML 2027 paper (`paper_latex_and_notes/ICML2027_evals_proper_scores_vs_corr/`), commit `6603cf5` and the follow-up commits of the same day (title-case headings, this report, the checker fix, and the two text fixes of Section 3). No experiment was run and no result changed.
+**Scope.** Tables and figures of the ICML 2027 paper (`paper_latex_and_notes/ICML2027_evals_proper_scores_vs_corr/`), commit `6603cf5` and the follow-up commits of the same day (title-case headings in the body and the appendix, this report, the checker fix, the font-warning fix, and the two text fixes of Section 3). No experiment was run and no result changed.
 
 **Method.** One cloud session, one model family, no sub-agents. Every check below is a deterministic script or a compiler run; the pages were also read at 200 dpi.
 
@@ -16,7 +16,7 @@
 | 4 | Unit tests | `python3 -m pytest -q tests` | 8 passed |
 | 5 | Rendered font sizes, pages 1–8 | `python3 scripts/audit_font_sizes.py` | PASS: 18 characters below 7 pt, all math subscripts or superscripts (5,288 in commit `d59284b`: pages 2, 5, 6, 7 and 8 failed) |
 | 6 | Generated files reproduce | `python3 scripts/make_tables.py`; `python3 scripts/make_phase_figure.py` | all 12 files in `generated/` and `figures/` identical after a second run |
-| 7 | Fresh clone of the pushed commit (`6603cf5`, full history) | rows 1, 3, 4, 5 repeated in the clone | same results; the text of the committed PDF equals the text of the PDF rebuilt from the committed sources |
+| 7 | Fresh clone of each pushed commit (`6603cf5` and each follow-up, last `0ef34d8`; full history) | rows 1, 3, 4, 5 repeated in the clone; row 6 repeated for `0ef34d8` | same results; the text of the committed PDF equals the text of the PDF rebuilt from the committed sources |
 | 8 | Lean files of Exps 119A, 122A, 125A, 127A | independent recompile and statement-against-text reading, see Section 3 | 4 of 4 files compile; 48 theorems and lemmas; standard axioms only; 28 of 28 cited statements match the paper's wording |
 
 A clone made with `--depth 1` fails 4 tests in `tests/test_anonymous_supplement.py` because they need the Exp 114 registration commit in the history. With the full history all 8 pass.

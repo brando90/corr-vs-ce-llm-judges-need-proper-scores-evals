@@ -1,4 +1,4 @@
-\section{Selection experiments: design}
+\section{Selection Experiments: Design}
 \label{sec:methods}
 \paragraph{Selection task.} For a rating set with judges $j=1,\dots,J$, an item-clustered bootstrap replicate resamples items with replacement. Each replicate is split into a \emph{pool} half and a \emph{test} half by item. From the distinct pool items we draw $n$ items (the label budget; primary $n=100$, secondary $n=25$) and one human rating per item from its empirical rating distribution. Each selector picks one judge from these $n$ single ratings (the finite-$N$ statements of \cref{sec:theory} use $N=n$):
 \begin{itemize}

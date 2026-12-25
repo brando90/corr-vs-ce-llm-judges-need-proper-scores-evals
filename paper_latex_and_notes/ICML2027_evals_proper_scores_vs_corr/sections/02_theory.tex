@@ -1,4 +1,4 @@
-\section{Setting and theory}
+\section{Setting and Theory}
 \label{sec:theory}
 \paragraph{Setting.} Items $x_1,\dots,x_M$ have $K$ rating categories and an unknown human rating distribution $p^*_i=p^*(\cdot\mid x_i)\in\Delta^{K-1}$. A judge $j$ outputs a forecast $q_{ij}\in\Delta^{K-1}$. For ordinal labels we score with the normalized ranked probability score \citep{epstein1969scoring},
 \begin{equation}
@@ -11,7 +11,7 @@ and for unordered labels with the Brier score \citep{brier1950verification}. Bot
 
 \paragraph{Lean status.} A step tagged [L] is checked in Lean~4.36.0 with Mathlib (0 \texttt{sorry}, standard axioms only; Exps~90, 95, 108, 110, 115A, 119A, 122A, 125A, 127A); \cref{tab:lean} gives each theorem name and its exact scope. [N] marks numerical checks. Untagged inferences, such as the invariance of rank correlations, are paper arguments.
 
-\subsection{What correlation identifies}
+\subsection{What Correlation Identifies}
 For a binary event with probability $p$ and forecast $q$, $\E_{Y\sim\mathrm{Bern}(p)}(q-Y)^2=p(1-p)+(q-p)^2$, so the Brier gap between two judges equals the gap in their squared distance to $p^*$ [L]; this is the elementary binary case of the decomposition of a proper score into uncertainty plus divergence \citep{gneiting2007strictly}, related to Murphy's sample partition of the Brier score \citep{murphy1973vector}. Correlation sees a different quantity.
 
 \begin{proposition}[Pearson $\rho^2$ orders judges after affine recalibration; scalar squared error]
@@ -35,7 +35,7 @@ An exact-rational three-judge witness gives excess-risk order (Cal, Aff, Mono), 
 
 Prop.~\ref{prop:pearson} (Pearson; no corresponding result is claimed for Spearman, which is also tested in H3) and the toy example are scalar squared-error statements; the experiments use $K$-category forecasts, the $\nRPS$ and a log-linear recalibrator, for which we claim no ordering theorem. Each ruler is consistent for a different deployment target: the raw proper score for deploying the judge as is, correlation for deploying it after an affine recalibration fitted on labels, and recalibrated proper scores for deploying after a flexible recalibration. This frames the empirical hypotheses below: H4 concerns the as-is target, H3 the recalibrated target.
 
-\subsection{How many single ratings proper-score selection needs}
+\subsection{How Many Single Ratings Proper-Score Selection Needs}
 \begin{proposition}[Wrong-pick bound]
 \label{prop:hoeffding}
 Let two judges have true risk gap $\Delta\ge0$, and let the per-item loss gaps $D_i$ be independent with mean $\Delta$ and range of width $w>0$. For $N\ge1$, the raw-proper-score ruler with $N$ items picks the worse judge or ties (empirical gap $\le0$) with probability at most $\exp(-2N\Delta^2/w^2)$ \citep{hoeffding1963probability} [L; the exponent is rewritten by a separate checked identity], and for $\Delta>0$ and $\delta\in(0,1)$, $N\ge w^2\log(1/\delta)/(2\Delta^2)$ makes this bound at most $\delta$ [L].

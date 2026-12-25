@@ -95,12 +95,16 @@ The Round 14 correction closes the confirmed anonymization blocker but does not 
 7. **No scaling and no negative space in the body:** all 6 `\resizebox` and all 6 negative `\vspace` commands are gone.
 8. **Appendix.** All appendix tables used to print after the last page of text (one tall `[ht]` table held back every later one). Appendix-only float limits in `main.tex` now place each table at or just after its paragraph. The result tables that sat under "B. Lean statements" have their own section, "C. Additional Results for the Main Experiments (Exps 92–97)"; the stress-test appendix is now D and its title says Exps 98–128 (it said 98–126).
 9. **Limitations.** The list of post hoc experiment numbers is replaced by one sentence that points to Table 1 and the ledger; the caveat for Exps 122–123 and 125–128 (80 outer repetitions, prior-exposed data) is kept.
+10. **Headings.** The 13 section and subsection headings of the body and the first two appendix sections are in title case (ICML: content words capitalized). The 17 subsection titles of Appendix D are still in sentence case.
+11. **Lean recompile (QA only).** The Lean files of Exps 119A, 122A, 125A and 127A were recompiled in a separate Lake project (Lean 4.36.0, Mathlib `fc4f59e5`): 4 of 4 compile with 0 warnings; 48 theorems and lemmas depend only on `propext`, `Classical.choice` and `Quot.sound`; no `sorry`, `admit`, `axiom` or `native_decide`; all 28 theorem names cited in the paper's Lean table exist. Record: `qa/lean_recompile_round16_12-25-2026/`. Whether each statement matches the prose it supports was not re-audited for these four files.
 
 **Checks run on 12-25-2026 (Linux, pdfTeX 1.40.25).**
 - `pdflatex`, `bibtex`, `pdflatex` ×2: 29 pages; 0 undefined references or citations, 0 overfull boxes, 0 BibTeX warnings. Section 6 starts and ends on page 8; the Impact Statement and the AI Disclosure Statement are on page 9 (ICML does not count them toward the 8 pages).
 - `scripts/verify_numbers.py`: **565 checks, 0 errors** (539 upstream checks plus 26 new ones, listed below).
 - `python3 -m pytest -q tests`: 8 passed.
 - `scripts/audit_font_sizes.py`: PASS, 18 characters below 7 pt on pages 1–8 (5,288 in `d59284b`).
+- Fresh clone of the pushed commit with full history: same results for the build, the 565 checks, the 8 tests and the font audit. A `--depth 1` clone fails 4 supplement tests, which need the Exp 114 registration commit in the history.
+- Report: `qa/QA_ROUND16_LEGIBILITY_PASS_12-25-2026.md`; paste-ready list of changes: `qa/CHANGELOG_ROUND16_LEGIBILITY_PASS_12-25-2026.md`.
 - `scripts/make_tables.py` and `scripts/make_phase_figure.py`, run again, reproduce all 12 generated table and figure files byte for byte.
 
 **New guard checks in `verify_numbers.py` (26).**
@@ -119,4 +123,4 @@ The Round 14 correction closes the confirmed anonymization blocker but does not 
 2. Two lists still set `\itemsep` and `\parskip` to 0–1 pt (`01_intro.tex`, `04b_stress_tests.tex`). Restoring the default spacing costs about 6 lines.
 3. This round was **not** reviewed by a second model family (the cloud session has one family and no attached machine).
 4. Two font warnings remain from the appendix (`\emph{... \posthoc ...}`: small capitals in italics are not available in Times and print upright). Cosmetic.
-5. Unchanged from the Round 15 readability pass: section headings are not in title case; the bundled `icml2027.sty` differs from the official kit in its version lines and in "PMLR XXX" (8 lines); the owner decisions (public repository labelled as an ICML 2027 submission during double-blind review, ethics statement for the CodeSpec ratings, ICML contribution type, AI Disclosure wording).
+5. Unchanged from the Round 15 readability pass: the bundled `icml2027.sty` differs from the official kit in its version lines and in "PMLR XXX" (8 lines); the owner decisions (public repository labelled as an ICML 2027 submission during double-blind review, ethics statement for the CodeSpec ratings, ICML contribution type, AI Disclosure wording).

@@ -1,4 +1,4 @@
-\subsection{LLM-output grading (Exps~98--100) and meta-analysis (Exp~101)}
+\subsection{LLM-Output Grading (Exps~98--100) and Meta-Analysis (Exp~101)}
 \label{sec:meta}
 \paragraph{LLM-output grading (Exp~98, \prereg).} On three LLM-output benchmarks with the 7 open-weight judges---HelpSteer2 \citep{wang2024helpsteer2} ($N{=}832$, $K{=}5$), SummEval consistency \citep{fabbri2021summeval} ($N{=}1{,}280$, $K{=}5$), and MT-Bench \citep{zheng2023judging} ($N{=}1{,}460$, $K{=}3$)---all 6/6 estimates at $n{=}100$ favored $\nRPS$ (Sp: against Spearman selection; Pe: against Pearson selection): HelpSteer2 \textbf{+21.80} $[+16.51,+26.85]$ (Sp) / \textbf{+18.69} $[+14.16,+23.68]$ (Pe, $p_{\text{Holm}}{=}0.012$), SummEval \textbf{+32.43} $[+12.52,+55.82]$ ($p_{\text{Holm}}{=}0.016$) / +5.33 $[-1.96,+16.68]$ ($p_{\text{Holm}}{=}0.743$), and MT-Bench +2.53 $[-2.34,+8.38]$ / +1.74 $[-1.98,+6.15]$ ($p_{\text{Holm}}{=}0.743$). Because confirmation required 6/6, the verdict is \textbf{INCONCLUSIVE} (3/6 pass); on MT-Bench, $\nRPS$ cut CE regret ($+0.65/+0.60$~nats, $p_{\text{Holm}}{=}0.012$) but raised TVD ($-4.10/-3.82$, $p_{\text{Holm}}{=}0.012$).
 
@@ -32,7 +32,7 @@ All 18 sets (+99, 100) & Pe. & +9.17 [5.99, 12.35] & [1.46, 16.88] (.0226) \\
 \end{tabular}
 \end{table}
 
-\subsection{Targeted leak-free stress tests and frontier extensions (Exps~102--128)}
+\subsection{Targeted Leak-Free Stress Tests and Frontier Extensions (Exps~102--128)}
 \label{sec:stress}
 Selected per-dataset tables appear in \cref{app:stress}; Exps~102/105/106B--C/107 use item-disjoint splits on full-rater histograms; Exp~104 subsamples $k\in\{1,2,3,5\}$ raters.
 \begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}

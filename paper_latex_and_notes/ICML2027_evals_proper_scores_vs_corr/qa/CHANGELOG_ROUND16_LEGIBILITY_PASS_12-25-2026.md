@@ -12,6 +12,9 @@ Paper: `paper_latex_and_notes/ICML2027_evals_proper_scores_vs_corr/main.pdf` (29
 8. One Limitations sentence shortened (pointer to Table 1 and the ledger; caveat for Exps 122–123 and 125–128 kept).
 9. `scripts/verify_numbers.py`: 565 checks, 0 errors (26 new guard checks). New `scripts/audit_font_sizes.py`.
 10. Characters below 7 pt on pages 1–8: 5,288 before, 18 after (math subscripts and superscripts).
-11. Lean files of Exps 119A, 122A, 125A and 127A recompiled independently: 48 theorems and lemmas, standard axioms only (`qa/lean_recompile_round16_12-25-2026/`).
+11. Lean files of Exps 119A, 122A, 125A and 127A recompiled independently: 48 theorems and lemmas, standard axioms only (`qa/lean_recompile_round16_12-25-2026/`). The 28 cited statements were read against the paper's wording: 28 of 28 match.
+12. Section 2: the two-rating sample space is written `{1, ..., K}^2` (was `(Fin(K+1))^2`, the Lean index, in a sentence that uses the paper's `K`).
+13. Appendix D: the sentence that calls the Spherical score strictly proper cites Gneiting and Raftery (2007); Lean checks properness only.
+14. `scripts/verify_numbers.py` passes on a fresh clone before any build (its page check reads the tracked PDF when `main.aux` is absent).
 
-No experiment was run. No number, verdict or evidence paragraph changed.
+No experiment was run. No number, verdict or evidence result changed.

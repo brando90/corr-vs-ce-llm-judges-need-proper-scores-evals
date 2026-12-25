@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Comprehensive verification of ICML 2027 paper numbers against Exps 99-108 JSON/CSV results,
 plus ICML 2027 compliance checks (<= 8p main body, Impact Statement, AI Disclosure Statement, anonymization)."""
-import csv, glob, json, os, subprocess, sys
+import csv, glob, json, os, re, subprocess, sys
 from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
@@ -723,9 +723,15 @@ for bad in FORBIDDEN_BLIND:
 impact_page = next((i for i, p in enumerate(pages, 1) if "Impact Statement" in p), None)
 ai_page = next((i for i, p in enumerate(pages, 1) if "AI Disclosure Statement" in p), None)
 checks += 3
-aux_txt = (PAPER / "main.aux").read_text() if (PAPER / "main.aux").exists() else ""
-if "\\newlabel{sec:limits}{{6}{8}" not in aux_txt:
-    errors.append("Section 6 (sec:limits) is not on page 8 in main.aux (main body exceeds 8-page ICML limit)")
+# main.aux is a build output and is not tracked. On a fresh clone (no build yet) read the page of the
+# Section 6 heading from the tracked PDF instead, so that this check does not report a false page overrun.
+if (PAPER / "main.aux").exists():
+    if "\\newlabel{sec:limits}{{6}{8}" not in (PAPER / "main.aux").read_text():
+        errors.append("Section 6 (sec:limits) is not on page 8 in main.aux (main body exceeds 8-page ICML limit)")
+else:
+    sec6_page = next((i for i, p in enumerate(pages, 1) if re.search(r"^6\.\s+Limitations and Conclusion\s*$", p, flags=re.M)), None)
+    if sec6_page != 8:
+        errors.append(f"Section 6 heading is on page {sec6_page} of main.pdf, not page 8 (main body exceeds 8-page ICML limit)")
 if impact_page is None or impact_page > 9:
     errors.append(f"Impact Statement on page {impact_page}")
 if ai_page is None or ai_page > 9:

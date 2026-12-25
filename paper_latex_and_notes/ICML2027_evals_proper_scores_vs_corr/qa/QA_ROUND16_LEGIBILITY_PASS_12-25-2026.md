@@ -21,6 +21,8 @@
 
 A clone made with `--depth 1` fails 4 tests in `tests/test_anonymous_supplement.py` because they need the Exp 114 registration commit in the history. With the full history all 8 pass.
 
+The page check of `verify_numbers.py` read `main.aux`, a build output that is not tracked, so on a fresh clone it reported that the body exceeds 8 pages until the paper was built. It now reads the page of the Section 6 heading from the tracked PDF when `main.aux` is absent (tested with and without the file, and with a negative control in which the heading is moved to page 9).
+
 ## 2. What the pass changed, and what stayed the same
 
 Smallest rendered text of each body float, before (commit `d59284b`) and after:

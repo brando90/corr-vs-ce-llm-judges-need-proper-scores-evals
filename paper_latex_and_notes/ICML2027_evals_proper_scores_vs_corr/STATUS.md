@@ -104,6 +104,7 @@ The Round 14 correction closes the confirmed anonymization blocker but does not 
 - `python3 -m pytest -q tests`: 8 passed.
 - `scripts/audit_font_sizes.py`: PASS, 18 characters below 7 pt on pages 1–8 (5,288 in `d59284b`).
 - Fresh clone of the pushed commit with full history: same results for the build, the 565 checks, the 8 tests and the font audit. A `--depth 1` clone fails 4 supplement tests, which need the Exp 114 registration commit in the history.
+- `verify_numbers.py` now also passes on a fresh clone before any build: its page check reads the tracked PDF when the untracked `main.aux` is absent (before, it reported a false page overrun).
 - Report: `qa/QA_ROUND16_LEGIBILITY_PASS_12-25-2026.md`; paste-ready list of changes: `qa/CHANGELOG_ROUND16_LEGIBILITY_PASS_12-25-2026.md`.
 - `scripts/make_tables.py` and `scripts/make_phase_figure.py`, run again, reproduce all 12 generated table and figure files byte for byte.
 

@@ -60,7 +60,27 @@ Proper-Score Selection in Miscalibrated Judge Pools}
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-LLM judges are routinely validated by correlating their scores with human ratings. When annotators disagree, the target is the item-level rating distribution $p^*(\cdot\mid x)$. We separate two questions. First, can correlation certify such a forecaster? No: Pearson is invariant to positive-affine and Spearman to strictly increasing tie-free distortions that ruin calibration, and for scalar squared error, $|\rho|$ orders risk \emph{after optimal affine recalibration}, not as deployed (all \cref{sec:theory} props, $K{\ge}3$ shape-blindness, $J$-simplex/ERM \texttt{argmin} regret, finite-rater Bessel unbiasedness, and Spherical properness/$2\times$-$\nRPS$ order-blindness are Lean~4 checked, 0 \texttt{sorry}). Second, when selecting an as-is judge, does a strictly proper score on single human ratings beat correlation? Across \textbf{16 datasets} (12 families), random-effects meta-analysis saves \textbf{+10.87 skill points (sp)} over Spearman (Hartung--Knapp--Sidik--Jonkman (HKSJ) $p{=}0.0215$) and \textbf{+7.06} over Pearson ($p{=}0.0619$; excl.\ Humicroedit $p{=}0.0036/0.0060$; 25-set \textbf{+10.51/+6.79~sp}, $p{=}0.0022/0.0106$, 0/25 CIs $<0$). Five preregistered model-output studies confirm (+4.42 to +53.04~sp; 99, 100, 109, 112, 113A), while aligned frontier pools map the boundary (114 \textbf{REFUTED} $+0.14/+0.12$; 117 \textbf{INCONCLUSIVE} $+0.70/+0.53$). A validation-only 5-fold out-of-fold (OOF) diagnostic (116) gets \textbf{13/13} retrospective accuracy ($r{=}0.992/0.994$) plus one \emph{prospective} Exp~117 prediction (error \textbf{0.05/0.04~sp}). In \emph{post hoc, exploratory} audits (80 outer reps, prior exposure), \texttt{Simplex-J-Shrink} (122C) beats \texttt{Top-1 Proper} ($+2.91\text{--}3.89$~sp, 0/12 CI$<0$, $n{\in}[15,200]$); $\nRPS$ beats 1D SVD IRT ($+32.54$), $L_2$-GRM MLE ($+10.53$), cum.-logit ($+10.24$), $\kappa_q$/median-$\kappa_l$ ($+8.00/+6.53$), $\rho_c$ ($+6.55$), $\mathrm{ECE}_{10}$ ($+5.03$), reg-CE ($+2.63$; Brier $-0.69$), $\alpha$ ($+2.07$), and Spherical ($+0.61$; Brier $-0.07$; 120, 122, 125B). At 30\% contrarian corruption only \texttt{Simplex-J-Shrink} keeps 0/7 CI$<0$ vs.\ Sp (123A). Simulated selective AURC holds under plug-in (123B) and Bessel-unbiased oracles (125C: $+11.66/+10.14$, $+14.77$, $U_{\text{RPS}}$ $+3.65$~sp). Proper selection cuts 4-benchmark cohort mean/pass RMSE vs.\ Sp ($+2.64\%$/$+2.58$~pp, order $+0.01$~pp; 126A) and drives 8-pool 20\%-budget fast$\to$flagship cascades ($+16.18/+13.32$~sp, $U_{\text{RPS}}$ $+2.86$~sp, $32.4\%$ flagship gain on 6/8 pos.-gap pools; 126B). Frontier dispersion adds $+23.4\text{--}25.9$~sp.
+% Abstract rule (readability pass, 12-25-2026). ICML asks for a single paragraph, ideally 4-6 sentences.
+% We keep one short sentence per source line (about 25 words or fewer, one claim each) and at most 240 words;
+% scripts/verify_numbers.py enforces the limits and checks every number and the verdict tally against artifacts.
+% When a new experiment lands, update the counts in the tally sentence and put its numbers in Section 4 or
+% the appendix, not here.
+% CS197 move 1 - Motivate.
+Large language model (LLM) judges now grade much of the output of other models, and are trusted once their scores correlate with human ratings.
+% CS197 move 2 - Prior assumption and its flaw.
+When annotators disagree, the target is an item's rating distribution, and correlation is unchanged when forecasts are shifted, rescaled, or sharpened around the same mean.
+% CS197 move 3 - Alternative.
+We argue that judges should instead be scored and chosen as probabilistic forecasters, using strictly proper scoring rules on single human ratings.
+% CS197 move 4 - Make it concrete (Sec. 2; Lean: Exp 90 pearson_orders_recal, Exp 115A ordinal_k3_witness_skill_value).
+For scalar forecasts, Pearson correlation orders judges by squared error after the best affine recalibration, not as deployed.
+A three-category judge with perfect correlation and exact means can have 81.82\% higher risk than a constant base-rate forecast; Lean~4 checks both statements.
+% CS197 move 5 - Evidence (Exp 101 16-set meta-analysis, post hoc; eleven preregistered tests, Tab. 1; boundary: Exp 114).
+We select among candidate judges from at most 100 single human ratings and measure held-out regret in skill points, each 1\% of the base-rate risk.
+In a post hoc meta-analysis of 16 multi-annotator datasets, the ranked probability score lowers regret by 10.87 points against Spearman correlation (95\% CI $[1.84, 19.89]$) and 7.06 against Pearson ($[-0.40, 14.52]$).
+Of eleven preregistered tests, six confirm the advantage (two with pools of frontier judges), four are inconclusive, and one refutes it.
+The refutation is a frontier pool in which both criteria usually pick the same judge (gain 0.14 points), so the advantage depends on the pool.
+% CS197 move 6 - Implication.
+We recommend reporting proper-score skill against the base rate alongside correlation, and selecting deployed judges by the proper score.
 \end{abstract}
 
 \input{sections/01_intro}
@@ -75,7 +95,7 @@ LLM judges are routinely validated by correlating their scores with human rating
 This paper advances evaluation methodology for LLM-as-a-Judge systems. Replacing correlation-only validation with item-level strictly proper scoring rules reduces the risk of deploying miscalibrated automated evaluators in high-stakes auditing, safety filtering, and model-selection pipelines. Proper scoring rules still inherit rater-pool bias and distribution shift, which require shift-aware auditing and recalibration.
 
 \section*{AI Disclosure Statement}
-AI coding and writing assistants were used for experiment script scaffolding, figure and LaTeX drafting, and independent adversarial quality-assurance audits of code, tables, and proofs. All experimental protocols, statistical analyses, automated number checks (447/447 verified against JSON/CSV artifacts), Lean~4 formalizations (verified by the Lean~4.36.0 kernel, 0 \texttt{sorry}), and scientific claims were reviewed and verified by the authors, who take full responsibility for the content of the paper.
+AI coding and writing assistants (large language model agents) were used throughout this work: to write and run experiment and analysis code, to draft preregistration documents, Lean~4 proofs, figures, tables and text, and to run independent adversarial quality-assurance audits of code, tables, and proofs. The Lean~4 formalizations are checked by the Lean~4.36.0 kernel (0 \texttt{sorry}), and an automated script checks the numbers reported in the paper against the saved result files. All experimental protocols, statistical analyses, and scientific claims were reviewed and verified by the authors, who take full responsibility for the content of the paper.
 
 \bibliography{refs}
 \bibliographystyle{icml2027}

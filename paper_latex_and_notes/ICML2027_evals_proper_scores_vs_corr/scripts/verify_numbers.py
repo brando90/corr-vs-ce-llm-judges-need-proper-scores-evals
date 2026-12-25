@@ -6,7 +6,7 @@ from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
 REPO = Path(os.environ.get("VERIFY_NUMBERS_REPO", str(PAPER.parents[1])))
-EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "447"))
+EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "475"))
 
 tex_files = [
     PAPER / "main.tex",
@@ -75,6 +75,12 @@ REQUIRED_ARTIFACTS = [
     "experiments/125_lean_bessel_unbiased_uncertainty_exact_grm_mle_latent_irt_and_spherical_score_start_23Dec2026/results/exp125_results.json",
     "experiments/126_cost_aware_pareto_frontier_judge_routing_and_leaderboard_system_ranking_regret_start_23Dec2026/data/exp126_cohort_ids.json",
     "experiments/126_cost_aware_pareto_frontier_judge_routing_and_leaderboard_system_ranking_regret_start_23Dec2026/results/exp126_results.json",
+    # Readability pass (12-25-2026): verdict tally and shift-reversal checks read these.
+    "experiments/92_main_hypothesis_verdict_nine_sets_strata_selection_h3_exp59_pathB_rerun_start_13Dec2026/results/hypotheses.json",
+    "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/results/hypotheses.json",
+    "experiments/96_frontier_judge_confirmatory_extension_cli_verbalized_and_base_rate_restricted_start_14Dec2026/results_h4f_ow7_codex/hypotheses.json",
+    "experiments/98_confirmatory_h4_model_output_grading_sets_open_weight_judges_snap_start_14Dec2026/primary_cpu/results_12-17-2026/primary_results.json",
+    "experiments/103_recalibration_under_distribution_shift_start_20Dec2026/results/shift_recal_exp103.json",
 ]
 missing_artifacts = [rel for rel in REQUIRED_ARTIFACTS if not (REPO / rel).is_file()]
 if missing_artifacts:
@@ -726,6 +732,141 @@ if impact_page == 9:
     body_lines = [l.strip() for l in before_impact.splitlines() if l.strip() and not l.strip().isdigit() and "Proper-Score Selection of LLM Judges" not in l]
     if body_lines:
         errors.append(f"MAIN BODY SPILLS ONTO PAGE 9 ({len(body_lines)} lines): {body_lines[:3]}")
+
+# ---------------------------------------------------------------------------
+# Readability pass (12-25-2026). The abstract, the verdict tally, the Limitations and
+# Conclusion paragraphs and the Exp 115A witness value are checked against artifacts,
+# each scoped to the file that states it (the checks above search all TeX at once).
+# When a new preregistered test lands: add its verdict to PREREG_VERDICTS, then update
+# the tally sentences in the abstract (main.tex), sections/01_intro.tex and
+# sections/06_limits.tex until these checks pass again.
+# ---------------------------------------------------------------------------
+from fractions import Fraction
+
+
+def _load_one(pattern: str):
+    hits = sorted(glob.glob(str(REPO / pattern)))
+    if len(hits) != 1:
+        raise FileNotFoundError(f"expected exactly one match for {pattern}, found {len(hits)}")
+    return json.loads(Path(hits[0]).read_text())
+
+
+def _scoped(val: str, label: str, text: str, where: str):
+    global checks
+    checks += 1
+    if val not in text:
+        errors.append(f"MISSING {label} in {where}: {val!r}")
+
+
+_abstract_src = TEX_SOURCES["main.tex"].split("\\begin{abstract}", 1)[1].split("\\end{abstract}", 1)[0]
+ABSTRACT_TEXT = "\n".join(l for l in _abstract_src.splitlines() if not l.lstrip().startswith("%"))
+_INTRO, _LIMITS = TEX_SOURCES["sections/01_intro.tex"], TEX_SOURCES["sections/06_limits.tex"]
+_APP_A, _APP_B = TEX_SOURCES["sections/A_appendix.tex"], TEX_SOURCES["sections/B_overnight_appendix.tex"]
+
+# ICML: "single paragraph, ideally 4-6 sentences". We use short sentences (one claim each) and cap the total.
+# Guard against the abstract growing back into a ledger of results.
+_abs_sentences = [l for l in ABSTRACT_TEXT.splitlines() if l.strip()]
+_abs_words = len(ABSTRACT_TEXT.split())
+checks += 2
+if len(_abs_sentences) > 10 or max(len(l.split()) for l in _abs_sentences) > 35:
+    errors.append(f"Abstract has {len(_abs_sentences)} sentences (one per source line), longest "
+                  f"{max(len(l.split()) for l in _abs_sentences)} words; keep it at 10 sentences of at most 35 words")
+if _abs_words > 240:
+    errors.append(f"Abstract has {_abs_words} words; keep it at 240 or fewer and move detail to the body")
+
+PREREG_VERDICTS = {
+    "92": _load_one("experiments/92_*/results/hypotheses.json")["main_verdict"],
+    "94": _load_one("experiments/94_*/results/hypotheses.json")["H4_primary"]["verdict"],
+    "96": _load_one("experiments/96_*/results_h4f_ow7_codex/hypotheses.json")["H4_primary"]["verdict"],
+    "98": _load_one("experiments/98_*/primary_cpu/results_12-17-2026/primary_results.json")["decision"]["verdict"],
+    "99": _load_one("experiments/99_*/primary_analysis/primary_results.json")["decision"]["verdict"],
+    "100": _load_one("experiments/100_*/primary_analysis/primary_results.json")["decision"]["verdict"],
+    "109": _load_one("experiments/109_*/results/primary_results.json")["verdict"],
+    "112": _load_one("experiments/112_*/results/exp112_results.json")["headline_verdict_n100"],
+    "113A": _load_one("experiments/113_*/results/exp113a_results.json")["headline_verdict_n100"],
+    "114": _load_one("experiments/114_*/results/exp114_results.json")["headline_verdict_n100"],
+    "117": _load_one("experiments/117_*/results/exp117_results.json")["headline_verdict_n100"],
+}
+_tally = {v: sum(1 for x in PREREG_VERDICTS.values() if x.split()[0] == v) for v in ("CONFIRMED", "INCONCLUSIVE", "REFUTED")}
+_n, _c, _i, _r = len(PREREG_VERDICTS), _tally["CONFIRMED"], _tally["INCONCLUSIVE"], _tally["REFUTED"]
+_fc = sum(1 for k in ("112", "113A", "114", "117") if PREREG_VERDICTS[k] == "CONFIRMED")  # frontier-only pools
+_W = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+      "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen"]
+checks += 2
+if _c + _i + _r != _n:
+    errors.append(f"Unrecognized preregistered verdict among {PREREG_VERDICTS}")
+if _r != 1:
+    errors.append(f"{_r} preregistered refutations: the tally sentences are written for exactly one; rewrite them")
+_scoped(f"Of {_W[_n]} preregistered tests, {_W[_c]} confirm the advantage ({_W[_fc]} with pools of frontier judges), "
+        f"{_W[_i]} are inconclusive, and {_W[_r]} refutes it", "verdict tally", ABSTRACT_TEXT, "abstract")
+_scoped(f"{_W[_n - 1].capitalize()} other preregistered tests", "number of other preregistered tests", _INTRO, "sections/01_intro.tex")
+_scoped(f"across all {_W[_n]}, the frozen rules return CONFIRMED {_W[_c]} times, INCONCLUSIVE {_W[_i]} times and REFUTED once",
+        "verdict tally", _INTRO, "sections/01_intro.tex")
+_scoped(f"{_W[_c].capitalize()} of {_W[_n]} preregistered tests confirm the advantage, {_W[_i]} are inconclusive, and {_W[_r]} refutes it",
+        "verdict tally", _LIMITS, "sections/06_limits.tex")
+
+_m16 = _load_one("experiments/101_*/results/meta_analysis_16sets.json")["subgroups"]
+_sp16, _pe16 = _m16["spearman"]["all_16"], _m16["pearson"]["all_16"]
+_scoped(f"{_sp16['k']} multi-annotator datasets", "Exp101 number of sets", ABSTRACT_TEXT, "abstract")
+_scoped(f"lowers regret by {_sp16['mu_re']:.2f} points against Spearman correlation "
+        f"(95\\% CI $[{_sp16['ci_hksj'][0]:.2f}, {_sp16['ci_hksj'][1]:.2f}]$)", "Exp101 DL estimate and HKSJ CI vs Spearman", ABSTRACT_TEXT, "abstract")
+_scoped(f"and {_pe16['mu_re']:.2f} against Pearson ($[{_pe16['ci_hksj'][0]:.2f}, {_pe16['ci_hksj'][1]:.2f}]$)",
+        "Exp101 DL estimate and HKSJ CI vs Pearson", ABSTRACT_TEXT, "abstract")
+_x15s, _x15p = _m16["spearman"]["all_15_excl_humicroedit"], _m16["pearson"]["all_15_excl_humicroedit"]
+_scoped(f"+{_sp16['mu_re']:.2f}~sp over Spearman (HKSJ $p{{=}}{_sp16['p_hksj']:.4f}$) and +{_pe16['mu_re']:.2f} over Pearson "
+        f"($p{{=}}{_pe16['p_hksj']:.4f}$; excl.\\ Humicroedit $p{{=}}{_x15s['p_hksj']:.4f}/{_x15p['p_hksj']:.4f}$",
+        "Exp101 16-set and excl.-Humicroedit values", _LIMITS, "sections/06_limits.tex")
+_m25 = _load_one("experiments/101_*/results/meta_analysis_25sets_sensitivity.json")["all_25"]["subgroups"]
+_sp25, _pe25 = _m25["spearman"]["all_25"], _m25["pearson"]["all_25"]
+_scoped(f"25-set sensitivity $+{_sp25['mu_re']:.2f}/+{_pe25['mu_re']:.2f}$, $p{{=}}{_sp25['p_hksj']:.4f}/{_pe25['p_hksj']:.4f}$, "
+        f"{max(_sp25['n_ci_below_0'], _pe25['n_ci_below_0'])}/{_sp25['k']} CIs $<0$",
+        "Exp101h 25-set sensitivity", _LIMITS, "sections/06_limits.tex")
+
+_e114 = _load_one("experiments/114_*/results/exp114_results.json")
+_g114 = _e114["primary_as_is"]["100"]
+_scoped(f"(gain {_g114['vs_spearman_nrps_sp']['mean']:.2f} points)", "Exp114 gain vs Spearman", ABSTRACT_TEXT, "abstract")
+_scoped(f"in {100 * _e114['joint_dominance_frac']:.0f}\\% of resamples", "Exp114 joint-win share", _INTRO, "sections/01_intro.tex")
+_scoped(f"the gain is $+{_g114['vs_spearman_nrps_sp']['mean']:.2f}$ skill points", "Exp114 gain vs Spearman", _INTRO, "sections/01_intro.tex")
+_scoped(f"\\textbf{{REFUTED}} at $+{_g114['vs_spearman_nrps_sp']['mean']:.2f}/+{_g114['vs_pearson_nrps_sp']['mean']:.2f}$~sp",
+        "Exp114 gains", _LIMITS, "sections/06_limits.tex")
+_g117 = _load_one("experiments/117_*/results/exp117_results.json")
+_scoped(f"\\textbf{{INCONCLUSIVE}} at $+{_g117['primary_n100']['vs_spearman_nrps_sp']['mean']:.2f}/+{_g117['primary_n100']['vs_pearson_nrps_sp']['mean']:.2f}$~sp",
+        "Exp117 gains", _LIMITS, "sections/06_limits.tex")
+_e116 = _load_one("experiments/116_*/results/exp116_results.json")
+_k116 = min(_e116[f"summary_vs_{c}"]["direct_val_oof_vs_test"]["n_correct_regime"] for c in ("spearman", "pearson"))
+_p117 = _g117["h117_prospective_exp116_test"]
+checks += 1
+if not (_p117["prospective_regime_match_sp"] and _p117["prospective_regime_match_pe"]):
+    errors.append("Exp117 prospective regime match is not true for both comparators")
+_scoped(f"classified the regime of {_k116} of {len(_e116['pools'])} retrospective pools and one prospective pool (Exp~117)",
+        "Exp116 diagnostic accuracy", _LIMITS, "sections/06_limits.tex")
+_s103 = _load_one("experiments/103_*/results/shift_recal_exp103.json")["shifts"]["agreement|sbic_offensive:low->high"]
+checks += 1
+if not (_s103["raw_sp_minus_pr"]["mean"] < 0 and _s103["recal_sp_minus_pr"]["mean"] < 0):
+    errors.append("Exp103 sbic low->high shift values are not both negative")
+_scoped(f"$-{abs(_s103['raw_sp_minus_pr']['mean']):.2f}$~sp, reduced to $-{abs(_s103['recal_sp_minus_pr']['mean']):.2f}$~sp by source recalibration",
+        "Exp103 shift reversal", _LIMITS, "sections/06_limits.tex")
+
+_w115 = _load_one("experiments/115_*/results/numerical_check_115_report.json")["exact_witnesses"]
+_l115 = _load_one("experiments/115_*/results/lean_check_115_report.json")
+checks += 2
+if (Fraction(_w115["rps_Qpt"]) / Fraction(_w115["rps_B"]) - 1 != -Fraction(_w115["skill_Qpt_exact"])
+        or Fraction(_w115["skill_Qpt_exact"]) != Fraction(-9, 11) or not _w115.get("base_rate_is_pooled_mean")):
+    errors.append("Exp115A exact witness values are inconsistent (risk ratio, skill -9/11, pooled base rate)")
+if (_l115.get("outcome") != "passed"
+        or set(_l115.get("axioms", {}).get("OrdinalShape115.ordinal_k3_witness_skill_value", ["missing"]))
+        - {"propext", "Classical.choice", "Quot.sound"}):
+    errors.append("Exp115A axiom check failed for OrdinalShape115.ordinal_k3_witness_skill_value")
+_scoped(f"{-_w115['skill_Qpt_pct']:.2f}\\% higher risk than a constant base-rate forecast", "Exp115A witness risk ratio", ABSTRACT_TEXT, "abstract")
+_scoped(f"whose risk is ${_w115['rps_Qpt']}$ against ${_w115['rps_B']}$ for the pooled base-rate forecast", "Exp115A exact risks", _APP_A, "sections/A_appendix.tex")
+_scoped(f"skill ${_w115['skill_Qpt_exact']}\\approx-{-_w115['skill_Qpt_pct']:.2f}\\%$ (\\texttt{{ordinal\\_k3\\_witness\\_skill\\_value}})",
+        "Exp115A exact skill and theorem name", _APP_A, "sections/A_appendix.tex")
+
+_d113 = _load_one("experiments/113_*/results/exp113a_results.json")["dominance_gate"]
+_scoped(f"the largest single-judge joint-win share is only {100 * _d113['top_joint_share']:.1f}\\% "
+        f"(pooled over judges: {100 * sum(_d113['joint_share']):.2f}\\%)", "Exp113A joint-win shares", _APP_B, "sections/B_overnight_appendix.tex")
+# ---------------------------------------------------------------------------
+
 
 if checks != EXPECTED_CHECKS:
     errors.append(f"Check-count drift: executed {checks}, expected {EXPECTED_CHECKS}; missing artifacts or edited checks must be reviewed")

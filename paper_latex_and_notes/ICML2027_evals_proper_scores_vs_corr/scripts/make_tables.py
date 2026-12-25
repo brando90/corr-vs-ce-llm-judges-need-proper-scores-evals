@@ -103,7 +103,7 @@ fig, ax = plt.subplots(figsize=(6.4, 5.2))
 for i, (lab, m, lo, hi, col) in enumerate(items[::-1]):
     ax.errorbar(m, i, xerr=[[max(0, m - lo)], [max(0, hi - m)]], fmt="o", color=col, ms=4, capsize=2)
 ax.set_yticks(range(len(items))); ax.set_yticklabels([x[0] for x in items[::-1]], fontsize=7)
-ax.axvline(0, color="k", lw=0.8); ax.set_xscale("symlog", linthresh=10)
+ax.axvline(0, color="k", lw=0.8); ax.set_xscale("symlog", linthresh=10); ax.grid(True)
 ax.set_xlabel("regret(Spearman-selected) minus regret(proper-selected), skill points, n = 100")
 fig.tight_layout(); fig.savefig(HERE / "figures" / "fig_forest_h4.pdf")
 
@@ -117,7 +117,10 @@ U, H = 2.3, 0.33
 col = {"tab:gray": "gray", "tab:blue": "blue!70!black", "tab:orange": "orange!90!black"}
 L = [r"\begin{tikzpicture}[font=\scriptsize]"]
 n = len(items); xmin, xmax = T(-10), T(110)
-L.append(rf"\draw[thin] ({T(0)*U:.3f},-0.2) -- ({T(0)*U:.3f},{(n-1)*H+0.2:.3f});")
+TICKS = (-10, -5, 0, 5, 10, 30, 100)
+for t in TICKS:  # gridlines at every tick (numeric axes carry gridlines)
+    if t != 0: L.append(rf"\draw[gray!30,very thin] ({T(t)*U:.3f},-0.35) -- ({T(t)*U:.3f},{(n-1)*H+0.2:.3f});")
+L.append(rf"\draw[thin] ({T(0)*U:.3f},-0.35) -- ({T(0)*U:.3f},{(n-1)*H+0.2:.3f});")
 for i, (lab, m, lo, hi, c) in enumerate(items):
     y = (n - 1 - i) * H; cc = col[c]
     L.append(rf"\draw[{cc}] ({T(lo)*U:.3f},{y:.3f}) -- ({T(hi)*U:.3f},{y:.3f});")
@@ -125,7 +128,7 @@ for i, (lab, m, lo, hi, c) in enumerate(items):
     lab = lab.replace("alpha", r"$\alpha$")
     L.append(rf"\node[anchor=east] at ({xmin*U-0.1:.3f},{y:.3f}) {{{lab}}};")
 L.append(rf"\draw ({xmin*U:.3f},-0.35) -- ({xmax*U:.3f},-0.35);")
-for t in (-10, -5, 0, 5, 10, 30, 100):
+for t in TICKS:
     L.append(rf"\draw ({T(t)*U:.3f},-0.35) -- ({T(t)*U:.3f},-0.43) node[below] {{{t}}};")
 L.append(rf"\node at ({(xmin+xmax)/2*U:.3f},-0.95) {{correlation-selected minus proper-selected regret (skill points, $n=100$; symmetric-log axis)}};")
 L.append(r"\end{tikzpicture}")

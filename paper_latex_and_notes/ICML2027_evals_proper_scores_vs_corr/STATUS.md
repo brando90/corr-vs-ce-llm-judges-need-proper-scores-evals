@@ -39,3 +39,30 @@ The Desktop bundle remains on **DO NOT SUBMIT** hold pending all of:
 4. **Exactly one final Antigravity `gemini-4-carbon-high` effort-high light-QA pass** — this QA has **not** been run yet. Do not represent any QA as having cleared the bundle.
 
 The Round 14 correction closes the confirmed anonymization blocker but does not clear the separate Exp 122–123 claim/provenance corrections or the requested final light QA.
+
+---
+
+## Round 15 readability pass — 12-25-2026 (cloud Claude Code session)
+
+**Scope.** Readability, claim precision and citations of the paper. No new experiment and no new result. The evidence paragraphs of Rounds 10–14 are kept as written; the **DO NOT SUBMIT** hold above still stands (Exp 124 has a registration and no outcome; the final light QA has not been run).
+
+**What changed (paper).**
+1. **Abstract.** One paragraph of about 330 words and about 60 numbers became ten short sentences (233 words by `split()` of the source, one sentence per source line, six CS197 moves marked in comments). It states the thesis, the two Lean-checked theory facts, the 16-set meta-analysis with Hartung–Knapp–Sidik–Jonkman 95% intervals, the verdict tally (eleven preregistered tests: six CONFIRMED, four INCONCLUSIVE, one REFUTED) and the pool-dependence boundary. **Rule for later rounds:** when an experiment lands, update the counts in the tally sentence and put its numbers in Section 4 or the appendix, not in the abstract. `scripts/verify_numbers.py` now fails if the abstract exceeds 10 sentences, 35 words in a sentence, or 240 words.
+2. **Verdict tally** added to the introduction and the conclusion and checked against the verdict field of each of the eleven result files (Exps 92, 94, 96, 98, 99, 100, 109, 112, 113A, 114, 117).
+3. **Citations.** `refs.bib` has 63 entries (metadata checked against publisher or arXiv records on 12-23-2026 and 12-25-2026). Added citations for MT-Bench, Chatbot Arena and Arena 140k, CNN/DailyMail, Wikipedia Toxicity, SemEval-2020 Task 7, DerSimonian–Laird, Hartung–Knapp, Sidik–Jonkman, prediction intervals, I², Cohen's kappa (plain and weighted), Cramér's V, Kendall's tau and the open-weight judge model families. Related work now states what Han et al., Guerdan et al., Li et al., Chen et al., Lyu et al. and Elangovan et al. did.
+4. **Lean scope.** Section 2 tags a step [L] only where a compiled theorem proves it; theorem names and exact scope are in the appendix table (`tab:lean`). The Exp 115A row states the exact witness (risk 9/20 against 99/400, skill −9/11 ≈ −81.82%, theorem `ordinal_k3_witness_skill_value`, added in commit `fe3db71`). Untagged inferences are called paper arguments.
+5. **Limitations and Conclusion** rewritten: Exp 117 (INCONCLUSIVE) and the Exp 116 diagnostic (post hoc) are named, the post hoc list is complete through Exp 126, and the text says that no ordering theorem is proved for Spearman, the ranked probability score or the log-linear recalibrator.
+6. **Sections 4.5–4.6.** Upstream wording kept. Added citations and first-use definitions; the 3,300-character list item is split into four labelled items; in the meta-analysis table the Exp 93 Spearman row sits in the Spearman block.
+7. **Sections 3–4.4.** Shortened; the nine-set table and per-set detail moved to Appendix A (`tab:nine`, `app:results_detail`); Appendix B gained `app:stress_detail`. Forest figure has gridlines (repository figure rule).
+8. **AI Disclosure Statement** reworded to describe the actual use of AI agents (experiment code, preregistration documents, Lean proofs, figures, tables, text, QA). **Authors must confirm this wording.** The hard-coded check count was removed from the paper.
+
+**Checks run on 12-25-2026 (Linux, pdfTeX 1.40.25).**
+- `pdflatex`, `bibtex`, `pdflatex` ×2: 0 undefined references or citations, 0 overfull boxes, 0 BibTeX warnings; 25 pages; Section 6, the Impact Statement and the AI Disclosure Statement are on page 8.
+- `scripts/verify_numbers.py`: **475 checks, 0 errors** (447 upstream checks plus 28 new ones scoped to the abstract, introduction, Section 6 and the appendices). This run used a stand-in for one missing file, see the next item.
+- `scripts/make_tables.py` and `scripts/make_phase_figure.py` reproduce the committed `generated/*.tex` and figure sources byte for byte.
+
+**Open items found (not fixed here).**
+1. **`experiments/126_*/data/exp126_cohort_ids.json` is not in the repository** (the `data/` ignore rule excluded it). On a clean clone `verify_numbers.py` exits 2, `tests/test_verify_numbers.py::test_check_count_drift_fails_closed` and `tests/test_anonymous_supplement.py::test_build_and_zero_leaks` fail, and the Exp 126 runner cannot start. `.gitignore` now un-ignores the file; it must be committed from the machine that has it. The 475/475 result above was obtained with a placeholder file in a scratch overlay (existence only; the checker does not read its content).
+2. Opposite-model-family QA and mega QA were **not** run for this round (the cloud session has one model family and no attached machine). Treat this round as unreviewed by a second family.
+3. Format items still open from the 12-23-2026 audit: Table 1 and Figure 2 render below a legible size; the body uses negative `\vspace` and reduced list spacing (the ICML instructions forbid compressing vertical space); section headings are not title case; the bundled `icml2027.sty` should be compared with the official "version 2 of 2026-12-02".
+4. Owner decisions before the 14 Jan 2027 abstract deadline (AoE): the public repository and its folder names label this work as an ICML 2027 submission while the paper is under double-blind review; an ethics statement for the CodeSpec human ratings (consent, review board) can only be written by the authors; the ICML contribution type is not recorded.

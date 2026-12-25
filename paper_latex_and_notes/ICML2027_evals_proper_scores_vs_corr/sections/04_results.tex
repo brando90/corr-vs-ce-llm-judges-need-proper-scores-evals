@@ -3,7 +3,7 @@
 
 \subsection{Correlation does not certify skill (H1, descriptive)}
 \label{sec:h1}
-On the 9 seen sets (Exp~92, 5 frontier judges), 3 sets (DICES-350, DICES-990, Wikipedia Toxicity) contain judges with Spearman $\ge0.5$ whose raw $\nRPS$ skill 95\% CI lies wholly below 0: on DICES-990, GPT-6 Astra has Spearman 0.76 and skill $-0.087$ $[-0.122,-0.053]$ (Kimi K3 0.71 and DeepSeek V4.1 Flash 0.75 are also negative), whereas Claude Opus 5.5 has Spearman 0.81 and skill $+0.091$ $[+0.067,+0.114]$; on Wikipedia Toxicity, DeepSeek V4.1 Flash has Spearman 0.63 and skill $-0.450$ $[-0.564,-0.344]$. On Exp~94's unused sets, 7 judge--set cells have Spearman $\ge0.5$ with skill wholly below 0 (5/7 judges on SBIC; Qwen2.5-1.5B on both DynaSent rounds), and on Humicroedit every judge is below base rate (skill $-0.65$ to $-1.99$, Spearman 0.13--0.34) with the top-correlated judge misaligned with proper score. Because these cells were inspected before preregistration, H1 is descriptive.
+On the 9 seen sets (Exp~92, 5 frontier judges), 3 sets (DICES-350, DICES-990, Wikipedia Toxicity) contain judges with Spearman $\ge0.5$ whose raw $\nRPS$ skill 95\% CI lies wholly below 0. On DICES-990, GPT-6 Astra has Spearman 0.76 and skill $-0.087$ $[-0.122,-0.053]$, whereas Claude Opus 5.5 has Spearman 0.81 and skill $+0.091$ $[+0.067,+0.114]$. On Exp~94's unused sets, 7 judge--set cells have Spearman $\ge0.5$ with skill wholly below 0, and on Humicroedit every judge is below the base rate (skill $-0.65$ to $-1.99$, Spearman 0.13--0.34). These cells were inspected before preregistration, so H1 is descriptive (more cells in \cref{app:results_detail}).
 
 \subsection{Primary evidence: preregistered confirmatory test (Exp~94)}
 \label{sec:exp94}
@@ -25,17 +25,11 @@ set & vs Spearman & $p_{\text{Holm}}$ & vs Pearson & $p_{\text{Holm}}$ & Sp., $n
 \end{tabular}}
 \end{table}
 
-\paragraph{Caveats bounding the claim.}
-\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
-\item \emph{Concentration:} Family-weighted pooled gains are +32.4 $[+28.6,+36.0]$ (Spearman) and +28.6 $[+25.0,+32.3]$ (Pearson), with Humicroedit supplying 76\% and 84\% (all Humicroedit judges are below base rate). Excluding Humicroedit, significant effects span +4.96 (DynaSent R1, Pearson) to +19.92 (SBIC, Spearman); \cref{sec:meta} tests LODO across all 16 sets.
-\item \emph{Below-base-rate pool:} 18/28 judge--set cells have raw skill $<0$; only 5 have CIs wholly $>0$.
-\item \emph{Hard-label accuracy:} Accuracy ties proper selection on 3/4 sets (Holm-worse only on Humicroedit; $\kappa$ is worse on Humicroedit and SBIC), showing much of correlation's loss reflects level/scale blindness (\cref{rem:invariance}); \cref{sec:stress} tests probabilistic downstream tasks.
-\item \emph{Small open-weight judges:} Models span 1.5B--27B parameters; \cref{sec:exp96} tests adding frontier judges.
-\end{enumerate}
+\paragraph{Caveats bounding the claim.} Family-weighted pooled gains are +32.4 $[+28.6,+36.0]$ (Spearman) and +28.6 $[+25.0,+32.3]$ (Pearson), of which Humicroedit supplies 76\% and 84\%; excluding it, significant effects span +4.96 (DynaSent R1, Pearson) to +19.92 (SBIC, Spearman). Of the 28 judge--set cells, 18 have raw skill $<0$ and only 5 have CIs wholly $>0$. Accuracy selection is Holm-worse than proper selection only on Humicroedit and not significantly different on the other 3 sets, so much of correlation's loss reflects level and scale blindness (\cref{rem:invariance}). The pool spans 1.5B--27B parameters; \cref{sec:exp96,sec:stress} add frontier judges.
 
 \subsection{Pool dependence: a dominant frontier judge (Exp~96)}
 \label{sec:exp96}
-Exp~96 applies the frozen Exp~94 rule to 300-item subsets of each Exp~94 set, adding Codex (\texttt{gpt-6.3-astra}, low reasoning effort, verbalized JSON, 30 items/call, 100\% valid on first attempt) as an eighth judge. Two pre-scoring amendments framed the estimand as a mixed-elicitation pool (Amendment~01) and fixed the primary 8-judge pool (Amendment~02); realized budget is $\ge 85$ distinct items.
+Exp~96 applies the frozen Exp~94 rule to 300-item subsets of each Exp~94 set, adding Codex (\texttt{gpt-6.3-astra}, verbalized distributions; \cref{app:details}) as an eighth judge. Two pre-scoring amendments fixed the mixed-elicitation estimand and the primary 8-judge pool; the realized budget is $\ge 85$ distinct items.
 
 \begin{table}[t]
 \centering
@@ -53,37 +47,21 @@ set & vs Spearman & vs Pearson & open-weight only, vs Spearman & Codex skill & S
 \end{tabular}}
 \end{table}
 
-The verdict is \textbf{INCONCLUSIVE} against both correlations (\cref{tab:exp96}): only Humicroedit is significant (+31.37). Codex dominates every set on both raw skill and correlation (Spearman 0.52 on Humicroedit, 0.86--0.91 elsewhere), so on SBIC and DynaSent Spearman picks Codex in 97--100\% of draws, leaving zero regret. On Humicroedit, low noisy correlations cause Spearman to pick Codex only 78\% of the time while proper scoring picks it nearly always. No set favors correlation. The OW-only arm on 300 items is also inconclusive (2/4 significant); at $n=25$ (secondary), proper selection beats Spearman on 4/4 sets and Pearson on 2/4.
+The verdict is \textbf{INCONCLUSIVE} against both correlations (\cref{tab:exp96}): only Humicroedit is significant (+31.37). Codex dominates every set on both raw skill and correlation (Spearman 0.52 on Humicroedit, 0.86--0.91 elsewhere), so on SBIC and DynaSent Spearman picks Codex in 97--100\% of draws, leaving a regret difference of at most $+1.38$~sp. On Humicroedit, low noisy correlations cause Spearman to pick Codex only 78\% of the time while proper scoring picks it nearly always. No set favors correlation. The OW-only arm on 300 items is also inconclusive (2/4 significant); at $n=25$ (secondary), proper selection beats Spearman on 4/4 sets and Pearson on 2/4.
 
-\paragraph{Above-base-rate judges (Part D, post hoc).} Restricting Exp~94's full DynaSent sets to judges with raw skill $>0$ (5 on R1, 4 on R2; Humicroedit has 0 and SBIC 1) preserves significance on R1 (+4.48 $[+2.26,+6.82]$ Spearman, +3.71 $[+1.71,+5.67]$ Pearson, $p_{\text{Holm}}=0.004$; TVD +2.19 $[+1.32,+3.12]$), while R2 remains null ($-0.77$, $-0.52$).
+\paragraph{Above-base-rate judges (Part D, post hoc).} Restricting Exp~94's full DynaSent sets to judges with raw skill $>0$ (5 on R1, 4 on R2) preserves significance on R1 (+4.48 $[+2.26,+6.82]$ vs Spearman, +3.71 $[+1.71,+5.67]$ vs Pearson, $p_{\text{Holm}}=0.004$), while R2 remains null ($-0.77$, $-0.52$).
 
 \subsection{Seen sets, recalibration (H3), agreement (H2), and nominal labels (Exps~92, 93, 97)}
 \label{sec:nine}
 \paragraph{Nine seen sets (Exp~92/93).} Exp~92's preregistered run was INCONCLUSIVE (only 2 splits/replicate; $>90\%$ split-noise variance). The post hoc 10-split Exp~93 re-analysis (zero calibrator failures, nominal correlations on NLI; \cref{tab:nine}) finds Holm-significant gains on 3/9 sets vs Spearman (DICES-350, DICES-990, Wikipedia Toxicity; same 3 on TVD) and 1/9 vs Pearson (DICES-350), with 8/9 point estimates positive and 0 favoring correlation.
 
-\begin{table}[t]
-\centering
-\caption{Nine seen sets, 5 frontier judges, $n=100$, post hoc (Exp~93; Exp~92 A02 point estimates). Cols.\ 2--4: correlation minus proper regret in skill points (two-sided Holm over 9 sets; bold = significant). Col.\ 5 (H2, Exp~92 preregistered): median judge calibration cost on lowest- minus highest-agreement third ($\times100$; Holm-significant in 7/9 sets, all but MHS and WikiTox). Col.\ 6: H1 present. MHS realized budget averaged 88.6 distinct items (min 80).}
-\label{tab:nine}
-\scriptsize
-\setlength{\tabcolsep}{3pt}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}lccccc@{}}
-\toprule
-set & vs Spearman (93) & vs Pearson (93) & vs Sp. (92 A02) & H2: low $-$ high & H1 \\
-\midrule
-\tabinput{generated/tab_nine.tex}
-\bottomrule
-\end{tabular}}
-\end{table}
+\paragraph{After recalibration (H3).}\label{sec:h3} \Cref{prop:pearson} suggests Pearson orders judges by recalibrated risk, and empirical gaps shrink after recalibration. On Exp~93, Spearman-then-recalibrate minus calibrated proper selection B lies in $[-0.53,+0.57]$ (none significant). On Exp~94 (\cref{tab:h3}), SBIC remains Holm-significant against Spearman (+3.75 $[+2.18,+5.40]$), Humicroedit is equivalent within $\pm1$, and no Pearson cell is Holm-significant. Against raw-proper-then-recalibrate (C), correlation is better on Humicroedit ($-2.34$ $[-3.35,-1.42]$) and worse on SBIC (+5.82 $[+4.45,+7.32]$).
 
-\paragraph{After recalibration (H3).}\label{sec:h3} \Cref{prop:pearson} suggests Pearson orders judges by recalibrated risk, and empirical gaps shrink after recalibration. On Exp~93, Spearman-then-recalibrate minus calibrated proper selection B lies in $[-0.53,+0.57]$ (none significant; $\pm1$-point equivalence only on POPQUORN). On Exp~94 (\cref{tab:h3}, \cref{app:details}), SBIC remains Holm-significant against Spearman (+3.75 $[+2.18,+5.40]$), Humicroedit is equivalent within $\pm1$, and no Pearson cell is Holm-significant at $n=100$ (nor any at $n=25$). Against raw-proper-then-recalibrate (C), correlation is better on Humicroedit ($-2.34$ $[-3.35,-1.42]$) and worse on SBIC (+5.82 $[+4.45,+7.32]$).
-
-\paragraph{Agreement strata (H2) and nominal labels (Exp~97).}\label{sec:h2}\label{sec:exp97} In Exp~92's preregistered H2 test (supported), median calibration cost is higher on the lowest-agreement third than the highest third in 8/9 sets and Holm-significantly in 7 (up to +37.6 on DICES-350 and +41.6 on DICES-990; exceptions MHS +3.5 and WikiTox $-5.0$). For nominal DynaSent labels, post hoc Exp~97 (\cref{tab:exp97}, \cref{app:details}) adds Cram\'er's $V$ and 4-class Brier scoring: proper selection beats every correlation selector on both 4-class rounds, including $V$ (+11.22, +12.27), while 3-class $V$ gaps are small and non-significant.
+\paragraph{Agreement strata (H2) and nominal labels (Exp~97).}\label{sec:h2}\label{sec:exp97} In Exp~92's preregistered H2 test (supported), median calibration cost is higher on the lowest-agreement third than the highest third in 8/9 sets and Holm-significantly in 7 (up to +37.6 on DICES-350 and +41.6 on DICES-990; \cref{tab:nine}). For nominal DynaSent labels, post hoc Exp~97 (\cref{tab:exp97}) adds Cram\'er's $V$ and 4-class Brier scoring: proper selection beats every correlation selector on both 4-class rounds, including $V$ (+11.22, +12.27), while 3-class $V$ gaps are small and non-significant.
 
 \begin{figure}[t]
 \centering
-\resizebox{\columnwidth}{!}{\input{figures/fig_forest_h4.tex}}
-\caption{Spearman-selected minus proper-selected regret at $n=100$ with 95\% CIs (symlog axis). Grey: seen sets (Exp~93). Blue: preregistered test (Exp~94). Orange: Exp~96 with Codex added. Generated by \texttt{scripts/make\_tables.py}.}
+\resizebox{0.94\columnwidth}{!}{\input{figures/fig_forest_h4.tex}}
+\caption{Spearman-selected minus proper-selected regret at $n=100$ with 95\% CIs (symlog axis). Grey: seen sets (Exp~93). Blue: preregistered test (Exp~94). Orange: Exp~96 with Codex added.}
 \label{fig:forest}
 \end{figure}

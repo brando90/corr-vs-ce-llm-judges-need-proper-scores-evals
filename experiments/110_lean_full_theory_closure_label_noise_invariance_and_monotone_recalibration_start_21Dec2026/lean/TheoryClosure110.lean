@@ -8,13 +8,13 @@ import Mathlib.Tactic
 Closes the remaining paper-proof statements in `sections/02_theory.tex`:
 1. Prop. 1: Conditional population label-noise correlation scaling (`label_noise_cov_eq`,
    `label_noise_var_decomp`, `label_noise_corr_scale`, `label_noise_corr_orders_iff`).
-2. Remark 2: Positive-affine Pearson invariance (`pearson_pos_affine_inv`), strict-order
+2. Remark 1: Positive-affine Pearson invariance (`pearson_pos_affine_inv`), strict-order
    invariance (`strictMono_order_iff`), unbounded deployed squared risk at fixed correlation
    (`deployed_sq_risk_unbounded`), and a bounded simplex `[0, 1]` negative-skill witness at
    Pearson correlation `1` (`simplex_rho_one_neg_skill_witness`).
-3. Prop. 3: Explicit strictly increasing recalibrators achieving zero excess risk on `qAff`
+3. Prop. 2: Explicit strictly increasing recalibrators achieving zero excess risk on `qAff`
    and `qMono`, plus the universal lower bound `1/100` for every recalibrator of `qCal`.
-4. Prop. 5: `[0, ∞)` (`Ici 0`) domain bridge for `averaged_regret_le` (`averaged_regret_Ici_le`)
+4. Prop. 4: `[0, ∞)` (`Ici 0`) domain bridge for `averaged_regret_le` (`averaged_regret_Ici_le`)
    plus a concrete satisfiability witness (`averaged_regret_Ici_witness`).
 -/
 
@@ -178,7 +178,7 @@ theorem label_noise_witness :
   exact ⟨hprob, hmean, hq1, hq2, hp, hv,
     (label_noise_corr_orders_iff q1 q2 p (condVarY P y p) hq1 hq2 hp hv).mpr hlt⟩
 
-/-! ## 2. Invariance, unbounded scalar risk, and simplex negative-skill witness (Remark 2) -/
+/-! ## 2. Invariance, unbounded scalar risk, and simplex negative-skill witness (Remark 1) -/
 
 theorem meanM_affine {M : ℕ} (hM : 0 < M) (q : Fin M → ℝ) (a β : ℝ) :
     meanM (fun i => a + β * q i) = a + β * meanM q := by
@@ -295,7 +295,7 @@ theorem simplex_rho_one_neg_skill_witness :
       simp [expectedBrier, meanM, b, p, Fin.sum_univ_two]; norm_num
     rw [hq, hb]; norm_num
 
-/-! ## 3. Exact monotone recalibration closure on the 3-judge rational witness (Prop. 3) -/
+/-! ## 3. Exact monotone recalibration closure on the 3-judge rational witness (Prop. 2) -/
 
 def pstar : Fin 4 → ℚ := ![1/10, 3/10, 7/10, 9/10]
 def qCal  : Fin 4 → ℚ := ![1/5, 1/5, 4/5, 4/5]
@@ -353,7 +353,7 @@ theorem toy_best_mono_orders :
   rw [toy_mono_recal_aff_zero, toy_mono_recal_mono_zero]
   constructor <;> linarith
 
-/-! ## 4. `[0, ∞)` (`Ici 0`) domain bridge for the averaged finite-N regret bound (Prop. 5) -/
+/-! ## 4. `[0, ∞)` (`Ici 0`) domain bridge for the averaged finite-N regret bound (Prop. 4) -/
 
 theorem integral_mul_exp_neg_sq_110 (b : ℝ) (hb : 0 < b) :
     ∫ x in Ioi (0 : ℝ), x * exp (-b * x ^ 2) = 1 / (2 * b) := by

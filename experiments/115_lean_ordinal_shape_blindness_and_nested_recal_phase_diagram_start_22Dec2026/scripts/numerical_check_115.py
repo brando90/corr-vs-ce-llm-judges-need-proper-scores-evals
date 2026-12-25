@@ -64,6 +64,11 @@ def main() -> int:
     skill_P = Fraction(1) - rps_P / rps_B
     skill_Q = Fraction(1) - rps_Q / rps_B
     assert skill_P > 0 and skill_Q < 0
+    # Exact value quoted in the paper (Lean: ordinal_k3_witness_skill_value, added 12-23-2026)
+    assert skill_Q == Fraction(-9, 11)
+    assert skill_P == Fraction(1, 99)
+    pooled = [(Pwit[0][k] + Pwit[1][k]) / 2 for k in range(3)]
+    assert Bbase[0] == pooled and Bbase[1] == pooled
 
     # 2. Exact lower bound check (ordinal_k3_any_mean_recal_lower_bound)
     Pcons = [Fraction(0), Fraction(1), Fraction(0)]
@@ -106,6 +111,9 @@ def main() -> int:
             "rps_Qpt": str(rps_Q),
             "skill_P_pct": round(100.0 * float(skill_P), 4),
             "skill_Qpt_pct": round(100.0 * float(skill_Q), 4),
+            "skill_Qpt_exact": str(skill_Q),
+            "skill_P_exact": str(skill_P),
+            "base_rate_is_pooled_mean": True,
             "mean_recal_lb_exact": str(lb_achieved),
             "all_exact_match": True,
         },

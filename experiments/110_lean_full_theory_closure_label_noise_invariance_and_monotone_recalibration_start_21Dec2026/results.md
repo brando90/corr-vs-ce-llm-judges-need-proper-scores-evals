@@ -13,6 +13,7 @@
 **Command:**
 ```bash
 cd experiments/110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026/lean
+lake exe cache get   # downloads prebuilt Mathlib; never rebuild Mathlib from source
 lake build
 python3 ~/.gemini/config/skills/proof-lean-numeric/scripts/lean_check.py \
   --project . --file TheoryClosure110.lean \

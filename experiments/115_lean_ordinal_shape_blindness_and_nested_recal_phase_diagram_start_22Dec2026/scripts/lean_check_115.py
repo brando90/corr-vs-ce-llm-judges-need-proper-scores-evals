@@ -21,6 +21,7 @@ DECLARATIONS = [
     "OrdinalShape115.mean_equiv_corr_and_scalar_recal_blind",
     "OrdinalShape115.ordinal_k3_mean_matched_neg_skill_witness",
     "OrdinalShape115.ordinal_k3_any_mean_recal_lower_bound",
+    "OrdinalShape115.ordinal_k3_witness_skill_value",
 ]
 CORE_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 

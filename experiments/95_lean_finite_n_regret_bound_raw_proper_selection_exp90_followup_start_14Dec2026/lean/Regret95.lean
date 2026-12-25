@@ -65,3 +65,7 @@ theorem integral_mul_exp_neg_sq (b : ℝ) (hb : 0 < b) :
   have e2 : ((1 + 1) / 2 : ℝ) = 1 := by norm_num
   rw [e1, e2, Real.Gamma_one, Real.rpow_neg_one]
   field_simp
+
+#print axioms mul_exp_neg_sq_le
+#print axioms pairwise_regret_le
+#print axioms integral_mul_exp_neg_sq

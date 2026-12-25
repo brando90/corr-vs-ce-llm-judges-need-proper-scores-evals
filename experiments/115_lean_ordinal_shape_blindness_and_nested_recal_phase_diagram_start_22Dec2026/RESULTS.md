@@ -38,3 +38,14 @@
   1. **Negligible in-sample vs. CV5 selection difference:** `In-Sample minus CV5` lies within `[-0.43, +0.06]` sp across all 7 datasets under strictly cluster-grouped inner folds.
   2. **Recalibration regime boundary (`FRANK` vs `HelpSteer2`):** `1`-parameter shift removes most of the gap on `HelpSteer2` (`+7.04 -> +0.92` sp), whereas `FRANK CNN/DM` retains `+3.48 / +2.46` sp under cluster-grouped 5-fold CV `1p` shift and drops to `-0.00 / +0.12` sp under `2`-parameter temperature+tilt (consistent with 2-parameter recalibration absorbing the residual selection gap).
   3. **Open-weight $K \ge 3$ pools:** `2p` temp+tilt boosts absolute held-out skill by `+4.60` to `+26.11` sp, yet `5-fold CV-nRPS` still beats correlation after `2p` recalibration on `SBIC` (`+14.29 / +9.85` sp) and `DynaSent R1/R2` (`+2.10/+1.81`, `+2.00/+2.66` sp).
+
+## Addendum, 12-23-2026 (rechecked 12-25-2026): exact witness skill value and saved Lean build record
+
+Sections 1 to 3 above are unchanged. This addendum records later additions to Part 115A.
+
+- **New theorem `ordinal_k3_witness_skill_value`** (`lean/OrdinalShape115.lean`). Section 1 quoted `-81.82%` skill for the `K = 3` witness, but the Lean file proved only the strict inequalities (`ordinal_k3_mean_matched_neg_skill_witness`). The new theorem proves the value itself: the comparison forecast is the pooled base rate of the witness, the mean ranked probability score (RPS) risks are exactly `99/400` (base rate) and `9/20` (mean-exact collapsed forecast), and the skill `1 - risk / base-rate risk` is exactly `-9/11` (about `-81.82%`). Status: **Lean-checked**, an instance (2 items, 3 classes, `Real`).
+- **Declaration count.** `scripts/lean_check_115.py` now checks **7** declarations (was 6); `results/lean_check_115_report.json` reports 7 of 7 passed, 0 `sorry`, standard axioms only.
+- **Numerics.** `scripts/numerical_check_115.py` now asserts the exact fractions `skill_Qpt = -9/11` and `skill_P = 1/99` and that the base rate is the pooled mean; two runs give identical output.
+- **Claimed-false case.** `lean/NegControl115.lean` states the wrong value `-4/5` and fails to compile, as it must (`lean/negative_control_output_12-23-2026.txt`, exit 1). `tests/test_exp115_guards.py` adds the matching Python checks (3 tests pass).
+- **Build record.** `lean/build_output_12-23-2026.txt` (6,372 jobs, exit 0), `lean/axioms_output_12-23-2026.txt`, the Mathlib pin in `lean/lake-manifest.json`, and the exact commands and scope are in `lean/README.md`.
+- **Scope correction in the file header.** `mean_equiv_corr_and_scalar_recal_blind` concerns the Pearson correlation of *expected grades*. The earlier header also named a "noisy single-draw" correlation, which the theorem does not state; the header now says only what is proved.

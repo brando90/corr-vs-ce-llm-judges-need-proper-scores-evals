@@ -9,13 +9,16 @@ Extends `Exp 110` (`TheoryClosure110.lean`, scalar / binary squared error) to ge
 1. `ordinalRPS_proper_decomp`: exact decomposition `expectedRPS q p = expectedRPS p p + cdfDistSq q p`.
 2. `ordinalRPS_strictly_proper` & `cdf_eq_imp_pmf_eq`: strict propriety on the probability simplex.
 3. `mean_equiv_corr_and_scalar_recal_blind`: any two `K + 1`-category forecasts with equal item-level
-   conditional expectations tie identically on Pearson correlation (both true-mean and noisy single-draw),
+   conditional expectations tie identically on Pearson correlation (of expected grades),
    scalar MSE, and every mean-only simplex recalibrator `F (expGrade (Q i))`.
 4. `ordinal_k3_mean_matched_neg_skill_witness`: explicit `M = 2, K = 3` simplex witness where a
    mean-exact collapsed forecast achieves `trueCorr = 1` and `0` scalar MSE yet strictly NEGATIVE
    nRPS skill relative to the constant marginal base rate.
 5. `ordinal_k3_any_mean_recal_lower_bound`: universal `1/16` excess-RPS lower bound for EVERY
    mean-only simplex recalibrator `F : ℝ → (Fin 3 → ℝ)` on an equal-mean consensus-vs-polarized pair.
+6. `ordinal_k3_witness_skill_value` (added 12-23-2026): for the witness of item 4, `Bbase` is the
+   pooled base rate of `Pwit`, the exact mean risks are `99/400` (base rate) and `9/20` (mean-exact
+   collapsed forecast), and the nRPS skill `1 - risk / base-rate risk` equals `-9/11` (about -81.82%).
 -/
 
 open Finset
@@ -293,6 +296,27 @@ theorem ordinal_k3_any_mean_recal_lower_bound (F : ℝ → (Fin 3 → ℝ)) :
     simp [cdfDistSq, Fin.sum_univ_two, hc0_pol, hc1_pol]
   rw [hd_cons, hd_pol]
   nlinarith [sq_nonneg (cdf q 0 - 1/4), sq_nonneg (cdf q 1 - 3/4)]
+
+/-! ## 5. Exact risks and skill value of the K = 3 witness (the value quoted in the paper) -/
+
+theorem ordinal_k3_witness_skill_value :
+    (∀ k : Fin 3, Bbase 0 k = (Pwit 0 k + Pwit 1 k) / 2) ∧
+    (∀ k : Fin 3, Bbase 1 k = (Pwit 0 k + Pwit 1 k) / 2) ∧
+    meanExpectedRPS Bbase Pwit = 99/400 ∧
+    meanExpectedRPS Qpt Pwit = 9/20 ∧
+    1 - meanExpectedRPS Qpt Pwit / meanExpectedRPS Bbase Pwit = -9/11 := by
+  have hB0 : ∀ k : Fin 3, Bbase 0 k = (Pwit 0 k + Pwit 1 k) / 2 := by
+    intro k; fin_cases k <;> simp [Bbase, Pwit] <;> norm_num
+  have hB1 : ∀ k : Fin 3, Bbase 1 k = (Pwit 0 k + Pwit 1 k) / 2 := by
+    intro k; fin_cases k <;> simp [Bbase, Pwit] <;> norm_num
+  have hRPS_B : meanExpectedRPS Bbase Pwit = 99/400 := by
+    simp [meanExpectedRPS, expectedRPS, rpsSingle, cdf, indCdf, Pwit, Bbase, Fin.sum_univ_two, Fin.sum_univ_three]
+    norm_num
+  have hRPS_Q : meanExpectedRPS Qpt Pwit = 9/20 := by
+    simp [meanExpectedRPS, expectedRPS, rpsSingle, cdf, indCdf, Pwit, Qpt, Fin.sum_univ_two, Fin.sum_univ_three]
+    norm_num
+  refine ⟨hB0, hB1, hRPS_B, hRPS_Q, ?_⟩
+  rw [hRPS_B, hRPS_Q]; norm_num
 
 end
 end OrdinalShape115

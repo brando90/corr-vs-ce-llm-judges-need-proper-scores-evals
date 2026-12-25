@@ -15,5 +15,5 @@
 ## Reproduce
 ```bash
 python3 experiments/108_lean_averaged_finite_n_regret_bound_and_exp90_audit_start_20Dec2026/scripts/numerical_check.py
-cd experiments/108_lean_averaged_finite_n_regret_bound_and_exp90_audit_start_20Dec2026/lean && lake build Regret108
+cd experiments/108_lean_averaged_finite_n_regret_bound_and_exp90_audit_start_20Dec2026/lean && lake exe cache get && lake build Regret108
 ```

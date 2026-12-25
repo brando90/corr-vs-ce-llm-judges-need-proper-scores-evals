@@ -1,0 +1,861 @@
+{
+  "analysis_outcomes_computed": false,
+  "complete_case_rule": "Exclude items with invalid counts, empty clusters, or any missing/invalid/duplicate judge forecast; report all counts; never uniform-fill.",
+  "created_utc": "2026-12-23T18:51:03.301924+00:00",
+  "experiment": "124_validation_fitted_skill_and_single_rating_escalation_start_23Dec2026",
+  "network_access": "none; strict local readers only",
+  "numpy": "2.2.6",
+  "pools": [
+    {
+      "J": 7,
+      "K": 4,
+      "complete_ids_sha256": "14450a660ad0f493523c8e5cb3b58e83bb688da2eb449bf1c7413c1349d092e3",
+      "complete_items": 3024,
+      "coverage": 1.0,
+      "duplicate_item_ids": [],
+      "excluded_items": 0,
+      "excluded_reason_counts_before_overlap": {
+        "duplicate_item_ids": 0,
+        "empty_cluster": 0,
+        "invalid_counts": 0,
+        "missing_or_invalid_forecast": 0
+      },
+      "family": "Humicroedit",
+      "fingerprint": "0554d7013d8be9dc495f7a29597a2cc27ef294fc5bac4547c28e382c957f30d7",
+      "forecast_file_reports": {
+        "Qwen__Qwen2.5-1.5B-Instruct": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "Qwen__Qwen2.5-7B-Instruct": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "google__gemma-3-12b-it": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "google__gemma-3-27b-it": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "meta-llama__Llama-3.1-8B-Instruct": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "microsoft__Phi-3.5-mini-instruct": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "mistralai__Mistral-7B-Instruct-v0.3": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        }
+      },
+      "input_total_items": 3024,
+      "missing_or_invalid_by_judge": {
+        "Qwen__Qwen2.5-1.5B-Instruct": 0,
+        "Qwen__Qwen2.5-7B-Instruct": 0,
+        "google__gemma-3-12b-it": 0,
+        "google__gemma-3-27b-it": 0,
+        "meta-llama__Llama-3.1-8B-Instruct": 0,
+        "microsoft__Phi-3.5-mini-instruct": 0,
+        "mistralai__Mistral-7B-Instruct-v0.3": 0
+      },
+      "name": "exp94_humicroedit",
+      "source_files": [
+        {
+          "bytes": 596143,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/items.jsonl.gz",
+          "scope": "repo",
+          "sha256": "d01f85b03081d5ba96525ae0921884929d5128f762c35335c2397d6a456d3517"
+        },
+        {
+          "bytes": 770433,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/Qwen__Qwen2.5-1.5B-Instruct.jsonl.gz",
+          "scope": "repo",
+          "sha256": "c3efe2bf0f434c244aa70b86e00dc57c5632ab812f668394853f5674363627da"
+        },
+        {
+          "bytes": 719490,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/Qwen__Qwen2.5-7B-Instruct.jsonl.gz",
+          "scope": "repo",
+          "sha256": "c8cc4ce9e1881abd4bf2fff9f0ace3d9fcb815b90bbaac4578b2197bc23cff64"
+        },
+        {
+          "bytes": 742605,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/google__gemma-3-12b-it.jsonl.gz",
+          "scope": "repo",
+          "sha256": "cf83795e8a0d6244d663b61e6efabd7885510dc9291ea70ce17b64d8f59644c6"
+        },
+        {
+          "bytes": 671489,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/google__gemma-3-27b-it.jsonl.gz",
+          "scope": "repo",
+          "sha256": "cf936e7a5b88a496504f32459c61425ac0ce7dc682f22095b9b85009fb415846"
+        },
+        {
+          "bytes": 779953,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/meta-llama__Llama-3.1-8B-Instruct.jsonl.gz",
+          "scope": "repo",
+          "sha256": "648870e408eec333a77e71c6f92d85a08f10ed97b54cfa272e5f6c180714fbfc"
+        },
+        {
+          "bytes": 741967,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/microsoft__Phi-3.5-mini-instruct.jsonl.gz",
+          "scope": "repo",
+          "sha256": "edac1c5d725fe4a99bb0a369db1e364f3b7005b799a96e18017c6db364102f15"
+        },
+        {
+          "bytes": 786608,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/mistralai__Mistral-7B-Instruct-v0.3.jsonl.gz",
+          "scope": "repo",
+          "sha256": "86aa4e81979a9e8255583cec1fee53fb2089443179bbc2a471213d2a75d579f9"
+        }
+      ],
+      "unique_clusters": 3024
+    },
+    {
+      "J": 7,
+      "K": 3,
+      "complete_ids_sha256": "8421b805456443656ca5a6f1e99af640d5e6c625af827c0603c24f17369ee646",
+      "complete_items": 4087,
+      "coverage": 1.0,
+      "duplicate_item_ids": [],
+      "excluded_items": 0,
+      "excluded_reason_counts_before_overlap": {
+        "duplicate_item_ids": 0,
+        "empty_cluster": 0,
+        "invalid_counts": 0,
+        "missing_or_invalid_forecast": 0
+      },
+      "family": "SBIC",
+      "fingerprint": "19b3f63c2a48e4ad4e56468122d1dfc08889d235a347bdff63d3c81f66ec6cdc",
+      "forecast_file_reports": {
+        "Qwen__Qwen2.5-1.5B-Instruct": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "Qwen__Qwen2.5-7B-Instruct": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "google__gemma-3-12b-it": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "google__gemma-3-27b-it": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "meta-llama__Llama-3.1-8B-Instruct": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "microsoft__Phi-3.5-mini-instruct": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "mistralai__Mistral-7B-Instruct-v0.3": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        }
+      },
+      "input_total_items": 4087,
+      "missing_or_invalid_by_judge": {
+        "Qwen__Qwen2.5-1.5B-Instruct": 0,
+        "Qwen__Qwen2.5-7B-Instruct": 0,
+        "google__gemma-3-12b-it": 0,
+        "google__gemma-3-27b-it": 0,
+        "meta-llama__Llama-3.1-8B-Instruct": 0,
+        "microsoft__Phi-3.5-mini-instruct": 0,
+        "mistralai__Mistral-7B-Instruct-v0.3": 0
+      },
+      "name": "exp94_sbic_offensive",
+      "source_files": [
+        {
+          "bytes": 596143,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/items.jsonl.gz",
+          "scope": "repo",
+          "sha256": "d01f85b03081d5ba96525ae0921884929d5128f762c35335c2397d6a456d3517"
+        },
+        {
+          "bytes": 770433,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/Qwen__Qwen2.5-1.5B-Instruct.jsonl.gz",
+          "scope": "repo",
+          "sha256": "c3efe2bf0f434c244aa70b86e00dc57c5632ab812f668394853f5674363627da"
+        },
+        {
+          "bytes": 719490,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/Qwen__Qwen2.5-7B-Instruct.jsonl.gz",
+          "scope": "repo",
+          "sha256": "c8cc4ce9e1881abd4bf2fff9f0ace3d9fcb815b90bbaac4578b2197bc23cff64"
+        },
+        {
+          "bytes": 742605,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/google__gemma-3-12b-it.jsonl.gz",
+          "scope": "repo",
+          "sha256": "cf83795e8a0d6244d663b61e6efabd7885510dc9291ea70ce17b64d8f59644c6"
+        },
+        {
+          "bytes": 671489,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/google__gemma-3-27b-it.jsonl.gz",
+          "scope": "repo",
+          "sha256": "cf936e7a5b88a496504f32459c61425ac0ce7dc682f22095b9b85009fb415846"
+        },
+        {
+          "bytes": 779953,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/meta-llama__Llama-3.1-8B-Instruct.jsonl.gz",
+          "scope": "repo",
+          "sha256": "648870e408eec333a77e71c6f92d85a08f10ed97b54cfa272e5f6c180714fbfc"
+        },
+        {
+          "bytes": 741967,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/microsoft__Phi-3.5-mini-instruct.jsonl.gz",
+          "scope": "repo",
+          "sha256": "edac1c5d725fe4a99bb0a369db1e364f3b7005b799a96e18017c6db364102f15"
+        },
+        {
+          "bytes": 786608,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/mistralai__Mistral-7B-Instruct-v0.3.jsonl.gz",
+          "scope": "repo",
+          "sha256": "86aa4e81979a9e8255583cec1fee53fb2089443179bbc2a471213d2a75d579f9"
+        }
+      ],
+      "unique_clusters": 4087
+    },
+    {
+      "J": 7,
+      "K": 3,
+      "complete_ids_sha256": "3e94fcd58e3b627b64f8e5b2ed87df7d6368c12cb66431c315e8528167a3d99e",
+      "complete_items": 3600,
+      "coverage": 1.0,
+      "duplicate_item_ids": [],
+      "excluded_items": 0,
+      "excluded_reason_counts_before_overlap": {
+        "duplicate_item_ids": 0,
+        "empty_cluster": 0,
+        "invalid_counts": 0,
+        "missing_or_invalid_forecast": 0
+      },
+      "family": "DynaSent",
+      "fingerprint": "9c06acb550219b9c373969b466987181dc80ff5f2c4b8884bb328bf51f5d0a48",
+      "forecast_file_reports": {
+        "Qwen__Qwen2.5-1.5B-Instruct": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "Qwen__Qwen2.5-7B-Instruct": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "google__gemma-3-12b-it": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "google__gemma-3-27b-it": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "meta-llama__Llama-3.1-8B-Instruct": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "microsoft__Phi-3.5-mini-instruct": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "mistralai__Mistral-7B-Instruct-v0.3": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        }
+      },
+      "input_total_items": 3600,
+      "missing_or_invalid_by_judge": {
+        "Qwen__Qwen2.5-1.5B-Instruct": 0,
+        "Qwen__Qwen2.5-7B-Instruct": 0,
+        "google__gemma-3-12b-it": 0,
+        "google__gemma-3-27b-it": 0,
+        "meta-llama__Llama-3.1-8B-Instruct": 0,
+        "microsoft__Phi-3.5-mini-instruct": 0,
+        "mistralai__Mistral-7B-Instruct-v0.3": 0
+      },
+      "name": "exp94_dynasent_r1",
+      "source_files": [
+        {
+          "bytes": 596143,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/items.jsonl.gz",
+          "scope": "repo",
+          "sha256": "d01f85b03081d5ba96525ae0921884929d5128f762c35335c2397d6a456d3517"
+        },
+        {
+          "bytes": 770433,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/Qwen__Qwen2.5-1.5B-Instruct.jsonl.gz",
+          "scope": "repo",
+          "sha256": "c3efe2bf0f434c244aa70b86e00dc57c5632ab812f668394853f5674363627da"
+        },
+        {
+          "bytes": 719490,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/Qwen__Qwen2.5-7B-Instruct.jsonl.gz",
+          "scope": "repo",
+          "sha256": "c8cc4ce9e1881abd4bf2fff9f0ace3d9fcb815b90bbaac4578b2197bc23cff64"
+        },
+        {
+          "bytes": 742605,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/google__gemma-3-12b-it.jsonl.gz",
+          "scope": "repo",
+          "sha256": "cf83795e8a0d6244d663b61e6efabd7885510dc9291ea70ce17b64d8f59644c6"
+        },
+        {
+          "bytes": 671489,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/google__gemma-3-27b-it.jsonl.gz",
+          "scope": "repo",
+          "sha256": "cf936e7a5b88a496504f32459c61425ac0ce7dc682f22095b9b85009fb415846"
+        },
+        {
+          "bytes": 779953,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/meta-llama__Llama-3.1-8B-Instruct.jsonl.gz",
+          "scope": "repo",
+          "sha256": "648870e408eec333a77e71c6f92d85a08f10ed97b54cfa272e5f6c180714fbfc"
+        },
+        {
+          "bytes": 741967,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/microsoft__Phi-3.5-mini-instruct.jsonl.gz",
+          "scope": "repo",
+          "sha256": "edac1c5d725fe4a99bb0a369db1e364f3b7005b799a96e18017c6db364102f15"
+        },
+        {
+          "bytes": 786608,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/mistralai__Mistral-7B-Instruct-v0.3.jsonl.gz",
+          "scope": "repo",
+          "sha256": "86aa4e81979a9e8255583cec1fee53fb2089443179bbc2a471213d2a75d579f9"
+        }
+      ],
+      "unique_clusters": 3600
+    },
+    {
+      "J": 7,
+      "K": 3,
+      "complete_ids_sha256": "bef250ac0b60d71ba7039be22d34a1468bc774885b82ccb04066959993ea6739",
+      "complete_items": 720,
+      "coverage": 1.0,
+      "duplicate_item_ids": [],
+      "excluded_items": 0,
+      "excluded_reason_counts_before_overlap": {
+        "duplicate_item_ids": 0,
+        "empty_cluster": 0,
+        "invalid_counts": 0,
+        "missing_or_invalid_forecast": 0
+      },
+      "family": "DynaSent",
+      "fingerprint": "edfd80078c217340706abe9ef58e33d633d7997a6a0263a99441350e1710408a",
+      "forecast_file_reports": {
+        "Qwen__Qwen2.5-1.5B-Instruct": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "Qwen__Qwen2.5-7B-Instruct": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "google__gemma-3-12b-it": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "google__gemma-3-27b-it": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "meta-llama__Llama-3.1-8B-Instruct": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "microsoft__Phi-3.5-mini-instruct": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        },
+        "mistralai__Mistral-7B-Instruct-v0.3": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 11431,
+          "valid_unique_ids": 11431
+        }
+      },
+      "input_total_items": 720,
+      "missing_or_invalid_by_judge": {
+        "Qwen__Qwen2.5-1.5B-Instruct": 0,
+        "Qwen__Qwen2.5-7B-Instruct": 0,
+        "google__gemma-3-12b-it": 0,
+        "google__gemma-3-27b-it": 0,
+        "meta-llama__Llama-3.1-8B-Instruct": 0,
+        "microsoft__Phi-3.5-mini-instruct": 0,
+        "mistralai__Mistral-7B-Instruct-v0.3": 0
+      },
+      "name": "exp94_dynasent_r2",
+      "source_files": [
+        {
+          "bytes": 596143,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/items.jsonl.gz",
+          "scope": "repo",
+          "sha256": "d01f85b03081d5ba96525ae0921884929d5128f762c35335c2397d6a456d3517"
+        },
+        {
+          "bytes": 770433,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/Qwen__Qwen2.5-1.5B-Instruct.jsonl.gz",
+          "scope": "repo",
+          "sha256": "c3efe2bf0f434c244aa70b86e00dc57c5632ab812f668394853f5674363627da"
+        },
+        {
+          "bytes": 719490,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/Qwen__Qwen2.5-7B-Instruct.jsonl.gz",
+          "scope": "repo",
+          "sha256": "c8cc4ce9e1881abd4bf2fff9f0ace3d9fcb815b90bbaac4578b2197bc23cff64"
+        },
+        {
+          "bytes": 742605,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/google__gemma-3-12b-it.jsonl.gz",
+          "scope": "repo",
+          "sha256": "cf83795e8a0d6244d663b61e6efabd7885510dc9291ea70ce17b64d8f59644c6"
+        },
+        {
+          "bytes": 671489,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/google__gemma-3-27b-it.jsonl.gz",
+          "scope": "repo",
+          "sha256": "cf936e7a5b88a496504f32459c61425ac0ce7dc682f22095b9b85009fb415846"
+        },
+        {
+          "bytes": 779953,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/meta-llama__Llama-3.1-8B-Instruct.jsonl.gz",
+          "scope": "repo",
+          "sha256": "648870e408eec333a77e71c6f92d85a08f10ed97b54cfa272e5f6c180714fbfc"
+        },
+        {
+          "bytes": 741967,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/microsoft__Phi-3.5-mini-instruct.jsonl.gz",
+          "scope": "repo",
+          "sha256": "edac1c5d725fe4a99bb0a369db1e364f3b7005b799a96e18017c6db364102f15"
+        },
+        {
+          "bytes": 786608,
+          "path": "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/data_frozen/forecasts/mistralai__Mistral-7B-Instruct-v0.3.jsonl.gz",
+          "scope": "repo",
+          "sha256": "86aa4e81979a9e8255583cec1fee53fb2089443179bbc2a471213d2a75d579f9"
+        }
+      ],
+      "unique_clusters": 720
+    },
+    {
+      "J": 6,
+      "K": 5,
+      "complete_ids_sha256": "e3f75181ea61fd88640424eaab7b57653e79df6886ee120790e9cf8f3cc1785b",
+      "complete_items": 477,
+      "coverage": 0.99375,
+      "duplicate_item_ids": [],
+      "excluded_items": 3,
+      "excluded_reason_counts_before_overlap": {
+        "duplicate_item_ids": 0,
+        "empty_cluster": 0,
+        "invalid_counts": 0,
+        "missing_or_invalid_forecast": 3
+      },
+      "family": "HelpSteer2",
+      "fingerprint": "cb024ce3bdcd53e59c04695e7e21af4d9d355334b0cea2f254e187abb1746386",
+      "forecast_file_reports": {
+        "anthropic__claude-opus-5-5": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 477,
+          "valid_unique_ids": 477
+        },
+        "anthropic__claude-sonnet-5-5": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 480,
+          "valid_unique_ids": 480
+        },
+        "google__gemini-4-carbon-low": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 480,
+          "valid_unique_ids": 480
+        },
+        "google__gemini-4-neon-low": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 480,
+          "valid_unique_ids": 480
+        },
+        "openai__gpt-6.2-astra": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 480,
+          "valid_unique_ids": 480
+        },
+        "openai__gpt-6.3-astra": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 480,
+          "valid_unique_ids": 480
+        }
+      },
+      "input_total_items": 480,
+      "missing_or_invalid_by_judge": {
+        "anthropic__claude-opus-5-5": 3,
+        "anthropic__claude-sonnet-5-5": 0,
+        "google__gemini-4-carbon-low": 0,
+        "google__gemini-4-neon-low": 0,
+        "openai__gpt-6.2-astra": 0,
+        "openai__gpt-6.3-astra": 0
+      },
+      "name": "exp112b_helpsteer2_f6",
+      "source_files": [
+        {
+          "bytes": 125455,
+          "path": "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/manifest/exp112_sample_manifest.json",
+          "scope": "repo",
+          "sha256": "6e688cbbeff3673cd184b80657b4352b8cf7d4f0bccde88d0f3a9ce3a53133c9"
+        },
+        {
+          "bytes": 48857,
+          "path": "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/forecasts/openai__gpt-6.3-astra.jsonl",
+          "scope": "repo",
+          "sha256": "fb296d9b36bb14ba868d91992186b36ce02080259f3ed04f3625cf4482b604a4"
+        },
+        {
+          "bytes": 48783,
+          "path": "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/forecasts/openai__gpt-6.2-astra.jsonl",
+          "scope": "repo",
+          "sha256": "f9e84c4fbcfc27fee6f870ecd384eb36cc09b928d35518972f0b3b3e7dad7922"
+        },
+        {
+          "bytes": 48689,
+          "path": "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/exp112b_frontier6_sensitivity/anthropic__claude-opus-5-5_complete.jsonl",
+          "scope": "repo",
+          "sha256": "fb6885eba2419e223b9c2f2a9a77029abe16ade920e59342d2f8682666bdebd5"
+        },
+        {
+          "bytes": 48274,
+          "path": "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/forecasts/anthropic__claude-sonnet-5-5.jsonl",
+          "scope": "repo",
+          "sha256": "2c6a64e9cc587894d8c6e142241fa25ff2c79f790390a4332df7315f716a2b69"
+        },
+        {
+          "bytes": 48448,
+          "path": "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/forecasts/google__gemini-4-carbon-low.jsonl",
+          "scope": "repo",
+          "sha256": "779ffa1572ab84980bd2dd56f9f68f7354bbb8b7047eb807cc23e5bf10204bfb"
+        },
+        {
+          "bytes": 48504,
+          "path": "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/forecasts/google__gemini-4-neon-low.jsonl",
+          "scope": "repo",
+          "sha256": "dbcfaa9fad02ab22a74606b075ed08d83dd58ce1809c78bc043f51cf303b97d9"
+        }
+      ],
+      "unique_clusters": 239
+    },
+    {
+      "J": 6,
+      "K": 2,
+      "complete_ids_sha256": "e13942b0b12b1f11ee875e6d8b7889d42048f6ee487b2904f261313533afa1f0",
+      "complete_items": 576,
+      "coverage": 0.9696969696969697,
+      "duplicate_item_ids": [],
+      "excluded_items": 18,
+      "excluded_reason_counts_before_overlap": {
+        "duplicate_item_ids": 0,
+        "empty_cluster": 0,
+        "invalid_counts": 0,
+        "missing_or_invalid_forecast": 18
+      },
+      "family": "FRANK_CNNDM",
+      "fingerprint": "067555286fddd9f502721ff5cd6ae56f1cfa899cc6290393333a70f825f5e9e2",
+      "forecast_file_reports": {
+        "anthropic__claude-opus-5-5": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 576,
+          "valid_unique_ids": 576
+        },
+        "anthropic__claude-sonnet-5-5": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 594,
+          "valid_unique_ids": 594
+        },
+        "google__gemini-4-carbon-low": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 594,
+          "valid_unique_ids": 594
+        },
+        "google__gemini-4-neon-low": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 594,
+          "valid_unique_ids": 594
+        },
+        "openai__gpt-6.2-astra": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 594,
+          "valid_unique_ids": 594
+        },
+        "openai__gpt-6.3-astra": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 594,
+          "valid_unique_ids": 594
+        }
+      },
+      "input_total_items": 594,
+      "missing_or_invalid_by_judge": {
+        "anthropic__claude-opus-5-5": 18,
+        "anthropic__claude-sonnet-5-5": 0,
+        "google__gemini-4-carbon-low": 0,
+        "google__gemini-4-neon-low": 0,
+        "openai__gpt-6.2-astra": 0,
+        "openai__gpt-6.3-astra": 0
+      },
+      "name": "exp113a_frank_f6",
+      "source_files": [
+        {
+          "bytes": 192810,
+          "path": "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/manifest/exp113_sample_manifest.json",
+          "scope": "repo",
+          "sha256": "85a5bdf40a195e314abeeec0dfafee4791ad18aeb94b88720836135eee8f15f6"
+        },
+        {
+          "bytes": 41000,
+          "path": "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/forecasts/openai__gpt-6.3-astra.jsonl",
+          "scope": "repo",
+          "sha256": "620038ad2da094944140c932f6150169d2804c4ba309ed12ecbbe82fb200734b"
+        },
+        {
+          "bytes": 41126,
+          "path": "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/forecasts/openai__gpt-6.2-astra.jsonl",
+          "scope": "repo",
+          "sha256": "40db9e205b4db38a637aeac3a606d00bd93fd7c535e27c09f74fe1052de40244"
+        },
+        {
+          "bytes": 39190,
+          "path": "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/forecasts/anthropic__claude-opus-5-5.jsonl",
+          "scope": "repo",
+          "sha256": "f2c24522fd8486fd21cafd475fb45f870a7dcc38d92db4e1083b4983d419b6d4"
+        },
+        {
+          "bytes": 40452,
+          "path": "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/forecasts/anthropic__claude-sonnet-5-5.jsonl",
+          "scope": "repo",
+          "sha256": "e9d145f6b21c840eeed7441958d9243cd28a7d2312809886f57f866950348e7f"
+        },
+        {
+          "bytes": 40906,
+          "path": "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/forecasts/google__gemini-4-carbon-low.jsonl",
+          "scope": "repo",
+          "sha256": "9571c975f32d4e5a9e4251d092d591f9a770dab6a0968d6593b54776f60cefbc"
+        },
+        {
+          "bytes": 40830,
+          "path": "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/forecasts/google__gemini-4-neon-low.jsonl",
+          "scope": "repo",
+          "sha256": "47bf48369848b1a9ec3c8d4852bbe4a95cf359ffd7549befaa6ea1972262e9a7"
+        },
+        {
+          "bytes": 9943311,
+          "path": "/tmp/frank_raw_audit/human_annotations_sentence.json",
+          "scope": "approved_local_input",
+          "sha256": "a17c6fb1f66b14e3f2d2c11fa9037839a34fa6c3f4ac3932c1da6a4771ec111f"
+        },
+        {
+          "bytes": 7824473,
+          "path": "/tmp/frank_raw_audit/benchmark_data.json",
+          "scope": "approved_local_input",
+          "sha256": "37b2871cf526cf7726f7cedf017f7abee0e826e709a91501ebbd7f9f644cdc05"
+        },
+        {
+          "bytes": 29319,
+          "path": "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/scripts/run_exp113.py",
+          "scope": "repo",
+          "sha256": "d43cc33e22a78516afb368220b18cf7a662411703920492f2f24b4d51b05073e"
+        }
+      ],
+      "unique_clusters": 198
+    },
+    {
+      "J": 6,
+      "K": 7,
+      "complete_ids_sha256": "9fc734664b01d17e46c70f09391ef4ae43329342e1410f72c769c695a18923cc",
+      "complete_items": 474,
+      "coverage": 0.9875,
+      "duplicate_item_ids": [],
+      "excluded_items": 6,
+      "excluded_reason_counts_before_overlap": {
+        "duplicate_item_ids": 0,
+        "empty_cluster": 0,
+        "invalid_counts": 0,
+        "missing_or_invalid_forecast": 6
+      },
+      "family": "HelpSteer3_Preference",
+      "fingerprint": "e7f19aa417a8e5bfe661378e95be584326eb3e205a0b020f4e9a1625d961d857",
+      "forecast_file_reports": {
+        "anthropic__claude-opus-5-5": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 474,
+          "valid_unique_ids": 474
+        },
+        "anthropic__claude-sonnet-5-5": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 474,
+          "valid_unique_ids": 474
+        },
+        "google__gemini-4-carbon-low": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 480,
+          "valid_unique_ids": 480
+        },
+        "google__gemini-4-neon-low": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 480,
+          "valid_unique_ids": 480
+        },
+        "openai__gpt-6.2-astra": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 480,
+          "valid_unique_ids": 480
+        },
+        "openai__gpt-6.3-astra": {
+          "duplicate_ids": 0,
+          "invalid_or_duplicate_ids": 0,
+          "records": 480,
+          "valid_unique_ids": 480
+        }
+      },
+      "input_total_items": 480,
+      "missing_or_invalid_by_judge": {
+        "anthropic__claude-opus-5-5": 6,
+        "anthropic__claude-sonnet-5-5": 6,
+        "google__gemini-4-carbon-low": 0,
+        "google__gemini-4-neon-low": 0,
+        "openai__gpt-6.2-astra": 0,
+        "openai__gpt-6.3-astra": 0
+      },
+      "name": "exp117_helpsteer3_f6",
+      "source_files": [
+        {
+          "bytes": 284803,
+          "path": "experiments/117_preregistered_multi_frontier_helpsteer3_preference_and_prospective_diagnostic_start_22Dec2026/manifest/exp117_sample_manifest.json",
+          "scope": "repo",
+          "sha256": "ddffa1c20f35a80317d52247c52590dae0c62c8a780fdcda85f551fed98d6ed0"
+        },
+        {
+          "bytes": 104109,
+          "path": "experiments/117_preregistered_multi_frontier_helpsteer3_preference_and_prospective_diagnostic_start_22Dec2026/forecasts/openai__gpt-6.3-astra.jsonl",
+          "scope": "repo",
+          "sha256": "81ff962ab7b0c915c9e75e33fc266097bae1aa5da4aa4f45a618986ce637e7f2"
+        },
+        {
+          "bytes": 104590,
+          "path": "experiments/117_preregistered_multi_frontier_helpsteer3_preference_and_prospective_diagnostic_start_22Dec2026/forecasts/openai__gpt-6.2-astra.jsonl",
+          "scope": "repo",
+          "sha256": "53db593da6471de7d04aeac3d1ac94eee34eb61c2f29606cfd4e88500daab9df"
+        },
+        {
+          "bytes": 103899,
+          "path": "experiments/117_preregistered_multi_frontier_helpsteer3_preference_and_prospective_diagnostic_start_22Dec2026/forecasts/anthropic__claude-opus-5-5.jsonl",
+          "scope": "repo",
+          "sha256": "85356b639a36fdb0f0cafbb4e7763cb58f477994434e54fb6c3fcf85afda251f"
+        },
+        {
+          "bytes": 104414,
+          "path": "experiments/117_preregistered_multi_frontier_helpsteer3_preference_and_prospective_diagnostic_start_22Dec2026/forecasts/anthropic__claude-sonnet-5-5.jsonl",
+          "scope": "repo",
+          "sha256": "8c5a6e791ceb404a509d3914e0fb7b7d1c69998d80c10add26be68a111b191ea"
+        },
+        {
+          "bytes": 106121,
+          "path": "experiments/117_preregistered_multi_frontier_helpsteer3_preference_and_prospective_diagnostic_start_22Dec2026/forecasts/google__gemini-4-carbon-low.jsonl",
+          "scope": "repo",
+          "sha256": "4117d8528a41c47f925d8ca363e04f2a673ae11d0e03f0d96cd96c8ffe85c1eb"
+        },
+        {
+          "bytes": 105119,
+          "path": "experiments/117_preregistered_multi_frontier_helpsteer3_preference_and_prospective_diagnostic_start_22Dec2026/forecasts/google__gemini-4-neon-low.jsonl",
+          "scope": "repo",
+          "sha256": "0d92c5f2554e6304006c5e6b793443994b1447dd4136cd2edf6336495fb65667"
+        }
+      ],
+      "unique_clusters": 474
+    }
+  ],
+  "primary_order": [
+    "exp94_humicroedit",
+    "exp94_sbic_offensive",
+    "exp94_dynasent_r1",
+    "exp94_dynasent_r2",
+    "exp112b_helpsteer2_f6",
+    "exp113a_frank_f6",
+    "exp117_helpsteer3_f6"
+  ],
+  "python": "3.11.6",
+  "schema_version": 1
+}

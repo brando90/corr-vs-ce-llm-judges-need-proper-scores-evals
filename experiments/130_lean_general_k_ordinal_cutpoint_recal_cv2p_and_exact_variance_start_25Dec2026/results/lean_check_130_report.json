@@ -1,0 +1,57 @@
+{
+  "project": "/Users/brandomiranda/corr-vs-ce-llm-judges-need-proper-scores-evals/experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/lean",
+  "file": "OrdinalCutpoint130.lean",
+  "declarations": [
+    "OrdinalCutpoint130.ordinal_excess_rps_eq_cutpoint_mse",
+    "OrdinalCutpoint130.cutpoint_affine_excess_ge",
+    "OrdinalCutpoint130.cutpoint_affine_excess_ols",
+    "OrdinalCutpoint130.expected_score_eq_k_sub_sum_cdf",
+    "OrdinalCutpoint130.binary_mean_corr_sq_eq_cutpoint_corr_sq",
+    "OrdinalCutpoint130.k3_reversal_simplex_valid",
+    "OrdinalCutpoint130.k3_scalar_corr_recal_reversal_witness"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean OrdinalCutpoint130.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "exit_code": 0,
+  "output_tail": "<<<PROOFCHECK-REPORT>>>\n'OrdinalCutpoint130.ordinal_excess_rps_eq_cutpoint_mse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OrdinalCutpoint130.cutpoint_affine_excess_ge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OrdinalCutpoint130.cutpoint_affine_excess_ols' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OrdinalCutpoint130.expected_score_eq_k_sub_sum_cdf' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OrdinalCutpoint130.binary_mean_corr_sq_eq_cutpoint_corr_sq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OrdinalCutpoint130.k3_reversal_simplex_valid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OrdinalCutpoint130.k3_scalar_corr_recal_reversal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "axioms": {
+    "OrdinalCutpoint130.ordinal_excess_rps_eq_cutpoint_mse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OrdinalCutpoint130.cutpoint_affine_excess_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OrdinalCutpoint130.cutpoint_affine_excess_ols": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OrdinalCutpoint130.expected_score_eq_k_sub_sum_cdf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OrdinalCutpoint130.binary_mean_corr_sq_eq_cutpoint_corr_sq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OrdinalCutpoint130.k3_reversal_simplex_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OrdinalCutpoint130.k3_scalar_corr_recal_reversal_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

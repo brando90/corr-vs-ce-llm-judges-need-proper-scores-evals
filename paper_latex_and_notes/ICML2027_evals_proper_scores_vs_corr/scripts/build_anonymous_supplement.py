@@ -397,6 +397,21 @@ CURATED_EXPT_FILES = [
     "experiments/129_symmetric_2p_recalibration_and_unconditional_selection_variance_decomposition_start_25Dec2026/results/exp129_summary.json",
     "experiments/129_symmetric_2p_recalibration_and_unconditional_selection_variance_decomposition_start_25Dec2026/results/exp129a_per_pool.csv",
     "experiments/129_symmetric_2p_recalibration_and_unconditional_selection_variance_decomposition_start_25Dec2026/results/exp129b_variance_decomp.csv",
+    # Exp 130 Lean 4 general-K ordinal cutpoint-recal theory + CV3-Pr+2p + exact LTV variance decomposition
+    "experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/README.md",
+    "experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/RESULTS.md",
+    "experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/lean/lakefile.toml",
+    "experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/lean/lake-manifest.json",
+    "experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/lean/lean-toolchain",
+    "experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/lean/OrdinalCutpoint130.lean",
+    "experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/scripts/numerical_check_130.py",
+    "experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/scripts/run_exp130.py",
+    "experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/tests/test_exp130_guards.py",
+    "experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/results/lean_check_130_report.json",
+    "experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/results/numerical_check_130.json",
+    "experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/results/exp130_summary.json",
+    "experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/results/exp130b_cv2p_per_pool.csv",
+    "experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/results/exp130c_exact_variance_decomp.csv",
 ]
 
 
@@ -472,6 +487,10 @@ def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
         obj = json.loads(data.decode("utf-8"))
         obj["project"] = "code/exp127_lean"
         return (json.dumps(obj, indent=2) + "\n").encode("utf-8")
+    if rel_path.endswith("lean_check_130_report.json"):
+        obj = json.loads(data.decode("utf-8"))
+        obj["project"] = "code/exp130_lean"
+        return (json.dumps(obj, indent=2) + "\n").encode("utf-8")
     if rel_path.endswith("numerical_check_exp110.py"):
         text = data.decode("utf-8").replace(
             'NUMERIC_CHECK_DIR = Path.home() / ".gemini/config/skills/proof-lean-numeric/scripts"',
@@ -501,8 +520,8 @@ def _readme_bytes(members: list[str]) -> bytes:
         "# Anonymous Supplementary Material (ICML 2027)\n\n"
         "This archive contains the double-blind anonymized paper sources, Lean 4.36.0 formal\n"
         "proofs (`experiments/exp90/`, `experiments/exp95/`, `experiments/exp108/`, `experiments/exp110/`,\n"
-        "`experiments/exp115/`, `experiments/exp119/`, `experiments/exp122/`, `experiments/exp125/`, `experiments/exp127/`), and de-identified\n"
-        "reproduction scripts and summary tables for the central Exps 90--129 evidence.\n\n"
+        "`experiments/exp115/`, `experiments/exp119/`, `experiments/exp122/`, `experiments/exp125/`, `experiments/exp127/`, `experiments/exp130/`), and de-identified\n"
+        "reproduction scripts and summary tables for the central Exps 90--130 evidence.\n\n"
         "## Verification\n"
         "- Lean 4 proofs: run `lake build` inside `experiments/exp90/lean` and `experiments/exp110/lean`\n"
         "  (Lean 4.36.0 + Mathlib v4.36.0); from `exp90/lean`, check Exp 95 with\n"

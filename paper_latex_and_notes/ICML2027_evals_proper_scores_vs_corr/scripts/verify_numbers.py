@@ -6,7 +6,7 @@ from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
 REPO = Path(os.environ.get("VERIFY_NUMBERS_REPO", str(PAPER.parents[1])))
-EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "608"))
+EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "641"))
 
 tex_files = [
     PAPER / "main.tex",
@@ -89,6 +89,9 @@ REQUIRED_ARTIFACTS = [
     "experiments/128_cost_pareto_routing_curve_and_paired_prompt_preference_accuracy_start_25Dec2026/results/exp128_summary.json",
     "experiments/64_systematic_2025_2026_judge_and_agent_audit_mechanisms_and_lean_proofs_start_28Nov2026/results/audit_summary.json",
     "experiments/129_symmetric_2p_recalibration_and_unconditional_selection_variance_decomposition_start_25Dec2026/results/exp129_summary.json",
+    "experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/results/lean_check_130_report.json",
+    "experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/results/numerical_check_130.json",
+    "experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/results/exp130_summary.json",
 ]
 missing_artifacts = [rel for rel in REQUIRED_ARTIFACTS if not (REPO / rel).is_file()]
 if missing_artifacts:
@@ -997,6 +1000,69 @@ for r129 in pb129["per_cell"]:
 # Native ICML list spacing guard (no enumitem / nosep compression in main.tex)
 check_not_in(r"\usepackage{enumitem}", "enumitem package in main.tex", "main.tex")
 check_not_in(r"\setlist{nosep", "compressed list spacing in main.tex", "main.tex")
+
+# Exp 130A Lean + numerical checks (General-K cutpoint-affine nRPS + K>=3 witness)
+e130_l = json.loads((REPO / "experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/results/lean_check_130_report.json").read_text())
+e130_n = json.loads((REPO / "experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/results/numerical_check_130.json").read_text())
+checks += 2
+if e130_l.get("outcome") != "passed" or e130_l.get("problems"):
+    errors.append("Exp130A Lean check failed or had problems")
+if not e130_n.get("all_passed") or e130_n.get("total_checks") != 25000 or e130_n.get("violations") != 0:
+    errors.append("Exp130A numerical check failed")
+for decl in (
+    "OrdinalCutpoint130.ordinal_excess_rps_eq_cutpoint_mse",
+    "OrdinalCutpoint130.cutpoint_affine_excess_ge",
+    "OrdinalCutpoint130.cutpoint_affine_excess_ols",
+    "OrdinalCutpoint130.expected_score_eq_k_sub_sum_cdf",
+    "OrdinalCutpoint130.binary_mean_corr_sq_eq_cutpoint_corr_sq",
+    "OrdinalCutpoint130.k3_reversal_simplex_valid",
+    "OrdinalCutpoint130.k3_scalar_corr_recal_reversal_witness",
+):
+    checks += 1
+    if decl not in e130_l.get("axioms", {}) or not set(e130_l["axioms"][decl]).issubset(core_axioms):
+        errors.append(f"Exp130A axiom check failed for {decl}")
+check_in("1/52", "Exp130A witness cut_aff_excess_qMean", "sections/02_theory.tex")
+check_in("3/320", "Exp130A witness raw_excess_qCut", "sections/02_theory.tex")
+
+# Exp 130B-C CV3-Pr+2p (K=2 vs K>=3) & exact non-subtracted LTV variance decomposition
+e130 = json.loads((REPO / "experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/results/exp130_summary.json").read_text())
+pb130 = e130["part_b_cv3_proper_2p_and_k_strat"]
+for nb in ("25", "50", "100", "200"):
+    d_all = pb130["all_12"][nb]["diffs"]["cv3_proper_2p_minus_spearman_insample_2p"]
+    d_ord = pb130["ordinal_k_ge_3"][nb]["diffs"]["cv3_proper_2p_minus_spearman_insample_2p"]
+    checks += 1
+    if d_all["ci_lt0_pools"] != 0 or d_ord["ci_lt0_pools"] != 0:
+        errors.append(f"Exp130B n={nb} CV3-2p vs Sp+2p CI<0 != 0")
+    check_signed_in(d_all["mean"], f"Exp130B all_12 n={nb} CV3-Sp2p")
+check_signed_in(pb130["ordinal_k_ge_3"]["100"]["diffs"]["cv3_proper_2p_minus_spearman_insample_2p"]["mean"], "Exp130B ordinal n=100 CV3-Sp2p")
+check_signed_in(pb130["ordinal_k_ge_3"]["200"]["diffs"]["cv3_proper_2p_minus_spearman_insample_2p"]["mean"], "Exp130B ordinal n=200 CV3-Sp2p")
+check_signed_in(pb130["primary_6_k_ge_3"]["100"]["diffs"]["cv3_proper_2p_minus_spearman_insample_2p"]["mean"], "Exp130B primary6 n=100 CV3-Sp2p")
+check_signed_in(pb130["primary_6_k_ge_3"]["200"]["diffs"]["cv3_proper_2p_minus_spearman_insample_2p"]["mean"], "Exp130B primary6 n=200 CV3-Sp2p")
+check_signed_in(pb130["binary_k2"]["100"]["diffs"]["cv3_proper_2p_minus_spearman_insample_2p"]["mean"], "Exp130B binary n=100 CV3-Sp2p")
+check_signed_in(pb130["binary_k2"]["200"]["diffs"]["cv3_proper_2p_minus_spearman_insample_2p"]["mean"], "Exp130B binary n=200 CV3-Sp2p")
+
+pc130 = e130["part_c_exact_ltv_variance_decomp"]
+checks += 1
+if len(pc130["per_cell"]) != 14 or not pc130["protocol"].get("exp124_read_only"):
+    errors.append("Exp130C protocol/cell-count check failed")
+agg130c = pc130["aggregate_14_cells"]
+check_in(f"{100.0 * agg130c['mean_exact_non_sub_share_sp']:.1f}\\%", "Exp130C mean exact non-sub share sp")
+check_in(f"{100.0 * agg130c['median_exact_non_sub_share_sp']:.1f}\\%", "Exp130C median exact non-sub share sp")
+check_in(f"{100.0 * agg130c['mean_exact_ltv_share_nrps']:.1f}\\%", "Exp130C mean exact LTV share nRPS")
+check_in(f"{100.0 * agg130c['median_exact_ltv_share_nrps']:.1f}\\%", "Exp130C median exact LTV share nRPS")
+
+# Appendix scaling ban: zero \resizebox / \scalebox anywhere in Appendices A-D
+for _app in ("sections/A_appendix.tex", "sections/B_overnight_appendix.tex"):
+    _acode = "\n".join(re.sub(r"(?<!\\)%.*", "", l) for l in TEX_SOURCES[_app].splitlines())
+    checks += 1
+    if re.search(r"\\resizebox\b|\\scalebox\b", _acode):
+        errors.append(f"SCALED FLOAT IN APPENDIX {_app}: \\resizebox/\\scalebox is forbidden across the entire PDF")
+
+# Vertical float overflow ban: zero 'Float too large for page' in main.log
+checks += 1
+_main_log = PAPER / "main.log"
+if _main_log.is_file() and "Float too large for page" in _main_log.read_text(errors="replace"):
+    errors.append("VERTICAL FLOAT OVERFLOW in main.log: 'Float too large for page' detected")
 # ---------------------------------------------------------------------------
 
 # ---------------------------------------------------------------------------

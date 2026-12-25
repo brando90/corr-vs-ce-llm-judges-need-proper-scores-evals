@@ -21,6 +21,7 @@
 17 & 12-25-2026 & 124 & Exp 124 (preregistered reanalysis on 7 prior-exposed corpora; 2-step freeze b121acb -> 5ebdcf7; 64/64 pytest; 6,480 test items): fixed-split CR1 active-10 Holm supports 8/14 cells (8/10 non-tied, 0/14 sig. neg.; HS2 +6.28 sp p\_Holm=0.0671; 4 exact ties); with-replacement 1-vote escalation AURC +4.08 sp (20\% +3.87 sp, 0/7 CI<0). \\
 18 & 12-25-2026 & 127 & Exps 127--128 (Lean 4.36.0 + post hoc exploratory): 7/7 Lean decls (0 warnings, 25k checks) closing single-rating unbiasedness \& general-K pair-L1/1-rating impossibility; Exp 127B Shrink beats Sp+1p (+6.71..+12.58 sp, 0/12 CI<0) while 2p Sp+2p (+6.57 sp mean at n=100, 3/12 CI>0) overtakes 1p/as-is; Exp 128A Pareto AUCSC +10.16/+8.08 sp vs Sp/Pe (+3.01 rand, 0/8 CI<0; U\_RPS approx entropy); Exp 128B within-prompt pair acc vs Sp Top-1 -0.07/Shrink +1.05 pp (0/3 CI<0, +8.46/+9.33 sp nRPS). \\
 19 & 12-25-2026 & 129 & Exp 129 (post hoc exploratory): Closing Exp 127B asymmetry, symmetric Pr+2p beats Sp+2p (+3.86..+1.31 sp) and Pe+2p (+4.31..+0.90 sp) across all n in \{15..200\} with 0/12 CI<0 and Shrink+2p leads overall (+23.43..+32.42 sp); 200-split CR1 variance decomp shows 81.0\% mean (83.6\% median) uncaptured between-split selection variance share across Exp 124's 14 cells. \\
+20 & 12-25-2026 & 130 & Exp 130 (Lean 4.36.0 + post hoc exploratory): 7/7 Lean decls (0 sorry, core axioms) lift Prop 1 to general-K ordinal nRPS under unconstrained per-cutpoint affine CDF maps (K=2 rho\_mu\^{}2=rho\_1\^{}2 vs K=3 witness 1/52 > 2*3/320; 25k checks); CV3-Pr+2p beats Sp+2p on K>=3 (+2.06..+1.60 sp, 0/11 CI<0; single K=2 pool +0.23/+0.19 sp at n=100/200); split+selection vs vote-only LTV is 93.9\% nRPS / 93.4\% sp (med 97.5\%/97.4\%, upper bound on Exp 129B's 81.0\% CR1-uncaptured share). \\
 \bottomrule
 \end{longtable}
 
@@ -118,3 +119,8 @@
 \section{Exp 129 (post hoc exploratory): Symmetric matched-budget 2p recalibration shootout \& 200-split CR1 variance decomposition}
 \ResultMeta{19}{129}{12-25-2026 14:50}{129_symmetric_2p_recalibration_and_unconditional_selection_variance_decomposition_start_25Dec2026}
 \input{results/129_symmetric_2p_and_unconditional_selection_variance}
+
+\clearpage
+\section{Exp 130 (Lean 4.36.0 + post hoc exploratory): General-K ordinal nRPS cutpoint-correlation theorem, CV-2p selection (K=2 vs K>=3), and exact LTV variance decomposition}
+\ResultMeta{20}{130}{12-25-2026 15:50}{130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026}
+\input{results/130_lean_cutpoint_recal_cv2p_and_exact_variance}

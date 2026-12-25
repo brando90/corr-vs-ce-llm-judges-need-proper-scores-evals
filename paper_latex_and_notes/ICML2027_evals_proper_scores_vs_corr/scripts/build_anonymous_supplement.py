@@ -385,6 +385,18 @@ CURATED_EXPT_FILES = [
     "experiments/128_cost_pareto_routing_curve_and_paired_prompt_preference_accuracy_start_25Dec2026/results/exp128_summary.json",
     "experiments/128_cost_pareto_routing_curve_and_paired_prompt_preference_accuracy_start_25Dec2026/results/exp128a_pareto_per_pool.csv",
     "experiments/128_cost_pareto_routing_curve_and_paired_prompt_preference_accuracy_start_25Dec2026/results/exp128b_within_cluster_per_pool.csv",
+    # Exp 64 2025-2026 systematic arXiv literature audit (de-identified census tables & summary)
+    "experiments/64_systematic_2025_2026_judge_and_agent_audit_mechanisms_and_lean_proofs_start_28Nov2026/results/audit_summary.json",
+    "experiments/64_systematic_2025_2026_judge_and_agent_audit_mechanisms_and_lean_proofs_start_28Nov2026/results/systematic_census.csv",
+    "experiments/64_systematic_2025_2026_judge_and_agent_audit_mechanisms_and_lean_proofs_start_28Nov2026/results/screening_log.csv",
+    # Exp 129 symmetric matched-budget 2p recalibration & 200-split CR1 variance decomposition
+    "experiments/129_symmetric_2p_recalibration_and_unconditional_selection_variance_decomposition_start_25Dec2026/README.md",
+    "experiments/129_symmetric_2p_recalibration_and_unconditional_selection_variance_decomposition_start_25Dec2026/RESULTS.md",
+    "experiments/129_symmetric_2p_recalibration_and_unconditional_selection_variance_decomposition_start_25Dec2026/scripts/run_exp129.py",
+    "experiments/129_symmetric_2p_recalibration_and_unconditional_selection_variance_decomposition_start_25Dec2026/tests/test_exp129_guards.py",
+    "experiments/129_symmetric_2p_recalibration_and_unconditional_selection_variance_decomposition_start_25Dec2026/results/exp129_summary.json",
+    "experiments/129_symmetric_2p_recalibration_and_unconditional_selection_variance_decomposition_start_25Dec2026/results/exp129a_per_pool.csv",
+    "experiments/129_symmetric_2p_recalibration_and_unconditional_selection_variance_decomposition_start_25Dec2026/results/exp129b_variance_decomp.csv",
 ]
 
 
@@ -490,7 +502,7 @@ def _readme_bytes(members: list[str]) -> bytes:
         "This archive contains the double-blind anonymized paper sources, Lean 4.36.0 formal\n"
         "proofs (`experiments/exp90/`, `experiments/exp95/`, `experiments/exp108/`, `experiments/exp110/`,\n"
         "`experiments/exp115/`, `experiments/exp119/`, `experiments/exp122/`, `experiments/exp125/`, `experiments/exp127/`), and de-identified\n"
-        "reproduction scripts and summary tables for the central Exps 90--128 evidence.\n\n"
+        "reproduction scripts and summary tables for the central Exps 90--129 evidence.\n\n"
         "## Verification\n"
         "- Lean 4 proofs: run `lake build` inside `experiments/exp90/lean` and `experiments/exp110/lean`\n"
         "  (Lean 4.36.0 + Mathlib v4.36.0); from `exp90/lean`, check Exp 95 with\n"

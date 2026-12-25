@@ -1,0 +1,16 @@
+%% title: Exp 129 (post hoc exploratory): Symmetric matched-budget 2p recalibration shootout & 200-split CR1 variance decomposition
+%% result-date: 12-25-2026
+%% result-time: 14:50
+%% experiment: 129_symmetric_2p_recalibration_and_unconditional_selection_variance_decomposition_start_25Dec2026
+%% headline: Closing Exp 127B asymmetry, symmetric Pr+2p beats Sp+2p (+3.86..+1.31 sp) and Pe+2p (+4.31..+0.90 sp) across all n in {15..200} with 0/12 CI<0 and Shrink+2p leads overall (+23.43..+32.42 sp); 200-split CR1 variance decomp shows 81.0% mean (83.6% median) uncaptured between-split selection variance share across Exp 124's 14 cells
+%% status: COMPLETE (post hoc exploratory; $0.00 offline CPU; 3/3 pytest)
+
+\subsection*{Exp 129A: Symmetric Matched-Budget 2-Parameter Recalibration Shootout}
+Closing the asymmetry in Exp~127B (where \texttt{Sp+2p} was compared against \texttt{Pr+1p} without \texttt{Pr+2p} or \texttt{Shrink+2p}), Exp~129A evaluates all 10 end-to-end pipelines on the exact same $n \in \{15, 25, 50, 100, 200\}$ single human ratings across \texttt{all\_12}, \texttt{dedup\_11}, and \texttt{primary\_7} ($80\times 5$ cluster-disjoint splits):
+\begin{itemize}
+  \item \texttt{Pr+2p} beats \texttt{Sp+2p} and \texttt{Pe+2p} at every budget with \textbf{0/12 CIs $< 0$} across all five budgets (\texttt{all\_12} \texttt{Pr+2p}$-$\texttt{Sp+2p}: \textbf{+3.86} at $n{=}15$, \textbf{+3.20} at $n{=}25$, \textbf{+2.15} at $n{=}50$, \textbf{+1.39} at $n{=}100$, \textbf{+1.31}~sp at $n{=}200$; \texttt{primary\_7}: $+1.69$ to $+1.67$~sp).
+  \item \texttt{Shrink+2p} (\texttt{Simplex-J-Shrink} + monotone 2p cumulative-logit recalibration on the same $n$ ratings) attains the highest mean deployed skill at every budget ($+23.43$ at $n{=}15$ to $+32.42$~sp at $n{=}200$, beating \texttt{Sp+2p} by $+5.34$ to $+1.37$~sp with 0/12 CIs $< 0$; vs.\ \texttt{Pe+2p} $+5.78$ to $+0.96$~sp, 4/12 CIs $>0$ and 1/12 CI $<0$ at $n{=}200$).
+\end{itemize}
+
+\subsection*{Exp 129B: 200-Split vs.\ Fixed-Split CR1 Law-of-Total-Variance Decomposition}
+Across 200 independent cluster-disjoint half/half splits on the 7 Exp~124 primary corpora ($14$ corpus--comparator cells, read-only on frozen \texttt{experiments/124\_*}), uncaptured between-split validation-selection variance ($\max(0, \widehat{\mathrm{Var}}(\hat\Delta_r) - \mathbb{E}[\widehat{\mathrm{SE}}^2_{\mathrm{CR1},r}])$) accounts for a mean \textbf{81.0\%} (median \textbf{83.6\%}, range 34.6\%--99.2\%) of total single-split variance (mean total single-split SD $10.86$~sp vs.\ mean within-split RMS CR1 SE $2.61$~sp). This quantitatively reconciles Exp~124's single-split realizations with the 1{,}000-replicate expectations: on HelpSteer3 F6 (unconditional 200-split mean $+0.92/+0.69$~sp, 58.5\%/61.0\% exact ties, 76.4\%/74.4\% uncaptured between-split variance share), Exp~124's $+8.21$~sp draw lies at the 96.5th/98.0th percentile; on FRANK F6 (unconditional mean $+4.64/+2.50$~sp, 34.5\%/63.5\% ties, 73.7\%/80.7\% share), Exp~124's $0.00$ tie lies at the 23.8th/36.8th percentile.

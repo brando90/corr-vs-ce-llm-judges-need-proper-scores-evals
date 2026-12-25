@@ -6,7 +6,7 @@ from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
 REPO = Path(os.environ.get("VERIFY_NUMBERS_REPO", str(PAPER.parents[1])))
-EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "565"))
+EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "608"))
 
 tex_files = [
     PAPER / "main.tex",
@@ -87,6 +87,8 @@ REQUIRED_ARTIFACTS = [
     "experiments/127_lean_single_rating_unbiasedness_pair_rps_and_recal_vs_stacking_crossover_start_25Dec2026/results/numerical_check_127.json",
     "experiments/127_lean_single_rating_unbiasedness_pair_rps_and_recal_vs_stacking_crossover_start_25Dec2026/results/exp127_summary.json",
     "experiments/128_cost_pareto_routing_curve_and_paired_prompt_preference_accuracy_start_25Dec2026/results/exp128_summary.json",
+    "experiments/64_systematic_2025_2026_judge_and_agent_audit_mechanisms_and_lean_proofs_start_28Nov2026/results/audit_summary.json",
+    "experiments/129_symmetric_2p_recalibration_and_unconditional_selection_variance_decomposition_start_25Dec2026/results/exp129_summary.json",
 ]
 missing_artifacts = [rel for rel in REQUIRED_ARTIFACTS if not (REPO / rel).is_file()]
 if missing_artifacts:
@@ -360,6 +362,7 @@ if e114_p.exists():
         errors.append(f"Exp114 unexpected verdict: {e114.get('headline_verdict_n100')}")
     p100 = e114["primary_as_is"]["100"]
     check_signed_in(p100["vs_spearman_nrps_sp"]["mean"], "Exp114 primary n=100 Sp mean")
+    check_in(f"{p100['vs_spearman_nrps_sp']['hi']:.6f}", "Exp114 primary n=100 Sp hi 6dp", "sections/B_overnight_appendix.tex")
     check_signed_in(p100["vs_pearson_nrps_sp"]["mean"], "Exp114 primary n=100 Pe mean")
     check_in(f"{100.0 * e114['joint_dominance_frac']:.2f}", "Exp114 joint dominance")
 
@@ -953,6 +956,47 @@ for k in ("pair_acc_diff_pr_vs_sp", "pair_acc_diff_shr_vs_sp", "bok_reg_red_pr_v
 for row_b in e128["part_b_within_cluster_preference"]["per_pool"]:
     for k in ("pair_acc_diff_pr_vs_sp", "pair_acc_diff_shr_vs_sp", "nrps_gain_pr_vs_sp", "nrps_gain_shr_vs_sp"):
         check_signed_in(row_b["metrics"][k]["mean"], f"Exp128B {row_b['pool']} {k}")
+
+# Exp 64 2025-2026 systematic literature audit
+e64 = json.loads((REPO / "experiments/64_systematic_2025_2026_judge_and_agent_audit_mechanisms_and_lean_proofs_start_28Nov2026/results/audit_summary.json").read_text())
+ab64 = e64["combined_ab_systematic"]["CAK_without_P_strict_human"]
+checks += 1
+if ab64["k"] != 57 or ab64["n"] != 60:
+    errors.append(f"Exp64 literature audit unexpected count: {ab64}")
+check_in(f"{ab64['k']} of {ab64['n']} ({100.0 * ab64['rate']:.1f}\\%)", "Exp64 intro audit rate", "sections/01_intro.tex")
+check_in(f"{e64['stratum_a_llm_judge']['CAK_without_P_strict_human']['k']}/{e64['stratum_a_llm_judge']['n']}", "Exp64 stratum A", "sections/A_appendix.tex")
+check_in(f"{e64['stratum_b_agent_judge']['CAK_without_P_strict_human']['k']}/{e64['stratum_b_agent_judge']['n']}", "Exp64 stratum B", "sections/A_appendix.tex")
+
+# Exp 129A-B Symmetric matched-budget 2p recalibration & 200-split CR1 variance decomposition
+e129 = json.loads((REPO / "experiments/129_symmetric_2p_recalibration_and_unconditional_selection_variance_decomposition_start_25Dec2026/results/exp129_summary.json").read_text())
+pa129 = e129["part_a_symmetric_2p_shootout"]["all_12"]
+for nb in ("15", "25", "50", "100", "200"):
+    d_pr_sp = pa129[nb]["diffs"]["proper_insample_2p_minus_spearman_insample_2p"]
+    d_pr_pe = pa129[nb]["diffs"]["proper_insample_2p_minus_pearson_insample_2p"]
+    d_sh_sp = pa129[nb]["diffs"]["simplex_j_shrink_2p_minus_spearman_insample_2p"]
+    checks += 1
+    if d_pr_sp["ci_lt0_pools"] != 0 or d_pr_pe["ci_lt0_pools"] != 0:
+        errors.append(f"Exp129A n={nb} Pr+2p CI<0 != 0")
+    check_signed_in(pa129[nb]["skills"]["proper_insample_2p"]["mean"], f"Exp129A n={nb} Pr+2p")
+    check_signed_in(pa129[nb]["skills"]["simplex_j_shrink_2p"]["mean"], f"Exp129A n={nb} Shr+2p")
+    check_signed_in(d_pr_sp["mean"], f"Exp129A n={nb} Pr2p-Sp2p")
+    check_signed_in(d_sh_sp["mean"], f"Exp129A n={nb} Shr2p-Sp2p")
+
+pb129 = e129["part_b_unconditional_cr1_variance_decomp"]
+checks += 1
+if len(pb129["per_cell"]) != 14 or not pb129["protocol"].get("exp124_read_only"):
+    errors.append("Exp129B protocol/cell-count check failed")
+agg129 = pb129["aggregate_14_cells"]
+check_in(f"{100.0 * agg129['mean_between_share_of_total']:.1f}\\%", "Exp129B mean between share")
+check_in(f"{100.0 * agg129['median_between_share_of_total']:.1f}\\%", "Exp129B median between share")
+for r129 in pb129["per_cell"]:
+    if r129["pool"] in ("exp113a_frank_f6", "exp117_helpsteer3_f6"):
+        check_signed_in(r129["uncond_mean_sp"], f"Exp129B {r129['pool']} {r129['comparator']} mean")
+        check_in(f"{r129['exp124_percentile_in_200']:.1f}", f"Exp129B {r129['pool']} {r129['comparator']} pct")
+
+# Native ICML list spacing guard (no enumitem / nosep compression in main.tex)
+check_not_in(r"\usepackage{enumitem}", "enumitem package in main.tex", "main.tex")
+check_not_in(r"\setlist{nosep", "compressed list spacing in main.tex", "main.tex")
 # ---------------------------------------------------------------------------
 
 # ---------------------------------------------------------------------------

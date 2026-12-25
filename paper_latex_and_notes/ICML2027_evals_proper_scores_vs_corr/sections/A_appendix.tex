@@ -14,7 +14,9 @@
 
 \paragraph{Judge models.} The open-weight judges are the Hugging Face checkpoints \texttt{meta-llama/Llama-3.1-8B-Instruct} \citep{grattafiori2024llama3}, \texttt{google/gemma-3-12b-it} and \texttt{google/gemma-3-27b-it} \citep{gemmateam2025gemma3}, \texttt{Qwen/Qwen2.5-7B-Instruct} and \texttt{Qwen/Qwen2.5-1.5B-Instruct} \citep{qwen2024qwen25}, \texttt{microsoft/Phi-3.5-mini-instruct} \citep{abdin2024phi3} and \texttt{mistralai/Mistral-7B-Instruct-v0.3} \citep{jiang2023mistral}. Frontier judges are named by the model identifier passed to each provider's interface (for example \texttt{gpt-6.3-astra}); we cite no reference for them because we could not verify a technical report for the exact versions used.
 
-\paragraph{Data licences.} Humicroedit (SemEval-2020 Task~7 release; \citealp{hossain2020semeval}), SBIC and DynaSent are released under CC BY 4.0; our frozen derived files carry an attribution notice and SHA-256 checksums. For the model-output sets, the dataset cards state CC BY 4.0 for HelpSteer2, the MT-Bench human judgments and the Arena 140k user prompts (model outputs remain under each provider's terms), and the FRANK repository is MIT-licensed. The SummEval annotation file states no licence, and we did not re-verify the licence of the XSumFaith annotations or the rights to the underlying news articles; the supplement is therefore built to contain forecasts and aggregate results for these sets and no article, summary or reply text.
+\paragraph{Literature audit (Exp~64, registered search, descriptive census).} To check how recent judge studies validate against human ratings, we queried \texttt{export.arxiv.org} over the 2025--2026 window (134 preprints screened; 60 included, all posted June--November 2026: 40 LLM-as-a-Judge in Stratum~A and 20 agentic/agent-evaluation judge papers in Stratum~B). Overall, 57 of 60 (95.0\%, Wilson 95\% CI $[86.3\%,98.3\%]$: 37/40 in Stratum~A and 20/20 in Stratum~B) report correlation or agreement without an item-level strictly proper score against human ratings; all 57/57 non-proper papers rely on point-estimate verdicts or sparse/aggregated human labels. Because the retained sample includes empirical exam difficulty as a human reference in Stratum~A and single-model LLM judges of agent outputs in Stratum~B, all four registered audit hypotheses are recorded as \texttt{NOT\_TESTED\_AS\_REGISTERED} in \texttt{audit\_summary.json}, and single-coder submission-date sampling limits population inference.
+
+\paragraph{Data licenses.} Humicroedit (SemEval-2020 Task~7 release; \citealp{hossain2020semeval}), SBIC and DynaSent are released under CC BY 4.0; our frozen derived files carry an attribution notice and SHA-256 checksums. For the model-output sets, the dataset cards state CC BY 4.0 for HelpSteer2, the MT-Bench human judgments and the Arena 140k user prompts (model outputs remain under each provider's terms), and the FRANK repository is MIT-licensed. The SummEval annotation file states no license, and we did not re-verify the license of the XSumFaith annotations or the rights to the underlying news articles; the supplement is therefore built to contain forecasts and aggregate results for these sets and no article, summary or reply text.
 
 \paragraph{Status of every analysis.} \Cref{tab:status} lists every analysis in this paper with its status and outcome; \cref{tab:prereg} lists the preregistered tests alone.
 
@@ -29,6 +31,7 @@
 \toprule
 Exp. & Data & Status & Outcome \\
 \midrule
+64 & 60 2026 arXiv papers (2025--2026 window) & registered search, descriptive & 57/60 (95.0\%, Wilson $[86.3\%,98.3\%]$: 37/40 LLM-judge, 20/20 agent-eval) lack item-level strictly proper scores against humans (\texttt{NOT\_TESTED\_AS\_REGISTERED}) \\
 90, 95, 108, 110 & toy + theory & Lean (0 \texttt{sorry}) & [L]-tagged steps of \cref{sec:theory}: identities, label-noise scaling lemmas, invariance + $[0,1]$ witness, rational recal., Hoeffding, regret \\
 92 & 9 seen sets, 5 frontier judges & \prereg & H4 INCONCLUSIVE (0 of 9 sets); H2 supported (8 of 9 by point direction, the preregistered rule; 7 of 9 Holm) \\
 92 A02, 93 & same & \posthoc & H4 vs Spearman 3 of 9, vs Pearson 1 of 9 (two-sided Holm); H3 not distinguishable \\
@@ -51,15 +54,16 @@ Exp. & Data & Status & Outcome \\
 118 & 12 Git pools (excl.\ Arena) + OW/Fr. & \posthoc & Budget $n{\in}[25,200]$ (0/12 CI$<0$); Top-2 Pr.\ vs Sp/Pe (+10.98/+9.23), dom.\ ($-$15.24); 3/3 OW$\to$Fr.\ shifts \\
 119--123, 125--128 & Lean + 12p/7p/3p/8p & Lean+\posthoc & 28 Lean decls (119A/122A/125A/127A); \texttt{Shrink} +2.91..3.89, beats \texttt{Sp+1p} (+6.71..12.58; 2p \texttt{Sp+2p} +6.57); beats GRM MLE (+10.53), SVD IRT (+32.54), Spherical (+0.61); Bessel AURC (+11.66/+14.77), cohort RMSE (+2.64\%/+2.58~pp), AUCSC (+10.16/+8.08), pair acc (\texttt{Shrink} +1.05~pp) \\
 124 & 7 prior-exposed corpora & \prereg\ reanalysis & Fixed-split CR1 Holm: \textbf{8/14 SUPP} (0/14 neg., HS2 +6.28 $p_{\text{Holm}}{=}.067$); 1-vote AURC +4.08~sp (20\% +3.87, 0/7 CI$<0$) \\
+129 & 12p (129A) \& 7p (129B) & \posthoc\ exploratory & Symmetric 2p \texttt{Pr+2p} beats \texttt{Sp+2p}/\texttt{Pe+2p} at all $n{\in}[15,200]$ (+3.86..+1.31~sp, 0/12 CI$<0$); \texttt{Shrink+2p} leads (+23.43..+32.42~sp); 200-split CR1 variance decomp.: 81.0\% mean (83.6\% med.) uncaptured between-split share \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Lean Statements}
 \label{app:lean}
-\begin{table}[h]
+\begin{table}[p]
 \centering
-\caption{Lean~4 theorems behind the [L] tags of \cref{sec:theory}, with the exact statement each one proves. Sources: \texttt{experiments/90\_*/lean/SelectionSC/Basic.lean} and \texttt{Hoeffding.lean}, \texttt{experiments/95\_*/lean}, \texttt{experiments/108\_*/lean/Regret108.lean}, \texttt{experiments/110\_*/lean/TheoryClosure110.lean}, \texttt{experiments/115\_*/lean/OrdinalShape115.lean}, \texttt{experiments/119\_*/lean/StackingRegret119.lean}, \texttt{experiments/122\_*/lean/\allowbreak SimplexArgmin122.lean}, \texttt{experiments/125\_*/lean/\allowbreak BesselSpherical125.lean}, and \texttt{experiments/127\_*/lean/\allowbreak SingleRatingPairRPS127.lean}; axiom logs in the same folders. Note: Exps~115A, 119A, 122A, 125A, and 127A (decls~2--7; \texttt{single\_rating\_emp\_risk\_unbiased} quantifies \texttt{Fin\,K} classes directly) index $(K{+}1)$ classes (\texttt{Fin\,(K+1)}) with $K$ cutpoints (\texttt{Fin\,K}), matching the main text's $K_{\text{paper}}{=}K{+}1$ classes and $K_{\text{paper}}{-}1{=}K$ cutpoints.}
+\caption{Lean~4 theorems behind the [L] tags of \cref{sec:theory}, with the exact statement each one proves. Supplement sources: \texttt{experiments/exp90/lean/SelectionSC/Basic.lean} and \texttt{Hoeffding.lean}, \texttt{experiments/exp95/lean/\allowbreak Regret95.lean}, \texttt{experiments/exp108/lean/Regret108.lean}, \texttt{experiments/exp110/lean/TheoryClosure110.lean}, \texttt{experiments/exp115/lean/OrdinalShape115.lean}, \texttt{experiments/exp119/lean/StackingRegret119.lean}, \texttt{experiments/exp122/lean/\allowbreak SimplexArgmin122.lean}, \texttt{experiments/exp125/lean/\allowbreak BesselSpherical125.lean}, and \texttt{experiments/exp127/lean/\allowbreak SingleRatingPairRPS127.lean}; axiom logs in the same folders. Note: Exps~115A, 119A, 122A, 125A, and 127A (decls~2--7; \texttt{single\_rating\_emp\_risk\_unbiased} quantifies \texttt{Fin\,K} classes directly) index $(K{+}1)$ classes (\texttt{Fin\,(K+1)}) with $K$ cutpoints (\texttt{Fin\,K}), matching the main text's $K_{\text{paper}}{=}K{+}1$ classes and $K_{\text{paper}}{-}1{=}K$ cutpoints.}
 \label{tab:lean}
 \scriptsize
 \renewcommand{\arraystretch}{0.90}
@@ -94,7 +98,7 @@ Lean name & Statement \\
 
 \section{Additional Results for the Main Experiments (Exps~92--97)}
 \label{app:results}
-\begin{table}[h]
+\begin{table}[htp]
 \centering
 \caption{H3 on Exp~94 data, $n=100$: correlation-then-recalibrate minus cross-validated calibrated proper selection (B), skill points. Bold: Holm-significant.}
 \label{tab:h3}
@@ -138,7 +142,7 @@ set & vs Spearman & vs Pearson & open-weight only, vs Spearman & Codex skill & S
 \end{tabular}
 \end{table}
 
-\begin{table}[h]
+\begin{table}[htp]
 \centering
 \caption{Nine seen sets, 5 frontier judges, $n=100$, post hoc (Exp~93; Exp~92 A02 point estimates). Cols.\ 2--4: correlation minus proper regret in skill points (two-sided Holm over 9 sets; bold = significant). Col.\ 5 (H2, Exp~92 preregistered): median judge calibration cost on lowest- minus highest-agreement third ($\times100$; Holm-significant in 7/9 sets, all but MHS and WikiTox). Col.\ 6: H1 present. MHS realized budget averaged 88.6 distinct items (min 80).}
 \label{tab:nine}
@@ -152,9 +156,9 @@ set & vs Spearman (93) & vs Pearson (93) & vs Sp. (92 A02) & H2: low $-$ high & 
 \end{tabular}
 \end{table}
 
-\paragraph{Further values for \cref{sec:results}.}\label{app:results_detail} \emph{H1.} On DICES-990, Kimi K3 (Spearman 0.71) and DeepSeek V4.1 Flash (0.75) also have skill CIs wholly below 0; on Wikipedia Toxicity, DeepSeek V4.1 Flash has Spearman 0.63 and skill $-0.450$ $[-0.564,-0.344]$. The 7 Exp~94 cells are 5/7 judges on SBIC and Qwen2.5-1.5B on both DynaSent rounds. \emph{Exp~94 secondaries.} Selection by Cohen's $\kappa$ is Holm-significantly worse than proper selection on Humicroedit and SBIC. \emph{Part D.} Humicroedit has 0 judges and SBIC has 1 judge with raw skill $>0$, so only DynaSent is analysed; on R1 the gain against Spearman on the TVD target is +2.19 $[+1.32,+3.12]$. \emph{H3.} On Exp~93, $\pm1$-point equivalence holds only on POPQUORN; on Exp~94, no Pearson cell is Holm-significant at $n=25$ either. \emph{H2.} The two sets without a Holm-significant H2 effect are MHS (+3.5) and Wikipedia Toxicity ($-5.0$).
+\paragraph{Further values for \cref{sec:results}.}\label{app:results_detail} \emph{H1.} On DICES-990, Kimi K3 (Spearman 0.71) and DeepSeek V4.1 Flash (0.75) also have skill CIs wholly below 0; on Wikipedia Toxicity, DeepSeek V4.1 Flash has Spearman 0.63 and skill $-0.450$ $[-0.564,-0.344]$. The 7 Exp~94 cells are 5/7 judges on SBIC and Qwen2.5-1.5B on both DynaSent rounds. \emph{Exp~94 secondaries.} Selection by Cohen's $\kappa$ is Holm-significantly worse than proper selection on Humicroedit and SBIC. \emph{Part D.} Humicroedit has 0 judges and SBIC has 1 judge with raw skill $>0$, so only DynaSent is analyzed; on R1 the gain against Spearman on the TVD target is +2.19 $[+1.32,+3.12]$. \emph{H3.} On Exp~93, $\pm1$-point equivalence holds only on POPQUORN; on Exp~94, no Pearson cell is Holm-significant at $n=25$ either. \emph{H2.} The two sets without a Holm-significant H2 effect are MHS (+3.5) and Wikipedia Toxicity ($-5.0$).
 
-\begin{table}[h]
+\begin{table}[htp]
 \centering
 \caption{Exp~97 (post hoc, descriptive): DynaSent, 7 open-weight judges, $n=100$. Selector regret minus raw-proper regret, skill points; $p_{\text{Holm}}$ over 2 sets; bold $p_{\text{Holm}}<0.05$.}
 \label{tab:exp97}

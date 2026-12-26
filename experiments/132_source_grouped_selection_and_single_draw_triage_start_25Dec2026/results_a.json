@@ -1,0 +1,268 @@
+{
+  "input_sha256": {
+    "data_frozen/items.jsonl.gz": "d01f85b03081d5ba96525ae0921884929d5128f762c35335c2397d6a456d3517",
+    "data_frozen/forecasts/Qwen__Qwen2.5-1.5B-Instruct.jsonl.gz": "c3efe2bf0f434c244aa70b86e00dc57c5632ab812f668394853f5674363627da",
+    "data_frozen/forecasts/Qwen__Qwen2.5-7B-Instruct.jsonl.gz": "c8cc4ce9e1881abd4bf2fff9f0ace3d9fcb815b90bbaac4578b2197bc23cff64",
+    "data_frozen/forecasts/google__gemma-3-12b-it.jsonl.gz": "cf83795e8a0d6244d663b61e6efabd7885510dc9291ea70ce17b64d8f59644c6",
+    "data_frozen/forecasts/google__gemma-3-27b-it.jsonl.gz": "cf936e7a5b88a496504f32459c61425ac0ce7dc682f22095b9b85009fb415846",
+    "data_frozen/forecasts/meta-llama__Llama-3.1-8B-Instruct.jsonl.gz": "648870e408eec333a77e71c6f92d85a08f10ed97b54cfa272e5f6c180714fbfc",
+    "data_frozen/forecasts/microsoft__Phi-3.5-mini-instruct.jsonl.gz": "edac1c5d725fe4a99bb0a369db1e364f3b7005b799a96e18017c6db364102f15",
+    "data_frozen/forecasts/mistralai__Mistral-7B-Instruct-v0.3.jsonl.gz": "86aa4e81979a9e8255583cec1fee53fb2089443179bbc2a471213d2a75d579f9",
+    "results/hypotheses.json": "ad0a11b18aba9b856cfef05a2dc557f491c04712cce9bbe1b61d939766784634"
+  },
+  "judges": [
+    "Qwen__Qwen2.5-1.5B-Instruct",
+    "Qwen__Qwen2.5-7B-Instruct",
+    "google__gemma-3-12b-it",
+    "google__gemma-3-27b-it",
+    "meta-llama__Llama-3.1-8B-Instruct",
+    "microsoft__Phi-3.5-mini-instruct",
+    "mistralai__Mistral-7B-Instruct-v0.3"
+  ],
+  "published_edit_level_mean_lo_hi": {
+    "spearman": [
+      74.1539609792313,
+      63.8003440604834,
+      84.94891281872783
+    ],
+    "pearson": [
+      71.99116129722162,
+      61.63935019800737,
+      82.9534950781754
+    ]
+  },
+  "seed": 20261225,
+  "draws": 1000,
+  "splits_per_draw": 50,
+  "budget": 100,
+  "edits": 3024,
+  "votes": 15310,
+  "sources": 1031,
+  "votes_per_edit_histogram": {
+    "5": 2986,
+    "10": 38
+  },
+  "edits_per_source_histogram": {
+    "1": 2,
+    "2": 67,
+    "3": 961,
+    "5": 1
+  },
+  "pointwise_intervals": "95% percentiles of source-bootstrap replicate means",
+  "primary": {
+    "risks": {
+      "proper": {
+        "mean": 0.28671524648513674,
+        "ci95": [
+          0.2819055023479971,
+          0.2911174312278068
+        ]
+      },
+      "spearman": {
+        "mean": 0.41471605821828855,
+        "ci95": [
+          0.39588073325089024,
+          0.4340537824725431
+        ]
+      },
+      "pearson": {
+        "mean": 0.4117803767503844,
+        "ci95": [
+          0.3929660121811459,
+          0.43197266750519997
+        ]
+      },
+      "base": {
+        "mean": 0.17398800331946143,
+        "ci95": [
+          0.17159765592521475,
+          0.17624729221063198
+        ]
+      }
+    },
+    "contrasts": {
+      "spearman": {
+        "mean": 73.59756626172579,
+        "ci95": [
+          62.750479200319425,
+          85.27447545682864
+        ],
+        "p_raw": 0.001998001998001998,
+        "raw_loss_difference": {
+          "mean": 0.12800081173315178,
+          "ci95": [
+            0.10918038753831666,
+            0.14785765578095303
+          ]
+        }
+      },
+      "pearson": {
+        "mean": 71.90894768577564,
+        "ci95": [
+          60.97559008145973,
+          83.44353226563395
+        ],
+        "p_raw": 0.001998001998001998,
+        "raw_loss_difference": {
+          "mean": 0.12506513026524774,
+          "ci95": [
+            0.10606182401886946,
+            0.14467936502632123
+          ]
+        }
+      }
+    },
+    "selection_counts": {
+      "proper": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        49999
+      ],
+      "spearman": [
+        2400,
+        3563,
+        8327,
+        6366,
+        19185,
+        7076,
+        3083
+      ],
+      "pearson": [
+        2604,
+        4793,
+        7585,
+        5894,
+        20287,
+        5484,
+        3353
+      ]
+    },
+    "tie_counts": {
+      "proper": 0,
+      "spearman": 2,
+      "pearson": 0
+    },
+    "fallback_counts": {
+      "proper": 0,
+      "spearman": 0,
+      "pearson": 0
+    },
+    "selected_source_count": {
+      "min": 78,
+      "mean": 90.2079,
+      "max": 99
+    },
+    "bootstrap_gain_sha256": "fd4795be38b52745ac085195dd80387dc72771ec41bc7eadfe88846f4fe8d99d"
+  },
+  "sensitivity": {
+    "risks": {
+      "proper": {
+        "mean": 0.28672336216516103,
+        "ci95": [
+          0.2819055023479971,
+          0.2911207021735754
+        ]
+      },
+      "spearman": {
+        "mean": 0.4146263328902519,
+        "ci95": [
+          0.3962521723157208,
+          0.4341829508496397
+        ]
+      },
+      "pearson": {
+        "mean": 0.41179605855631973,
+        "ci95": [
+          0.3933323477516239,
+          0.4306458891171035
+        ]
+      },
+      "base": {
+        "mean": 0.17398800331946143,
+        "ci95": [
+          0.17159765592521475,
+          0.17624729221063198
+        ]
+      }
+    },
+    "contrasts": {
+      "spearman": {
+        "mean": 73.5431261695809,
+        "ci95": [
+          62.79161490077768,
+          84.56722890846204
+        ],
+        "raw_loss_difference": {
+          "mean": 0.12790297072509083,
+          "ci95": [
+            0.10920592365367758,
+            0.14697063729290205
+          ]
+        }
+      },
+      "pearson": {
+        "mean": 71.91582776060893,
+        "ci95": [
+          60.78036276593654,
+          82.8846998647328
+        ],
+        "raw_loss_difference": {
+          "mean": 0.12507269639115864,
+          "ci95": [
+            0.10621377926973027,
+            0.1439546230345755
+          ]
+        }
+      }
+    },
+    "selection_counts": {
+      "proper": [
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        49994
+      ],
+      "spearman": [
+        2280,
+        3489,
+        8321,
+        6201,
+        19629,
+        7207,
+        2873
+      ],
+      "pearson": [
+        2468,
+        4825,
+        7652,
+        5682,
+        20609,
+        5538,
+        3226
+      ]
+    },
+    "tie_counts": {
+      "proper": 0,
+      "spearman": 3,
+      "pearson": 0
+    },
+    "fallback_counts": {
+      "proper": 0,
+      "spearman": 0,
+      "pearson": 0
+    },
+    "selected_source_count": {
+      "min": 100,
+      "mean": 100.0,
+      "max": 100
+    },
+    "bootstrap_gain_sha256": "998d6f1cbf89722e88c65e8a750ab5d23c7f2d35b6c27a21d3a0d8e8df603836"
+  }
+}

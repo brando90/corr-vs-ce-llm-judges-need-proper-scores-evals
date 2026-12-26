@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Comprehensive verification of ICML 2027 paper numbers against Exps 99-108 JSON/CSV results,
 plus ICML 2027 compliance checks (<= 8p main body, Impact Statement, AI Disclosure Statement, anonymization)."""
-import csv, glob, json, os, re, subprocess, sys
+import csv, glob, hashlib, json, os, re, subprocess, sys
 from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
 REPO = Path(os.environ.get("VERIFY_NUMBERS_REPO", str(PAPER.parents[1])))
-EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "641"))
+EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "688"))
 
 tex_files = [
     PAPER / "main.tex",
@@ -92,6 +92,9 @@ REQUIRED_ARTIFACTS = [
     "experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/results/lean_check_130_report.json",
     "experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/results/numerical_check_130.json",
     "experiments/130_lean_general_k_ordinal_cutpoint_recal_cv2p_and_exact_variance_start_25Dec2026/results/exp130_summary.json",
+    "experiments/131_lean_simplex_constrained_recal_infinite_n_separation_and_out_of_sample_diagnostic_start_25Dec2026/results/lean_check_131_report.json",
+    "experiments/131_lean_simplex_constrained_recal_infinite_n_separation_and_out_of_sample_diagnostic_start_25Dec2026/results/numerical_check_131.json",
+    "experiments/131_lean_simplex_constrained_recal_infinite_n_separation_and_out_of_sample_diagnostic_start_25Dec2026/results/exp131_summary.json",
 ]
 missing_artifacts = [rel for rel in REQUIRED_ARTIFACTS if not (REPO / rel).is_file()]
 if missing_artifacts:
@@ -820,7 +823,7 @@ _scoped(f"Of {_W[_n]} preregistered tests, {_W[_c]} confirm the advantage ({_W[_
 _scoped(f"{_W[_n - 1].capitalize()} other preregistered tests", "number of other preregistered tests", _INTRO, "sections/01_intro.tex")
 _scoped(f"across all {_W[_n]}, the frozen rules return CONFIRMED {_W[_c]} times, INCONCLUSIVE {_W[_i]} times and REFUTED once",
         "verdict tally", _INTRO, "sections/01_intro.tex")
-_scoped(f"{_W[_c].capitalize()} of {_W[_n]} preregistered tests confirm the advantage, {_W[_i]} are inconclusive, and {_W[_r]} refutes it",
+_scoped(f"{_W[_c].capitalize()} of {_W[_n]} preregistered tests confirm, {_W[_i]} are inconclusive, and {_W[_r]} refutes",
         "verdict tally", _LIMITS, "sections/06_limits.tex")
 
 _m16 = _load_one("experiments/101_*/results/meta_analysis_16sets.json")["subgroups"]
@@ -836,7 +839,7 @@ _scoped(f"+{_sp16['mu_re']:.2f}~sp over Spearman (HKSJ $p{{=}}{_sp16['p_hksj']:.
         "Exp101 16-set and excl.-Humicroedit values", _LIMITS, "sections/06_limits.tex")
 _m25 = _load_one("experiments/101_*/results/meta_analysis_25sets_sensitivity.json")["all_25"]["subgroups"]
 _sp25, _pe25 = _m25["spearman"]["all_25"], _m25["pearson"]["all_25"]
-_scoped(f"25-set sensitivity $+{_sp25['mu_re']:.2f}/+{_pe25['mu_re']:.2f}$, $p{{=}}{_sp25['p_hksj']:.4f}/{_pe25['p_hksj']:.4f}$, "
+_scoped(f"25-set ${{+}}{_sp25['mu_re']:.2f}/{{+}}{_pe25['mu_re']:.2f}$~sp, $p{{=}}{_sp25['p_hksj']:.4f}/{_pe25['p_hksj']:.4f}$, "
         f"{max(_sp25['n_ci_below_0'], _pe25['n_ci_below_0'])}/{_sp25['k']} CIs $<0$",
         "Exp101h 25-set sensitivity", _LIMITS, "sections/06_limits.tex")
 
@@ -845,10 +848,10 @@ _g114 = _e114["primary_as_is"]["100"]
 _scoped(f"(gain {_g114['vs_spearman_nrps_sp']['mean']:.2f} points)", "Exp114 gain vs Spearman", ABSTRACT_TEXT, "abstract")
 _scoped(f"in {100 * _e114['joint_dominance_frac']:.0f}\\% of resamples", "Exp114 joint-win share", _INTRO, "sections/01_intro.tex")
 _scoped(f"the gain is $+{_g114['vs_spearman_nrps_sp']['mean']:.2f}$ skill points", "Exp114 gain vs Spearman", _INTRO, "sections/01_intro.tex")
-_scoped(f"\\textbf{{REFUTED}} at $+{_g114['vs_spearman_nrps_sp']['mean']:.2f}/+{_g114['vs_pearson_nrps_sp']['mean']:.2f}$~sp",
+_scoped(f"\\textbf{{REFUTED}} ${{+}}{_g114['vs_spearman_nrps_sp']['mean']:.2f}/{{+}}{_g114['vs_pearson_nrps_sp']['mean']:.2f}$~sp",
         "Exp114 gains", _LIMITS, "sections/06_limits.tex")
 _g117 = _load_one("experiments/117_*/results/exp117_results.json")
-_scoped(f"\\textbf{{INCONCLUSIVE}} at $+{_g117['primary_n100']['vs_spearman_nrps_sp']['mean']:.2f}/+{_g117['primary_n100']['vs_pearson_nrps_sp']['mean']:.2f}$~sp",
+_scoped(f"\\textbf{{INCONCLUSIVE}} ${{+}}{_g117['primary_n100']['vs_spearman_nrps_sp']['mean']:.2f}/{{+}}{_g117['primary_n100']['vs_pearson_nrps_sp']['mean']:.2f}$~sp",
         "Exp117 gains", _LIMITS, "sections/06_limits.tex")
 _e116 = _load_one("experiments/116_*/results/exp116_results.json")
 _k116 = min(_e116[f"summary_vs_{c}"]["direct_val_oof_vs_test"]["n_correct_regime"] for c in ("spearman", "pearson"))
@@ -856,13 +859,13 @@ _p117 = _g117["h117_prospective_exp116_test"]
 checks += 1
 if not (_p117["prospective_regime_match_sp"] and _p117["prospective_regime_match_pe"]):
     errors.append("Exp117 prospective regime match is not true for both comparators")
-_scoped(f"classified the regime of {_k116} of {len(_e116['pools'])} retrospective pools and one prospective pool (Exp~117)",
+_scoped(f"classified {_k116}/{len(_e116['pools'])} train, 1 prospective (117)",
         "Exp116 diagnostic accuracy", _LIMITS, "sections/06_limits.tex")
 _s103 = _load_one("experiments/103_*/results/shift_recal_exp103.json")["shifts"]["agreement|sbic_offensive:low->high"]
 checks += 1
 if not (_s103["raw_sp_minus_pr"]["mean"] < 0 and _s103["recal_sp_minus_pr"]["mean"] < 0):
     errors.append("Exp103 sbic low->high shift values are not both negative")
-_scoped(f"$-{abs(_s103['raw_sp_minus_pr']['mean']):.2f}$~sp, reduced to $-{abs(_s103['recal_sp_minus_pr']['mean']):.2f}$~sp by source recalibration",
+_scoped(f"$-{abs(_s103['raw_sp_minus_pr']['mean']):.2f}$~sp; $-{abs(_s103['recal_sp_minus_pr']['mean']):.2f}$~sp recalibrated",
         "Exp103 shift reversal", _LIMITS, "sections/06_limits.tex")
 
 _w115 = _load_one("experiments/115_*/results/numerical_check_115_report.json")["exact_witnesses"]
@@ -1050,6 +1053,83 @@ check_in(f"{100.0 * agg130c['mean_exact_non_sub_share_sp']:.1f}\\%", "Exp130C me
 check_in(f"{100.0 * agg130c['median_exact_non_sub_share_sp']:.1f}\\%", "Exp130C median exact non-sub share sp")
 check_in(f"{100.0 * agg130c['mean_exact_ltv_share_nrps']:.1f}\\%", "Exp130C mean exact LTV share nRPS")
 check_in(f"{100.0 * agg130c['median_exact_ltv_share_nrps']:.1f}\\%", "Exp130C median exact LTV share nRPS")
+
+# Exp 131A Lean + numerical checks (Simplex-constrained cutpoint recalibration, non-parametric collision LB, infinite-N separation)
+e131_l = json.loads((REPO / "experiments/131_lean_simplex_constrained_recal_infinite_n_separation_and_out_of_sample_diagnostic_start_25Dec2026/results/lean_check_131_report.json").read_text())
+e131_n = json.loads((REPO / "experiments/131_lean_simplex_constrained_recal_infinite_n_separation_and_out_of_sample_diagnostic_start_25Dec2026/results/numerical_check_131.json").read_text())
+checks += 3
+if e131_l.get("outcome") != "passed" or e131_l.get("problems") or e131_l.get("sorry_count", 0) != 0 or e131_l.get("exit_code") != 0:
+    errors.append("Exp131A Lean check failed or had problems")
+if "warning:" in e131_l.get("output_tail", "").lower():
+    errors.append("Exp131A Lean check had compiler warnings")
+if e131_n.get("outcome") != "passed" or e131_n.get("total_checks") != 25000 or e131_n.get("failures") != 0:
+    errors.append("Exp131A numerical check failed")
+_e131_app_tex = TEX_SOURCES["sections/A_appendix.tex"].replace("\\allowbreak ", "").replace("\\allowbreak", "").replace("\\_", "_")
+for decl in (
+    "SimplexMonotoneSeparation131.pmfFromCdf_simplex_valid_and_cdf_eq",
+    "SimplexMonotoneSeparation131.k3_simplex_constrained_cutpoint_affine_qMean_ge",
+    "SimplexMonotoneSeparation131.k3_simplex_constrained_cutpoint_affine_attainment_and_reversal",
+    "SimplexMonotoneSeparation131.nonparametric_summary_collision_excess_ge",
+    "SimplexMonotoneSeparation131.proper_erm_sample_complexity_eps",
+    "SimplexMonotoneSeparation131.oracle_corr_selector_infinite_sample_regret_floor",
+    "SimplexMonotoneSeparation131.asymptotic_regret_ratio_unbounded",
+):
+    checks += 2
+    if decl not in e131_l.get("axioms", {}) or not set(e131_l["axioms"][decl]).issubset(core_axioms):
+        errors.append(f"Exp131A axiom check failed for {decl}")
+    short_decl = decl.split(".", 1)[1]
+    if short_decl not in _e131_app_tex:
+        errors.append(f"Exp131A Lean decl {short_decl} missing from sections/A_appendix.tex")
+ew131 = e131_n["exact_rational_witness"]
+check_in(ew131["qMeanW_simplex_constrained_min_excess"], "Exp131A simplex-constrained min qMeanW", "sections/02_theory.tex")
+check_in(ew131["qCutW_simplex_witness_excess"], "Exp131A simplex-valid witness qCutW", "sections/02_theory.tex")
+check_in(ew131["oracle_corr_raw_regret_floor"], "Exp131A infinite-N raw regret floor", "sections/02_theory.tex")
+check_in(ew131["oracle_corr_simplex_recal_regret_floor_vs_raw_qCutW"], "Exp131A infinite-N simplex-recal regret floor", "sections/02_theory.tex")
+check_in(ew131["oracle_corr_simplex_recal_regret_floor_vs_witness_qCutW"], "Exp131A infinite-N simplex-recal floor vs witness", "sections/A_appendix.tex")
+
+# Exp 131B-C Out-of-Exp-116 diagnostic expansion & Cluster-CV3-Pr+2p across 17 pools
+e131 = json.loads((REPO / "experiments/131_lean_simplex_constrained_recal_infinite_n_separation_and_out_of_sample_diagnostic_start_25Dec2026/results/exp131_summary.json").read_text())
+pb131 = e131["part_b_oos_diagnostic"]
+_exp116_model_path = REPO / "experiments/116_prospective_validation_only_pool_diagnostic_and_lodfo_prediction_start_22Dec2026/results/exp116_locked_prospective_model.json"
+_exp116_live_sha = hashlib.sha256(_exp116_model_path.read_bytes()).hexdigest()
+checks += 4
+if pb131.get("exp116_locked_model_sha256") != _exp116_live_sha:
+    errors.append("Exp131B locked Exp116 model SHA-256 mismatch")
+if pb131["all_oos_8"]["spearman"]["regime_acc_count"] != 8 or pb131["all_oos_8"]["pearson"]["regime_acc_count"] != 8:
+    errors.append("Exp131B all_oos_8 regime acc != 8/8")
+if pb131["all_oos_8"]["spearman"]["n_ci_lt0"] != 0 or pb131["all_oos_8"]["pearson"]["n_ci_lt0"] != 0:
+    errors.append("Exp131B all_oos_8 n_ci_lt0 != 0")
+if pb131["archive_oos_7"]["spearman"]["regime_acc_count"] != 7 or pb131["archive_oos_7"]["pearson"]["regime_acc_count"] != 7:
+    errors.append("Exp131B archive_oos_7 regime acc != 7/7")
+check_in(f"{pb131['all_oos_8']['spearman']['pearson_r']:.3f}", "Exp131B OOS Sp r_Pe", "sections/B_overnight_appendix.tex")
+check_in(f"{pb131['all_oos_8']['pearson']['pearson_r']:.3f}", "Exp131B OOS Pe r_Pe", "sections/B_overnight_appendix.tex")
+check_in(f"{pb131['all_oos_8']['spearman']['oof_mae']:.2f}", "Exp131B OOS Sp MAE", "sections/B_overnight_appendix.tex")
+check_in(f"{pb131['all_oos_8']['pearson']['oof_mae']:.2f}", "Exp131B OOS Pe MAE", "sections/B_overnight_appendix.tex")
+check_in(f"{pb131['archive_oos_7']['spearman']['pearson_r']:.3f}", "Exp131B archive_oos_7 Sp r_Pe", "sections/B_overnight_appendix.tex")
+check_in(f"{pb131['archive_oos_7']['pearson']['pearson_r']:.3f}", "Exp131B archive_oos_7 Pe r_Pe", "sections/B_overnight_appendix.tex")
+check_in(f"{pb131['archive_oos_7']['spearman']['oof_mae']:.2f}", "Exp131B archive_oos_7 Sp MAE", "sections/B_overnight_appendix.tex")
+check_in(f"{pb131['archive_oos_7']['pearson']['oof_mae']:.2f}", "Exp131B archive_oos_7 Pe MAE", "sections/B_overnight_appendix.tex")
+
+pc131 = e131["part_c_cluster_cv2p"]
+check_signed_in(
+    pc131["ordinal_k_ge_3_15"]["25"]["diffs"]["cluster_cv3_proper_2p_minus_spearman_insample_2p"]["mean"],
+    "Exp131C ord_15 n=25 CCV3-Sp2p",
+    "sections/B_overnight_appendix.tex",
+)
+for nb in ("100", "200"):
+    d_all17 = pc131["all_17"][nb]["diffs"]["cluster_cv3_proper_2p_minus_spearman_insample_2p"]
+    d_ord15 = pc131["ordinal_k_ge_3_15"][nb]["diffs"]["cluster_cv3_proper_2p_minus_spearman_insample_2p"]
+    d_bin2 = pc131["binary_k2_2"][nb]["diffs"]["cluster_cv3_proper_2p_minus_spearman_insample_2p"]
+    d_o12 = pc131["orig_12"][nb]["diffs"]["cluster_cv3_proper_2p_minus_item_cv3_proper_2p"]
+    checks += 1
+    if d_all17["n_ci_lt0"] != 0 or d_ord15["n_ci_lt0"] != 0:
+        errors.append(f"Exp131C n={nb} Cluster-CV3 CI<0 != 0")
+    check_signed_in(d_all17["mean"], f"Exp131C all_17 n={nb} CCV3-Sp2p", "sections/B_overnight_appendix.tex")
+    check_signed_in(d_ord15["mean"], f"Exp131C ord_15 n={nb} CCV3-Sp2p", "sections/B_overnight_appendix.tex")
+    check_signed_in(d_bin2["mean"], f"Exp131C bin_2 n={nb} CCV3-Sp2p", "sections/B_overnight_appendix.tex")
+    check_signed_in(d_o12["mean"], f"Exp131C orig_12 n={nb} CCV3-ICV3", "sections/B_overnight_appendix.tex")
+check_in("\\label{tab:practitioner}", "Practitioner summary table in Section 4.6", "sections/04b_stress_tests.tex")
+check_in("\\label{tab:lean2}", "Split Lean continuation table in Appendix A", "sections/A_appendix.tex")
 
 # Appendix scaling ban: zero \resizebox / \scalebox anywhere in Appendices A-D
 for _app in ("sections/A_appendix.tex", "sections/B_overnight_appendix.tex"):

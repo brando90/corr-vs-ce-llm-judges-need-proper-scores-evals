@@ -28,7 +28,7 @@
 \newcommand{\nRPS}{\mathrm{nRPS}}
 \newcommand{\TVD}{\mathrm{TVD}}
 % \textup: Times has no italic small caps, so these stay upright small caps inside \emph (no font warning).
-\newcommand{\prereg}{\textup{\textsc{prereg}}}
+\newcommand{\prereg}{\mbox{\textup{\textsc{prereg}}}}
 \newcommand{\posthoc}{\textup{\textsc{post hoc}}}
 \makeatletter
 \newcommand{\tabinput}[1]{\@@input #1 }
@@ -101,7 +101,7 @@ AI coding and writing assistants (large language model agents) were used through
 % table, so all appendix tables were printed after the last page of text. These limits let each table be placed
 % at or just after the paragraph that discusses it.
 \renewcommand{\topfraction}{1}\renewcommand{\bottomfraction}{1}\renewcommand{\textfraction}{0}
-\renewcommand{\floatpagefraction}{0.9}\setcounter{topnumber}{6}\setcounter{bottomnumber}{6}\setcounter{totalnumber}{12}
+\renewcommand{\floatpagefraction}{0.65}\setcounter{topnumber}{6}\setcounter{bottomnumber}{6}\setcounter{totalnumber}{12}
 \input{sections/A_appendix}
 \input{sections/B_overnight_appendix}
 \end{document}

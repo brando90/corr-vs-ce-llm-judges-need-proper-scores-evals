@@ -1,0 +1,73 @@
+Model: GPT-6–based Codex. Exact model variant and configured reasoning effort are not exposed.
+
+I would hold the submission. The core distribution-identification argument is credible, and the review edition reports important negative results honestly. However, I do not yet find the contribution compelling enough for a regular ICML paper after writing improvements alone. It is not award caliber on this evidence. These are readiness and novelty judgments, distinct from the specific inference issues below.
+
+I assessed review.pdf, not the historical main.pdf. I independently reproduced the −9/11 skill witness, replayed experiment 137’s first-draw calculations on Humicroedit and both HelpSteer panels, checked experiment 139’s aggregate arithmetic and seven portable tests, and checked experiment 138’s scoring and calibration functions in memory. I did not freshly compile Lean or reconstruct 139’s restricted inputs. This snapshot lacks Git metadata, so I could not independently authenticate commit 9d1742d.
+
+Paper source references below are within paper_latex_and_notes/ICML2027_evals_proper_scores_vs_corr/.
+
+1. Blocker — The distinctive regular-paper contribution remains insufficiently established. This is a readiness judgment, not a factual-error allegation.
+
+Evidence: sections/05_related.tex:3 already credits Guerdan et al. with comparing distributional validation metrics through the downstream regret of selected judges. The core affine-regression identity, strict propriety and Hoeffding argument in sections/02_theory.tex:17–52 build principally on established mathematics. The ordinal counterexamples and formalization add precision, but formal verification does not itself establish substantial novelty.
+
+The empirical distinction that could make the paper stronger—distributional selection adding useful information beyond correcting mean bias and scale—is currently weak. In sections/B_overnight_appendix.tex:814–817, all four matched comparisons against mean-error selection have intervals containing zero. Raw choices agree in 1,947/2,000 HelpSteer2 draws and 1,809/2,000 HelpSteer3 draws. After independent recalibration, none of nine selector comparisons is significant (lines 828–854).
+
+Remedy: make the contribution explicitly about the demonstrated failure modes of existing validation practice, and distinguish the new results from earlier distributional judge-selection work. For a stronger regular research submission, add a decisive prospective demonstration of distribution-specific value, or a substantially new theoretical characterization. More variants of the same reused panels would not resolve this.
+
+2. Major — The empirical identification N = n overextends the independence-based theory.
+
+Evidence: sections/03_methods.tex:5 says the finite-N statements use N = n, the number of single ratings. But sections/02_theory.tex:41 requires independent loss gaps. The actual Lean theorem makes that requirement explicit: experiment 90, lean/SelectionSC/Hoeffding.lean:16–20, requires iIndepFun D μ. Distinct items, source-disjoint partitions and one vote per item do not by themselves establish this independence.
+
+Concrete counterexample to that unqualified bridge: let 100 distinct items all receive the same random rating Z, with P(Z=1)=0.6. Compare constant binary forecasts 0.6 and 0.4. Their expected normalized ranked probability scores are 0.24 and 0.28; the loss-gap mean is 0.04 and its range width is 0.4. Empirical proper-score selection chooses the worse forecast whenever Z=0, with probability 0.4. Substituting N=100 into the displayed bound gives exp(−2)=0.1353. The guarantee fails.
+
+This does not refute Proposition 3 under its stated independence assumption. It refutes transferring that guarantee merely from the recorded vote count. I checked the arithmetic exactly and numerically; I did not create a Lean proof.
+
+Remedy: qualify or remove the N=n bridge. State which empirical sampling model supplies independent loss gaps, and use an appropriate cluster-level result where dependence remains.
+
+3. Major — The headline uncertainty does not establish transfer across judge pools, and some frontier evidence retains shared-context dependence.
+
+Evidence: sections/B_overnight_appendix.tex:760–765 identifies only two rosters underlying the 16-dataset synthesis: nine datasets share five frontier judges; seven share seven open-weight judges. Roster, elicitation and dataset differences are confounded. Experiment 101’s scripts/run_exp101.py:127–159 computes its meta-analysis using k dataset effects; corpus grouping at lines 187–195 does not estimate uncertainty over new rosters.
+
+The paper acknowledges this, which is good. Nevertheless, the abstract’s pooled estimate and prediction intervals remain more prominent than their conditional scope. Shared judges do not automatically invalidate inference conditional on those judges; they do prevent interpreting these results as independent replications of deployment performance across judge populations.
+
+Within frontier FRANK, linking articles and elicitation batches connects all 33 batches (sections/B_overnight_appendix.tex:883–910). Experiment 137 nevertheless splits and bootstraps by article, explicitly acknowledging shared batches in its PROTOCOL.md:18. HelpSteer2 has only ten test blocks. More bootstrap draws cannot establish nominal coverage under unresolved dependence or compensate for few independent blocks.
+
+Remedy: make the conditional estimand prominent beside the headline intervals. Treat roster transfer as unmeasured, and obtain individual-context evidence with enough independent groups. Validate interval coverage under plausible cluster dependence.
+
+4. Major — Experiments 137 and 139 support a cautionary deployment result, not a validated acceptance procedure.
+
+Evidence: experiment 137, run137.py:80–87, accepts a selected judge whenever its pooled out-of-fold loss beats the constant by just 10⁻¹². These same predictions select the winner. Cross-validation protects individual calibration fits, but the subsequent selection-and-acceptance step still favors favorable validation noise.
+
+Experiment 139 supplies a concrete failure:
+
+- XSumFaith retained a judge in 1,364 draws; it lost to the matched constant in 1,339 of them.
+- Mean test normalized RPS was 0.09892 with fallback versus 0.09145 for the constant.
+- On FRANK, all 55 fallback decisions rejected a judge that would have beaten the constant; fallback increased loss by 0.23 skill points, with paired 95% interval [0.07, 0.38] and Holm-adjusted p=0.0368.
+
+These are recorded in results139.json and sections/C_deployment.tex:69–85. The XSumFaith comparison is inconclusive after multiplicity correction; the adverse deployment counts are descriptive repeated draws on one fixed test set.
+
+The review reports these results accurately. They constrain the practical contribution. Experiment 137’s Humicroedit success also depends on a restrictive nine-map calibration grid: every judge reaches the same boundary (C_deployment.tex:41–43).
+
+Remedy: present fallback as an evaluated heuristic with documented failures. A claim of reliable acceptance needs a separately validated decision rule accounting for selection uncertainty and calibration flexibility. Report discrimination and event-rate costs alongside forecast loss, as the appendix already begins doing.
+
+5. Major — Experiment 138 is a useful prospective check, but its frozen design cannot resolve the broad readiness concerns.
+
+Strengths: PROTOCOL.md:19–27 specifies matched votes, a constant comparator, multiplicity correction and a pretest lock. analyze.py:369–386 reconstructs that lock before opening test labels. Its shared bootstrap correctly preserves dependence among the six model pairs.
+
+Limits: PROTOCOL.md:9–15 restricts the study to one previously used corpus, short prompt-response pairs, twelve convenience checkpoints and six fixed two-candidate searches. Lines 23–27 condition primary inference on one validation draw and one split; independent recalibration is secondary. Four hundred test items can estimate the performance of those frozen choices, but cannot establish expected selector performance over new 100-vote validation samples.
+
+Elicitation also changes the construct: predict.py:10–32 requests one rating and conditions on five bare-digit tokens. Low digit mass is retained. This evaluates a particular constrained-token judge implementation, not an explicitly elicited human-rating histogram. The protocol correctly acknowledges that distinction.
+
+Remedy: complete and report 138 under its existing protocol, including failures and all four primary contrasts. Do not count its six pairs as six independent studies or interpret a raw-selection win as establishing calibrated deployment superiority. Any broader study should be separately preregistered. No unfinished 138 outcome counts toward this review.
+
+6. Minor — The existing supplement builder does not match the blinded edition, and reproduction coverage is incomplete.
+
+Evidence: scripts/build_review_edition.py:21–25 excludes an auxiliary study because applicable review and release permissions could not be verified. However, scripts/build_anonymous_supplement.py:266–269 still includes experiment 111 artifacts, and lines 758–775 require the historical main.tex/main.pdf. Its curated list also lacks experiments 137 and 139.
+
+This is a packaging mismatch, not evidence that review.pdf itself contains the omitted study. Experiment 139’s README.md:13 accurately states that its portable tests cannot reconstruct the observations or bootstrap draws.
+
+Remedy: produce an explicitly review-scoped supplement, excluding the omitted study and historical manuscript while including the retained deployment analyses. State which results are independently replayable and provide permitted reconstruction instructions for the others.
+
+The finding that would change my view most is a preregistered, materially positive advantage over both correlation and mean-error selection on fresh K≥3 human-rated tasks, using competent judges, full individual contexts, identical calibration opportunities and a matched constant. I would want the benefit to persist across independent validation samples, with uncertainty covering that selection variation and a useful deployed winner. A convincing mean-error contrast from 138 would help, but one conditional raw-selection result would not establish that broader conclusion.
+
+VERDICT: DO-NOT-MERGE

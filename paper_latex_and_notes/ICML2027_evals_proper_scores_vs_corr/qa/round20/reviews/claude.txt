@@ -1,0 +1,47 @@
+Numbers in Appendix E check out against the result files; now writing the review.
+
+**Reviewer:** Claude Fable 5.1 (`claude-fable-5-1`), max effort. Snapshot only; no files written, no agents, no prior reviews read. Inspected `review.pdf` (32 pp.), the LaTeX sources, `scripts/build_review_edition.py`, experiments 132, 133, 134, 137, 138, 139, the registration records of 109, 112–117, two Lean axiom logs (130A, 131A), and `generated/numbers.json`.
+
+## Overall assessment (opinion)
+
+**Readiness.** Not ready for a regular ICML submission as it stands. The paper is unusually transparent and the theory is correct, but the headline evidence is weaker than the abstract reads: the preregistered "confirmations" are dominated by pools in which every judge is worse than a constant, the frontier-pool effects are small (+4.42/+2.77 and +7.14/+4.76 skill points) or absent (114 refuted, 117 inconclusive), the 16-set synthesis rests on two judge pools, and the deployment appendix reports single-split p-values that the paper's own variance decomposition shows are not informative. After restructuring around the frontier-pool results and the constant-baseline recommendation, it could become a credible ICML paper, more likely as a careful boundary-result paper than a positive one.
+
+**Award caliber.** No. The theory (Proposition 1 is Murphy's 1988 decomposition; Propositions 3–4 are Hoeffding) is elementary, and Guerdan et al. (2025) already showed forced-choice validation selects judges with higher downstream regret. The distinct contributions are the preregistered selection tests, the constant-baseline check, and the negative results.
+
+**What would change my view.** A preregistered test on new corpora with two independent frontier pools in which (i) every candidate beats the constant, (ii) proper selection beats both correlations by a pre-specified margin of at least 2 sp with intervals excluding the margin, and (iii) a downstream decision (pass rate or system ranking) improves. Experiment 138 as frozen cannot supply this (see below).
+
+## Findings
+
+### Blocker
+
+**B1. The abstract's tally counts as "advantages" three confirmations in which the proper-score pick is itself worse than ignoring the item.** `main.tex` abstract and `sections/06_limits.tex:13` say "six of eleven preregistered tests confirm the advantage." Of the six (94, 99, 100, 109, 112, 113A), three are pools where all judges trail the base rate: Exp 99 (`04b_stress_tests.tex:6`: best judge 0.280 vs base rate 0.232), Exp 100 (`:7`: 0.105 vs 0.094), Exp 109 (`experiments/109_*/RESULTS.md:26`: 0.2540 vs 0.2500). Exp 94's gain is 76–84% Humicroedit, where all seven judges lose to a constant (`04_results.tex:35-36`). **Concrete counterexample:** Exp 100 XSumFaith is "CONFIRMED +53.04 sp", yet Appendix E (`C_deployment.tex:76-77`, from `139_*/results.md`) shows the proper-selected, recalibrated, fallback-guarded policy still loses to the constant by 8.17 points [−16.92, −0.67], and discrimination falls (AUC 0.696 to 0.637). The same holds on Arena (−0.84 vs constant). So in half the confirmations the "advantage" is picking the least-bad judge nobody should deploy. Only 112 and 113A confirm in pools with usable judges, with gains of 4–7 sp. The title and recommendation survive; the tally does not. **Remedy:** split Table 1 and the abstract by whether the selected judge beats the constant; lead with 112/113A/114/117.
+
+### Major
+
+**M1. Appendix E and Section 4.6 present single-split p-values as findings.** `04b_stress_tests.tex:44` reports that fallback "cost 0.23 sp on open-weight FRANK"; `C_deployment.tex:79` gives p=0.0368; `:41` gives p=0.0040. All of 137/139 condition on one fixed group split (`run137.py:227-233`) and resample only test groups (`:127-133`). The paper's own Exp 129B/130C (review.pdf pp. 27–28, Table 35) show 81–94% of single-split variance is between-split: Exp 124's single FRANK F6 split gave 0.00 while the 200-split mean was +4.64 sp; HelpSteer3's single split (+8.21) sat at the 96.5th percentile. **Counterexample:** by the paper's own numbers, a 0.23-sp single-split difference is well inside split-to-split noise, so "fallback fails on FRANK" is not established. **Remedy:** rerun 137/139 over 50 or more splits and report split-level intervals, or label every Appendix E p-value descriptive and delete the FRANK sentence from Section 4.6.
+
+**M2. The 16-set synthesis treats sets as independent while sharing two judge pools and repeated corpora.** `04b_stress_tests.tex:9` leads with HKSJ [1.84, 19.89]; D.17 (review.pdf p. 29) concedes nine sets reuse five frontier judges and seven reuse seven open-weight judges, with pool means +5.42/+3.45 vs +22.43/+16.31 sp. DICES-350/990, three ChaosNLI sets and two DynaSent rounds also share annotation designs. The effective number of independent replications for a pool-dependent effect is closer to 2 than 16. **Remedy:** report the synthesis as descriptive with pool-stratified estimates in the abstract, or fit a pool-level random effect.
+
+**M3. Exp 138's frozen design cannot answer the paper's open question and re-introduces a known extraction failure.** (Prospective; no outcomes assumed.)
+- Roster (`roster.json`): twelve checkpoints of 0.5–7B parameters, mostly under 2B (danube3-500m, Qwen3-0.6B, TinyLlama-1.1B). This is weaker than any pool in the paper; it will likely replicate "all judges below base rate," which B1 already shows is uninformative about deployable judges. `PROTOCOL.md` says "no pool is screened for quality"; it also pre-specifies no interpretation for the all-below-constant case.
+- Extraction (`predict.py:28-32`): conditions on bare digit tokens only and excludes space-prefixed tokens. Exp 94's Amendment 01 (review.pdf p. 12) found exactly this bug for tokenizers that emit a whitespace token first; several roster tokenizers (TinyLlama, zephyr-7b-beta) are SentencePiece. The protocol retains every prediction "regardless of digit mass" with no usability gate, so low-mass garbage forecasts count as judges. **Remedy before scoring:** add the disjoint-prefix formula or a pre-specified median-mass gate, as Exp 94 did.
+- Inference: one validation draw and one split (`analyze.py:204-215`), with M1's problem built in; power statement in `PROTOCOL.md` detects about 0.017 raw loss (about 10 sp), above every frontier effect in the paper, so INCONCLUSIVE is the likely outcome by design. Two-candidate pairs averaged over six pairs further dilute any effect. Forecasts are split across two hosts with PyTorch 2.10 and 2.15 (`CKPT_corr-individual-judges.md`).
+- Positive: hashes pinned, lock-before-score, Holm over four tests, constant comparator, no imputation; `analyze.py` scoring (`rps`, `transform`, bootstrap pairing) is correct on inspection.
+
+### Minor
+
+- **Provenance gap.** `scripts/verify_numbers.py` covers Exp 132 but not 137/139 (`grep` finds no `results137`/`results139`). I recomputed every Appendix E figure from `results137.json` and `results139.json` (losses, deployments, AUC 0.548/0.500, pass errors 4.09/3.38 and 5.58/4.05, counts 1,339/1,364 and 55, gains and Holm p) and they match. Add them to the checker. No receipt records `review.pdf`'s SHA-256 (`4484cbb9…`); the build is deterministic in principle but unrecorded in this snapshot. I did not rebuild, to avoid writing files.
+- **Coverage.** HelpSteer2 in Appendix E has 10 test clusters (`C_deployment.tex:24`); percentile intervals from 10 clusters undercover (the cited Cameron and Miller 2015). `137_*/results.md` says so; the PDF does not.
+- **Calibrator artifact.** The 45.69-sp Humicroedit cost (`C_deployment.tex:41`) arises with all seven judges at the grid boundary (slope 0.5, shift +0.5); the caveat at `:42-43` should accompany the Section 4.6 citation.
+- **Units.** Section 4.1 reports skill as fractions (−0.087, −0.65 to −1.99) while elsewhere skill is in points; a reader may read −0.65 as −0.65 sp. `e94_humi_raw_range` confirms fractions.
+- **Lean wording.** `02_theory.tex` says every [L] step is Lean-checked; Table 6 notes the Hoeffding and label-noise steps are "separate lemmas, chained on paper." Say so in the main text. Spot checks of 130A and 131A axiom logs show standard axioms only.
+- **Design drift disclosed but under-flagged.** Exp 94's Amendment 02 added gemma-3-27b-it after elicitation began (Section 3); Exp 96 and 114 excluded judges pre-scoring for usability. These are honest but should appear in Limitations.
+- **Blinding.** No identifying strings, paths or the omitted human study remain in the PDF text (scan for CodeSpec, S45, Exp 111, names, paths: none). The scope note is present (p. 12).
+
+## Factual errors found
+
+None in the numbers I traced (abstract, Tables 1–3, 8–10, Appendix E, the 9/11 witness, the 1/52 vs 3/320 and 77/3952 fractions). The findings above are scope, inference and framing problems, not arithmetic.
+
+**TLDR-end:** [corr-vs-ce: ICML 2027 paper readiness QA] Theory correct but elementary; numbers trace to sources; the abstract's "six confirm" counts three pools where the proper-score pick is worse than a constant (Exp 100: +53 sp "confirmed" yet −8.17 sp vs constant in Exp 139); Appendix E p-values are single-split; synthesis has effectively two pools; Exp 138 as frozen uses sub-2B judges, bare-digit extraction without a mass gate, and one validation draw. Not award caliber; hold. Agent-sync log line not written per the no-write instruction.
+
+VERDICT: DO-NOT-MERGE

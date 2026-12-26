@@ -1,0 +1,52 @@
+Independent audit of `review.pdf` (32 pages) from this snapshot. The tree has no git metadata, so commit `9d1742d` could not be checked from git. Experiment 138 is still running; no 138 outcome is used. Lean was not recompiled here (that would write build files). Saved Exp 115 reports record a pass for the 81.82% witness; that is reading of those records, not a fresh compile. 137/139 numbers below were read from `results137.json` and `results139.json`. Model: Grok 4.7. Effort: not separately specified.
+
+The identification claim is the paper’s real strength: correlation of expected ratings does not identify an ordinal rating distribution, and a mean-matched three-category witness can have ranked probability score (RPS) skill `-9/11`. The selection evidence is weaker. Six of eleven frozen tests confirm lower regret, four are inconclusive, one refutes a one-point gain, and several confirmations rank judges that still lose to a constant. After ordinary writing, that is not a regular ICML case. It is not award caliber.
+
+A result that would change this view: a preregistered multi-judge choice on a new roster and new items, with the proper-score winner beating correlation and mean error, beating a constant fitted to the same votes, and with intervals that include validation-sample variation.
+
+Strongest surviving overstatement: the abstract says six of eleven preregistered tests “confirm the advantage.” Counterexample: Exp 99 is CONFIRMED at `+34.67/+32.82` skill points, yet every open-weight judge trails the in-sample base-rate RPS `0.232` (best Qwen2.5-1.5B `0.280`) (`experiments/99_.../primary_analysis/PRIMARY_TABLE.md` lines 9–10 and 49–54; `review.pdf` p. 6). The same pattern holds for Exp 100 (best `0.105` vs base `0.094`) and Exp 109 (all 7/7 trail `0.2500`). Relative regret is not a usable forecast.
+
+## Blocker
+
+1. **Factual overclaim: “confirm the advantage” counts relative wins among unusable judges.**
+   Evidence: `review.pdf` abstract p. 1; Table 1 p. 2 lists 99, 100 and 109 as Confirmed. Exp 94 Humicroedit, the largest confirmatory cell (`+74.15/+71.99`), has all seven judges at raw skill `-0.65` to `-1.99` (`part1_cells.csv` lines 2–8) and oracle raw skill `-0.646805` (`part3_selection.csv` Humicroedit `n=100`). The paper later reports that the Humicroedit proper-score pick has held-out normalized RPS `0.28672` vs `0.17566` for a same-vote constant (`review.pdf` p. 5; `B_overnight_appendix.tex` lines 778–781).
+   Remedy: In the abstract, Table 1 and conclusion, separate “lower regret than correlation” from “better than a constant.” Count a confirmation toward deployment only if the selected judge beats that constant.
+
+## Major
+
+2. **Scope of inference: 16 datasets, two judge pools.**
+   Evidence: abstract p. 1 reports `+10.87` `[1.84, 19.89]` vs Spearman and `+7.06` `[-0.40, 14.52]` vs Pearson. Limitations p. 8: “The 16 sets share just two judge pools.” Appendix D.17: nine sets reuse five frontier judges, seven reuse seven open-weight judges; equal-weight savings `+5.42/+3.45` vs `+22.43/+16.31`; intervals treat dataset effects as independent. Prediction intervals already span losses and gains (`[-7.55, 29.29]`, `[-5.04, 19.16]`). Pearson’s Hartung–Knapp interval includes 0.
+   Remedy: Lead with the two-pool description. Do not present the 16-set Hartung–Knapp p-value as evidence about new judge pools.
+
+3. **Dependence and coverage of the headline intervals.**
+   Evidence: Exp 94 intervals are percentiles of bootstrap-replicate means (`03_methods.tex` lines 12–13). Exp 137/139 intervals condition on one split and 2,000 validation draws (`PROTOCOL.md` 137 lines 42–43; 139 lines 36–37). HelpSteer2 in 137 has 10 test blocks (`results.md` line 75). Arena studies have one vote per battle (`B_overnight_appendix.tex` line 1555). Hoeffding bounds in `02_theory.tex` lines 40–41 assume independent item gaps; the experiments use clustered headlines, articles and batches.
+   Remedy: State the resampling unit and what is held fixed next to every headline interval. Do not apply the independent-item sample-size bound to clustered panels.
+
+4. **Deployment with a constant fallback is not a reliable rule (137, 139).**
+   Evidence, matching the paper’s appendix numbers: 137 Humicroedit deployed a judge in `0/2000` draws; fallback vs always-deploy `+45.69` `[41.96, 49.60]`. 137 HelpSteer2/3 and frontier FRANK always deployed and beat the constant. 139 XSumFaith: with fallback, loss `0.09892` vs constant `0.09145`; gain vs constant `-8.17` `[-16.92, -0.67]`, Holm `p=0.1980`; retained judge worse than the constant in `1339/1364` deployments. 139 open-weight FRANK: fallback raised loss by `0.23` `[0.07, 0.38]`, Holm `p=0.0368`; all `55/55` fallback draws rejected a judge that would have beaten the constant. Body p. 7 reports only the `45.69` save and the `0.23` cost. Once every selector can fall back, 137 has `0/12` Holm-significant selector gaps; 139 FRANK still favors RPS over correlation, while XSumFaith does not.
+   Remedy: Put the XSumFaith loss to the constant and the FRANK fallback error in the body. Treat fallback as a panel-specific check, not a general deployment theorem. `test139.py` checks aggregates only and cannot rebuild votes (`README.md` lines 12–14).
+
+5. **Practical gap vs mean error is small in the pools that already beat a constant.**
+   Evidence: `review.pdf` p. 7: on HelpSteer2/3, proper score and mean error chose the same judge in `1947` and `1809` of `2000` raw draws; none of four intervals excluded 0. 137 binary FRANK: RPS and mean error chose identically. 139: same on both binary panels. Accuracy selection in Exp 94 is Holm-worse than proper selection only on Humicroedit (`04_results.tex` line 32).
+   Opinion: the identification theorem is classical (Gneiting–Raftery; Murphy). Guerdan et al. (2025) already compare distributional validation by selection regret. The increment is preregistered Spearman/Pearson vs strictly proper scores on ~100 single ratings. That increment is not shown to beat mean error on usable pools.
+   Remedy: Make mean error a primary comparator in the body, not only an appendix check.
+
+6. **Experiment 138, prospective: frozen design cannot answer the paper’s selection question.**
+   Evidence: `PROTOCOL.md` lines 8–9 and 16–17: six two-candidate pairs, one validation sample, HelpSteer2 reuse, 2,000-byte cap. `prep_manifest.json`: 1,889 rows dropped for length; 600 short pairs kept. `roster.json`: 0.5B–7B convenience models, hash-paired (e.g. Zephyr-7B with LFM2-1.2B). `analyze.py` lines 13 and 312–314 average six pairs that share 400 test items; bootstrap is item-only (lines 251–256, 331). Protocol line 9: no rater IDs. `predict.py` lines 29–33: bare digits only; no Exp 94-style mass gate. Primary arm has no constant fallback (`PROTOCOL.md` lines 21–23). `CKPT_corr-individual-judges.md` line 29: PyTorch 2.10.0 vs 2.15.0 across hosts. `results.md`: inference in progress, no endpoint.
+   Remedy: If 138 is meant to support ICML, freeze a multi-judge pool, a constant check, a usability gate, and uncertainty over validation draws. Do not add 138 to the eleven tests. Do not treat a two-judge HelpSteer2 result as evidence about the paper’s seven-judge pools.
+
+7. **Provenance gap for 137/139.**
+   Evidence: `review.pdf` p. 2: “IDs 64 and 90–133”. Ledger last empirical row is 132–136 (`A_appendix.tex` line 61). Appendix E reports 137 and 139, but they are absent from Table 5.
+   Remedy: Add 137 and 139 to the ledger and the ID range, with exploratory / reused-data status.
+
+## Minor
+
+8. **Witness described as a judge.** Abstract p. 1: “A three-category judge … 81.82% higher risk.” The Lean instance is two items (`OrdinalShape115.lean` lines 221–223, 302–307). Risk `9/20` vs base `99/400` gives skill `-9/11`. Say “constructed witness.”
+
+9. **Finite-N theory vs one-vote selection.** `02_theory.tex` line 10: one rating per item unbiased for a fixed judge, before selection. Selection uses those same votes. 137/139 note that reuse (`C_deployment.tex` line 15). Keep that caveat next to Proposition 3.
+
+10. **Review-edition omission is disclosed, and the PDF scan found no CodeSpec / Exp 111 / 131B markers.** Scope note is on the appendix ledger page. `main.pdf` remains the historical edition.
+
+Readiness opinion: hold. Narrow the abstract to identification plus relative regret in miscalibrated pools; require a constant check before any deployment claim; do not wait on 138 as currently frozen.
+
+VERDICT: DO-NOT-MERGE

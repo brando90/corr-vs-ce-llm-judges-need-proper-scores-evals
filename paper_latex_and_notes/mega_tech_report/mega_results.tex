@@ -30,6 +30,10 @@
 26 & 12-25-2026 & 136 & Three of six FRANK contrasts passed with five test batches per stratum. Neither comparison passed on Arena. \\
 27 & 12-26-2026 & 137 & On Humicroedit, fallback saved 45.69 points of constant risk but removed ranking information. \\
 28 & 12-26-2026 & 139 & On FRANK, falling back to a constant increased the loss of the selected judge by 0.23 points. \\
+29 & 12-26-2026 & 138 & Within six fixed judge pairs, proper selection beat the other rules but trailed the constant by 22.45 points. \\
+30 & 12-26-2026 & 140 & When we also resampled validation prompts, the proper choice lost to the constant in 9,994 of 10,000 draws. \\
+31 & 12-26-2026 & 141 & Reserving 40 of 100 votes for acceptance increased loss on five of six previously studied panels. \\
+32 & 12-26-2026 & 142 & All four rules agreed within each sample. The shared choice saved 1.48 points conditional on development data. \\
 \bottomrule
 \end{longtable}
 
@@ -172,3 +176,23 @@
 \section{When a validation check discards a useful judge}
 \ResultMeta{28}{139}{12-26-2026 12:04}{139_calibrated_fallback_on_weak_open_weight_judges_start_26Dec2026}
 \input{results/139_weak_judges}
+
+\clearpage
+\section{Full-text forecasts on individual prompts}
+\ResultMeta{29}{138}{12-26-2026 12:25}{138_full_text_individual_judges_start_26Dec2026}
+\input{results/138_individual_pairs}
+
+\clearpage
+\section{Selecting among twelve individual judges}
+\ResultMeta{30}{140}{12-26-2026 12:25}{140_twelve_judge_selection_with_validation_uncertainty_start_26Dec2026}
+\input{results/140_full_roster}
+
+\clearpage
+\section{Reserving human votes to accept a judge}
+\ResultMeta{31}{141}{12-26-2026 12:25}{141_separate_acceptance_votes_for_calibrated_judges_start_26Dec2026}
+\input{results/141_reserved_votes}
+
+\clearpage
+\section{Disjoint replication with matched calibration}
+\ResultMeta{32}{142}{12-26-2026 12:37}{142_calibrated_individual_judges_disjoint_replication_start_26Dec2026}
+\input{results/142_disjoint_calibration}

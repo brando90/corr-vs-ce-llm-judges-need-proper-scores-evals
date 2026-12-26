@@ -1,0 +1,17 @@
+%% title: Selecting among twelve individual judges
+%% result-date: 12-26-2026
+%% result-time: 12:25
+%% experiment: 140_twelve_judge_selection_with_validation_uncertainty_start_26Dec2026
+%% headline: When we also resampled validation prompts, the proper choice lost to the constant in 9,994 of 10,000 draws.
+%% status: Complete, prospective extension using the same forecasts as 138
+
+\paragraph{Choosing among all twelve judges (Exp.~140).}
+We registered this extension before seeing Exp.~138 outcomes. It reuses the same HelpSteer2 forecasts and 400 test prompts.
+For each of 2,000 draws of one recorded vote per fixed validation prompt ($n=100$), each rule searched all twelve raw judges.
+Mean test normalized ranked probability score was $0.20474$ for proper selection.
+Selection by Spearman, Pearson and mean squared error of expected ratings incurred $0.04292$, $0.01331$ and $0.00912$ more loss, respectively (all Holm-adjusted $p\leq0.0036$ across six tests).
+The validation marginal did better still ($0.18197$).
+Its loss minus the proper pick's was $-0.02277$ $[-0.02955,-0.01588]$ (paired 95\% percentile interval from 10,000 test-prompt resamples, conditional on validation).
+The proper pick never improved on the validation loss of the fitted marginal, so the fallback used the constant on all 2,000 draws.
+When we also resampled validation prompts and repeated selection, the proper pick lost to the constant in 9,994 of 10,000 joint draws.
+These frequencies describe stability on one panel.

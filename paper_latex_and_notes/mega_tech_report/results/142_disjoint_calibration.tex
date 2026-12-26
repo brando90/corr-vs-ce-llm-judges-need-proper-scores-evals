@@ -1,0 +1,53 @@
+%% title: Disjoint replication with matched calibration
+%% result-date: 12-26-2026
+%% result-time: 12:37
+%% experiment: 142_calibrated_individual_judges_disjoint_replication_start_26Dec2026
+%% headline: All four rules agreed within each sample. The shared choice saved 1.48 points conditional on development data.
+%% status: Complete, prospective on further disjoint prompts from the same public corpus
+
+\paragraph{Separate calibration and selection samples (142).}
+After seeing the results on the first sample of 600 HelpSteer2 prompts (138 and 140), we froze a new comparison before collecting forecasts.
+We excluded all 600 earlier prompts and answers in addition to the prior exclusions.
+We took 900 further full-text HelpSteer2 items in hash order, raising the combined limit to 3,000 bytes.
+We used the four locally available accelerator checkpoints whose median digit probability exceeded 0.9 in Exp.~138.
+All four cleared the prespecified replication threshold of 0.8. We retained the four predictions below 0.5 among the 3,600 new predictions.
+
+For each of two disjoint development samples we used one vote per prompt.
+For each judge we binned expected grades at their empirical tertiles on 100 calibration items.
+Each bin predicted its human vote histogram with 20 pseudo-votes distributed according to the calibration marginal.
+Thus the raw grade distribution entered only through its mean.
+We tested whether choosing on the resulting calibrated distribution added value.
+All four rules exhaustively searched these fitted forecasts on 100 other votes.
+The constant used all 200 votes. We locked choices before evaluating 1,701 individual votes on 500 shared test prompts.
+
+\begin{center}
+\FitWidth{\begin{tabular}{lrrrrrr}
+\toprule
+Sample & Granite 3.3 2B & SmolLM2 1.7B & AFM 4.5B & Zephyr 7B & Constant & Gain [95\% interval] \\
+\midrule
+A & 0.17303 & 0.17633 & \textbf{0.17214} & 0.17949 & 0.17192 & $-0.13\;[-1.18,1.00]$ \\
+B & \textbf{0.16755} & 0.17563 & 0.16872 & 0.17302 & 0.17288 & $+3.08\;[1.12,4.98]$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+Entries are test normalized ranked probability score (RPS), lower better. Bold marks the common choice on validation.
+Gain is constant loss minus selected loss in points relative to the corresponding constant.
+All rules chose AFM in A and Granite in B. Each selector contrast was exactly zero on these samples (adjusted $p=1$).
+Averaging losses across arms, the chosen forecasts scored 0.16985 versus 0.17240 for the constant.
+The gain was $+1.48$ $[0.43,2.49]$ points (Holm-adjusted $p=0.0216$ across four comparisons).
+The lower bound missed the prespecified one-point threshold for material gain.
+Absolute error in the rate of ratings at least 3 averaged 5.14 percentage points versus 2.25 for the constant.
+
+The pointwise 95\% intervals use 10,000 paired test-prompt resamples with both development samples fixed.
+We separately resampled all four development blocks, refitted the maps, selected again and resampled the common test prompts.
+The proper choice beat the constant in 49.5\% of 2,000 such draws (central 95\% range $[-4.18,2.88]$ points).
+This describes sensitivity to sampling the observed data. The two realized choices do not show that selection rules are generally equivalent.
+
+\paragraph{Numerical sensitivity.}
+We repeated all 3,600 forecasts with one item per tensor on the same accelerator and software.
+Changing the hardware batch from eight (two for Zephyr) to one altered 59 modal grades.
+The eight validation choices remained unchanged.
+The common gain over the constant was $+1.46$ $[0.49,2.40]$ points under the same conditional analysis.
+It was positive in 45.05\% of joint resamples.
+This post hoc check used the same items and votes.

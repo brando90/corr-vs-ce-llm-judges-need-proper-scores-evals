@@ -11,3 +11,7 @@ The solo GPU job passed the input digest checks. The first three models finished
 ## 12-26-2026 12:38 CST
 
 All 3,600 forecasts passed the checks. Lock 8640f37 preceded scoring. The primary analyses repeated byte for byte. A forecast-only check found one change in modal grade out of 84 sampled predictions under single-input execution. See BATCH_QA.md for a bounded full rerun, same GPU 9 if empty, peak expected 4–16 GB, session corr-batch-one, 10–25 minutes estimated and a one-hour timeout within the original resource budget. No paid resources. This will leave all primary evidence intact.
+
+## 12-26-2026 12:47 CST
+
+The full numerical rerun finished on the same GPU. After completion the device returned to 4 MiB used with no active process. All model versions, weight manifests, text hashes, digit tokens and devices match. The separate analysis reproduced twice. Its mode changed on 59 individual predictions and none of the locked selections. See BATCH_QA.md. The earlier estimates remain primary.

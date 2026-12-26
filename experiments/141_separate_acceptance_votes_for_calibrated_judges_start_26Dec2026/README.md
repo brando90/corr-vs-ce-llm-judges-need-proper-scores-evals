@@ -4,7 +4,11 @@
 
 **TLDR:** Experiment 141 tests whether using a proper score on separate acceptance votes improves the evaluation-time decision to deploy a selected judge or a constant.
 
-As of 12-26-2026 this is a planned exploratory analysis of six previously examined multi-vote panels. The [protocol](PROTOCOL.md) fixes 60 votes for selection and calibration and 40 votes from disjoint groups for acceptance. The two components must be joined before Holm correction.
+As of 12-26-2026 this is an exploratory analysis of six previously examined multi-vote panels. The [protocol](PROTOCOL.md) fixes 60 votes for selection and calibration and 40 votes from disjoint groups for acceptance. The two components must be joined before Holm correction.
+
+[Results](results.md) · [Reading guide](HOW_TO_READ_RESULTS.md) · [Aggregate estimates](results141.json) · [Dated Google results document](https://docs.google.com/document/d/14yp9AFjen82V4WVoXqbPdPKo5i_4YB9FUvWEQANpc7o/edit)
+
+Reserving acceptance votes lowered mean test loss on XSumFaith and raised it on the other five panels compared with using all 100 votes for both decisions. From this directory, run `python3 -B test_results141.py` to check the published aggregate file using only the Python standard library.
 
 ## Reproduce the full run
 

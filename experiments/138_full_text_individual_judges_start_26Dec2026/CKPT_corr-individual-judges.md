@@ -37,3 +37,7 @@ All four reviewers were assigned the blinded paper at 9d1742d, with the complete
 ## As of 12-26-2026 12:25 CST
 
 Completed 7,200/7,200 forecasts across 12 checkpoints. GPU memory returned to 4 MiB used after the final inference. All 12 prediction checksums and metadata match. The twelve-model extension and separate-acceptance comparison were registered in 2bc2afa before analysis. Both validation decision records reproduced byte for byte in Python 3.11.6 and NumPy 2.2.6. No test scores have been computed. The test partition remains local. No source text or personal vote list accompanies the forecasts.
+
+## As of 12-26-2026 12:29 CST
+
+After confirming both decision records on origin/main at 1a4aad6, the two primary analyses reproduced byte for byte. Experiment 138's independent scorer passed twice, including all 48 validation selections, 12 calibration choices, 168 policy losses and four paired comparisons. The new disjoint follow-up is Experiment 142.

@@ -1,0 +1,3545 @@
+{
+  "bootstrap": 10000,
+  "draws": 2000,
+  "folds": 5,
+  "grid": [
+    [
+      1.0,
+      0.0
+    ],
+    [
+      0.5,
+      -0.5
+    ],
+    [
+      0.5,
+      0.0
+    ],
+    [
+      0.5,
+      0.5
+    ],
+    [
+      1.0,
+      -0.5
+    ],
+    [
+      1.0,
+      0.5
+    ],
+    [
+      2.0,
+      -0.5
+    ],
+    [
+      2.0,
+      0.0
+    ],
+    [
+      2.0,
+      0.5
+    ]
+  ],
+  "holm_families": {
+    "multi_vote": [
+      "xsumfaith",
+      "frank"
+    ],
+    "single_vote_diagnostic": [
+      "arena"
+    ]
+  },
+  "modes": [
+    "raw",
+    "calibrated"
+  ],
+  "panels": {
+    "arena": {
+      "human_event_percent": 37.833333333333336,
+      "inputs_sha256": {
+        "counts": "6c0b79d7efab2610dec25ad54176ec3cdf7e31e847efcd0e2f44507053017f33",
+        "forecasts": {
+          "Qwen/Qwen2.5-1.5B-Instruct": "623ef92b7f710489b8ea5af97358bbff3dacafc37362bf223941f2952498fcdc",
+          "Qwen/Qwen2.5-7B-Instruct": "21dab301012250d41cb8875355b877988997a225c587cfcd236613d3614ed063",
+          "google/gemma-3-12b-it": "afa1316f4d852d35fe55a75e5e7006a0178d964bfc229ad551d3a27e162b5c15",
+          "google/gemma-3-27b-it": "26be771da8b8d11717479bde804d2b938672f7b46add56ffbbce873e0cc4648c",
+          "meta-llama/Llama-3.1-8B-Instruct": "db519b44dd4b400cad0465416ab02879c9d3f628d3752152fbacf7574934d800",
+          "microsoft/Phi-3.5-mini-instruct": "96d495cc8ab6331781a6f2afb4254ca0d0283d63c4ef9fe5b817e8cedda38d8f",
+          "mistralai/Mistral-7B-Instruct-v0.3": "a9d0b020830584d171c7ccebb61b608f03e4313ba55b7994f3dbab58dd672778"
+        },
+        "group_order": "bde714ae0bc35de5f1c47391e8868391baf8d0e53cd34020ee3e6ca161ab6c27",
+        "validation_mask": "1e2d894a9a11ea434ddd01208dbd2fac3db008c621bf7a54a31b62050ad2af49"
+      },
+      "judges": [
+        "meta-llama/Llama-3.1-8B-Instruct",
+        "google/gemma-3-12b-it",
+        "Qwen/Qwen2.5-7B-Instruct",
+        "Qwen/Qwen2.5-1.5B-Instruct",
+        "microsoft/Phi-3.5-mini-instruct",
+        "mistralai/Mistral-7B-Instruct-v0.3",
+        "google/gemma-3-27b-it"
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "policies": {
+        "calibrated_mean_error": {
+          "action_differs_from_proper": 369,
+          "auc": 0.5834478359621358,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            1659,
+            2,
+            63,
+            196,
+            0,
+            79,
+            1
+          ],
+          "deployed_by_map": [
+            1,
+            163,
+            929,
+            903,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 1986,
+          "event_percent": 29.648039597007266,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.24674018074876597,
+              0.2544886954223729
+            ],
+            "estimate": 0.25062402040335513
+          },
+          "pass_error_pp": 10.789915159760435,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            1659,
+            2,
+            63,
+            196,
+            0,
+            79,
+            1
+          ],
+          "selected_judge_differs_from_proper": 369,
+          "skill_sp": {
+            "ci95": [
+              -6.8134624096313985,
+              -5.125632257020433
+            ],
+            "estimate": -5.976625361477805
+          },
+          "switching_from_proper_harms": 109,
+          "switching_from_proper_helps": 260
+        },
+        "calibrated_mean_error_fallback": {
+          "action_differs_from_proper": 19,
+          "auc": 0.5080437675679985,
+          "deployed": 210,
+          "deployed_by_judge": [
+            136,
+            0,
+            21,
+            30,
+            0,
+            23,
+            0
+          ],
+          "deployed_by_map": [
+            0,
+            36,
+            91,
+            81,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 209,
+          "event_percent": 35.53009332253161,
+          "fallback": 1790,
+          "loss": {
+            "ci95": [
+              0.23594502191373093,
+              0.24087994368725116
+            ],
+            "estimate": 0.23842401192131246
+          },
+          "pass_error_pp": 4.441619374328918,
+          "rejected_better_than_constant": 13,
+          "retention": 0.105,
+          "selected_by_judge": [
+            1659,
+            2,
+            63,
+            196,
+            0,
+            79,
+            1
+          ],
+          "selected_judge_differs_from_proper": 369,
+          "skill_sp": {
+            "ci95": [
+              -0.9211338199755248,
+              -0.710659921026921
+            ],
+            "estimate": -0.8178391995310674
+          },
+          "switching_from_proper_harms": 4,
+          "switching_from_proper_helps": 15
+        },
+        "calibrated_pearson": {
+          "action_differs_from_proper": 1879,
+          "auc": 0.617442413318905,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            40,
+            786,
+            84,
+            25,
+            229,
+            317,
+            519
+          ],
+          "deployed_by_map": [
+            0,
+            1145,
+            199,
+            653,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 2000,
+          "event_percent": 44.77175990892452,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.3210828689292568,
+              0.34028387215479183
+            ],
+            "estimate": 0.33091335186600057
+          },
+          "pass_error_pp": 10.184466604413144,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            40,
+            786,
+            84,
+            25,
+            229,
+            317,
+            519
+          ],
+          "selected_judge_differs_from_proper": 1879,
+          "skill_sp": {
+            "ci95": [
+              -44.27820478351827,
+              -35.5080051593381
+            ],
+            "estimate": -39.927051929714196
+          },
+          "switching_from_proper_harms": 1877,
+          "switching_from_proper_helps": 2
+        },
+        "calibrated_pearson_fallback": {
+          "action_differs_from_proper": 174,
+          "auc": 0.5016763926698633,
+          "deployed": 51,
+          "deployed_by_judge": [
+            12,
+            0,
+            10,
+            11,
+            0,
+            18,
+            0
+          ],
+          "deployed_by_map": [
+            0,
+            18,
+            15,
+            16,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 51,
+          "event_percent": 35.85062788730852,
+          "fallback": 1949,
+          "loss": {
+            "ci95": [
+              0.23490892827951312,
+              0.23972146743853634
+            ],
+            "estimate": 0.23732093734977214
+          },
+          "pass_error_pp": 4.102817895090804,
+          "rejected_better_than_constant": 0,
+          "retention": 0.0255,
+          "selected_by_judge": [
+            40,
+            786,
+            84,
+            25,
+            229,
+            317,
+            519
+          ],
+          "selected_judge_differs_from_proper": 1879,
+          "skill_sp": {
+            "ci95": [
+              -0.402329000131616,
+              -0.2999721273891315
+            ],
+            "estimate": -0.3514029799469798
+          },
+          "switching_from_proper_harms": 3,
+          "switching_from_proper_helps": 171
+        },
+        "calibrated_proper": {
+          "action_differs_from_proper": 0,
+          "auc": 0.5738533882247168,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            1501,
+            1,
+            60,
+            364,
+            0,
+            74,
+            0
+          ],
+          "deployed_by_map": [
+            1,
+            142,
+            962,
+            890,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 1990,
+          "event_percent": 31.15905222066704,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.24792555813531894,
+              0.25520249340631534
+            ],
+            "estimate": 0.2515814742327605
+          },
+          "pass_error_pp": 10.280139474447093,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            1501,
+            1,
+            60,
+            364,
+            0,
+            74,
+            0
+          ],
+          "selected_judge_differs_from_proper": 0,
+          "skill_sp": {
+            "ci95": [
+              -7.171033843036649,
+              -5.580927726976521
+            ],
+            "estimate": -6.381485700149669
+          },
+          "switching_from_proper_harms": 0,
+          "switching_from_proper_helps": 0
+        },
+        "calibrated_proper_fallback": {
+          "action_differs_from_proper": 0,
+          "auc": 0.5083797053448051,
+          "deployed": 223,
+          "deployed_by_judge": [
+            146,
+            0,
+            21,
+            35,
+            0,
+            21,
+            0
+          ],
+          "deployed_by_map": [
+            0,
+            36,
+            96,
+            89,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 222,
+          "event_percent": 35.49799759330723,
+          "fallback": 1777,
+          "loss": {
+            "ci95": [
+              0.23599712765092867,
+              0.24094617882415156
+            ],
+            "estimate": 0.23848091258933435
+          },
+          "pass_error_pp": 4.475696830565143,
+          "rejected_better_than_constant": 9,
+          "retention": 0.1115,
+          "selected_by_judge": [
+            1501,
+            1,
+            60,
+            364,
+            0,
+            74,
+            0
+          ],
+          "selected_judge_differs_from_proper": 0,
+          "skill_sp": {
+            "ci95": [
+              -0.9463864219100959,
+              -0.7334466873206186
+            ],
+            "estimate": -0.8418997056552024
+          },
+          "switching_from_proper_harms": 0,
+          "switching_from_proper_helps": 0
+        },
+        "calibrated_spearman": {
+          "action_differs_from_proper": 1900,
+          "auc": 0.6228208643602886,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            30,
+            845,
+            68,
+            27,
+            156,
+            225,
+            649
+          ],
+          "deployed_by_map": [
+            0,
+            1235,
+            144,
+            618,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 1999,
+          "event_percent": 43.075223036422024,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.3223435961712381,
+              0.3430888766490622
+            ],
+            "estimate": 0.3330260215737122
+          },
+          "pass_error_pp": 8.891927059982475,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            30,
+            845,
+            68,
+            27,
+            156,
+            225,
+            649
+          ],
+          "selected_judge_differs_from_proper": 1900,
+          "skill_sp": {
+            "ci95": [
+              -45.4294511005342,
+              -36.04659504683932
+            ],
+            "estimate": -40.82039649328142
+          },
+          "switching_from_proper_harms": 1897,
+          "switching_from_proper_helps": 3
+        },
+        "calibrated_spearman_fallback": {
+          "action_differs_from_proper": 184,
+          "auc": 0.5012816703771067,
+          "deployed": 41,
+          "deployed_by_judge": [
+            8,
+            0,
+            8,
+            10,
+            0,
+            15,
+            0
+          ],
+          "deployed_by_map": [
+            0,
+            15,
+            11,
+            13,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 41,
+          "event_percent": 35.847982688891946,
+          "fallback": 1959,
+          "loss": {
+            "ci95": [
+              0.2347755488890755,
+              0.23957874298679144
+            ],
+            "estimate": 0.23718459745046097
+          },
+          "pass_error_pp": 4.086483141642186,
+          "rejected_better_than_constant": 1,
+          "retention": 0.0205,
+          "selected_by_judge": [
+            30,
+            845,
+            68,
+            27,
+            156,
+            225,
+            649
+          ],
+          "selected_judge_differs_from_proper": 1900,
+          "skill_sp": {
+            "ci95": [
+              -0.3360428686093553,
+              -0.2510594099205688
+            ],
+            "estimate": -0.2937515129891599
+          },
+          "switching_from_proper_harms": 3,
+          "switching_from_proper_helps": 181
+        },
+        "constant": {
+          "auc": 0.5,
+          "deployed": 0,
+          "event_percent": 35.75999271999999,
+          "fallback": 2000,
+          "loss": {
+            "ci95": [
+              0.234057942296952,
+              0.2389089396033445
+            ],
+            "estimate": 0.23648990477711157
+          },
+          "pass_error_pp": 4.0516583456666675,
+          "retention": 0.0,
+          "skill_sp": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          }
+        },
+        "raw_mean_error": {
+          "action_differs_from_proper": 1446,
+          "auc": 0.5943771098206588,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            1970,
+            0,
+            9,
+            15,
+            0,
+            6,
+            0
+          ],
+          "deployed_by_map": [
+            2000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 2000,
+          "event_percent": 18.744299298570564,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.2853298259042907,
+              0.29938455418536036
+            ],
+            "estimate": 0.292371950928194
+          },
+          "pass_error_pp": 19.305705095483678,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            1970,
+            0,
+            9,
+            15,
+            0,
+            6,
+            0
+          ],
+          "selected_judge_differs_from_proper": 1446,
+          "skill_sp": {
+            "ci95": [
+              -25.589220278486486,
+              -21.65794423979323
+            ],
+            "estimate": -23.62978081612004
+          },
+          "switching_from_proper_harms": 1296,
+          "switching_from_proper_helps": 150
+        },
+        "raw_mean_error_fallback": {
+          "action_differs_from_proper": 3,
+          "auc": 0.5000174430663982,
+          "deployed": 9,
+          "deployed_by_judge": [
+            0,
+            0,
+            1,
+            7,
+            0,
+            1,
+            0
+          ],
+          "deployed_by_map": [
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 9,
+          "event_percent": 35.79769955151706,
+          "fallback": 1991,
+          "loss": {
+            "ci95": [
+              0.2343299660590328,
+              0.23917094528933183
+            ],
+            "estimate": 0.23675313919840787
+          },
+          "pass_error_pp": 4.0922586350240175,
+          "rejected_better_than_constant": 0,
+          "retention": 0.0045,
+          "selected_by_judge": [
+            1970,
+            0,
+            9,
+            15,
+            0,
+            6,
+            0
+          ],
+          "selected_judge_differs_from_proper": 1446,
+          "skill_sp": {
+            "ci95": [
+              -0.12263344813425892,
+              -0.09970248900743106
+            ],
+            "estimate": -0.11130894637738642
+          },
+          "switching_from_proper_harms": 0,
+          "switching_from_proper_helps": 3
+        },
+        "raw_pearson": {
+          "action_differs_from_proper": 1807,
+          "auc": 0.6127475561659246,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            152,
+            637,
+            109,
+            47,
+            187,
+            364,
+            504
+          ],
+          "deployed_by_map": [
+            2000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 2000,
+          "event_percent": 40.460728055671744,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.34929555874161966,
+              0.36884233331674093
+            ],
+            "estimate": 0.3592069901037485
+          },
+          "pass_error_pp": 9.94944355221231,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            152,
+            637,
+            109,
+            47,
+            187,
+            364,
+            504
+          ],
+          "selected_judge_differs_from_proper": 1807,
+          "skill_sp": {
+            "ci95": [
+              -56.23588675292309,
+              -47.39926174823882
+            ],
+            "estimate": -51.89104602257593
+          },
+          "switching_from_proper_harms": 1801,
+          "switching_from_proper_helps": 6
+        },
+        "raw_pearson_fallback": {
+          "action_differs_from_proper": 6,
+          "auc": 0.4999998239509395,
+          "deployed": 6,
+          "deployed_by_judge": [
+            0,
+            0,
+            0,
+            5,
+            0,
+            1,
+            0
+          ],
+          "deployed_by_map": [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 6,
+          "event_percent": 35.792825116510336,
+          "fallback": 1994,
+          "loss": {
+            "ci95": [
+              0.23423424549205393,
+              0.2390742813871524
+            ],
+            "estimate": 0.23665783084183664
+          },
+          "pass_error_pp": 4.076824071510336,
+          "rejected_better_than_constant": 0,
+          "retention": 0.003,
+          "selected_by_judge": [
+            152,
+            637,
+            109,
+            47,
+            187,
+            364,
+            504
+          ],
+          "selected_judge_differs_from_proper": 1807,
+          "skill_sp": {
+            "ci95": [
+              -0.07918010428029254,
+              -0.06279768812237074
+            ],
+            "estimate": -0.07100770956094404
+          },
+          "switching_from_proper_harms": 0,
+          "switching_from_proper_helps": 6
+        },
+        "raw_proper": {
+          "action_differs_from_proper": 0,
+          "auc": 0.5199393097621973,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            526,
+            2,
+            47,
+            1311,
+            0,
+            114,
+            0
+          ],
+          "deployed_by_map": [
+            2000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 2000,
+          "event_percent": 41.494822794452006,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.28462595103056304,
+              0.2963292634921509
+            ],
+            "estimate": 0.29052220285355385
+          },
+          "pass_error_pp": 14.644177996410926,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            526,
+            2,
+            47,
+            1311,
+            0,
+            114,
+            0
+          ],
+          "selected_judge_differs_from_proper": 0,
+          "skill_sp": {
+            "ci95": [
+              -25.078575719675335,
+              -20.578648325464478
+            ],
+            "estimate": -22.84761293610691
+          },
+          "switching_from_proper_harms": 0,
+          "switching_from_proper_helps": 0
+        },
+        "raw_proper_fallback": {
+          "action_differs_from_proper": 0,
+          "auc": 0.4999892209626082,
+          "deployed": 12,
+          "deployed_by_judge": [
+            0,
+            0,
+            1,
+            10,
+            0,
+            1,
+            0
+          ],
+          "deployed_by_map": [
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 12,
+          "event_percent": 35.81018130865738,
+          "fallback": 1988,
+          "loss": {
+            "ci95": [
+              0.23440071212578786,
+              0.2392433401452336
+            ],
+            "estimate": 0.2368237157027259
+          },
+          "pass_error_pp": 4.104740392164326,
+          "rejected_better_than_constant": 0,
+          "retention": 0.006,
+          "selected_by_judge": [
+            526,
+            2,
+            47,
+            1311,
+            0,
+            114,
+            0
+          ],
+          "selected_judge_differs_from_proper": 0,
+          "skill_sp": {
+            "ci95": [
+              -0.15671111936219673,
+              -0.12546023704932185
+            ],
+            "estimate": -0.14115229397591023
+          },
+          "switching_from_proper_harms": 0,
+          "switching_from_proper_helps": 0
+        },
+        "raw_spearman": {
+          "action_differs_from_proper": 1867,
+          "auc": 0.6208879259501482,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            73,
+            847,
+            74,
+            41,
+            128,
+            271,
+            566
+          ],
+          "deployed_by_map": [
+            2000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 2000,
+          "event_percent": 40.31529667223449,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.35205819636870084,
+              0.37415217430469916
+            ],
+            "estimate": 0.3633898941095069
+          },
+          "pass_error_pp": 8.014356694640217,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            73,
+            847,
+            74,
+            41,
+            128,
+            271,
+            566
+          ],
+          "selected_judge_differs_from_proper": 1867,
+          "skill_sp": {
+            "ci95": [
+              -58.56175749018426,
+              -48.59480221567063
+            ],
+            "estimate": -53.65979129299274
+          },
+          "switching_from_proper_harms": 1864,
+          "switching_from_proper_helps": 3
+        },
+        "raw_spearman_fallback": {
+          "action_differs_from_proper": 6,
+          "auc": 0.4999998239509395,
+          "deployed": 6,
+          "deployed_by_judge": [
+            0,
+            0,
+            0,
+            5,
+            0,
+            1,
+            0
+          ],
+          "deployed_by_map": [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 6,
+          "event_percent": 35.792825116510336,
+          "fallback": 1994,
+          "loss": {
+            "ci95": [
+              0.23423424549205393,
+              0.2390742813871524
+            ],
+            "estimate": 0.23665783084183664
+          },
+          "pass_error_pp": 4.076824071510336,
+          "rejected_better_than_constant": 0,
+          "retention": 0.003,
+          "selected_by_judge": [
+            73,
+            847,
+            74,
+            41,
+            128,
+            271,
+            566
+          ],
+          "selected_judge_differs_from_proper": 1867,
+          "skill_sp": {
+            "ci95": [
+              -0.07918010428029254,
+              -0.06279768812237074
+            ],
+            "estimate": -0.07100770956094404
+          },
+          "switching_from_proper_harms": 0,
+          "switching_from_proper_helps": 6
+        }
+      },
+      "single_vote_diagnostic": true,
+      "target_gain_sp": {
+        "calibrated_mean_error_fallback": {
+          "ci95": [
+            -0.030423994093506834,
+            -0.01753979611180825
+          ],
+          "estimate": -0.024060506124147035,
+          "p": 0.00019998000199980003,
+          "p_holm": 0.000999900009999,
+          "positive": false
+        },
+        "calibrated_pearson_fallback": {
+          "ci95": [
+            -0.55895607926422,
+            -0.4206155953185437
+          ],
+          "estimate": -0.49049672570821634,
+          "p": 0.00019998000199980003,
+          "p_holm": 0.000999900009999,
+          "positive": false
+        },
+        "calibrated_proper": {
+          "ci95": [
+            4.831789821945585,
+            6.233639330081529
+          ],
+          "estimate": 5.53958599449446,
+          "p": 0.00019998000199980003,
+          "p_holm": 0.000999900009999,
+          "positive": true
+        },
+        "calibrated_spearman_fallback": {
+          "ci95": [
+            -0.622676708468519,
+            -0.4721398106458797
+          ],
+          "estimate": -0.5481481926660405,
+          "p": 0.00019998000199980003,
+          "p_holm": 0.000999900009999,
+          "positive": false
+        },
+        "constant": {
+          "ci95": [
+            -0.9463864219101068,
+            -0.7334466873206276
+          ],
+          "estimate": -0.8418997056552056,
+          "p": 0.00019998000199980003,
+          "p_holm": 0.000999900009999,
+          "positive": false
+        },
+        "raw_proper": {
+          "ci95": [
+            19.804276404147757,
+            24.17530491650523
+          ],
+          "estimate": 22.005713230451715
+        },
+        "raw_proper_fallback": {
+          "ci95": [
+            -0.7994134259778638,
+            -0.598815894213019
+          ],
+          "estimate": -0.700747411679301
+        }
+      },
+      "test_groups": 2400,
+      "test_items": 2400,
+      "test_votes": 2400,
+      "threshold": 2,
+      "validation_diagnostics": {
+        "fold_fit_ties": 0,
+        "refit_map_counts_by_judge": [
+          [
+            0,
+            71,
+            975,
+            954,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1588,
+            0,
+            412,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1349,
+            574,
+            77,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            9,
+            1057,
+            925,
+            0,
+            7,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2000,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            910,
+            883,
+            207,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1217,
+            35,
+            748,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "refit_ties": 0,
+        "selection_ties": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0
+          ]
+        ],
+        "undefined_correlations": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "validation_groups": 2400,
+      "validation_items": 2400,
+      "validation_votes": 2400,
+      "votes": 4800
+    },
+    "frank": {
+      "human_event_percent": 46.3973063973064,
+      "inputs_sha256": {
+        "counts": "9e52cf73620c49a2d522712ce95075f87d6a5d9cf22f6a5e9acb9ecae05d6f6a",
+        "forecasts": {
+          "Qwen/Qwen2.5-1.5B-Instruct": "76247127572e7fe7d4b25ada0f9812182eb212d2df7d8080c4d7a3da7c4da7a7",
+          "Qwen/Qwen2.5-7B-Instruct": "b7701a051f2a7a963cf12ed897220f4567491c541ac689245cd17cd3d3a73b16",
+          "google/gemma-3-12b-it": "56fe89da75d995fcacdfdadc68e0aa1cf08be6ef4f51da869751a85188855e96",
+          "google/gemma-3-27b-it": "bfcb2d1bdeed161b1cb1283a2ad81c522dfac9dcea46ef46604101e66fa7a2a2",
+          "meta-llama/Llama-3.1-8B-Instruct": "66461c54118dd348076ac8c7f9be8939ad5ad73a2f39501c9538847e351f0da9",
+          "microsoft/Phi-3.5-mini-instruct": "98b51319e71cd8b2ae989c0a586664791e0bef88f6591930854ca1483c45c53f",
+          "mistralai/Mistral-7B-Instruct-v0.3": "f2b0f0595412d21e3bfcb788aa5f9a560eb200e055da07ab4276bb265f4bd510"
+        },
+        "group_order": "09f924e3d79dce1f3daae8e179a8890b59fffed1e2aab04064cee013dfb87e7e",
+        "validation_mask": "8475f7791e613485a59a161c078338c74abd159f52ddee66de57d392d2895887"
+      },
+      "judges": [
+        "meta-llama/Llama-3.1-8B-Instruct",
+        "google/gemma-3-12b-it",
+        "Qwen/Qwen2.5-7B-Instruct",
+        "Qwen/Qwen2.5-1.5B-Instruct",
+        "microsoft/Phi-3.5-mini-instruct",
+        "mistralai/Mistral-7B-Instruct-v0.3",
+        "google/gemma-3-27b-it"
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "policies": {
+        "calibrated_mean_error": {
+          "action_differs_from_proper": 0,
+          "auc": 0.7382776628060479,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            1545,
+            5,
+            7,
+            441,
+            0,
+            0,
+            2
+          ],
+          "deployed_by_map": [
+            0,
+            124,
+            268,
+            1607,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 13,
+          "event_percent": 61.791027279743574,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.21740964932687454,
+              0.2505785497916177
+            ],
+            "estimate": 0.234170963902399
+          },
+          "pass_error_pp": 15.771851165034201,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            1545,
+            5,
+            7,
+            441,
+            0,
+            0,
+            2
+          ],
+          "selected_judge_differs_from_proper": 0,
+          "skill_sp": {
+            "ci95": [
+              2.6636815482031544,
+              15.154062778669688
+            ],
+            "estimate": 8.832792474018003
+          },
+          "switching_from_proper_harms": 0,
+          "switching_from_proper_helps": 0
+        },
+        "calibrated_mean_error_fallback": {
+          "action_differs_from_proper": 0,
+          "auc": 0.732005867052972,
+          "deployed": 1945,
+          "deployed_by_judge": [
+            1516,
+            5,
+            7,
+            415,
+            0,
+            0,
+            2
+          ],
+          "deployed_by_map": [
+            0,
+            119,
+            254,
+            1571,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 13,
+          "event_percent": 61.61431449845784,
+          "fallback": 55,
+          "loss": {
+            "ci95": [
+              0.21836153901585356,
+              0.2508167451115223
+            ],
+            "estimate": 0.2347502797487632
+          },
+          "pass_error_pp": 15.568695409524652,
+          "rejected_better_than_constant": 55,
+          "retention": 0.9725,
+          "selected_by_judge": [
+            1545,
+            5,
+            7,
+            441,
+            0,
+            0,
+            2
+          ],
+          "selected_judge_differs_from_proper": 0,
+          "skill_sp": {
+            "ci95": [
+              2.5867098495843597,
+              14.78101271168794
+            ],
+            "estimate": 8.607253803004177
+          },
+          "switching_from_proper_harms": 0,
+          "switching_from_proper_helps": 0
+        },
+        "calibrated_pearson": {
+          "action_differs_from_proper": 1219,
+          "auc": 0.7579616414802608,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            892,
+            381,
+            374,
+            11,
+            0,
+            29,
+            313
+          ],
+          "deployed_by_map": [
+            0,
+            32,
+            9,
+            1945,
+            1,
+            1,
+            7,
+            0,
+            5
+          ],
+          "deployed_worse_than_constant": 1095,
+          "event_percent": 71.0279764490514,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.25843141476256304,
+              0.30296145298605376
+            ],
+            "estimate": 0.28090666797110614
+          },
+          "pass_error_pp": 24.630670051745,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            892,
+            381,
+            374,
+            11,
+            0,
+            29,
+            313
+          ],
+          "selected_judge_differs_from_proper": 1219,
+          "skill_sp": {
+            "ci95": [
+              -17.387556040476444,
+              -1.056281255733244
+            ],
+            "estimate": -9.362305503545798
+          },
+          "switching_from_proper_harms": 1218,
+          "switching_from_proper_helps": 1
+        },
+        "calibrated_pearson_fallback": {
+          "action_differs_from_proper": 1171,
+          "auc": 0.6718554797755106,
+          "deployed": 1357,
+          "deployed_by_judge": [
+            864,
+            178,
+            206,
+            11,
+            0,
+            6,
+            92
+          ],
+          "deployed_by_map": [
+            0,
+            16,
+            7,
+            1331,
+            1,
+            0,
+            0,
+            0,
+            2
+          ],
+          "deployed_worse_than_constant": 480,
+          "event_percent": 63.495752933182956,
+          "fallback": 643,
+          "loss": {
+            "ci95": [
+              0.24627832102802824,
+              0.2750243017099593
+            ],
+            "estimate": 0.26082436076011084
+          },
+          "pass_error_pp": 17.23070853013919,
+          "rejected_better_than_constant": 28,
+          "retention": 0.6785,
+          "selected_by_judge": [
+            892,
+            381,
+            374,
+            11,
+            0,
+            29,
+            313
+          ],
+          "selected_judge_differs_from_proper": 1219,
+          "skill_sp": {
+            "ci95": [
+              -6.5452839687382225,
+              3.5932722349144215
+            ],
+            "estimate": -1.543881568337424
+          },
+          "switching_from_proper_harms": 1170,
+          "switching_from_proper_helps": 1
+        },
+        "calibrated_proper": {
+          "action_differs_from_proper": 0,
+          "auc": 0.7382776628060479,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            1545,
+            5,
+            7,
+            441,
+            0,
+            0,
+            2
+          ],
+          "deployed_by_map": [
+            0,
+            124,
+            268,
+            1607,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 13,
+          "event_percent": 61.791027279743574,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.21740964932687454,
+              0.2505785497916177
+            ],
+            "estimate": 0.234170963902399
+          },
+          "pass_error_pp": 15.771851165034201,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            1545,
+            5,
+            7,
+            441,
+            0,
+            0,
+            2
+          ],
+          "selected_judge_differs_from_proper": 0,
+          "skill_sp": {
+            "ci95": [
+              2.6636815482031544,
+              15.154062778669688
+            ],
+            "estimate": 8.832792474018003
+          },
+          "switching_from_proper_harms": 0,
+          "switching_from_proper_helps": 0
+        },
+        "calibrated_proper_fallback": {
+          "action_differs_from_proper": 0,
+          "auc": 0.732005867052972,
+          "deployed": 1945,
+          "deployed_by_judge": [
+            1516,
+            5,
+            7,
+            415,
+            0,
+            0,
+            2
+          ],
+          "deployed_by_map": [
+            0,
+            119,
+            254,
+            1571,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 13,
+          "event_percent": 61.61431449845784,
+          "fallback": 55,
+          "loss": {
+            "ci95": [
+              0.21836153901585356,
+              0.2508167451115223
+            ],
+            "estimate": 0.2347502797487632
+          },
+          "pass_error_pp": 15.568695409524652,
+          "rejected_better_than_constant": 55,
+          "retention": 0.9725,
+          "selected_by_judge": [
+            1545,
+            5,
+            7,
+            441,
+            0,
+            0,
+            2
+          ],
+          "selected_judge_differs_from_proper": 0,
+          "skill_sp": {
+            "ci95": [
+              2.5867098495843597,
+              14.78101271168794
+            ],
+            "estimate": 8.607253803004177
+          },
+          "switching_from_proper_harms": 0,
+          "switching_from_proper_helps": 0
+        },
+        "calibrated_spearman": {
+          "action_differs_from_proper": 1765,
+          "auc": 0.7663631487444484,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            241,
+            392,
+            188,
+            3,
+            116,
+            90,
+            970
+          ],
+          "deployed_by_map": [
+            0,
+            38,
+            4,
+            1954,
+            1,
+            0,
+            2,
+            0,
+            1
+          ],
+          "deployed_worse_than_constant": 1755,
+          "event_percent": 76.69663504116583,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.2959906021786805,
+              0.3497435347579634
+            ],
+            "estimate": 0.32330778904938967
+          },
+          "pass_error_pp": 30.29932864385943,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            241,
+            392,
+            188,
+            3,
+            116,
+            90,
+            970
+          ],
+          "selected_judge_differs_from_proper": 1765,
+          "skill_sp": {
+            "ci95": [
+              -35.41580488392471,
+              -15.803743355601961
+            ],
+            "estimate": -25.869867928276303
+          },
+          "switching_from_proper_harms": 1765,
+          "switching_from_proper_helps": 0
+        },
+        "calibrated_spearman_fallback": {
+          "action_differs_from_proper": 1711,
+          "auc": 0.5787133276141231,
+          "deployed": 603,
+          "deployed_by_judge": [
+            236,
+            110,
+            85,
+            3,
+            0,
+            11,
+            158
+          ],
+          "deployed_by_map": [
+            0,
+            11,
+            3,
+            587,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "deployed_worse_than_constant": 363,
+          "event_percent": 58.79685910121756,
+          "fallback": 1397,
+          "loss": {
+            "ci95": [
+              0.2572322363596027,
+              0.27301118886627684
+            ],
+            "estimate": 0.2651699407757156
+          },
+          "pass_error_pp": 12.60850111086066,
+          "rejected_better_than_constant": 5,
+          "retention": 0.3015,
+          "selected_by_judge": [
+            241,
+            392,
+            188,
+            3,
+            116,
+            90,
+            970
+          ],
+          "selected_judge_differs_from_proper": 1765,
+          "skill_sp": {
+            "ci95": [
+              -5.690845444617522,
+              -0.6978570683933387
+            ],
+            "estimate": -3.235698472112558
+          },
+          "switching_from_proper_harms": 1708,
+          "switching_from_proper_helps": 3
+        },
+        "constant": {
+          "auc": 0.5,
+          "deployed": 0,
+          "event_percent": 54.05999187999999,
+          "fallback": 2000,
+          "loss": {
+            "ci95": [
+              0.2539046772531228,
+              0.2597021269376617
+            ],
+            "estimate": 0.2568587656210288
+          },
+          "pass_error_pp": 7.887798746808082,
+          "retention": 0.0,
+          "skill_sp": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          }
+        },
+        "raw_mean_error": {
+          "action_differs_from_proper": 0,
+          "auc": 0.7302675628687708,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            918,
+            35,
+            110,
+            906,
+            0,
+            0,
+            31
+          ],
+          "deployed_by_map": [
+            2000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 1343,
+          "event_percent": 62.56376265558612,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.2576047225724872,
+              0.29527952068936497
+            ],
+            "estimate": 0.2764489517213308
+          },
+          "pass_error_pp": 16.166456258279716,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            918,
+            35,
+            110,
+            906,
+            0,
+            0,
+            31
+          ],
+          "selected_judge_differs_from_proper": 0,
+          "skill_sp": {
+            "ci95": [
+              -14.755083353805379,
+              -0.49055966931428885
+            ],
+            "estimate": -7.626831832247283
+          },
+          "switching_from_proper_harms": 0,
+          "switching_from_proper_helps": 0
+        },
+        "raw_mean_error_fallback": {
+          "action_differs_from_proper": 0,
+          "auc": 0.656446102063292,
+          "deployed": 1352,
+          "deployed_by_judge": [
+            649,
+            31,
+            83,
+            574,
+            0,
+            0,
+            15
+          ],
+          "deployed_by_map": [
+            1352,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 911,
+          "event_percent": 59.80852389973413,
+          "fallback": 648,
+          "loss": {
+            "ci95": [
+              0.25725490335913226,
+              0.283332564572976
+            ],
+            "estimate": 0.27030324165670166
+          },
+          "pass_error_pp": 13.56584974306073,
+          "rejected_better_than_constant": 216,
+          "retention": 0.676,
+          "selected_by_judge": [
+            918,
+            35,
+            110,
+            906,
+            0,
+            0,
+            31
+          ],
+          "selected_judge_differs_from_proper": 0,
+          "skill_sp": {
+            "ci95": [
+              -10.038095661637817,
+              -0.41393142635038926
+            ],
+            "estimate": -5.234190082307322
+          },
+          "switching_from_proper_harms": 0,
+          "switching_from_proper_helps": 0
+        },
+        "raw_pearson": {
+          "action_differs_from_proper": 1267,
+          "auc": 0.7578192459029549,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            918,
+            320,
+            367,
+            29,
+            0,
+            12,
+            354
+          ],
+          "deployed_by_map": [
+            2000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 1977,
+          "event_percent": 75.53614998010593,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.28721270707098673,
+              0.33742004688453126
+            ],
+            "estimate": 0.31259607158604014
+          },
+          "pass_error_pp": 29.138843582799538,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            918,
+            320,
+            367,
+            29,
+            0,
+            12,
+            354
+          ],
+          "selected_judge_differs_from_proper": 1267,
+          "skill_sp": {
+            "ci95": [
+              -30.69228372944816,
+              -12.32700286065307
+            ],
+            "estimate": -21.6995927042827
+          },
+          "switching_from_proper_harms": 1258,
+          "switching_from_proper_helps": 9
+        },
+        "raw_pearson_fallback": {
+          "action_differs_from_proper": 785,
+          "auc": 0.6165313778617326,
+          "deployed": 920,
+          "deployed_by_judge": [
+            537,
+            116,
+            149,
+            29,
+            0,
+            2,
+            87
+          ],
+          "deployed_by_map": [
+            920,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 897,
+          "event_percent": 62.589435879196756,
+          "fallback": 1080,
+          "loss": {
+            "ci95": [
+              0.26606437967950824,
+              0.28948811442239203
+            ],
+            "estimate": 0.2778761401527115
+          },
+          "pass_error_pp": 16.396475197237162,
+          "rejected_better_than_constant": 0,
+          "retention": 0.46,
+          "selected_by_judge": [
+            918,
+            320,
+            367,
+            29,
+            0,
+            12,
+            354
+          ],
+          "selected_judge_differs_from_proper": 1267,
+          "skill_sp": {
+            "ci95": [
+              -12.1040084306182,
+              -4.138058303473301
+            ],
+            "estimate": -8.182463417538921
+          },
+          "switching_from_proper_harms": 596,
+          "switching_from_proper_helps": 189
+        },
+        "raw_proper": {
+          "action_differs_from_proper": 0,
+          "auc": 0.7302675628687708,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            918,
+            35,
+            110,
+            906,
+            0,
+            0,
+            31
+          ],
+          "deployed_by_map": [
+            2000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 1343,
+          "event_percent": 62.56376265558612,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.2576047225724872,
+              0.29527952068936497
+            ],
+            "estimate": 0.2764489517213308
+          },
+          "pass_error_pp": 16.166456258279716,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            918,
+            35,
+            110,
+            906,
+            0,
+            0,
+            31
+          ],
+          "selected_judge_differs_from_proper": 0,
+          "skill_sp": {
+            "ci95": [
+              -14.755083353805379,
+              -0.49055966931428885
+            ],
+            "estimate": -7.626831832247283
+          },
+          "switching_from_proper_harms": 0,
+          "switching_from_proper_helps": 0
+        },
+        "raw_proper_fallback": {
+          "action_differs_from_proper": 0,
+          "auc": 0.656446102063292,
+          "deployed": 1352,
+          "deployed_by_judge": [
+            649,
+            31,
+            83,
+            574,
+            0,
+            0,
+            15
+          ],
+          "deployed_by_map": [
+            1352,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 911,
+          "event_percent": 59.80852389973413,
+          "fallback": 648,
+          "loss": {
+            "ci95": [
+              0.25725490335913226,
+              0.283332564572976
+            ],
+            "estimate": 0.27030324165670166
+          },
+          "pass_error_pp": 13.56584974306073,
+          "rejected_better_than_constant": 216,
+          "retention": 0.676,
+          "selected_by_judge": [
+            918,
+            35,
+            110,
+            906,
+            0,
+            0,
+            31
+          ],
+          "selected_judge_differs_from_proper": 0,
+          "skill_sp": {
+            "ci95": [
+              -10.038095661637817,
+              -0.41393142635038926
+            ],
+            "estimate": -5.234190082307322
+          },
+          "switching_from_proper_harms": 0,
+          "switching_from_proper_helps": 0
+        },
+        "raw_spearman": {
+          "action_differs_from_proper": 1800,
+          "auc": 0.7677245192763531,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            219,
+            345,
+            175,
+            6,
+            111,
+            76,
+            1068
+          ],
+          "deployed_by_map": [
+            2000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 1994,
+          "event_percent": 78.51873894932412,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.3107449317506995,
+              0.36796422176800986
+            ],
+            "estimate": 0.33980692179545724
+          },
+          "pass_error_pp": 32.12143255201771,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            219,
+            345,
+            175,
+            6,
+            111,
+            76,
+            1068
+          ],
+          "selected_judge_differs_from_proper": 1800,
+          "skill_sp": {
+            "ci95": [
+              -42.41238645449195,
+              -21.706669858821275
+            ],
+            "estimate": -32.293293932904255
+          },
+          "switching_from_proper_harms": 1763,
+          "switching_from_proper_helps": 37
+        },
+        "raw_spearman_fallback": {
+          "action_differs_from_proper": 1195,
+          "auc": 0.55226661746687,
+          "deployed": 398,
+          "deployed_by_judge": [
+            149,
+            50,
+            53,
+            6,
+            0,
+            2,
+            138
+          ],
+          "deployed_by_map": [
+            398,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 392,
+          "event_percent": 57.850743195247176,
+          "fallback": 1602,
+          "loss": {
+            "ci95": [
+              0.2614668922975727,
+              0.2744047878420335
+            ],
+            "estimate": 0.26798897871785776
+          },
+          "pass_error_pp": 11.676358168863333,
+          "rejected_better_than_constant": 0,
+          "retention": 0.199,
+          "selected_by_judge": [
+            219,
+            345,
+            175,
+            6,
+            111,
+            76,
+            1068
+          ],
+          "selected_judge_differs_from_proper": 1800,
+          "skill_sp": {
+            "ci95": [
+              -6.136059062743391,
+              -2.4692672300891756
+            ],
+            "estimate": -4.333203529152896
+          },
+          "switching_from_proper_harms": 596,
+          "switching_from_proper_helps": 599
+        }
+      },
+      "single_vote_diagnostic": false,
+      "target_gain_sp": {
+        "calibrated_mean_error_fallback": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "p": 1.0,
+          "p_holm": 1.0,
+          "positive": false
+        },
+        "calibrated_pearson_fallback": {
+          "ci95": [
+            7.90153709999835,
+            12.372718706139548
+          ],
+          "estimate": 10.15113537134159,
+          "p": 0.00019998000199980003,
+          "p_holm": 0.001999800019998,
+          "positive": true
+        },
+        "calibrated_proper": {
+          "ci95": [
+            -0.37926081236458564,
+            -0.0708349900685915
+          ],
+          "estimate": -0.22553867101383043,
+          "p": 0.0045995400459954,
+          "p_holm": 0.0367963203679632,
+          "positive": false
+        },
+        "calibrated_spearman_fallback": {
+          "ci95": [
+            7.753215043235893,
+            15.977900623267367
+          ],
+          "estimate": 11.842952275116739,
+          "p": 0.00019998000199980003,
+          "p_holm": 0.001999800019998,
+          "positive": true
+        },
+        "constant": {
+          "ci95": [
+            2.5867098495843606,
+            14.781012711687936
+          ],
+          "estimate": 8.607253803004173,
+          "p": 0.0065993400659934,
+          "p_holm": 0.0461953804619538,
+          "positive": true
+        },
+        "raw_proper": {
+          "ci95": [
+            13.43023214688265,
+            19.09118270177217
+          ],
+          "estimate": 16.234085635251454
+        },
+        "raw_proper_fallback": {
+          "ci95": [
+            11.459897717480002,
+            16.32398373453256
+          ],
+          "estimate": 13.841443885311493
+        }
+      },
+      "test_groups": 99,
+      "test_items": 495,
+      "test_votes": 1485,
+      "threshold": 1,
+      "validation_diagnostics": {
+        "fold_fit_ties": 0,
+        "refit_map_counts_by_judge": [
+          [
+            0,
+            0,
+            1,
+            1999,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0,
+            1989,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            112,
+            43,
+            1841,
+            0,
+            0,
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1109,
+            826,
+            64,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            8,
+            1977,
+            0,
+            1,
+            2,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            2000,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            112,
+            4,
+            1855,
+            0,
+            1,
+            11,
+            0,
+            17
+          ]
+        ],
+        "refit_ties": 0,
+        "selection_ties": [
+          [
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            0
+          ]
+        ],
+        "undefined_correlations": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "validation_groups": 99,
+      "validation_items": 495,
+      "validation_votes": 1485,
+      "votes": 2970
+    },
+    "xsumfaith": {
+      "human_event_percent": 10.06247211066488,
+      "inputs_sha256": {
+        "counts": "efb473ab3d1a5ef3a3bfa0d2f5d2c577664c674fc18e1987843981990f17f8ff",
+        "forecasts": {
+          "Qwen/Qwen2.5-1.5B-Instruct": "369eb866a6ba936fafa13814b1771f07d367876127eeadcca0a43b293db8cc6a",
+          "Qwen/Qwen2.5-7B-Instruct": "961bdc9497dd606c26c06364a980aac6696b0c5da8f651d64523eb4fd5d071db",
+          "google/gemma-3-12b-it": "88c7b1df0c7bc2e02cdcb9978e6fa85671e5b0672c819e37354b021a3f75a101",
+          "google/gemma-3-27b-it": "6ba6108ba45ab18487e92431f271fe674bed6ba860bfffae782766c7c71b2dba",
+          "meta-llama/Llama-3.1-8B-Instruct": "c8aca0b6e4807f3da32cb1afa6fbd9510953bca4be66289fbf6ccb89edcca88a",
+          "microsoft/Phi-3.5-mini-instruct": "505c08dbc4dbbe9f74d65418383c7bc1bae88e89df9e03935c1b4ccabecd8a67",
+          "mistralai/Mistral-7B-Instruct-v0.3": "d560c6565f2d38709e01ef90f87cff03d455606dddb87fcb07806f55d19c5850"
+        },
+        "group_order": "444c778272c582b1387c81df8c0cb94bda7a8941029e44670d9372452c671baf",
+        "validation_mask": "36a0907255f5fd055edc4b783e1a23ad40bec9c5d79dd53bc72bec7b583fd277"
+      },
+      "judges": [
+        "meta-llama/Llama-3.1-8B-Instruct",
+        "google/gemma-3-12b-it",
+        "Qwen/Qwen2.5-7B-Instruct",
+        "Qwen/Qwen2.5-1.5B-Instruct",
+        "microsoft/Phi-3.5-mini-instruct",
+        "mistralai/Mistral-7B-Instruct-v0.3",
+        "google/gemma-3-27b-it"
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "policies": {
+        "calibrated_mean_error": {
+          "action_differs_from_proper": 0,
+          "auc": 0.6962146612093306,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            76,
+            82,
+            164,
+            1563,
+            0,
+            6,
+            109
+          ],
+          "deployed_by_map": [
+            35,
+            119,
+            71,
+            1534,
+            17,
+            151,
+            22,
+            9,
+            42
+          ],
+          "deployed_worse_than_constant": 1933,
+          "event_percent": 10.998409376833054,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.08527001683687277,
+              0.11597012253669321
+            ],
+            "estimate": 0.10043685716720664
+          },
+          "pass_error_pp": 1.9433998360732456,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            76,
+            82,
+            164,
+            1563,
+            0,
+            6,
+            109
+          ],
+          "selected_judge_differs_from_proper": 0,
+          "skill_sp": {
+            "ci95": [
+              -22.23844345156249,
+              0.7495373694331419
+            ],
+            "estimate": -9.823250705808096
+          },
+          "switching_from_proper_harms": 0,
+          "switching_from_proper_helps": 0
+        },
+        "calibrated_mean_error_fallback": {
+          "action_differs_from_proper": 0,
+          "auc": 0.6368549500792362,
+          "deployed": 1364,
+          "deployed_by_judge": [
+            65,
+            75,
+            135,
+            991,
+            0,
+            6,
+            92
+          ],
+          "deployed_by_map": [
+            35,
+            109,
+            68,
+            957,
+            17,
+            112,
+            17,
+            9,
+            40
+          ],
+          "deployed_worse_than_constant": 1339,
+          "event_percent": 10.573545612795158,
+          "fallback": 636,
+          "loss": {
+            "ci95": [
+              0.08366846712495164,
+              0.1146763553971151
+            ],
+            "estimate": 0.098924368082976
+          },
+          "pass_error_pp": 2.212630099045863,
+          "rejected_better_than_constant": 42,
+          "retention": 0.682,
+          "selected_by_judge": [
+            76,
+            82,
+            164,
+            1563,
+            0,
+            6,
+            109
+          ],
+          "selected_judge_differs_from_proper": 0,
+          "skill_sp": {
+            "ci95": [
+              -16.917456592241205,
+              -0.6742673446005858
+            ],
+            "estimate": -8.169410944467037
+          },
+          "switching_from_proper_harms": 0,
+          "switching_from_proper_helps": 0
+        },
+        "calibrated_pearson": {
+          "action_differs_from_proper": 1402,
+          "auc": 0.7497712836382779,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            283,
+            385,
+            256,
+            274,
+            50,
+            185,
+            567
+          ],
+          "deployed_by_map": [
+            20,
+            324,
+            38,
+            1426,
+            8,
+            59,
+            55,
+            12,
+            58
+          ],
+          "deployed_worse_than_constant": 1998,
+          "event_percent": 12.927099377970281,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.10555131654747373,
+              0.1401115428796753
+            ],
+            "estimate": 0.12253967593264083
+          },
+          "pass_error_pp": 3.7977624970329282,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            283,
+            385,
+            256,
+            274,
+            50,
+            185,
+            567
+          ],
+          "selected_judge_differs_from_proper": 1402,
+          "skill_sp": {
+            "ci95": [
+              -55.346032364136406,
+              -16.514447693951766
+            ],
+            "estimate": -33.9917031548945
+          },
+          "switching_from_proper_harms": 1388,
+          "switching_from_proper_helps": 14
+        },
+        "calibrated_pearson_fallback": {
+          "action_differs_from_proper": 837,
+          "auc": 0.5844983418418565,
+          "deployed": 723,
+          "deployed_by_judge": [
+            67,
+            112,
+            119,
+            245,
+            0,
+            24,
+            156
+          ],
+          "deployed_by_map": [
+            20,
+            144,
+            25,
+            400,
+            8,
+            49,
+            28,
+            11,
+            38
+          ],
+          "deployed_worse_than_constant": 721,
+          "event_percent": 10.818507912011494,
+          "fallback": 1277,
+          "loss": {
+            "ci95": [
+              0.08400613042264884,
+              0.11576835113362971
+            ],
+            "estimate": 0.09952588596384238
+          },
+          "pass_error_pp": 2.4641149040201604,
+          "rejected_better_than_constant": 0,
+          "retention": 0.3615,
+          "selected_by_judge": [
+            283,
+            385,
+            256,
+            274,
+            50,
+            185,
+            567
+          ],
+          "selected_judge_differs_from_proper": 1402,
+          "skill_sp": {
+            "ci95": [
+              -15.066032121636878,
+              -3.6640750463838727
+            ],
+            "estimate": -8.827144080465477
+          },
+          "switching_from_proper_harms": 207,
+          "switching_from_proper_helps": 630
+        },
+        "calibrated_proper": {
+          "action_differs_from_proper": 0,
+          "auc": 0.6962146612093306,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            76,
+            82,
+            164,
+            1563,
+            0,
+            6,
+            109
+          ],
+          "deployed_by_map": [
+            35,
+            119,
+            71,
+            1534,
+            17,
+            151,
+            22,
+            9,
+            42
+          ],
+          "deployed_worse_than_constant": 1933,
+          "event_percent": 10.998409376833054,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.08527001683687277,
+              0.11597012253669321
+            ],
+            "estimate": 0.10043685716720664
+          },
+          "pass_error_pp": 1.9433998360732456,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            76,
+            82,
+            164,
+            1563,
+            0,
+            6,
+            109
+          ],
+          "selected_judge_differs_from_proper": 0,
+          "skill_sp": {
+            "ci95": [
+              -22.23844345156249,
+              0.7495373694331419
+            ],
+            "estimate": -9.823250705808096
+          },
+          "switching_from_proper_harms": 0,
+          "switching_from_proper_helps": 0
+        },
+        "calibrated_proper_fallback": {
+          "action_differs_from_proper": 0,
+          "auc": 0.6368549500792362,
+          "deployed": 1364,
+          "deployed_by_judge": [
+            65,
+            75,
+            135,
+            991,
+            0,
+            6,
+            92
+          ],
+          "deployed_by_map": [
+            35,
+            109,
+            68,
+            957,
+            17,
+            112,
+            17,
+            9,
+            40
+          ],
+          "deployed_worse_than_constant": 1339,
+          "event_percent": 10.573545612795158,
+          "fallback": 636,
+          "loss": {
+            "ci95": [
+              0.08366846712495164,
+              0.1146763553971151
+            ],
+            "estimate": 0.098924368082976
+          },
+          "pass_error_pp": 2.212630099045863,
+          "rejected_better_than_constant": 42,
+          "retention": 0.682,
+          "selected_by_judge": [
+            76,
+            82,
+            164,
+            1563,
+            0,
+            6,
+            109
+          ],
+          "selected_judge_differs_from_proper": 0,
+          "skill_sp": {
+            "ci95": [
+              -16.917456592241205,
+              -0.6742673446005858
+            ],
+            "estimate": -8.169410944467037
+          },
+          "switching_from_proper_harms": 0,
+          "switching_from_proper_helps": 0
+        },
+        "calibrated_spearman": {
+          "action_differs_from_proper": 1698,
+          "auc": 0.7486369846549553,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            362,
+            538,
+            249,
+            159,
+            261,
+            136,
+            295
+          ],
+          "deployed_by_map": [
+            10,
+            313,
+            27,
+            1579,
+            4,
+            22,
+            34,
+            2,
+            9
+          ],
+          "deployed_worse_than_constant": 1999,
+          "event_percent": 16.148840705476044,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.12132909706821811,
+              0.15544134398059153
+            ],
+            "estimate": 0.13812580323978704
+          },
+          "pass_error_pp": 6.7732761442639,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            362,
+            538,
+            249,
+            159,
+            261,
+            136,
+            295
+          ],
+          "selected_judge_differs_from_proper": 1698,
+          "skill_sp": {
+            "ci95": [
+              -77.80563811554164,
+              -29.954253426939843
+            ],
+            "estimate": -51.03444239488986
+          },
+          "switching_from_proper_harms": 1597,
+          "switching_from_proper_helps": 101
+        },
+        "calibrated_spearman_fallback": {
+          "action_differs_from_proper": 1112,
+          "auc": 0.5482423787707353,
+          "deployed": 414,
+          "deployed_by_judge": [
+            72,
+            76,
+            57,
+            134,
+            0,
+            15,
+            60
+          ],
+          "deployed_by_map": [
+            10,
+            82,
+            15,
+            263,
+            4,
+            21,
+            11,
+            2,
+            6
+          ],
+          "deployed_worse_than_constant": 414,
+          "event_percent": 11.093132659422883,
+          "fallback": 1586,
+          "loss": {
+            "ci95": [
+              0.07992920501979749,
+              0.11226113683604595
+            ],
+            "estimate": 0.09569769367917785
+          },
+          "pass_error_pp": 2.5539339606302733,
+          "rejected_better_than_constant": 1,
+          "retention": 0.207,
+          "selected_by_judge": [
+            362,
+            538,
+            249,
+            159,
+            261,
+            136,
+            295
+          ],
+          "selected_judge_differs_from_proper": 1698,
+          "skill_sp": {
+            "ci95": [
+              -8.172182699057423,
+              -1.7030325521994032
+            ],
+            "estimate": -4.641185530121428
+          },
+          "switching_from_proper_harms": 147,
+          "switching_from_proper_helps": 965
+        },
+        "constant": {
+          "auc": 0.5,
+          "deployed": 0,
+          "event_percent": 11.033077934,
+          "fallback": 2000,
+          "loss": {
+            "ci95": [
+              0.07471612508605834,
+              0.10894874146488492
+            ],
+            "estimate": 0.09145318183692677
+          },
+          "pass_error_pp": 2.4222585182775487,
+          "retention": 0.0,
+          "skill_sp": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          }
+        },
+        "raw_mean_error": {
+          "action_differs_from_proper": 0,
+          "auc": 0.6994645103551689,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            13,
+            92,
+            212,
+            1502,
+            0,
+            3,
+            178
+          ],
+          "deployed_by_map": [
+            2000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 2000,
+          "event_percent": 9.408362138281682,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.09530558647608364,
+              0.12958961836525723
+            ],
+            "estimate": 0.112178305914983
+          },
+          "pass_error_pp": 1.1297402212812582,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            13,
+            92,
+            212,
+            1502,
+            0,
+            3,
+            178
+          ],
+          "selected_judge_differs_from_proper": 0,
+          "skill_sp": {
+            "ci95": [
+              -39.4875274368806,
+              -8.63816796134945
+            ],
+            "estimate": -22.662004384945167
+          },
+          "switching_from_proper_harms": 0,
+          "switching_from_proper_helps": 0
+        },
+        "raw_mean_error_fallback": {
+          "action_differs_from_proper": 0,
+          "auc": 0.60279573933941,
+          "deployed": 1008,
+          "deployed_by_judge": [
+            9,
+            61,
+            115,
+            706,
+            0,
+            3,
+            114
+          ],
+          "deployed_by_map": [
+            1008,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 1008,
+          "event_percent": 9.872188085538099,
+          "fallback": 992,
+          "loss": {
+            "ci95": [
+              0.08653454109611149,
+              0.11893631679319441
+            ],
+            "estimate": 0.10238307180711383
+          },
+          "pass_error_pp": 1.7252888573093452,
+          "rejected_better_than_constant": 0,
+          "retention": 0.504,
+          "selected_by_judge": [
+            13,
+            92,
+            212,
+            1502,
+            0,
+            3,
+            178
+          ],
+          "selected_judge_differs_from_proper": 0,
+          "skill_sp": {
+            "ci95": [
+              -20.34370250799946,
+              -4.94252271765769
+            ],
+            "estimate": -11.951350134188331
+          },
+          "switching_from_proper_harms": 0,
+          "switching_from_proper_helps": 0
+        },
+        "raw_pearson": {
+          "action_differs_from_proper": 1217,
+          "auc": 0.7447700416010951,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            225,
+            340,
+            235,
+            416,
+            28,
+            183,
+            573
+          ],
+          "deployed_by_map": [
+            2000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 2000,
+          "event_percent": 12.363168919981703,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.11296050043647465,
+              0.14906501928943172
+            ],
+            "estimate": 0.13075945155394456
+          },
+          "pass_error_pp": 3.1747399782805275,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            225,
+            340,
+            235,
+            416,
+            28,
+            183,
+            573
+          ],
+          "selected_judge_differs_from_proper": 1217,
+          "skill_sp": {
+            "ci95": [
+              -66.23910826286114,
+              -24.1058126270934
+            ],
+            "estimate": -42.97966339444166
+          },
+          "switching_from_proper_harms": 1207,
+          "switching_from_proper_helps": 10
+        },
+        "raw_pearson_fallback": {
+          "action_differs_from_proper": 441,
+          "auc": 0.5750773143393687,
+          "deployed": 670,
+          "deployed_by_judge": [
+            18,
+            81,
+            96,
+            317,
+            0,
+            9,
+            149
+          ],
+          "deployed_by_map": [
+            670,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 670,
+          "event_percent": 10.424183627110946,
+          "fallback": 1330,
+          "loss": {
+            "ci95": [
+              0.08471835926074661,
+              0.1169980341464135
+            ],
+            "estimate": 0.10047063722590689
+          },
+          "pass_error_pp": 2.045045068840572,
+          "rejected_better_than_constant": 0,
+          "retention": 0.335,
+          "selected_by_judge": [
+            225,
+            340,
+            235,
+            416,
+            28,
+            183,
+            573
+          ],
+          "selected_judge_differs_from_proper": 1217,
+          "skill_sp": {
+            "ci95": [
+              -15.885633880495774,
+              -4.833965787394902
+            ],
+            "estimate": -9.860187702445877
+          },
+          "switching_from_proper_harms": 100,
+          "switching_from_proper_helps": 341
+        },
+        "raw_proper": {
+          "action_differs_from_proper": 0,
+          "auc": 0.6994645103551689,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            13,
+            92,
+            212,
+            1502,
+            0,
+            3,
+            178
+          ],
+          "deployed_by_map": [
+            2000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 2000,
+          "event_percent": 9.408362138281682,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.09530558647608364,
+              0.12958961836525723
+            ],
+            "estimate": 0.112178305914983
+          },
+          "pass_error_pp": 1.1297402212812582,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            13,
+            92,
+            212,
+            1502,
+            0,
+            3,
+            178
+          ],
+          "selected_judge_differs_from_proper": 0,
+          "skill_sp": {
+            "ci95": [
+              -39.4875274368806,
+              -8.63816796134945
+            ],
+            "estimate": -22.662004384945167
+          },
+          "switching_from_proper_harms": 0,
+          "switching_from_proper_helps": 0
+        },
+        "raw_proper_fallback": {
+          "action_differs_from_proper": 0,
+          "auc": 0.60279573933941,
+          "deployed": 1008,
+          "deployed_by_judge": [
+            9,
+            61,
+            115,
+            706,
+            0,
+            3,
+            114
+          ],
+          "deployed_by_map": [
+            1008,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 1008,
+          "event_percent": 9.872188085538099,
+          "fallback": 992,
+          "loss": {
+            "ci95": [
+              0.08653454109611149,
+              0.11893631679319441
+            ],
+            "estimate": 0.10238307180711383
+          },
+          "pass_error_pp": 1.7252888573093452,
+          "rejected_better_than_constant": 0,
+          "retention": 0.504,
+          "selected_by_judge": [
+            13,
+            92,
+            212,
+            1502,
+            0,
+            3,
+            178
+          ],
+          "selected_judge_differs_from_proper": 0,
+          "skill_sp": {
+            "ci95": [
+              -20.34370250799946,
+              -4.94252271765769
+            ],
+            "estimate": -11.951350134188331
+          },
+          "switching_from_proper_harms": 0,
+          "switching_from_proper_helps": 0
+        },
+        "raw_spearman": {
+          "action_differs_from_proper": 1620,
+          "auc": 0.7463193416212822,
+          "deployed": 2000,
+          "deployed_by_judge": [
+            326,
+            517,
+            275,
+            230,
+            240,
+            113,
+            299
+          ],
+          "deployed_by_map": [
+            2000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 2000,
+          "event_percent": 15.876528154660779,
+          "fallback": 0,
+          "loss": {
+            "ci95": [
+              0.13427623767596777,
+              0.17071097646110917
+            ],
+            "estimate": 0.1523370415472263
+          },
+          "pass_error_pp": 6.610005204553565,
+          "rejected_better_than_constant": 0,
+          "retention": 1.0,
+          "selected_by_judge": [
+            326,
+            517,
+            275,
+            230,
+            240,
+            113,
+            299
+          ],
+          "selected_judge_differs_from_proper": 1620,
+          "skill_sp": {
+            "ci95": [
+              -97.06056995187524,
+              -42.72928335766995
+            ],
+            "estimate": -66.57380146582935
+          },
+          "switching_from_proper_harms": 1535,
+          "switching_from_proper_helps": 85
+        },
+        "raw_spearman_fallback": {
+          "action_differs_from_proper": 733,
+          "auc": 0.5416066114002293,
+          "deployed": 370,
+          "deployed_by_judge": [
+            14,
+            63,
+            60,
+            165,
+            0,
+            6,
+            62
+          ],
+          "deployed_by_map": [
+            370,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deployed_worse_than_constant": 370,
+          "event_percent": 10.693838704264202,
+          "fallback": 1630,
+          "loss": {
+            "ci95": [
+              0.08038858475519517,
+              0.11328343136284358
+            ],
+            "estimate": 0.09644321564395121
+          },
+          "pass_error_pp": 2.223124841186636,
+          "rejected_better_than_constant": 0,
+          "retention": 0.185,
+          "selected_by_judge": [
+            326,
+            517,
+            275,
+            230,
+            240,
+            113,
+            299
+          ],
+          "selected_judge_differs_from_proper": 1620,
+          "skill_sp": {
+            "ci95": [
+              -8.81225036879036,
+              -2.6319279472666475
+            ],
+            "estimate": -5.456380747826062
+          },
+          "switching_from_proper_harms": 72,
+          "switching_from_proper_helps": 661
+        }
+      },
+      "single_vote_diagnostic": false,
+      "target_gain_sp": {
+        "calibrated_mean_error_fallback": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "p": 1.0,
+          "p_holm": 1.0,
+          "positive": false
+        },
+        "calibrated_pearson_fallback": {
+          "ci95": [
+            -2.8298815190625897,
+            3.7320355898434068
+          ],
+          "estimate": 0.6577331359984416,
+          "p": 0.7059294070592941,
+          "p_holm": 1.0,
+          "positive": false
+        },
+        "calibrated_proper": {
+          "ci95": [
+            -1.518412166779267,
+            5.300115225245447
+          ],
+          "estimate": 1.6538397613410674,
+          "p": 0.30956904309569044,
+          "p_holm": 1.0,
+          "positive": false
+        },
+        "calibrated_spearman_fallback": {
+          "ci95": [
+            -9.116830283790378,
+            1.272609800037034
+          ],
+          "estimate": -3.528225414345602,
+          "p": 0.15358464153584642,
+          "p_holm": 0.7679232076792321,
+          "positive": false
+        },
+        "constant": {
+          "ci95": [
+            -16.9174565922412,
+            -0.6742673446005873
+          ],
+          "estimate": -8.169410944467028,
+          "p": 0.032996700329967,
+          "p_holm": 0.197980201979802,
+          "positive": false
+        },
+        "raw_proper": {
+          "ci95": [
+            7.821654732556341,
+            22.676305004597232
+          ],
+          "estimate": 14.492593440478144
+        },
+        "raw_proper_fallback": {
+          "ci95": [
+            2.696786543578288,
+            4.834812406562679
+          ],
+          "estimate": 3.781939189721312
+        }
+      },
+      "test_groups": 198,
+      "test_items": 747,
+      "test_votes": 2235,
+      "threshold": 1,
+      "validation_diagnostics": {
+        "fold_fit_ties": 0,
+        "refit_map_counts_by_judge": [
+          [
+            0,
+            0,
+            0,
+            1996,
+            0,
+            1,
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            482,
+            31,
+            1478,
+            0,
+            0,
+            8,
+            0,
+            1
+          ],
+          [
+            0,
+            255,
+            86,
+            1621,
+            1,
+            8,
+            11,
+            3,
+            15
+          ],
+          [
+            40,
+            2,
+            116,
+            1603,
+            19,
+            168,
+            8,
+            9,
+            35
+          ],
+          [
+            0,
+            0,
+            0,
+            2000,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            1996,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            794,
+            23,
+            1048,
+            0,
+            1,
+            94,
+            5,
+            35
+          ]
+        ],
+        "refit_ties": 0,
+        "selection_ties": [
+          [
+            0,
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0
+          ]
+        ],
+        "undefined_correlations": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "validation_groups": 198,
+      "validation_items": 747,
+      "validation_votes": 2238,
+      "votes": 4473
+    }
+  },
+  "primary": [
+    "calibrated_proper",
+    "constant",
+    "calibrated_mean_error_fallback",
+    "calibrated_spearman_fallback",
+    "calibrated_pearson_fallback"
+  ],
+  "seed": 20261231,
+  "selectors": [
+    "proper",
+    "mean_error",
+    "spearman",
+    "pearson"
+  ],
+  "target": "calibrated_proper_fallback",
+  "votes_per_draw": 100
+}

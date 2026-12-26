@@ -4,7 +4,13 @@
 
 **TLDR:** Experiment 139 tests whether a proper score used at evaluation time to choose and accept a judge protects held-out human-rating forecasts when the eligible judges have historically struggled to beat a constant.
 
-As of 12-26-2026 this is a planned exploratory extension of [Experiment 137](../137_cross_validated_constant_fallback_start_26Dec2026/README.md). It reuses the historical seven-judge panels on XSumFaith and FRANK. Chatbot Arena is a separate single-vote diagnostic. See the [protocol](PROTOCOL.md), [analysis](run139.py) and [status](results.md). No new forecast or label collection is required.
+As of 12-26-2026 this is an exploratory extension of [Experiment 137](../137_cross_validated_constant_fallback_start_26Dec2026/README.md). It reuses the historical seven-judge panels on XSumFaith and FRANK. Chatbot Arena is a separate single-vote diagnostic. See the [protocol](PROTOCOL.md), [analysis](run139.py) and [results](results.md). No new forecast or label collection is required.
+
+On FRANK, the calibrated selector outperformed the constant but the added fallback increased loss relative to always using the selected judge. On XSumFaith, the policy had higher mean loss than the constant. [Reading guide](HOW_TO_READ_RESULTS.md) · [Aggregate file](results139.json) · [Google results document, 12-26-2026](https://docs.google.com/document/d/14yp9AFjen82V4WVoXqbPdPKo5i_4YB9FUvWEQANpc7o/edit)
+
+## Check the published aggregates
+
+From this directory run `python3 -B test139.py` with Python 3.10 or later. The [portable tests](test139.py) require only the standard library and the original [aggregate file](results139.json). They check the file digest, panel sizes, losses, skills, deployment counts, the two Holm families and adverse results. They cannot recreate the underlying human votes, forecast files or bootstrap draws.
 
 ## Run inside the authorized archive
 

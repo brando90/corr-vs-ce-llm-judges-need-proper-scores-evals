@@ -53,3 +53,34 @@ The area and the following event-rate errors are descriptive.
 Even when a judge improved RPS over the constant, it could estimate the population pass rate less accurately.
 On HelpSteer2, mean absolute error in the fraction rating helpfulness at least three was 4.09 percentage points for the selected judge and 3.38 for the constant.
 On HelpSteer3, mean absolute error in the fraction preferring the second answer was 5.58 and 4.05 points respectively.
+
+\paragraph{When fallback fails (139).}
+We applied the same five-fold rule to seven open-weight judges on three other previously studied panels selected for poor raw performance.
+Each comparison uses 2,000 validation draws of 100 votes and one fixed test split.
+We resampled whole test articles or prompts 10,000 times for paired pointwise 95\% percentile intervals conditional on that split and those draws.
+The table gives mean test normalized ranked probability score (RPS, lower is better) for the calibrated RPS selector, with and without fallback, and the constant.
+Deployments count draws in which the selector retained the judge.
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Panel & Test items & Groups & Deployments & With fallback & Always deploy & Constant \\
+\midrule
+XSumFaith & 747 & 198 & 1,364 & 0.09892 & 0.10044 & 0.09145 \\
+FRANK & 495 & 99 & 1,945 & 0.23475 & 0.23417 & 0.25686 \\
+Arena & 2,400 & 2,400 & 223 & 0.23848 & 0.25158 & 0.23649 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On XSumFaith's hallucination-flagged summaries, the retained judge lost to the constant in 1,339 of 1,364 deployments.
+The policy's gain over the constant was $-8.17$ points $[-16.92,-0.67]$ in units of 1\% of constant loss (Holm-adjusted $p=0.1980$ across ten multi-vote tests).
+On all 55 FRANK draws that triggered fallback, the rejected judge would have beaten the constant.
+Allowing fallback increased loss by 0.23 points $[0.07,0.38]$ relative to always deploying the selected judge ($p=0.0368$).
+The policy still saved 8.61 points over the constant $[2.59,14.78]$ ($p=0.0462$) and 11.84 and 10.15 over Spearman and Pearson selection with fallback (both $p=0.0020$).
+On both binary panels, mean squared error and RPS picked the same judges.
+On FRANK the mean absolute error in the factual vote rate was 15.57 percentage points with fallback and 7.89 for the constant.
+
+Arena has one vote per battle and serves only as a diagnostic.
+Fallback reduced loss by 5.54 points over always deploying but still cost 0.84 points against the constant and 0.55 and 0.49 against Spearman and Pearson with fallback (all adjusted $p=0.0010$ in a separate five-test family).
+A favorable cross-validation estimate can leave the user worse off than always using a constant.

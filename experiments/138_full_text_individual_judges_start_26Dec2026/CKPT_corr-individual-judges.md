@@ -23,3 +23,7 @@ Nothing. The host's unrelated Claude symlink and shared scratch warnings do not 
 
 ## Brando to-do
 None.
+
+## As of 12-26-2026 12:09 CST
+
+The first three checkpoints (04, 10 and 02) completed in the session corr-individual-judges on skampere3. The remaining nine use skampere2, with more idle CPU capacity. The initial invocation on the second host lacked the typing_extensions import and produced no forecasts. The failed launcher was stopped. Restoring the host's Python package path fixed the import. The replacement session corr-individual-judges-v3 passed the three input checksums and progressed beyond 400 rows for model 05. No votes were present in either inference directory. The same Transformers version, bfloat16, prompts and scoring code apply. PyTorch is 2.15.0 on the second host. The two versions can differ numerically.

@@ -1,0 +1,59 @@
+%% title: When to replace a judge with a constant
+%% result-date: 12-26-2026
+%% result-time: 11:50
+%% experiment: 137_cross_validated_constant_fallback_start_26Dec2026
+%% headline: On Humicroedit, fallback saved 45.69 points of constant risk but removed ranking information.
+%% status: Complete, exploratory, previously studied data
+
+\paragraph{Allowing a constant forecast (137).}
+If every available judge gives worse probabilities than a constant, switching judges may still leave the user worse off.
+We therefore tested a decision that can reject the selected judge.
+For each of 2,000 draws from the validation items we used exactly one human vote on each of 100 distinct items.
+We split the represented groups into five folds.
+For each judge we chose one of nine cumulative-logit maps on four folds by minimum normalized ranked probability score (RPS).
+Slopes were $0.5,1,2$ and shifts $-0.5,0,0.5$, shared across cutpoints.
+We predicted the excluded fold with the fitted judge and the frequency distribution of votes on those same four folds.
+We pooled the excluded-fold forecasts to choose among the judges by RPS, mean squared error of the expected grade, Spearman or Pearson.
+Each selector deployed its chosen judge only if its excluded-fold RPS was lower than the constant's by more than $10^{-12}$.
+We refit the chosen map and the constant on all 100 votes.
+This reuses the validation votes for selection and the decision to deploy, so the validation estimate may be optimistic.
+The test groups played no role in either choice.
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Panel & Test items & Groups & Deployments & With fallback & Always deploy & Constant \\
+\midrule
+Humicroedit & 1,514 & 516 & 0 & 0.17716 & 0.25810 & 0.17716 \\
+HelpSteer2 & 240 & 10 & 2,000 & 0.14294 & 0.14294 & 0.17055 \\
+HelpSteer3 & 240 & 40 & 2,000 & 0.13566 & 0.13566 & 0.19999 \\
+FRANK & 297 & 99 & 2,000 & 0.16814 & 0.16814 & 0.25668 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last three columns give test RPS (0 to 1, lower is better) for the RPS selector with and without fallback and for the constant.
+We average over votes within an item, then equally over items and validation draws.
+Deployments count uses of the selected judge out of 2,000.
+These previously studied panels contain seven open-weight judges on Humicroedit and five, six and six eligible frontier judges on the remaining rows respectively.
+The split holds out original headlines, prompt blocks, elicitation batches and articles respectively.
+FRANK articles can share an elicitation batch.
+We retained the earlier missing-prediction rules.
+Intervals below are pointwise paired 95\% percentile intervals from 10,000 resamples of whole test groups, conditional on each split and the validation draws.
+We used two-sided inclusive bootstrap tails and Holm correction over 20 comparisons.
+
+On Humicroedit, always deploying the chosen judge cost 45.69 points more than fallback $[41.96,49.60]$ (adjusted $p=0.0040$), in units of 1\% of constant risk.
+All seven judges reached the same boundary of the recalibration grid in every refit.
+A more flexible calibrator could change that result.
+With fallback, the RPS selector saved 16.19 points over the constant on HelpSteer2 $[8.72,22.53]$, 32.17 on HelpSteer3 $[23.68,39.51]$ and 34.49 on FRANK $[27.23,41.73]$ (all adjusted $p<0.01$).
+None of 12 comparisons against the other selectors with the same fallback passed Holm correction.
+All four selectors fell back on every Humicroedit draw, leaving no difference to measure there.
+
+\paragraph{What the user gives up.}
+A constant cannot rank edits.
+For a funniness rating of at least two, the area under the receiver operating characteristic curve fell from 0.548 to 0.500 with fallback.
+We weight each item by its observed fractions of positive and negative votes and count ties as half.
+The area and the following event-rate errors are descriptive.
+Even when a judge improved RPS over the constant, it could estimate the population pass rate less accurately.
+On HelpSteer2, mean absolute error in the fraction rating helpfulness at least three was 4.09 percentage points for the selected judge and 3.38 for the constant.
+On HelpSteer3, mean absolute error in the fraction preferring the second answer was 5.58 and 4.05 points respectively.

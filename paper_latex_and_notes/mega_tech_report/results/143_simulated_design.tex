@@ -1,0 +1,23 @@
+%% title: How sampling assumptions change coverage
+%% result-date: 12-26-2026
+%% result-time: 12:56
+%% experiment: 143_simulated_coverage_and_roster_design_start_26Dec2026
+%% headline: In simulations with ten independent groups, a nominal 95 percent bootstrap interval covered its target in 90.05 percent of studies.
+%% status: Simulation only, no new human or judge evidence
+
+\paragraph{What a test-only interval can miss.}
+We simulated differences in selection loss, in units of one percent of reference risk.
+All numbers in this section are simulated. They do not estimate coverage on any real panel.
+For ten independent test groups with standard normal errors and a population mean of zero, a nominal 95\% percentile interval from 1,999 group resamples covered zero in 90.05\% of 2,000 studies (Wilson 95\% Monte Carlo interval $[88.66,91.29]$\%).
+With a further normal shift shared across all groups (standard deviation 0.5 points), the corresponding coverage was 65.70\% $[63.59,67.75]$\% for the population mean but 90.45\% $[89.08,91.66]$\% for the mean given the realized shift.
+The latter is analogous to conditioning on a validation sample.
+
+\paragraph{A design choice.}
+We simulated an additive normal loss gap shared by roster and task, plus cell noise.
+For each design we calibrated a symmetric interval on 5,000 simulated studies at zero and evaluated on 5,000 further simulations.
+With six rosters crossed with eight tasks and a true four-point gain, we measured how often the lower 95\% interval endpoint exceeded a one-point margin.
+For a roster standard deviation of one point, this occurred in 90.48\% $[89.64,91.26]$\% of simulations.
+With a roster standard deviation of four points, it occurred in 36.94\% $[35.61,38.29]$\%.
+Task and cell noise had standard deviations of two and three points throughout.
+These are single-comparison illustrations under assumed variance components. They do not justify a sample size for new systems.
+The experiment record contains all nine group designs and all 24 crossed designs.

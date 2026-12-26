@@ -32,32 +32,50 @@ All 18 sets (+99, 100) & Pe. & +9.17 [5.99, 12.35] & [1.46, 16.88] (.0226) \\
 \end{tabular}
 \end{table}
 
-\subsection{Boundary Conditions, Deployment Regimes, and Stress Tests (Exps~102--131)}
+\subsection{When Does the Choice Matter?}
 \label{sec:stress}
-\paragraph{Pool boundary and diagnosis (Exps~106, 109, 111--117, 124, 129B, 130C, 131B; \cref{tab:practitioner,fig:phase,app:stress}).}
-Proper selection confirms on unseen OW/non-dominant frontier pools---\prereg\ FRANK OW (109, 4/4 Holm: as-is \textbf{+21.24/+12.15}, recal.\ \textbf{+15.30/+7.84}~sp; 25-set DL \textbf{+10.51/+6.79}~sp vs.\ Sp/Pe, $p_{\text{HKSJ}}{=}0.0022/0.0106$, 0/25 CI$<0$), \prereg\ HelpSteer2 (112, \textbf{+7.14/+4.76}~sp), \prereg\ FRANK \citep{pagnoni2021understanding} frontier (113A, \textbf{+4.42/+2.77}~sp)---and gains $+11.56$~sp on CodeSpec (111). On aligned/dominant frontier pools (\cref{fig:phase}), gains vanish: \prereg\ Arena 140k (114, 70.25\% joint-win) is \textbf{REFUTED} (${+}0.14/{+}0.12$~sp); \prereg\ $K{=}7$ HelpSteer3-Preference \citep{wang2025helpsteer3} (117) is \textbf{INCONCLUSIVE} (${+}0.70/{+}0.53$~sp). Exp~116's validation-only 5-fold out-of-fold (OOF) rule classifies 13/13 train, 1 prospective (117, err.\ \textbf{0.05/0.04}~sp), and \textbf{7/7} zero-refit out-of-sample (OOS) archive pools in 3 unseen families (131B: 8/8 OOS, $r_{\text{Pe}}{=}0.994/0.988$, MAE $0.50/0.46$~sp). Preregistered CR1 reanalysis (124, 7 corpora) supports \textbf{8/14} cells (\textbf{0/14} neg.; 1-vote area under risk-coverage curve, AURC, $+4.08$~sp); 200-split law-of-total-variance (LTV) splits (129B, 130C) show 81.0\% CR1-uncaptured (93.9\% LTV $\nRPS$) variance.
+\paragraph{The pool sets the opportunity for improvement.}
+On FRANK \citep{pagnoni2021understanding}, all seven open-weight judges trail the base rate, even though proper selection saves +21.24/+12.15~sp against Spearman/Pearson (109).
+The open-weight prompt assumed one sentence and 50.5\% of its intercept fits hit the clipping bound. All six frontier judges exceed the base rate and the gains are smaller, +4.42/+2.77~sp (113A).
+The two studies share 198 articles but evaluate different numbers of summaries, so the gap cannot be attributed to judge quality alone.
+On HelpSteer2, five eligible frontier judges with truncated inputs (112) yield +7.14/+4.76~sp.
+On Arena (114), the selectors agree on a winner in 70.25\% of resamples, leaving little to gain (\cref{fig:phase}).
 
-\paragraph{Robustness, baselines, and cascades (Exps~102--105, 107, 115B, 120--128).}
-Gains hold at $k{=}1$ (104), $n{\in}[25,400]$ vs.\ Sp/Pe/Kendall's $\tau$ \citep{kendall1938new}/$\kappa$/Cram\'er's $V$/$\varepsilon$-CE (105), and JSON (107), where frontier dispersion beats sharp forecasts by $+23.38\text{--}25.85$~sp (115B, 117; \cref{fig:dispersion}). On 12 pools, $\nRPS$ beats item-response theory (IRT), graded-response MLE (GRM MLE), $\kappa$, Lin's concordance, Krippendorff's $\alpha$, 10-bin ECE ($\mathrm{ECE}_{10}$), regularized CE, Brier, and Spherical (\textbf{0/12} CI$<0$; 120, 122B, 125B). Downstream, it has \textbf{0/40} Holm reversals (102) and improves contested/$\mathrm{CVaR}_{0.20}$, Bessel AURC, cohort RMSE, and Pareto cascades (area under cost-skill curve, AUCSC; 121, 123B, 125C, 126, 128); shift needs source recalibration (103) and 6/6 OOD CIs span 0 (121).
+\paragraph{Can we tell from one sample?}
+A five-fold diagnostic compares validation losses after selecting on the other folds.
+Its predictions and held-out gains agreed on which side of +1~sp the \emph{pool averages} fell in 8/8 pools outside the development set (131B).
+Only HelpSteer3 \citep{wang2025helpsteer3} had a pre-outcome prediction (117).
+On this pool, a rule that switches from Spearman to proper selection when the estimated gain exceeds one point classified 1,126/2,000 draws of 100 votes correctly.
+Always predicting a gain at most one point classified 1,415 correctly.
+Switching showed no advantage over always selecting by proper score (\cref{app:singlebudget}).
 
-\paragraph{Recalibration ($K{=}2$ vs.\ $K{\ge}3$) and stacking (Exps~118--119, 122C, 123A, 127B, 129A, 130B, 131C).}
-With 2-parameter temperature+shift (2p) recalibration, \texttt{Pr+2p} beats \texttt{Sp+2p}/\texttt{Pe+2p} ($n{=}15\to 200$: $+3.86\to+1.31$ / $+4.31\to+0.90$~sp, 0/12 CI$<0$; 129A). Cluster-grouped 3-fold CV (\texttt{Cluster-CV3-Pr+2p}, 131C; within ${+}0.02/{+}0.01$~sp of 130B, $n{=}100/200$) beats \texttt{Sp+2p} on 15 $K{\ge}3$ pools ($+2.09\to+1.78$~sp, $n{=}25\to 200$, \textbf{0/15} CI$<0$) and collapses on 2 $K{=}2$ corpora (${-}0.21/{-}0.13$~sp, $n{=}100/200$). Simplex stacking with shrinkage (\texttt{Simplex-J-Shrink}/\texttt{Shrink+2p}) beats \texttt{Top-1} ($+2.91\text{--}3.89$~sp, 0/12 CI$<0$), avoids dilution, leads 2p (deployed $+23.43\to+32.42$~sp), and keeps 0/7 CI$<0$ at 30\% corruption (118--129).
+\paragraph{Does the full distribution change the choice?}
+Mean squared error of expected ratings penalizes bias and scale errors that correlation misses.
+In a 12-pool exploratory comparison, proper selection saved a median of zero points against this criterion (120).
+We compared them on HelpSteer2 and HelpSteer3 with identical recalibration options.
+On raw forecasts they chose the same judge in 1,947 and 1,809 of 2,000 draws, respectively.
+None of the four intervals excluded zero (\cref{tab:matched133}).
+The theoretical case for evaluating a distribution therefore has limited evidence of a practical advantage over mean error in these pools.
+
+\paragraph{Practical decision.}
+Match the score to the target and evaluate the pipeline as it will be used (\cref{tab:practitioner}).
+With 100 separate calibration votes, the proper-score picks beat a constant in mean forecast loss on all three panels, but none of nine comparisons with other selectors was significant (\cref{tab:separate134}).
+A fixed-split reanalysis (124) supported 8/14 comparisons on reused data, with a tie on FRANK and a large HelpSteer3 gain.
+Its tests condition on selected judges and omit variation in which judge wins across validation samples (129B, 130C).
+\Cref{app:stress} reports the remaining exploratory comparisons, including stacking, routing and shift.
 
 \begin{table}[t]
 \centering
-\caption{Practitioner guide by deployment regime (\cref{sec:theory} [L] and Exps~92--131; full tables in \cref{app:stress}).}
+\caption{Choosing a judge for the intended use. Each comparison requires fresh test items after selection.}
 \label{tab:practitioner}
-\fontsize{7}{8.3}\selectfont
-\setlength{\tabcolsep}{2pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.25cm}>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}p{4.05cm}@{}}
+\begin{tabular}{@{}p{2.2cm}p{5.5cm}@{}}
 \toprule
-Regime & Recommended rule & Key evidence \\
+Target & Validation criterion and control \\
 \midrule
-As-is judge & \texttt{Top-1} $\nRPS$/Brier & 6/11 \prereg\ CONF.; 25-set DL ${+}10.51/{+}6.79$~sp (vs.\ Sp/Pe) \\
-Pool check & Val-only 5-fold OOF & 13/13 train + 1/1 prosp.\ + 7/7 OOS (116, 131B) \\
-2p recal. & \texttt{Shrink+2p} / \texttt{Cluster-CV3-Pr+2p} & $K{\ge}3$ ${+}1.75/{+}1.78$~sp vs.\ \texttt{Sp+2p} ($n{=}100/200$); $K{=}2$ null \\
-Stacking & \texttt{Simplex-J-Shrink} & ${+}2.91\text{--}3.89$~sp vs.\ \texttt{Top-1}, 0 CI$<0$ (119--129) \\
-Cascade & Proper + $U_{\text{RPS}}$ & AUCSC ${+}10.16$~sp, 1-vote AURC ${+}4.08$~sp (124--128) \\
+Rating distribution & Score individual votes. Compare the winner with a constant fitted to the same votes. \\
+Mean rating & Check squared error of the expected rating. Inspect bias alongside correlation. \\
+Recalibrated output & Fit on inner training folds. Select on predictions for held-out folds. \\
+Pass rate or rank & Test that decision directly. A smaller forecast loss need not improve it. \\
 \bottomrule
 \end{tabular}
 \end{table}

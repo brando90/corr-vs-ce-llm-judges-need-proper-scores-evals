@@ -1,0 +1,22 @@
+%% title: Choosing by distribution or mean error
+%% result-date: 12-25-2026
+%% result-time: 20:20
+%% experiment: 133_mean_error_vs_distribution_with_matched_recalibration_start_25Dec2026
+%% headline: The choices often agreed. All four uncertainty intervals included zero.
+%% status: Complete, exploratory analysis of previously examined data
+
+On HelpSteer2 (five eligible judges) and HelpSteer3 (six), each of 2,000 draws supplied 100 human votes from 240 validation items. We compared all judges using either squared error of the expected rating or normalized ranked probability score (mean squared cumulative prediction error across cutpoints, 0 to 1, lower is better). We repeated the comparison after fitting each judge over the same nine cumulative-logit maps by the latter score. Selection used predictions from five held-out validation folds of whole blocks. Recalibration was refitted on all 100 votes. Twelve missing HelpSteer3 forecasts were replaced with uniform probabilities.
+
+Both selected judges were scored by normalized ranked probability score on the same 240 held-out items per dataset. Positive differences favor distributional selection. One point is one percent of the test risk of the marginal forecast from the same 100 votes. The 95\% intervals resample test blocks 10,000 times in pairs, conditional on the validation draws, judge pool and split. There are just ten HelpSteer2 test blocks of 24 items and 40 HelpSteer3 batches of six. The four two-sided tests use a common Holm adjustment.
+
+\begin{center}
+\begin{tabular}{llrrr}
+Data & Forecast & Gain in points [95\% interval] & Holm $p$ & Same choice \\
+\hline
+HelpSteer2 & Raw & $+0.011$ [$-0.001$, $+0.024$] & 0.3296 & 1,947/2,000 \\
+HelpSteer2 & Recalibrated & $+0.124$ [$-0.043$, $+0.295$] & 0.4704 & 1,637/2,000 \\
+HelpSteer3 & Raw & $+0.062$ [$-0.062$, $+0.194$] & 0.6799 & 1,809/2,000 \\
+HelpSteer3 & Recalibrated & $+0.053$ [$-0.069$, $+0.182$] & 0.6799 & 1,746/2,000 \\
+\end{tabular}
+\end{center}
+The four results leave the incremental benefit of using the full distribution unresolved. They do not establish equivalence.

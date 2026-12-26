@@ -1,0 +1,24 @@
+%% title: Does the choice still matter after fitting the chosen judge on separate ratings?
+%% result-date: 12-25-2026
+%% result-time: 20:40
+%% experiment: 134_separate_selection_and_recalibration_pass_rate_start_25Dec2026
+%% headline: All three recalibrated winners improved on the constant in average forecast loss. None of nine paired comparisons distinguished the selectors after recalibration.
+%% status: Complete, exploratory analysis of previously examined data
+
+We spent 100 votes choosing among five eligible HelpSteer2 judges or six HelpSteer3 and FRANK judges. Each procedure searched the full pool on the same votes. A further 100 votes from disjoint groups fitted one of nine cumulative-logit maps for the chosen judge, minimizing normalized ranked probability score. This score averages squared cumulative errors against an individual vote across cutpoints (0 to 1, lower is better). The reference is the constant forecast from all 200 votes.
+
+Each entry below compares held-out loss after fitting, in percent of reference loss. The first numeric column gives the constant's loss minus loss for the proper-score choice. The others give the indicated selector's loss minus loss for that same choice. Positive favors proper selection. Each allocation retained 240, 276 and 390 test items respectively.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+Panel & Constant & Spearman & Pearson & Mean error \\
+\hline
+HelpSteer2 & 17.65 & $+0.88$ [$-1.44$, 3.19] & $+0.42$ [$-1.38$, 2.45] & $-0.01$ [$-0.45$, 0.47] \\
+HelpSteer3 & 34.67 & $+0.65$ [$-0.88$, 2.22] & $+0.41$ [$-0.94$, 1.71] & $+0.01$ [$-0.82$, 0.98] \\
+FRANK & 35.76 & $+0.48$ [$-1.08$, 1.93] & $+0.20$ [$-0.78$, 1.35] & 0.00 [0.00, 0.00] \\
+\end{tabular}
+\end{center}
+
+The estimates average 2,000 overlapping allocations. The paired 95\% percentile intervals use 1,000 whole-group bootstrap samples, each with 20 allocations, refitting every time. The groups were 24-response HelpSteer2 blocks, six-pair HelpSteer3 batches and FRANK articles. All nine adjusted $p$-values were 1 under Holm correction. HelpSteer2 required 41 replacement samples to fit both budgets. Its median bootstrap replicate retained only three distinct test blocks.
+
+The mean absolute difference between predicted and observed pass rates was 3.09, 5.74 and 4.16 percentage points for the recalibrated proper pick and 3.61, 3.57 and 3.33 for the constant. Passing meant helpfulness at least 3, preference at least 4 for the displayed second response, or factuality. The latter two panels illustrate why a better distribution forecast need not yield a better aggregate rate. These are descriptive results on reused data.

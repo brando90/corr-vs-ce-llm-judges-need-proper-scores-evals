@@ -6,7 +6,7 @@ from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
 REPO = Path(os.environ.get("VERIFY_NUMBERS_REPO", str(PAPER.parents[1])))
-EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "688"))
+EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "722"))
 
 tex_files = [
     PAPER / "main.tex",
@@ -44,6 +44,12 @@ def check_not_in(val: str, label: str, source: str | None = None):
 
 # Every historically optional artifact is required now: existence conditionals must not skip checks.
 REQUIRED_ARTIFACTS = [
+    "experiments/135_two_vote_mean_correlation_at_fixed_budget_start_25Dec2026/results135.json",
+    "experiments/134_separate_selection_and_recalibration_pass_rate_start_25Dec2026/results134.json",
+    "experiments/132_source_grouped_selection_and_single_draw_triage_start_25Dec2026/primary.json",
+    "experiments/132_source_grouped_selection_and_single_draw_triage_start_25Dec2026/results_b.json",
+    "experiments/132_source_grouped_selection_and_single_draw_triage_start_25Dec2026/results_c.json",
+    "experiments/133_mean_error_vs_distribution_with_matched_recalibration_start_25Dec2026/results133.json",
     "experiments/112_preregistered_multi_frontier_helpsteer2_model_output_selection_start_21Dec2026/exp112b_frontier6_sensitivity/exp112b_results.json",
     "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/results/exp113a_results.json",
     "experiments/113_preregistered_multi_frontier_frank_cnndm_and_recal_downstream_start_22Dec2026/results/exp113b_hs2_recal_downstream.json",
@@ -833,15 +839,92 @@ _scoped(f"lowers regret by {_sp16['mu_re']:.2f} points against Spearman correlat
         f"(95\\% CI $[{_sp16['ci_hksj'][0]:.2f}, {_sp16['ci_hksj'][1]:.2f}]$)", "Exp101 DL estimate and HKSJ CI vs Spearman", ABSTRACT_TEXT, "abstract")
 _scoped(f"and {_pe16['mu_re']:.2f} against Pearson ($[{_pe16['ci_hksj'][0]:.2f}, {_pe16['ci_hksj'][1]:.2f}]$)",
         "Exp101 DL estimate and HKSJ CI vs Pearson", ABSTRACT_TEXT, "abstract")
+_scoped("($[%.2f,%.2f]$ and $[%.2f,%.2f]$)" % (*_sp16["pi95"], *_pe16["pi95"]),
+        "Exp101 prediction intervals", ABSTRACT_TEXT, "abstract")
+for _key, _label in [("frontier_exp93_9", "frontier"), ("open_weight_all_7", "open-weight")]:
+    _scoped("+%.2f/+%.2f~sp for the %s pool" % (_m16["spearman"][_key]["eq_mean"],
+            _m16["pearson"][_key]["eq_mean"], _label), "Exp101 fixed pool " + _label, _APP_B, "appendix")
 _x15s, _x15p = _m16["spearman"]["all_15_excl_humicroedit"], _m16["pearson"]["all_15_excl_humicroedit"]
 _scoped(f"+{_sp16['mu_re']:.2f}~sp over Spearman (HKSJ $p{{=}}{_sp16['p_hksj']:.4f}$) and +{_pe16['mu_re']:.2f} over Pearson "
         f"($p{{=}}{_pe16['p_hksj']:.4f}$; excl.\\ Humicroedit $p{{=}}{_x15s['p_hksj']:.4f}/{_x15p['p_hksj']:.4f}$",
         "Exp101 16-set and excl.-Humicroedit values", _LIMITS, "sections/06_limits.tex")
 _m25 = _load_one("experiments/101_*/results/meta_analysis_25sets_sensitivity.json")["all_25"]["subgroups"]
 _sp25, _pe25 = _m25["spearman"]["all_25"], _m25["pearson"]["all_25"]
-_scoped(f"25-set ${{+}}{_sp25['mu_re']:.2f}/{{+}}{_pe25['mu_re']:.2f}$~sp, $p{{=}}{_sp25['p_hksj']:.4f}/{_pe25['p_hksj']:.4f}$, "
-        f"{max(_sp25['n_ci_below_0'], _pe25['n_ci_below_0'])}/{_sp25['k']} CIs $<0$",
-        "Exp101h 25-set sensitivity", _LIMITS, "sections/06_limits.tex")
+# Repeated datasets in the broader synthesis. Keep checking the 25-set
+# estimate where it appears, and distinguish it from the family estimate.
+_fam = _load_one("experiments/101_*/results/meta_analysis_25sets_sensitivity.json")["all_25"]["family_clustered"]
+_fs, _fp = _fam["spearman"], _fam["pearson"]
+_scoped(f"Grouping the broader analysis into {_fs['k']} families gives +{_fs['mu_re']:.2f}/+{_fp['mu_re']:.2f}~sp",
+        "Exp101h family summary", _LIMITS, "sections/06_limits.tex")
+
+
+def _appendix(value, label):
+    _scoped(value, label, _APP_B, "sections/B_overnight_appendix.tex")
+
+
+for _side, _all, _grouped in [("Sp", _sp25, _fs), ("Pe", _pe25, _fp)]:
+    _appendix(r"\textbf{+%.2f} $[+%.2f,+%.2f]$~sp ($p_{\text{HKSJ}}{=}%.4f$, %d/%d pos"
+              % (_all["mu_re"], *_all["ci_dl"], _all["p_hksj"], _all["n_pos"], _all["k"]),
+              "Exp101h full " + _side)
+    _appendix("+%.2f $[%.2f,%.2f]$" % (_grouped["mu_re"], *_grouped["ci_hksj"]),
+              "Exp101h family HKSJ " + _side)
+    _appendix("$[%.2f,%.2f]$" % tuple(_grouped["pi95"]), "Exp101h prediction interval " + _side)
+
+_new132 = _load_one("experiments/132_*/primary.json")
+_b132 = _load_one("experiments/132_*/results_b.json")["all"]
+_c132 = _load_one("experiments/132_*/results_c.json")["primary"]
+for _row in _new132:
+    _pat = "+%.2f $[%.2f,%.2f]$" if _row["arm"] == "A" else "$%.2f$ $[%.2f,%.2f]$"
+    _appendix(_pat % (_row["points"], *_row["pointwise_95"]), "Exp132 " + _row["order"])
+    _appendix((r"$p_{\mathrm{Holm}}=%.4f$ each" if _row["arm"] == "A" else r"both adjusted $p=%g$")
+              % _row["p_holm"], "Exp132 Holm " + _row["order"])
+for _field in ["agreement_count", "always_no_flag_agreement_count"]:
+    _appendix(f"{_b132['spearman'][_field]:,} and {_b132['pearson'][_field]:,}", "Exp132B " + _field)
+for _name in ["constant", "proper_minus_constant"]:
+    _entry = _c132[_name]
+    _appendix("%.5f $[%.5f,%.5f]$" % (_entry["mean"], *_entry["ci95"]), "Exp132C " + _name)
+
+_new133 = _load_one("experiments/133_*/results133.json")
+for _data in ["HelpSteer2", "HelpSteer3"]:
+    for _key, _mode in [("as_is", "Raw"), ("recalibrated", "Recalibrated")]:
+        _cell = _new133[_data.lower()][_key]
+        _appendix("%s & %s & %.5f / %.5f & $%+.3f~[%+.3f,%+.3f]$ & %.4f & %s"
+                  % (_data, _mode, _cell["mean_error"]["risk"], _cell["distribution"]["risk"],
+                     _cell["gain_sp"], *_cell["ci95_sp"], _cell["p_holm"], f"{_cell['agreement_count']:,}"),
+                  f"Exp133 {_data} {_mode}")
+
+_new134 = _load_one("experiments/134_*/results134.json")
+_passing, _constant, _adjusted = [], [], []
+for _dataset in ["HelpSteer2", "HelpSteer3", "FRANK"]:
+    _panel = _new134[_dataset.lower()]
+    _rec = _panel["recalibrated"]
+    _row = [_dataset, f"{_rec['proper']['skill_sp']['estimate']:.2f}"]
+    for _other in ("spearman", "pearson", "mean_error"):
+        _gain = _rec[_other]["gain_sp"]
+        _row.append("$%+.2f~[%.2f,%.2f]$" % (_gain["estimate"] + 0., *(v + 0. for v in _gain["ci95"])))
+        _adjusted.append(_gain["p_holm"])
+    _appendix(" & ".join(_row), "Exp134 " + _dataset)
+    _passing.append(_rec["proper"]["absolute_pass_error_pp"]["estimate"])
+    _constant.append(_rec["constant"]["absolute_pass_error_pp"]["estimate"])
+_appendix("%.2f, %.2f and %.2f percentage points against %.2f, %.2f and %.2f" % (*_passing, *_constant),
+          "Exp134 pass-rate error")
+_appendix("We redrew %d infeasible HelpSteer2" % _new134["helpsteer2"]["redrawn_bootstrap_samples"],
+          "Exp134 infeasible bootstrap draws")
+checks += 1
+if (_new134["partial"] or _adjusted != [1.] * 9
+        or "All nine Holm-adjusted $p$-values equal 1." not in _APP_B):
+    errors.append("Exp134 nine-test family or stated adjusted p-values need review")
+
+_new135 = _load_one("experiments/135_*/results135.json")
+for _dataset in ["HelpSteer2", "HelpSteer3", "FRANK"]:
+    _panel = _new135[_dataset.lower()]
+    _row = [_dataset]
+    for _side in ("spearman", "pearson"):
+        _c = _panel["cross_budget"][_side]
+        _row.extend(["$%+.2f~[%.2f,%.2f]$" % (_c["estimate"], *_c["ci95"]), f"{_c['p_holm']:.4f}"])
+    _row.append("$%+.2f/%+.2f$" % tuple(_panel["50x2"][side]["minus_proper"]["estimate"]
+                                         for side in ("spearman", "pearson")))
+    _appendix(" & ".join(_row), "Exp135 " + _dataset)
 
 _e114 = _load_one("experiments/114_*/results/exp114_results.json")
 _g114 = _e114["primary_as_is"]["100"]

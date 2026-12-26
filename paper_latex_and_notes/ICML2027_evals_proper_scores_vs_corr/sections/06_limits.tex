@@ -1,5 +1,18 @@
 \section{Limitations and Conclusion}
 \label{sec:limits}
-\paragraph{Limitations.} Gain is a pool property: when selectors agree, little remains (96, 106C, \prereg\ Arena \textbf{REFUTED} ${+}0.14/{+}0.12$~sp, \prereg\ 117 \textbf{INCONCLUSIVE} ${+}0.70/{+}0.53$~sp; \cref{fig:phase}). Exp~116's \posthoc\ rule classified 13/13 train, 1 prospective (117), and 7/7 zero-refit archive pools in 3 unseen families (131B; prior exposure outside 116). Across 16 sets 95\% PIs span 0; Pearson's HKSJ CI crosses 0 unless Humicroedit is dropped. \Cref{prop:pearson} and 130A, 131A cover scalar MSE, unconstrained/simplex-constrained cutpoint-affine $\nRPS$ recalibration, and collision bounds; no ordering theorem covers Spearman or log-linear/cumulative-logit recalibrators. Post-recalibration gaps are mostly non-significant (\cref{sec:h3}); under shift raw selection can reverse (\texttt{sbic:low$\to$high}, $-43.70$~sp; $-9.59$~sp recalibrated). Outside \cref{tab:prereg} and \prereg\ 124 (7 corpora, 8/14 supported, 0/14 neg.), analyses are \posthoc\ (\cref{tab:status}; empirical arms of 122--123, 125--131 exploratory, 50--200 reps), and 94 used seen-data design analyses.
+\paragraph{Limitations.}
+The eleven tests reuse some data and have different decision rules.
+The aligned Arena pool (\textbf{REFUTED} ${+}0.14/{+}0.12$~sp) rules out a one-point benefit under its rule.
+HelpSteer3 (\textbf{INCONCLUSIVE} ${+}0.70/{+}0.53$~sp) leaves the question open.
+The diagnostic classified 13/13 train, 1 prospective (117) and seven archive pool averages, with no guarantee for one sample.
+The 16 sets share just two judge pools. Grouping by corpus cannot remove this dependence.
+Under shift the direction can even reverse (SBIC low to high agreement, $-43.70$~sp; $-9.59$~sp recalibrated).
 
-\paragraph{Conclusion.} Squared Pearson orders affine-recalibrated risk, not deployed quality; a perfectly correlated judge can trail the base rate. Across 16 sets, proper selection saves +10.87~sp over Spearman (HKSJ $p{=}0.0215$) and +7.06 over Pearson ($p{=}0.0619$; excl.\ Humicroedit $p{=}0.0036/0.0060$; 25-set ${+}10.51/{+}6.79$~sp, $p{=}0.0022/0.0106$, 0/25 CIs $<0$). Six of eleven preregistered tests confirm, four are inconclusive, and one refutes in an aligned frontier pool (114, 116, 117). Some secondaries (TVD, AUC, pass-rate) favored correlation; 118--123, 125--131 (\cref{sec:stress}) are \posthoc. Report proper-score skill ($\nRPS$/Brier) vs.\ base rate alongside correlation, and select as-is judges by proper score.
+\paragraph{Conclusion.}
+Correlation cannot certify a rating distribution.
+Six of eleven preregistered tests confirm, four are inconclusive, and one refutes a material advantage.
+In the 16-set synthesis, estimated savings are +10.87~sp over Spearman (HKSJ $p{=}0.0215$) and +7.06 over Pearson ($p{=}0.0619$; excl.\ Humicroedit $p{=}0.0036/0.0060$).
+The Pearson interval includes zero.
+Grouping the broader analysis into 17 families gives +12.78/+8.66~sp (\cref{app:exp109}).
+For probability forecasts, use a proper score alongside correlation.
+Before deploying the winner, establish that it improves on a constant forecast and check the intended downstream decision.

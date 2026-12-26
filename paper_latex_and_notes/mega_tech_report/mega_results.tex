@@ -23,6 +23,10 @@
 19 & 12-25-2026 & 129 & Exp 129 (post hoc exploratory): Closing Exp 127B asymmetry, symmetric Pr+2p beats Sp+2p (+3.86..+1.31 sp) and Pe+2p (+4.31..+0.90 sp) across all n in \{15..200\} with 0/12 CI<0 and Shrink+2p leads overall (+23.43..+32.42 sp); 200-split CR1 variance decomp shows 81.0\% mean (83.6\% median) uncaptured between-split selection variance share across Exp 124's 14 cells. \\
 20 & 12-25-2026 & 130 & Exp 130 (Lean 4.36.0 + post hoc exploratory): 7/7 Lean decls (0 sorry, core axioms) lift Prop 1 to general-K ordinal nRPS under unconstrained per-cutpoint affine CDF maps (K=2 rho\_mu\^{}2=rho\_1\^{}2 vs K=3 witness 1/52 > 2*3/320; 25k checks); CV3-Pr+2p beats Sp+2p on K>=3 (+2.06..+1.60 sp, 0/11 CI<0; single K=2 pool +0.23/+0.19 sp at n=100/200); split+selection vs vote-only LTV is 93.9\% nRPS / 93.4\% sp (med 97.5\%/97.4\%, upper bound on Exp 129B's 81.0\% CR1-uncaptured share). \\
 21 & 12-25-2026 & 131 & Exp 131 (Lean 4.36.0 + post hoc exploratory): 7/7 Lean decls (0 sorry, core axioms; 25k checks) prove simplex-constrained min 77/3952 > 1/52 vs 2307/320000 < 3/320, general-K non-parametric collision LB, and Omega(sqrt(N)) infinite-N separation (29/640 raw, >= 799/79040 simplex-recal); zero-refit Exp 116 diagnostic gets 8/8 (100\%) regime acc. across 4 unseen families (r=0.994/0.988, MAE 0.50/0.46 sp; 7/7 archive); Cluster-CV3-Pr+2p tracks Item-CV3 (+0.02/+0.01 sp), beats Sp+2p on 15 K>=3 pools (+2.09..+1.78 sp, 0/15 CI<0), and collapses on 2 K=2 corpora (-0.21/-0.13 sp). \\
+22 & 12-25-2026 & 132 & Source grouping preserved the Humicroedit gap. A constant estimated from the same 100 votes did better than all three selection rules. A switching rule did not improve HelpSteer3 predictions. \\
+23 & 12-25-2026 & 133 & The choices often agreed. All four uncertainty intervals included zero. \\
+24 & 12-25-2026 & 134 & All three recalibrated winners improved on the constant in average forecast loss. None of nine paired comparisons distinguished the selectors after recalibration. \\
+25 & 12-25-2026 & 135 & Three of six comparisons favored proper selection after adjustment. Holding the rule fixed, the effect of changing coverage remained uncertain. \\
 \bottomrule
 \end{longtable}
 
@@ -130,3 +134,23 @@
 \section{Exp 131 (Lean 4.36.0 + post hoc exploratory): Simplex-constrained per-cutpoint recalibration, non-parametric collision lower bound, infinite-N separation, expanded OOS diagnostic, and cluster-grouped CV-2p audit}
 \ResultMeta{21}{131}{12-25-2026 17:20}{131_lean_simplex_constrained_recal_infinite_n_separation_and_out_of_sample_diagnostic_start_25Dec2026}
 \input{results/131_lean_simplex_recal_separation_and_oos_diagnostic}
+
+\clearpage
+\section{Choosing a judge with 100 votes when a constant forecast is available}
+\ResultMeta{22}{132}{12-25-2026 20:09}{132_source_grouped_selection_and_single_draw_triage_start_25Dec2026}
+\input{results/132_source_grouped_selection_and_single_draw_triage}
+
+\clearpage
+\section{Choosing by distribution or mean error}
+\ResultMeta{23}{133}{12-25-2026 20:20}{133_mean_error_vs_distribution_with_matched_recalibration_start_25Dec2026}
+\input{results/133_matched_mean_error}
+
+\clearpage
+\section{Does the choice still matter after fitting the chosen judge on separate ratings?}
+\ResultMeta{24}{134}{12-25-2026 20:40}{134_separate_selection_and_recalibration_pass_rate_start_25Dec2026}
+\input{results/134_separate_calibration}
+
+\clearpage
+\section{Correlation with two-vote means at the same cost}
+\ResultMeta{25}{135}{12-25-2026 20:46}{135_two_vote_mean_correlation_at_fixed_budget_start_25Dec2026}
+\input{results/135_two_vote_means}

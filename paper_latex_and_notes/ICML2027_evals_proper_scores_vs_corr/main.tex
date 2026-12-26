@@ -64,16 +64,15 @@
 % scripts/verify_numbers.py enforces the limits and checks every number and the verdict tally against artifacts.
 % When a new experiment lands, update the counts in the tally sentence and put its numbers in Section 4 or
 % the appendix, not here.
-Large language model (LLM) judges now grade much of the output of other models, and are trusted once their scores correlate with human ratings.
-When annotators disagree, the target is an item's rating distribution, and correlation is unchanged when forecasts are shifted, rescaled, or sharpened around the same mean.
-We argue that judges should instead be scored and chosen as probabilistic forecasters, using strictly proper scoring rules on single human ratings.
-For scalar forecasts, Pearson correlation orders judges by squared error after the best affine recalibration, not as deployed.
-A three-category judge with perfect correlation and exact means can have 81.82\% higher risk than a constant base-rate forecast; Lean~4 checks both statements.
-We select among candidate judges from at most 100 single human ratings and measure held-out regret in skill points, each 1\% of the base-rate risk.
-In a post hoc meta-analysis of 16 multi-annotator datasets, the ranked probability score lowers regret by 10.87 points against Spearman correlation (95\% CI $[1.84, 19.89]$) and 7.06 against Pearson ($[-0.40, 14.52]$).
+A large language model (LLM) judge can rank items correctly while misrepresenting how often humans give each rating.
+A three-category judge with perfect correlation and exact means can have 81.82\% higher risk than a constant base-rate forecast.
+We choose among fixed judges using a strictly proper score or correlation on up to 100 votes and measure held-out regret in points, each 1\% of base-rate risk.
+Across 16 multi-annotator datasets sharing two judge pools, a post hoc analysis estimates that proper selection lowers regret by 10.87 points against Spearman correlation (95\% CI $[1.84, 19.89]$) and 7.06 against Pearson ($[-0.40, 14.52]$).
+Model-based 95\% prediction intervals span losses and gains ($[-7.55,29.29]$ and $[-5.04,19.16]$).
 Of eleven preregistered tests, six confirm the advantage (two with pools of frontier judges), four are inconclusive, and one refutes it.
-The refutation is a frontier pool in which both criteria usually pick the same judge (gain 0.14 points), so the advantage depends on the pool.
-We recommend reporting proper-score skill against the base rate alongside correlation, and selecting deployed judges by the proper score.
+In the refuting pool, selectors usually agree (gain 0.14 points).
+On humorous headlines, even the proper-score choice loses to a constant forecast estimated from the same votes.
+We recommend comparing candidates by the intended deployment loss and checking the winner against a simple baseline before using it.
 \end{abstract}
 
 \input{sections/01_intro}
@@ -85,10 +84,16 @@ We recommend reporting proper-score skill against the base rate alongside correl
 \input{sections/06_limits}
 
 \section*{Impact Statement}
-This paper advances evaluation methodology for LLM-as-a-Judge systems. Replacing correlation-only validation with item-level strictly proper scoring rules reduces the risk of deploying miscalibrated automated evaluators in high-stakes auditing, safety filtering, and model-selection pipelines. Proper scoring rules still inherit rater-pool bias and distribution shift, which require shift-aware auditing and recalibration.
+Judge selection can affect which systems are deployed and whose preferences they reflect.
+A proper score rewards fidelity to the specified pool of raters, including biases in that pool.
+A strong relative ranking can still select an unusable judge.
+We report constant baselines and omit source news and conversation text from the accompanying data extracts.
 
 \section*{AI Disclosure Statement}
-AI coding and writing assistants (large language model agents) were used throughout this work: to write and run experiment and analysis code, to draft preregistration documents, Lean~4 proofs, figures, tables and text, and to run independent adversarial quality-assurance audits of code, tables, and proofs. The Lean~4 formalizations are checked by the Lean~4.36.0 kernel (0 \texttt{sorry}), and an automated script checks the numbers reported in the paper against the saved result files. All experimental protocols, statistical analyses, and scientific claims were reviewed and verified by the authors, who take full responsibility for the content of the paper.
+We used large language model assistants for study design, drafting protocols, programming, running analyses, interpreting results, constructing Lean proofs, preparing figures and text, and reviewing claims and code.
+The judge models whose forecasts we evaluate are described separately in the experiments.
+Automated checks cover formal statements in Lean and selected numerical claims against saved outputs.
+The authors are responsible for the study, interpretation and manuscript.
 
 \bibliography{refs}
 \bibliographystyle{icml2027}

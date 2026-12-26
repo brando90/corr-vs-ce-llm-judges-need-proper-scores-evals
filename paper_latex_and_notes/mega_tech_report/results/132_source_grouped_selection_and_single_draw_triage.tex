@@ -1,0 +1,12 @@
+%% title: Choosing a judge with 100 votes when a constant forecast is available
+%% result-date: 12-25-2026
+%% result-time: 20:09
+%% experiment: 132_source_grouped_selection_and_single_draw_triage_start_25Dec2026
+%% headline: Source grouping preserved the Humicroedit gap. A constant estimated from the same 100 votes did better than all three selection rules. A switching rule did not improve HelpSteer3 predictions.
+%% status: Complete, exploratory analysis of previously examined data
+
+\paragraph{Does the largest gain justify deploying the judge?}
+We selected among seven frozen judges using 100 validation edits with one human vote each. We minimized normalized ranked probability score (mean squared error of cumulative probabilities across cutpoints, 0 to 1, lower is better) or maximized Spearman or Pearson correlation. The 3,024 Humicroedit edits and 15,310 ratings were grouped by 1,031 source headlines. Validation and test shared no source within a split. Mean held-out loss for the proper-score choice was 0.28672, versus 0.41472 and 0.41178 for the two correlation choices. A constant distribution from the same 100 votes scored 0.17566. The proper-score choice cost an extra 0.11105 [0.10548, 0.11614] compared with this constant. The interval uses the 95\% percentiles of 1,000 source bootstrap means with 50 paired splits each. This descriptive comparison was specified after the correlation comparison. The repeated splits reuse observations.
+
+\paragraph{Can one validation sample tell us when to switch?}
+On HelpSteer3, six judges were scored on 240 test pairs in 40 batches after 2,000 draws of 100 votes from 240 other pairs in 40 batches. The rule chose the proper-score winner when its estimated gain in five grouped validation folds exceeded one percent of the marginal forecast's risk. Otherwise it chose the correlation winner. Always using the proper score minus switching gave $-0.16$ [$-0.87$, 0.51] points for Spearman and $-0.20$ [$-0.88$, 0.45] for Pearson, with both Holm-adjusted $p=1$ across four primary comparisons. One point is one percent of the 100-vote marginal's test loss. Conditional 95\% intervals used 10,000 paired test-batch draws. The eight matches in Experiment 131 concern averages over splits. They do not validate this rule on one sample.

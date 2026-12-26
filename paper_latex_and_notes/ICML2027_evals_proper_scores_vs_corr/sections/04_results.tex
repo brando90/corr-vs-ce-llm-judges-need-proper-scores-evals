@@ -28,7 +28,14 @@ Set & vs.\ Spearman & vs.\ Pearson \\
 \end{tabular}
 \end{table}
 
-\paragraph{Caveats bounding the claim.} Family-weighted pooled gains are +32.4 $[+28.6,+36.0]$ (Spearman) and +28.6 $[+25.0,+32.3]$ (Pearson), of which Humicroedit supplies 76\% and 84\%; excluding it, significant effects span +4.96 (DynaSent R1, Pearson) to +19.92 (SBIC, Spearman). Of the 28 judge--set cells, 18 have raw skill $<0$ and only 5 have CIs wholly $>0$. Accuracy selection is Holm-worse than proper selection only on Humicroedit and not significantly different on the other 3 sets, so much of correlation's loss reflects level and scale blindness (\cref{rem:invariance}). The pool spans 1.5B--27B parameters; \cref{sec:exp96,sec:stress} add frontier judges.
+\paragraph{Caveats bounding the claim.} Family-weighted pooled gains are +32.4 $[+28.6,+36.0]$ (Spearman) and +28.6 $[+25.0,+32.3]$ (Pearson), of which Humicroedit supplies 76\% and 84\%; excluding it, significant effects span +4.96 (DynaSent R1, Pearson) to +19.92 (SBIC, Spearman). Of the 28 judge--set cells, 18 have raw skill $<0$ and only 5 have CIs wholly $>0$. Accuracy selection is Holm-worse than proper selection only on Humicroedit and not significantly different on the other 3 sets, which is consistent with insensitivity to level and scale (\cref{rem:invariance}). The pool spans 1.5B--27B parameters; \cref{sec:exp96,sec:stress} add frontier judges.
+
+\paragraph{Would we deploy the winner?}
+The original split separates edited items, so variants of one headline can cross the split.
+Grouping 3,024 edits by 1,031 source headlines preserves the gain (+73.60/+71.91~sp against Spearman/Pearson, both Holm $p{=}0.008$).
+Yet the selected judge's held-out $\nRPS$ is 0.28672 versus 0.17566 for a constant estimated from the same 100 votes.
+The paired excess is +0.11105 $[0.10548,0.11614]$.
+Here the large gain measures the cost of choosing among weak judges (\posthoc, \cref{app:singlebudget}).
 
 \subsection{Pool Dependence: A Dominant Frontier Judge (Exp~96)}
 \label{sec:exp96}
@@ -42,7 +49,7 @@ The verdict is \textbf{INCONCLUSIVE} against both correlations (\cref{tab:exp96}
 \label{sec:nine}
 \paragraph{Nine seen sets (Exp~92/93).} Exp~92's preregistered run was INCONCLUSIVE (only 2 splits/replicate; $>90\%$ split-noise variance). The post hoc 10-split Exp~93 re-analysis (zero calibrator failures, nominal correlations on NLI; \cref{tab:nine}) finds Holm-significant gains on 3/9 sets vs Spearman (DICES-350, DICES-990, Wikipedia Toxicity; same 3 on TVD) and 1/9 vs Pearson (DICES-350), with 8/9 point estimates positive and 0 favoring correlation.
 
-\paragraph{After recalibration (H3).}\label{sec:h3} \Cref{prop:pearson} suggests Pearson orders judges by recalibrated risk, and empirical gaps shrink after recalibration. On Exp~93, Spearman-then-recalibrate minus calibrated proper selection B lies in $[-0.53,+0.57]$ (none significant). On Exp~94 (\cref{tab:h3}), SBIC remains Holm-significant against Spearman (+3.75 $[+2.18,+5.40]$), Humicroedit is equivalent within $\pm1$, and no Pearson cell is Holm-significant. Against raw-proper-then-recalibrate (C), correlation is better on Humicroedit ($-2.34$ $[-3.35,-1.42]$) and worse on SBIC (+5.82 $[+4.45,+7.32]$).
+\paragraph{After recalibration (H3).}\label{sec:h3} The affine scalar result in \cref{prop:pearson} motivates an empirical test for our different, probabilistic recalibrator. On Exp~93, Spearman-then-recalibrate minus calibrated proper selection B lies in $[-0.53,+0.57]$ (none significant). On Exp~94 (\cref{tab:h3}), SBIC remains Holm-significant against Spearman (+3.75 $[+2.18,+5.40]$), Humicroedit is equivalent within $\pm1$, and no Pearson cell is Holm-significant. Against raw-proper-then-recalibrate (C), correlation is better on Humicroedit ($-2.34$ $[-3.35,-1.42]$) and worse on SBIC (+5.82 $[+4.45,+7.32]$).
 
 \paragraph{Agreement strata (H2) and nominal labels (Exp~97).}\label{sec:h2}\label{sec:exp97} In Exp~92's preregistered H2 test (supported), median calibration cost is higher on the lowest-agreement third than the highest third in 8/9 sets and Holm-significantly in 7 (up to +37.6 on DICES-350 and +41.6 on DICES-990; \cref{tab:nine}). For nominal DynaSent labels, post hoc Exp~97 (\cref{tab:exp97}) adds Cram\'er's $V$ and 4-class Brier scoring: proper selection beats every correlation selector on both 4-class rounds, including $V$ (+11.22, +12.27), while 3-class $V$ gaps are small and non-significant.
 

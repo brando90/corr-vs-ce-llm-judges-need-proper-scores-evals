@@ -1,0 +1,21 @@
+%% title: Correlation with two-vote means at the same cost
+%% result-date: 12-25-2026
+%% result-time: 20:46
+%% experiment: 135_two_vote_mean_correlation_at_fixed_budget_start_25Dec2026
+%% headline: Three of six comparisons favored proper selection after adjustment. Holding the rule fixed, the effect of changing coverage remained uncertain.
+%% status: Complete, exploratory analysis of previously examined data
+
+We used Experiment 134's frozen forecasts and 2,000 allocations, leaving the recalibration groups unused. One procedure chose the judge with the smallest normalized ranked probability score on 100 items rated once. The others maximized Spearman or Pearson correlation with the mean of two recorded votes on 50 of those items. These are distinct ballots sampled without replacement. The HelpSteer counts cannot verify the identities of the voters. We also evaluated the same rules at matched coverage.
+
+The table gives held-out loss of the correlation choice minus that of the proper-score choice. One point is 1\% of the loss of a constant forecast estimated from the 100 single votes. Positive favors proper selection. Loss is mean squared cumulative prediction error across cutpoints against each human vote, averaged within item and across items (0 to 1, lower is better). There were 240, 276 and 390 test items per allocation. The 95\% intervals use 1,000 paired group bootstrap samples with 20 allocations each, subject to the same limitations as Experiment 134. The six tests share a Holm correction.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+Data & Spearman [95\%] & Holm $p$ & Pearson [95\%] & Holm $p$ \\
+\hline
+HelpSteer2 & $+7.59$ [3.22, 12.23] & 0.0120 & $+5.36$ [1.48, 9.66] & 0.0240 \\
+HelpSteer3 & $+1.35$ [$-0.49$, 3.92] & 0.3037 & $+1.15$ [$-0.66$, 3.30] & 0.3037 \\
+FRANK & $+4.35$ [1.47, 7.65] & 0.0200 & $+3.06$ [0.43, 5.67] & 0.0539 \\
+\end{tabular}
+\end{center}
+The FRANK Pearson comparison misses the adjusted threshold despite its positive pointwise interval. Holding each selector fixed, all nine intervals for the change from 100 items rated once to 50 items rated twice included zero.

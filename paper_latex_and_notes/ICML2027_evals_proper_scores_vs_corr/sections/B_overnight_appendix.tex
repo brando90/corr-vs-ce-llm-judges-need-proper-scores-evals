@@ -135,7 +135,7 @@ Pool ($J$) & Humicroedit (Sp / Pe) & SBIC (Sp / Pe) & DynaSent R1 (Sp / Pe) & Dy
 
 \subsection{Post Hoc Multi-Frontier and Above-Base-Rate Model-Output Study (Exp~111)}
 \label{app:exp111}
-To probe the below-base-rate and single-frontier caveats on model-output grading, Exp~111 (\posthoc) evaluates 11 frozen judges---4 frontier CLI models from 3 companies (\texttt{gpt-6-astra}, \texttt{gemini-4-argon-high}, \texttt{gemini-4-neon-high}, \texttt{claude-opus-5-5-high}), 4 API judges (\texttt{gpt-5.4} and \texttt{gpt-4.1}, verbalized and native logprobs), and 3 open-weight judges (\texttt{gpt-oss-20b} \citep{openai2025gptoss} verbalized, \texttt{Qwen3-8B} \citep{yang2025qwen3} native and verbalized)---on two task-disjoint 6-class ($0\dots5$) formal code-specification human-rating sets: \texttt{CodeSpec-A} (25 tasks, 100 outputs, 318 ratings) and \texttt{CodeSpec-B} (20 clean non-placeholder tasks, 60 outputs, 165 ratings; pooled \texttt{S45}: 45 tasks, 160 outputs, 483 ratings). Both sets contain only de-identified per-item integer rating histograms ($0\dots 5$) on non-personal formal code-specification tasks from consenting adult domain raters, with zero personally identifiable information (PII) or rater identifiers in the repository or supplement (institutional study details withheld for double-blind review); the arrays are in the supplement (\texttt{experiments/exp111/data/codespec\_items.csv}). All outer splits are strictly task-disjoint ($B{=}1{,}000$ task-cluster bootstrap replicates $\times$ 50 splits).
+To probe the below-base-rate and single-frontier caveats on model-output grading, Exp~111 (\posthoc) evaluates 11 frozen judges---4 frontier CLI models from 3 companies (\texttt{gpt-6-astra}, \texttt{gemini-4-argon-high}, \texttt{gemini-4-neon-high}, \texttt{claude-opus-5-5-high}), 4 API judges (\texttt{gpt-5.4} and \texttt{gpt-4.1}, verbalized and native logprobs), and 3 open-weight judges (\texttt{gpt-oss-20b} \citep{openai2025gptoss} verbalized, \texttt{Qwen3-8B} \citep{yang2025qwen3} native and verbalized)---on two task-disjoint 6-class ($0\dots5$) formal code-specification human-rating sets: \texttt{CodeSpec-A} (25 tasks, 100 outputs, 318 ratings) and \texttt{CodeSpec-B} (20 clean non-placeholder tasks, 60 outputs, 165 ratings; pooled \texttt{S45}: 45 tasks, 160 outputs, 483 ratings). We reuse per-output counts of ratings on formal code specifications. The analysis uses no rater identifiers. We include aggregate results only. The available records do not establish consent for redistribution of individual histograms or the institutional review status of both collections. All outer splits are strictly task-disjoint ($B{=}1{,}000$ task-cluster bootstrap replicates $\times$ 50 splits).
 
 \begin{table}[ht]
 \centering
@@ -312,7 +312,7 @@ To test whether a practitioner can identify high-gain vs.\ low-gain judge pools 
 
 \begin{table}[ht]
 \centering
-\caption{Exp~116 (strictly validation-only 5-fold OOF diagnostic at $n{=}100$, $80\times 5$ splits across 13 pools / 6 families; 13/13 retrospective regime accuracy at $+1.0$~sp threshold) plus one zero-leakage prospective test on unseen Exp~117 (bottom row).}
+\caption{Exp~116 (strictly validation-only 5-fold OOF diagnostic at $n{=}100$, $80\times 5$ splits across 13 pools / 6 families; 13/13 retrospective regime accuracy at $+1.0$~sp threshold) plus one prospective comparison of averages on unseen Exp~117 (bottom row).}
 \label{tab:exp116}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -381,13 +381,19 @@ Part C: Arena ($K{=}3$, OW$\to$F6) & OW +34.67/+32.82 & F6 +0.15/+0.04 & $\Delta
 \end{tabular}
 \end{table}
 
-\subsection{Preregistered Unseen FRANK CNN/DM Open-Weight Study (Exp~109) and 25-Set Sensitivity (Exp~101h)}
+\subsection{Preregistered FRANK CNN/DM Open-Weight Study (Exp~109) and 25-Set Sensitivity (Exp~101h)}
 \label{app:exp109}
-Pre-registered in two Git commits prior to any forecast (7 open-weight judges, 247 unseen CNN/DM articles excluding 3 SummEval overlaps: 49 pilot articles / 245 summaries; 198 analysis articles / 990 summaries / 2{,}970 votes; $B{=}1{,}000\times 50$ article-disjoint splits), Exp~109 passed its pilot dominance gate (top joint share 0.05\%) and returned \textbf{CONFIRMED} on all 4/4 primary Holm tests (\cref{tab:exp109}). As in Exp~99, all 7/7 open-weight judges trail the balanced 0.2500 base rate (best Qwen2.5-1.5B 0.2540 vs.\ gemma-3-27b 0.3197), pairing directly with Exp~113A (6/6 frontier judges $>$ base rate, CONFIRMED $+4.42/+2.77$~sp). As in Exp~100, held-out discrimination favors correlation (AUC $-5.80/-4.76$, Spearman $-11.65/-9.44$, $p{=}0.002$), 50.5\% (176{,}593/350{,}000) of preregistered 1-parameter logit-intercept fits hit the $\pm 10$ clip bound, and the \texttt{unanimous} ($N{=}583$) secondary shows negative TVD ($-3.94/-2.93$, $p_{\text{Holm}}{=}0.024/0.008$). Adding Exp~109 yields 25-set DL \textbf{+10.51} $[+7.62,+13.40]$~sp ($p_{\text{HKSJ}}{=}0.0022$, 23/25 pos) vs.\ Spearman and \textbf{+6.79} $[+4.83,+8.75]$~sp ($p_{\text{HKSJ}}{=}0.0106$, 24/25 pos, 0/25 CIs $<0$) vs.\ Pearson (note \texttt{all\_25} pools both OW-7 and Frontier runs on HelpSteer2, Arena 140k, and FRANK; collapsing repeated corpora into 17 families gives $+12.78/+8.66$~sp, $p_{\text{HKSJ}}{=}0.0085/0.0283$, and \texttt{dedup\_20} gives $+7.64/+4.50$~sp).
+The frontier analysis (113A) preceded the open-weight freeze (109).
+All 594 frontier summaries are among the 990 open-weight summaries, covering the same 198 analysis articles.
+Exp~109 estimates the scaling marginal from validation-half votes, while Exp~113A uses test-half votes for scaling only.
+The 25 dataset--pool evaluations span 17 families.
+Grouping by family gives estimates against Spearman and Pearson of +12.78 $[3.74,21.83]$ and +8.66 $[1.05,16.27]$~sp (HKSJ), with prediction intervals $[-5.74,31.31]$ and $[-4.78,22.10]$~sp.
+
+Pre-registered in two Git commits before open-weight forecasts (7 open-weight judges, 247 CNN/DM articles excluding 3 SummEval overlaps: 49 pilot articles / 245 summaries; 198 analysis articles / 990 summaries / 2{,}970 votes; $B{=}1{,}000\times 50$ article-disjoint splits), Exp~109 passed its pilot dominance gate (top joint share 0.05\%) and returned \textbf{CONFIRMED} on all 4/4 primary Holm tests (\cref{tab:exp109}). As in Exp~99, all 7/7 open-weight judges trail the balanced 0.2500 base rate (best Qwen2.5-1.5B 0.2540 vs.\ gemma-3-27b 0.3197), pairing directly with Exp~113A (6/6 frontier judges $>$ base rate, CONFIRMED $+4.42/+2.77$~sp). As in Exp~100, held-out discrimination favors correlation (AUC $-5.80/-4.76$, Spearman $-11.65/-9.44$, $p{=}0.002$), 50.5\% (176{,}593/350{,}000) of preregistered 1-parameter logit-intercept fits hit the $\pm 10$ clip bound, and the \texttt{unanimous} ($N{=}583$) secondary shows negative TVD ($-3.94/-2.93$, $p_{\text{Holm}}{=}0.024/0.008$). Adding Exp~109 yields 25-set DL \textbf{+10.51} $[+7.62,+13.40]$~sp ($p_{\text{HKSJ}}{=}0.0022$, 23/25 pos) vs.\ Spearman and \textbf{+6.79} $[+4.83,+8.75]$~sp ($p_{\text{HKSJ}}{=}0.0106$, 24/25 pos, 0/25 CIs $<0$) vs.\ Pearson (note \texttt{all\_25} pools both OW-7 and Frontier runs on HelpSteer2, Arena 140k, and FRANK; collapsing repeated corpora into 17 families gives $+12.78/+8.66$~sp, $p_{\text{HKSJ}}{=}0.0085/0.0283$, and \texttt{dedup\_20} gives $+7.64/+4.50$~sp).
 
 \begin{table}[ht]
 \centering
-\caption{Exp~109 (\prereg, unseen FRANK CNN/DM 7 open-weight judges, $N{=}990$ summaries / 198 articles / 2{,}970 votes, $n{=}100$, $B{=}1{,}000\times 50$; pilot joint-win 0.05\%). All 4 primary Holm tests return \textbf{CONFIRMED} ($p_{\text{Holm}}{=}0.0080$).}
+\caption{Exp~109 (\prereg, shared FRANK CNN/DM 7 open-weight judges, $N{=}990$ summaries / 198 articles / 2{,}970 votes, $n{=}100$, $B{=}1{,}000\times 50$; pilot joint-win 0.05\%). All 4 primary Holm tests return \textbf{CONFIRMED} ($p_{\text{Holm}}{=}0.0080$).}
 \label{tab:exp109}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -698,11 +704,16 @@ All 14 cells (Mean / Median) & \multicolumn{2}{r}{\textbf{93.9\%} / \textbf{97.5
 \end{tabular}
 \end{table}
 
-\paragraph{Exp~131B--C (\posthoc, exploratory; \cref{tab:exp131}).} Exp~131B expands out-of-training evaluation of Exp~116's locked zero-parameter validation-only 5-fold OOF rule ($\bar{\Delta}_{\text{oof}}^{\text{val}} > +1.0$~sp; 0 parameter refits, SHA-256 verified against Exp~116's locked artifact; frozen 1-feature linear shrinker MAE $0.69/0.51$~sp) from $n{=}1$ pool (Exp~117) to \textbf{8 pools across 4 completely unseen dataset families} (\texttt{HelpSteer3\_Preference}, \texttt{CodeSpec}, \texttt{DICES}, \texttt{ChaosNLI}; unified $n{=}100$, $80\times 5$ cluster-disjoint splits using nominal Brier + macro-OvR correlation on SNLI/MNLI as in Exp~92): \textbf{8/8 (100.0\%)} regime accuracy against both Spearman ($r_{\text{Pe}}{=}0.994$, $r_{\text{Sp}}{=}1.000$, MAE $0.50$~sp, 0/8 CIs $<0$) and Pearson ($r_{\text{Pe}}{=}0.988$, $r_{\text{Sp}}{=}1.000$, MAE $0.46$~sp, 0/8 CIs $<0$). Keeping provenance transparent, the 1 truly pre-outcome prospective pool (Exp~117) matches under this unified $80\times 5$ split seed (OOF ${+}0.63/{+}0.42$ vs.\ test ${+}0.72/{+}0.49$~sp; cf.\ \cref{tab:exp116} for Exp~117's co-registered $1{,}000\times 50$ comparison) and the 7 zero-refit out-of-training archive pools (\texttt{CodeSpec} All-11/Frontier-4, \texttt{DICES-350/990}, \texttt{ChaosNLI} $\alpha$NLI/SNLI/MNLI; never used to fit Exp~116, though previously exposed elsewhere in the project) achieve \textbf{7/7 (100.0\%)} regime accuracy ($r_{\text{Pe}}{=}0.993/0.987$, $r_{\text{Sp}}{=}1.000/1.000$, MAE $0.56/0.52$~sp). Exp~131C then evaluates strictly cluster-grouped 3-fold inner CV (\texttt{Cluster-CV3-Pr+2p}; zero cluster overlap across inner folds) against item-level \texttt{Item-CV3-Pr+2p}, \texttt{Pr+2p}, \texttt{Shrink+2p}, \texttt{Sp+2p}, and \texttt{Pe+2p} across 17 ordinal/binary pools (12 Exp~130B pools + 5 unseen-family pools = 15 ordinal $K{\ge}3$ pools and 2 binary $K{=}2$ corpora: \texttt{FRANK F6} and \texttt{ChaosNLI-alphaNLI F5}) at $n\in\{25,50,100,200\}$. On \texttt{orig\_12}, \texttt{Cluster-CV3-Pr+2p} matches \texttt{Item-CV3-Pr+2p} within ${+}0.02/{+}0.01$~sp at $n{=}100/200$ (0/12 CIs $>0/<0$), confirming zero cluster-leakage inflation in Exp~130B. Across all 17 pools, \texttt{Cluster-CV3-Pr+2p} beats \texttt{Sp+2p} by $+1.73/+1.77/+1.52/+1.56$~sp and \texttt{Pe+2p} by $+1.14/+0.82/+0.75/+0.76$~sp (both 0/17 CIs $<0$; \texttt{Shrink+2p} leads mean skill overall at $+33.06/+33.40$~sp at $n{=}100/200$). Across the 15 ordinal $K{\ge}3$ pools, \texttt{Cluster-CV3-Pr+2p} beats \texttt{Sp+2p} by $+2.09\to+1.78$~sp (13/15 pos at $n{\ge}50$, 2/15 CIs $>0$ at $n{\ge}100$, \textbf{0/15 CIs $<0$}) and edges \texttt{Pr+2p} and \texttt{Shrink+2p} on mean skill at $n{=}200$ ($+31.21$ vs.\ $+31.09/+31.14$~sp), whereas across the 2 binary $K{=}2$ corpora the gap collapses to ${-}0.21/{-}0.13$~sp at $n{=}100/200$ (0/2 CIs $>0/<0$; \texttt{FRANK F6} $+0.18/+0.15$, \texttt{ChaosNLI-alphaNLI F5} $-0.59/-0.41$), directly confirming Exp~130A's $\rho_\mu^2{=}\rho_1^2$ binary equivalence across two distinct corpora.
+\paragraph{Scope of the diagnostic.}
+The classification compares two resampling averages.
+For the four CodeSpec frontier judges, individual validation draws flagged a material benefit in 44.50\% and 41.00\% of cases even though both average gains exceeded the threshold.
+Exp~131B retains the one-point threshold but weights fold losses by item, uses the full empirical marginal only to scale test differences, and adapts the metric for nominal labels.
+In B and C, reported budgets are caps at available validation items. CodeSpec has only 159 or 160 items before splitting.
+\paragraph{Exp~131B--C (\posthoc, exploratory; \cref{tab:exp131}).} Exp~131B expands out-of-training evaluation of Exp~116's locked zero-parameter validation-only 5-fold OOF rule ($\bar{\Delta}_{\text{oof}}^{\text{val}} > +1.0$~sp; 0 parameter refits, SHA-256 verified against Exp~116's locked artifact; frozen 1-feature linear shrinker MAE $0.69/0.51$~sp) from $n{=}1$ pool (Exp~117) to \textbf{8 pools across 4 families outside Exp~116} (\texttt{HelpSteer3\_Preference}, \texttt{CodeSpec}, \texttt{DICES}, \texttt{ChaosNLI}; budget capped at 100, $80\times 5$ cluster-disjoint splits using nominal Brier + macro-OvR correlation on SNLI/MNLI as in Exp~92): \textbf{8/8 (100.0\%)} regime accuracy against both Spearman ($r_{\text{Pe}}{=}0.994$, $r_{\text{Sp}}{=}1.000$, MAE $0.50$~sp, 0/8 CIs $<0$) and Pearson ($r_{\text{Pe}}{=}0.988$, $r_{\text{Sp}}{=}1.000$, MAE $0.46$~sp, 0/8 CIs $<0$). Keeping provenance transparent, the 1 truly pre-outcome prospective pool (Exp~117) matches under this unified $80\times 5$ split seed (OOF ${+}0.63/{+}0.42$ vs.\ test ${+}0.72/{+}0.49$~sp; cf.\ \cref{tab:exp116} for Exp~117's co-registered $1{,}000\times 50$ comparison) and the 7 zero-refit out-of-training archive pools (\texttt{CodeSpec} All-11/Frontier-4, \texttt{DICES-350/990}, \texttt{ChaosNLI} $\alpha$NLI/SNLI/MNLI; never used to fit Exp~116, though previously exposed elsewhere in the project) achieve \textbf{7/7 (100.0\%)} regime accuracy ($r_{\text{Pe}}{=}0.993/0.987$, $r_{\text{Sp}}{=}1.000/1.000$, MAE $0.56/0.52$~sp). Exp~131C then evaluates strictly cluster-grouped 3-fold inner CV (\texttt{Cluster-CV3-Pr+2p}; zero cluster overlap across inner folds) against item-level \texttt{Item-CV3-Pr+2p}, \texttt{Pr+2p}, \texttt{Shrink+2p}, \texttt{Sp+2p}, and \texttt{Pe+2p} across 17 ordinal/binary pools (12 Exp~130B pools + 5 added pools = 15 ordinal $K{\ge}3$ pools and 2 binary $K{=}2$ corpora: \texttt{FRANK F6} and \texttt{ChaosNLI-alphaNLI F5}) at $n\in\{25,50,100,200\}$. On \texttt{orig\_12}, \texttt{Cluster-CV3-Pr+2p} matches \texttt{Item-CV3-Pr+2p} within ${+}0.02/{+}0.01$~sp at $n{=}100/200$ (0/12 CIs $>0/<0$), with no detectable average change at this resolution. Across all 17 pools, \texttt{Cluster-CV3-Pr+2p} has higher mean skill than \texttt{Sp+2p} by $+1.73/+1.77/+1.52/+1.56$~sp and \texttt{Pe+2p} by $+1.14/+0.82/+0.75/+0.76$~sp (both 0/17 CIs $<0$; \texttt{Shrink+2p} leads mean skill overall at $+33.06/+33.40$~sp at $n{=}100/200$). Across the 15 ordinal $K{\ge}3$ pools, \texttt{Cluster-CV3-Pr+2p} has higher mean skill than \texttt{Sp+2p} by $+2.09\to+1.78$~sp (13/15 pos at $n{\ge}50$, 2/15 CIs $>0$ at $n{\ge}100$, \textbf{0/15 CIs $<0$}) and edges \texttt{Pr+2p} and \texttt{Shrink+2p} on mean skill at $n{=}200$ ($+31.21$ vs.\ $+31.09/+31.14$~sp), whereas across the 2 binary $K{=}2$ corpora the gap collapses to ${-}0.21/{-}0.13$~sp at $n{=}100/200$ (0/2 CIs $>0/<0$; \texttt{FRANK F6} $+0.18/+0.15$, \texttt{ChaosNLI-alphaNLI F5} $-0.59/-0.41$), a descriptive result on two corpora.
 
 \begin{table}[ht]
 \centering
-\caption{Exp~131B--C (\posthoc, exploratory): Part~B zero-refit Exp~116 direct validation-only OOF rule across 8 out-of-training pools / 4 unseen families ($n{=}100$, unified $80\times 5$ splits; 8/8 regime accuracy, 0/8 CIs $<0$; Row~3 prints raw OOF / test values for the single prospective pool); Part~C strictly cluster-grouped 3-fold CV 2p (\texttt{Cluster-CV3-Pr+2p}, abbr.\ \texttt{CCV3-2p}) vs.\ \texttt{Item-CV3} (\texttt{ICV3-2p}), \texttt{Pr+2p}, \texttt{Shrink+2p} (\texttt{Shr+2p}), and \texttt{Sp+2p} across 17 ordinal/binary pools (15 $K{\ge}3$ + 2 $K{=}2$; \texttt{Pe+2p} deltas in text).}
+\caption{Exp~131B--C (\posthoc, exploratory): Part~B zero-refit Exp~116 direct validation-only OOF rule across 8 out-of-training pools / 4 families outside Exp~116 ($n{\le}100$, unified $80\times 5$ splits; 8/8 regime accuracy, 0/8 CIs $<0$; Row~3 prints raw OOF / test values for the single prospective pool); Part~C strictly cluster-grouped 3-fold CV 2p (\texttt{Cluster-CV3-Pr+2p}, abbr.\ \texttt{CCV3-2p}) vs.\ \texttt{Item-CV3} (\texttt{ICV3-2p}), \texttt{Pr+2p}, \texttt{Shrink+2p} (\texttt{Shr+2p}), and \texttt{Sp+2p} across 17 ordinal/binary pools (15 $K{\ge}3$ + 2 $K{=}2$; \texttt{Pe+2p} deltas in text).}
 \label{tab:exp131}
 \scriptsize
 \setlength{\tabcolsep}{2.5pt}
@@ -720,6 +731,140 @@ All 17 pools ($n{=}100$ / $200$) & +32.85/+33.33 & +32.86/+33.33 & +32.95/+33.26
 Ordinal $K{\ge}3$ (15p, $n{=}100/200$) & +30.74/\textbf{+31.21} & +30.74/\textbf{+31.22} & +30.79/+31.09 & \textbf{+30.82}/+31.14 & +28.98/+29.43 & \textbf{+1.75 / +1.78} & $-$0.01 / $-$0.01 & 2, 2 / \textbf{0} \\
 Binary $K{=}2$ (2p, $n{=}100/200$) & +48.73/+49.20 & +48.71/+49.11 & +49.18/+49.59 & \textbf{+49.89/+50.30} & +48.93/+49.33 & $-$0.21 / $-$0.13 & +0.02 / +0.09 & 0, 0 / \textbf{0} \\
 Orig.\ 12 pools ($n{=}100/200$) & +32.02/\textbf{+32.65} & +32.01/+32.63 & +31.96/+32.38 & +32.01/+32.46 & +30.51/+31.11 & +1.51 / +1.54 & +0.02 / +0.01 & 2, 2 / \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\subsection{Choosing a judge with one validation sample (Exps~132 and 133)}
+\label{app:singlebudget}
+These analyses reuse prior-exposed data.
+We specified the analyses before running them, adding the matched-budget baseline (132C) after observing 132A and B.
+They do not change the original decisions.
+We exhaustively compare fixed judges on the same 100 validation items, taking one uniformly sampled vote per item and breaking ties at random.
+We average individual test-vote losses within items, then over items.
+Pointwise 95\% intervals use bootstrap percentiles.
+For each family of four comparisons (132A/B together, then 133 separately), we use two-sided paired bootstrap tails with a plus-one correction and Holm adjustment at 0.05.
+
+\paragraph{How many judge pools underlie the synthesis?}
+In the 16-dataset synthesis, nine datasets reuse the same five frontier judges. The other seven reuse the same seven open-weight judges.
+Equal-weight mean savings against Spearman and Pearson are +5.42/+3.45~sp for the frontier pool and +22.43/+16.31~sp for the open-weight pool.
+These pools differ in both datasets and elicitation. We cannot separate the effect of the judge roster from those differences.
+The reported intervals are model-based summaries conditional on treating dataset effects as independent.
+Neither grouping by corpus nor leaving out a dataset supplies independent replications over new judge pools.
+
+\paragraph{Does source overlap explain the gain?}
+A replay of the four Exp~94 datasets recovered all 600,000 choices across 200,000 splits for the three raw criteria.
+The original experiment splits Humicroedit by edited item.
+For 132A we group by lowercased, whitespace-normalized original headline (1,031 sources, 3,024 edits, 15,310 ratings).
+We bootstrap whole sources 1,000 times, split distinct sources in half 50 times per replicate and average the 50 paired gains.
+The validation marginal used for scaling uses all validation-half votes as in Exp~94.
+For Spearman and Pearson minus proper selection, the original +74.15/+71.99~sp become +73.60 $[62.75,85.27]$ and +71.91 $[60.98,83.44]$~sp ($p_{\mathrm{Holm}}=0.0080$ each).
+Requiring 100 distinct validation sources also gives +73.54 $[62.79,84.57]$ and +71.92 $[60.78,82.88]$~sp.
+This checks the influential cell while leaving the historical meta-analysis unchanged.
+
+\paragraph{Is the winner useful?}
+In 132C we give the constant predictor exactly the 100 votes used for selection.
+Its held-out $\nRPS$ is 0.17566 $[0.17316,0.17797]$.
+The proper selector chooses Mistral in 49,999/50,000 draws and scores 0.28672, compared with 0.41472 and 0.41178 for Spearman and Pearson selection.
+The selected judge minus the constant has excess loss 0.11105 $[0.10548,0.11614]$.
+The constant has lower loss in all 50,000 overlapping splits.
+These are repeated uses of the same data.
+
+\paragraph{Does switching help?}
+In 132B, HelpSteer3 has 40 validation and 40 test batches of six pairs each.
+For each of 2,000 validation draws, we select judges inside five validation folds grouped by batch.
+We choose the full-validation proper winner if the estimated improvement on held-out validation items exceeds one point and otherwise the full-validation correlation winner.
+Using Spearman and Pearson respectively, the always-proper policy minus switching yields $-0.16$ $[-0.87,0.51]$ and $-0.20$ $[-0.88,0.45]$~sp (both adjusted $p=1$).
+The rule predicts the correct side of the threshold in 1,126 and 1,090 draws, versus 1,415 and 1,465 for always predicting at most one point.
+Omitting one incomplete validation batch gives $-0.21$ and $-0.23$~sp.
+The original 8/8 agreement of averages does not establish a reliable switching rule.
+
+\paragraph{Does the score add information beyond mean error?}
+In 133 we compare the same judges using either squared error of their predicted mean or $\nRPS$.
+Each judge gets the same recalibration under both criteria.
+On each inner training partition, minimize $\nRPS$ over cumulative-logit slopes $\{0.5,1,2\}$ and shifts $\{-0.5,0,0.5\}$.
+Pool out-of-fold predictions over five validation folds grouped by block to select a judge, then refit on the full validation sample.
+The raw comparison omits fitting.
+We retain the original five eligible HelpSteer2 judges and all six HelpSteer3 judges.
+All six had positive skill in the earlier HelpSteer3 study.
+In both 132B and 133, 12 missing HelpSteer3 forecasts out of 2,880 receive uniform probabilities.
+These occur in validation for 132B and test for 133.
+The two studies use separately seeded splits.
+
+\begin{table}[ht]
+\centering
+\caption{Exp~133, exploratory. Each dataset has 240 validation and 240 held-out items. Mean-error-selected minus distribution-selected test normalized ranked probability score, expressed as points of the 100-vote marginal's test loss. Positive favors distribution selection. Agreement counts identical judge choices across 2,000 validation draws. Raw loss is shown in the same order (lower is better).}
+\label{tab:matched133}
+\begin{tabular}{llrrrr}
+\toprule
+Data & Deployment & Raw loss pair & Points [95\% interval] & Holm $p$ & Agreement \\
+\midrule
+HelpSteer2 & Raw & 0.14401 / 0.14399 & $+0.011~[-0.001,+0.024]$ & 0.3296 & 1,947 \\
+HelpSteer2 & Recalibrated & 0.14295 / 0.14271 & $+0.124~[-0.043,+0.295]$ & 0.4704 & 1,637 \\
+HelpSteer3 & Raw & 0.12815 / 0.12802 & $+0.062~[-0.062,+0.194]$ & 0.6799 & 1,809 \\
+HelpSteer3 & Recalibrated & 0.12891 / 0.12880 & $+0.053~[-0.069,+0.182]$ & 0.6799 & 1,746 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In 132B and 133, we average losses over validation draws, then recompute differences relative to the validation-vote marginal on 10,000 paired resamples of whole test blocks.
+The blocks are 24 consecutive manifest items on HelpSteer2 (10 test blocks, with each prompt nested) or six-pair elicitation batches on HelpSteer3 (40 test blocks).
+Uncertainty is conditional on the fixed split, validation draws and candidate pool.
+The small number of HelpSteer2 blocks limits precision.
+The four intervals include zero, which does not establish equivalence.
+
+\paragraph{What if we can recalibrate after choosing a judge?}
+In Exp~134, we spend 100 votes choosing among the frozen judges and 100 different votes fitting the chosen judge on the same nine-map grid as in Exp~133.
+The constant gets all 200 votes.
+We reuse both HelpSteer pools and add the six FRANK judges of Exp~113A (18 uniform replacements).
+Across 2,000 allocations, we split groups between selection, fitting and testing (5/5/10 blocks on HelpSteer2, 17/17/46 batches on HelpSteer3 and 34/34/130 FRANK articles).
+This leaves 240, 276 and 390 test items. Selection and fitting each use one vote per distinct item.
+We minimize raw $\nRPS$ or squared mean error, or maximize Spearman or Pearson correlation, with shared random tie breaks.
+
+\begin{table}[ht]
+\centering
+\caption{Exp~134, held-out risk after separate recalibration. Skill is the percent reduction in normalized ranked probability score relative to the 200-vote constant. Gains are other selector minus proper selector loss as a percentage of that same reference. Positive favors proper selection. Brackets show paired 95\% bootstrap intervals. All nine Holm-adjusted $p$-values equal 1.}
+\label{tab:separate134}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Data & Proper skill & Gain vs.\ Spearman & Gain vs.\ Pearson & Gain vs.\ mean error \\
+\midrule
+HelpSteer2 & 17.65 & $+0.88~[-1.44,3.19]$ & $+0.42~[-1.38,2.45]$ & $-0.01~[-0.45,0.47]$ \\
+HelpSteer3 & 34.67 & $+0.65~[-0.88,2.22]$ & $+0.41~[-0.94,1.71]$ & $+0.01~[-0.82,0.98]$ \\
+FRANK & 35.76 & $+0.48~[-1.08,1.93]$ & $+0.20~[-0.78,1.35]$ & $+0.00~[0.00,0.00]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We resample groups 1,000 times and repeat selection, fitting and evaluation for 20 allocations per replicate.
+Selection and calibration use distinct represented groups. Test groups retain their multiplicities.
+Intervals condition on feasibility. We redrew 41 infeasible HelpSteer2 samples and the median replicate had only three distinct test blocks there.
+On binary FRANK the two loss selectors always chose the same judge.
+On FRANK the estimated gain over Spearman was +4.35~sp before fitting, scaled by a 100-vote constant, and +0.48~sp afterward, scaled by the 200-vote constant.
+
+Pass-rate error compares the predicted and observed mean pass rates for each test split.
+Passing means helpfulness at least 3 on HelpSteer2, preference at least 4 on HelpSteer3 (favoring B), or factual on FRANK.
+The recalibrated proper pick has mean absolute error 3.09, 5.74 and 4.16 percentage points against 3.61, 3.57 and 3.33 for the constant.
+On two panels the better forecast had higher pass-rate error (descriptive).
+
+\paragraph{What if we correlate with average ratings?}
+In Exp~135 we reuse Exp~134's raw forecasts, test groups and 100-vote reference.
+For 50 of the 100 selection items we draw a second ballot without replacement. HelpSteer provides counts without rater identities.
+Three of six comparisons pass Holm correction. The FRANK Pearson interval excludes zero but the adjusted test misses the threshold.
+Within a selector, all nine intervals for changing coverage include zero.
+
+\begin{table}[ht]
+\centering
+\caption{Exp~135, exploratory. Held-out normalized ranked probability score for correlation selection on 50 two-vote means minus proper selection on 100 single votes. Positive skill points favor proper selection. Intervals use the paired group bootstrap of Exp~134. The last column instead gives both selectors the same 50 twice-rated items, with Spearman first.}
+\label{tab:means135}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Data & vs.\ Spearman [95\%] & Holm $p$ & vs.\ Pearson [95\%] & Holm $p$ & Matched gains \\
+\midrule
+HelpSteer2 & $+7.59~[3.22,12.23]$ & 0.0120 & $+5.36~[1.48,9.66]$ & 0.0240 & $+7.28/+5.05$ \\
+HelpSteer3 & $+1.35~[-0.49,3.92]$ & 0.3037 & $+1.15~[-0.66,3.30]$ & 0.3037 & $+0.86/+0.66$ \\
+FRANK & $+4.35~[1.47,7.65]$ & 0.0200 & $+3.06~[0.43,5.67]$ & 0.0539 & $+4.19/+2.90$ \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -12,12 +12,15 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import re
 import subprocess
 import zipfile
 import zlib
+from collections import Counter
+from decimal import Decimal
 from pathlib import Path
 
 PAPER_DIR = Path(__file__).resolve().parents[1]
@@ -51,6 +54,8 @@ def project_commit_prefix_index(commit_ids: list[str]) -> dict[int, set[str]]:
 
 def matching_project_commit_prefix(run: str, prefix_index: dict[int, set[str]]) -> str | None:
     lowered = run.lower()
+    if lowered[:7] not in prefix_index[7]:
+        return None
     for length in range(min(40, len(lowered)), 6, -1):
         if lowered[:length] in prefix_index[length]:
             return lowered[:length]
@@ -83,17 +88,23 @@ def decoded_pdf_streams(data: bytes) -> list[bytes]:
     return decoded
 
 
+def _payloads(member: str, data: bytes):
+    yield "content", data
+    if member.lower().endswith(".gz"):
+        yield "gzip-content", gzip.decompress(data)
+    if member.lower().endswith(".pdf"):
+        for index, stream in enumerate(decoded_pdf_streams(data)):
+            yield f"pdf-stream-{index}", stream
+
+
 def project_commit_leaks_in_bytes(
     member: str,
     data: bytes,
     prefix_index: dict[int, set[str]],
 ) -> list[dict]:
-    payloads = [("content", data)]
-    if member.lower().endswith(".pdf"):
-        payloads.extend((f"pdf-stream-{index}", stream) for index, stream in enumerate(decoded_pdf_streams(data)))
     leaks: list[dict] = []
     seen: set[tuple[str, str, str]] = set()
-    for where, payload in payloads:
+    for where, payload in _payloads(member, data):
         for match in HEX_RUN_BYTES_RE.finditer(payload):
             run = match.group(0).decode("ascii")
             prefix = matching_project_commit_prefix(run, prefix_index)
@@ -174,6 +185,9 @@ FORBIDDEN_TOKENS = [
 
 # Files inside the paper directory that are strictly internal and excluded from the blind zip.
 PAPER_EXCLUDE_PARTS = {
+    "_build",
+    "build_receipts",
+    "dist",
     "qa",
     "STATUS.md",
     "GDOC_COMPANION_UPDATE_12-21-2026.md",
@@ -184,6 +198,16 @@ PAPER_EXCLUDE_PARTS = {
     ".pytest_cache",
 }
 PAPER_ALLOWED_SUFFIXES = {".tex", ".bib", ".sty", ".bst", ".pdf", ".png", ".jpg", ".svg"}
+
+EXP94 = "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026"
+AUDIT_RUNNERS = {
+    99: "experiments/99_confirmatory_h4_arena_pairwise_groups_open_weight_judges_snap_start_19Dec2026",
+    100: "experiments/100_confirmatory_h4_xsumfaith_summary_factuality_open_weight_judges_snap_start_19Dec2026",
+}
+EXP132 = "experiments/132_source_grouped_selection_and_single_draw_triage_start_25Dec2026"
+EXP135 = "experiments/135_two_vote_mean_correlation_at_fixed_budget_start_25Dec2026"
+EXP134 = "experiments/134_separate_selection_and_recalibration_pass_rate_start_25Dec2026"
+EXP133 = "experiments/133_mean_error_vs_distribution_with_matched_recalibration_start_25Dec2026"
 
 # Curated, double-blind-safe experiment artifacts to include (relative to REPO_DIR).
 # Excludes qa/, internal export scripts, raw absolute paths, and non-redistributable texts.
@@ -204,12 +228,16 @@ CURATED_EXPT_FILES = [
     "experiments/95_lean_finite_n_regret_bound_raw_proper_selection_exp90_followup_start_14Dec2026/lean/Regret95.lean",
     "experiments/95_lean_finite_n_regret_bound_raw_proper_selection_exp90_followup_start_14Dec2026/lean/axioms_output_14Dec2026.txt",
     "experiments/95_lean_finite_n_regret_bound_raw_proper_selection_exp90_followup_start_14Dec2026/results/numerical_checks.json",
-    # Exp 94 real multi-annotator summary tables (raw texts and internal QA excluded).
-    "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/results/hypotheses.json",
-    "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/results/part1_cells.csv",
-    "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/results/part2_strata.csv",
-    "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026/results/part3_selection.csv",
+    # Exp 94 numeric analysis, protocol and tables. Construct text-free inputs below.
+    *(f"{EXP94}/{name}" for name in (
+        "PROTOCOL.md", "AMENDMENT_01.md", "AMENDMENT_02.md", "scripts/run_exp94.py",
+        "results/hypotheses.json", "results/part1_cells.csv", "results/part2_strata.csv",
+        "results/part3_selection.csv",
+    )),
     # Exp 99/100 preregistered primary and secondary numerical evidence.
+    *(f"{root}/scripts/{name}.py" for n, root in AUDIT_RUNNERS.items() for name in (
+        f"build_manifest{n}", f"exp{n}_lib", f"exp{n}_pilot_lib", f"preflight_tokens{n}", f"run_exp{n}",
+    )),
     "experiments/99_confirmatory_h4_arena_pairwise_groups_open_weight_judges_snap_start_19Dec2026/primary_analysis/primary_results.json",
     "experiments/99_confirmatory_h4_arena_pairwise_groups_open_weight_judges_snap_start_19Dec2026/primary_analysis/PRIMARY_TABLE.md",
     "experiments/99_confirmatory_h4_arena_pairwise_groups_open_weight_judges_snap_start_19Dec2026/secondary_no_both_bad/primary_results.json",
@@ -234,10 +262,8 @@ CURATED_EXPT_FILES = [
     "experiments/110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026/scripts/numerical_check_exp110.py",
     "experiments/110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026/results/lean_check_report.json",
     "experiments/110_lean_full_theory_closure_label_noise_invariance_and_monotone_recalibration_start_21Dec2026/results/numerical_check_report.json",
-    # De-identified Exp 111 code-spec selection study (excludes export_deidentified_data.py)
+    # Exp 111 includes only the runner and aggregate results. No task-level arrays.
     "experiments/111_multi_frontier_above_base_rate_codespec_human_ratings_selection_start_21Dec2026/scripts/run_exp111.py",
-    "experiments/111_multi_frontier_above_base_rate_codespec_human_ratings_selection_start_21Dec2026/data/codespec_items.csv",
-    "experiments/111_multi_frontier_above_base_rate_codespec_human_ratings_selection_start_21Dec2026/data/forecasts_11judges.json",
     "experiments/111_multi_frontier_above_base_rate_codespec_human_ratings_selection_start_21Dec2026/results/exp111_results.json",
     "experiments/111_multi_frontier_above_base_rate_codespec_human_ratings_selection_start_21Dec2026/results/exp111_summary.csv",
     # Exp 101 meta-analysis summaries
@@ -427,11 +453,28 @@ CURATED_EXPT_FILES = [
     "experiments/131_lean_simplex_constrained_recal_infinite_n_separation_and_out_of_sample_diagnostic_start_25Dec2026/results/exp131_summary.json",
     "experiments/131_lean_simplex_constrained_recal_infinite_n_separation_and_out_of_sample_diagnostic_start_25Dec2026/results/exp131b_oos_diagnostic.csv",
     "experiments/131_lean_simplex_constrained_recal_infinite_n_separation_and_out_of_sample_diagnostic_start_25Dec2026/results/exp131c_cluster_cv2p_per_pool.csv",
+    *(f"{EXP132}/{name}" for name in (
+        "PROTOCOL.md", "BASELINE_PROTOCOL.md", "run_a.py", "test_a.py", "run_b.py",
+        "test_b.py", "combine.py", "test_combine.py", "results_a.json", "results_b.json",
+        "results_c.json", "primary.json", "replay94.py", "test_replay94.py", "replay94.json",
+    )),
+    *(f"{EXP135}/{name}" for name in ("PROTOCOL.md", "run135.py", "test135.py", "results135.json")),
+    *(f"{EXP134}/{name}" for name in ("PROTOCOL.md", "run134.py", "test134.py", "results134.json")),
+    *(f"{EXP133}/{name}" for name in ("PROTOCOL.md", "run133.py", "test133.py", "results133.json")),
 ]
 
 
 def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
     """Sanitize known local filesystem paths and workspace labels before archiving."""
+    if rel_path in {f"{root}/scripts/run_exp{n}.py" for n, root in AUDIT_RUNNERS.items()}:
+        return re.sub(rb"(?m)^A real forecast needs the go note .*?\n", b"", data)
+    if rel_path.startswith(EXP94 + "/") and rel_path.endswith(".md"):
+        text = re.sub(r"(?m)^\*\*Doc link:\*\*[^\n]*\n\n?", "", data.decode())
+        text = re.sub(r" Run by Grok Bot for Brando Miranda\.", "", text)
+        return text.replace("SNAP skampere2", "the cluster").replace("SNAP", "the cluster").encode()
+    if rel_path in {f"{EXP132}/PROTOCOL.md", f"{EXP132}/BASELINE_PROTOCOL.md", f"{EXP133}/PROTOCOL.md", f"{EXP134}/PROTOCOL.md", f"{EXP135}/PROTOCOL.md"}:
+        text = re.sub(r"(?m)^\*\*Doc link:?\*\*[^\n]*\n\n?", "", data.decode())
+        return re.sub(r"\s+at [0-9a-f]{7,40}(?=\.)", "", text).encode()
     if "100_confirmatory_h4_" in rel_path and rel_path.endswith("primary_results.json"):
         obj = json.loads(data.decode("utf-8"))
         if isinstance(obj.get("argv"), list):
@@ -544,18 +587,147 @@ def _readme_bytes(members: list[str]) -> bytes:
         "This archive contains the double-blind anonymized paper sources, Lean 4.36.0 formal\n"
         "proofs (`experiments/exp90/`, `experiments/exp95/`, `experiments/exp108/`, `experiments/exp110/`,\n"
         "`experiments/exp115/`, `experiments/exp119/`, `experiments/exp122/`, `experiments/exp125/`, `experiments/exp127/`, `experiments/exp130/`, `experiments/exp131/`), and de-identified\n"
-        "reproduction scripts and summary tables for the central Exps 90--131 evidence.\n\n"
+        "analysis scripts and summary tables for selected experiments through 135.\n\n"
+        "## Reproduce Experiments 94, 132 and 133 offline\n\n"
+        "Use a fresh copy. The commands overwrite the result files in that copy.\n"
+        "With Python 3.11, NumPy 2.2.6, SciPy 1.16.3 and pytest 9.0.3, run from the extracted root\n\n"
+        "```sh\ncd experiments/exp132\npython3 run_a.py\npython3 run_b.py\npython3 combine.py\n"
+        "python3 replay94.py\npython3 -m pytest -q test_a.py test_b.py test_combine.py test_replay94.py\n"
+        "cd ../exp133\npython3 run133.py\npython3 -m pytest -q test133.py\n```\n\n"
+        "The independent replay in `replay94.py` recomputes the eight primary contrasts\n"
+        "for Experiment 94 at 100 validation votes and checks them against the archived\n"
+        "estimates. The optional draw-level comparison needs the original split logs.\n"
+        "Experiment 133 compares mean-error and distributional selection before and after\n"
+        "matched recalibration on the archived Experiment 112 and 117 forecasts.\n\n"
+        "Part A also writes the matched-budget sensitivity in results_c.json. Compare the\n"
+        "four Holm-adjusted contrasts in primary.json with the original archive.\n"
+        "Part A uses only the Humicroedit subset of Experiment 94. Its input hashes refer\n"
+        "to the compact files and anonymized hypotheses in this archive. The source keys\n"
+        "preserve the ordering of unique lowercased headlines with whitespace collapsed.\n"
+        "Part B uses the locked Experiment 116 rule and Experiment 117 forecasts. The\n"
+        "registration identifier is masked. The probability and item checksums remain intact.\n"
+        "Neither analysis regenerates judge forecasts or collects new ratings.\n\n"
+        "The historical Experiment 94 analysis is in `experiments/exp94/scripts/run_exp94.py`.\n"
+        "For that version, first decompress the numeric inputs in a scratch directory,\n"
+        "leaving the originals intact. From the extracted root run\n\n"
+        "```sh\ncd experiments/exp94\nmkdir -p scratch/forecasts\n"
+        "gzip -dc data_frozen/items.jsonl.gz > scratch/items.jsonl\n"
+        "for f in data_frozen/forecasts/*.jsonl.gz; do\n"
+        "  gzip -dc \"$f\" > \"scratch/forecasts/$(basename \"$f\" .gz)\"\ndone\n"
+        "python3 scripts/run_exp94.py --items scratch/items.jsonl --forecasts scratch/forecasts "
+        "--workers 2 --outdir replay\n```\n\n"
+        "The full script also refits calibrators and can be slow. Its historical checksums\n"
+        "refer to the original files. The labels, label-token mass and forecasts are unchanged.\n"
+        "The protocol describes five votes per Humicroedit item. The frozen data include 38\n"
+        "items with ten votes. Both analyses use all votes, averaging within item.\n\n"
+        "## Experiments 134 and 135, recalibration and two-vote averages\n\n"
+        "From experiments/exp134, run python3 run134.py --helpsteer-only for both\n"
+        "HelpSteer panels. This subset does not reproduce the nine-test adjustment.\n"
+        "For the full study, supply benchmark_data.json and human_annotations_sentence.json\n"
+        "from [FRANK](https://github.com/artidoro/frank/tree/80a88fb12cc0bfc17ff6ee2c5ebb0c4f4dd8a5f4/data) in the directory given by\n"
+        "FRANK_RAW_DIR. The script checks both hashes before using them.\n\n"
+        "```sh\nexport FRANK_RAW_DIR=/path/to/files\npython3 run134.py\n"
+        "python3 -m pytest -q test134.py\ncd ../exp135\npython3 run135.py\npython3 -m pytest -q test135.py\n```\n\n"
+        "## Adapted data in Experiment 94\n\n"
+        "The counts come from test splits released under [Creative Commons Attribution 4.0]"
+        "(https://creativecommons.org/licenses/by/4.0/). We retained aggregate votes, item keys\n"
+        "and model probabilities, omitting all source text and rater identifiers.\n\n"
+        "- Nabil Hossain, John Krumm, Michael Gamon and\n"
+        "Henry Kautz (2020), [SemEval-2020 Task 7. Assessing Humor in Edited News Headlines]"
+        "(https://aclanthology.org/2020.semeval-1.98/). We used [Humicroedit](https://doi.org/10.5281/zenodo.3969509)\n"
+        "  subtask 1 and substituted numerical group keys for original headlines.\n"
+        "- Maarten Sap, Saadia Gabriel, Lianhui Qin, Dan Jurafsky, Noah A. Smith and Yejin Choi\n"
+        "  (2020), [Social Bias Frames](https://huggingface.co/datasets/allenai/social_bias_frames).\n"
+        "  We grouped the version 2 offensiveness ratings by post and kept posts with at least three votes.\n"
+        "- Christopher Potts, Zhengxuan Wu, Atticus Geiger and Douwe Kiela (2021),\n"
+        "  [DynaSent](https://github.com/cgpotts/dynasent). For both rounds of version 1.1,\n"
+        "  the human counts combine neutral and mixed. The analysis sums the corresponding\n"
+        "  forecast probabilities before scoring.\n\n"
+        "## Adapted HelpSteer data\n\n"
+        "NVIDIA released [HelpSteer2](https://huggingface.co/datasets/nvidia/HelpSteer2)\n"
+        "and [HelpSteer3](https://huggingface.co/datasets/nvidia/HelpSteer3) under\n"
+        "[Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).\n"
+        "We sampled items, aggregated human votes into counts and omitted the source text.\n"
+        "HelpSteer3 counts follow the presentation order of each pair.\n\n"
+        "## Scope of earlier experiments\n\n"
+        "Experiments 99 and 100 include their manifest builders, score functions, primary\n"
+        "analysis code and aggregate results for inspection. The primary scripts omit an\n"
+        "identifying line from each opening docstring. They depend on local pilot modules\n"
+        "and restricted inputs omitted from this archive.\n\n"
+        "Some earlier scripts document the analysis and require inputs or paths absent\n"
+        "from this archive. For example, run_exp131.py depends on the Experiment 39\n"
+        "rating bundle, Experiment 96 inputs, FRANK label reconstruction, and the original\n"
+        "directory names. Use the included summary tables for those results.\n\n"
         "## Verification\n"
         "- Lean 4 proofs: run `lake build` inside `experiments/exp90/lean` and `experiments/exp110/lean`\n"
         "  (Lean 4.36.0 + Mathlib v4.36.0); from `exp90/lean`, check Exp 95 with\n"
         "  `lake env lean ../../exp95/lean/Regret95.lean`.\n"
         "- Numerical checks: `python3 experiments/exp110/scripts/numerical_check_exp110.py`.\n"
-        "- Selection analyses: `python3 experiments/exp111/scripts/run_exp111.py` and\n"
-        "  `python3 experiments/exp112/scripts/run_exp112.py` (when included). Exp 99/100 primary and\n"
+        "- Experiment 111 provides aggregate evidence only. Task-level inputs are omitted.\n"
+        "- Experiments 99/100 primary and\n"
         "  secondary JSON results and Exp 94 summary CSVs are included without raw private texts.\n\n"
         f"Total archived files: {len(members) + 1}\n"
     )
     return text.encode("utf-8")
+
+
+def _compact_exp94(read_input, tracked: set[Path], expected: dict[str, str]):
+    """Reproduce the original seven judges on four sets without any item text."""
+    root = REPO_DIR / EXP94
+    items = root / "data_frozen/items.jsonl.gz"
+    forecasts = sorted(p for p in tracked if p.parent == items.parent / "forecasts"
+                       and p.name.endswith(".jsonl.gz"))
+    paths = [items, *forecasts, root / "results/hypotheses.json"]
+    if len(forecasts) != 7 or set(expected) != {p.relative_to(root).as_posix() for p in paths}:
+        raise ValueError("Incomplete Experiment 94 inputs to Experiment 132")
+
+    def verified_bytes(path: Path):
+        data = read_input(path)
+        if hashlib.sha256(data).hexdigest() != expected[path.relative_to(root).as_posix()]:
+            raise ValueError(f"Changed frozen Experiment 94 input: {path.name}")
+        return data
+
+    verified_bytes(root / "results/hypotheses.json")  # Curated separately.
+    sizes = {"humicroedit": 3024, "sbic_offensive": 4087, "dynasent_r1": 3600, "dynasent_r2": 720}
+    ids = {}
+    for path in [items, *forecasts]:
+        rows = list(map(json.loads, gzip.decompress(verified_bytes(path)).splitlines()))
+        row_ids = {r["id"]: r["set"] for r in rows}
+        if (Counter(row_ids.values()) != sizes or len(row_ids) != len(rows) or (ids and row_ids != ids)
+                or not all(re.fullmatch(r"(?:humicroedit|sbic_offensive)/[0-9]+|dynasent_r([12])/r\1-[0-9]+", i)
+                           and i.startswith(s + "/") for i, s in row_ids.items())):
+            raise ValueError(f"Unexpected Experiment 94 identifiers in {path.name}")
+        ids = row_ids
+        if path == items:
+            names = {r["id"]: " ".join(r["fields"]["original"].lower().split())
+                     for r in rows if r["set"] == "humicroedit"}
+            ranks = {name: f"{i:04d}" for i, name in enumerate(sorted(set(names.values())))}
+            if len(ranks) != 1031 or "" in ranks:
+                raise ValueError("Unexpected Humicroedit source groups")
+            subset = [dict(set=r["set"], id=r["id"], counts=r["counts"]) for r in rows]
+            for r in subset:
+                if r["set"] == "humicroedit":
+                    r["fields"] = {"original": ranks[names[r["id"]]]}
+        else:
+            subset = [dict(set=r["set"], id=r["id"], p_raw=r["p_raw"], cand_mass=r["cand_mass"])
+                      for r in rows]
+        lines = "".join(json.dumps(r, separators=(",", ":"), allow_nan=False) + "\n" for r in subset)
+        # Leading zeros in a small probability's fractional digits can resemble
+        # a short commit ID. Use exact decimal scientific notation before scanning.
+        lines = re.sub(r"\b0\.000[0-9]+(?=[,}\]])", lambda m: format(Decimal(m[0]), "e"), lines)
+        yield _anonymized_arcname(path.relative_to(REPO_DIR).as_posix()), gzip.compress(lines.encode(), mtime=0)
+
+
+def _tracked_paths() -> set[Path]:
+    """Use the Git index for membership, including staged files, and read working-tree bytes."""
+    try:
+        output = subprocess.check_output(
+            ["git", "-C", str(REPO_DIR), "ls-files", "--cached", "-z"],
+            text=True, stderr=subprocess.PIPE,
+        )
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise RuntimeError("Cannot enumerate tracked supplement inputs") from exc
+    return {REPO_DIR / name for name in output.split("\0") if name}
 
 
 def build_archive(out_path: Path) -> dict:
@@ -565,9 +737,18 @@ def build_archive(out_path: Path) -> dict:
     prefix_index = project_commit_prefix_index(commit_ids)
     staged: list[tuple[str, bytes]] = []
 
-    # 1. Paper files
-    for p in sorted(PAPER_DIR.rglob("*")):
-        if not p.is_file():
+    # Only tracked paths may enter the archive. A local build can leave stale PDFs,
+    # backup sources or unrelated forecast files alongside the submission.
+    tracked = _tracked_paths()
+
+    def read_input(p: Path) -> bytes:
+        if p not in tracked or not p.is_file() or p.resolve() != p:
+            raise FileNotFoundError(f"Expected a tracked regular supplement file: {p}")
+        return p.read_bytes()
+
+    # 1. Paper files. Include the manuscript once, from the canonical path.
+    for p in sorted(tracked):
+        if not p.is_relative_to(PAPER_DIR):
             continue
         rel_paper = p.relative_to(PAPER_DIR)
         if any(part in PAPER_EXCLUDE_PARTS for part in rel_paper.parts):
@@ -576,18 +757,22 @@ def build_archive(out_path: Path) -> dict:
             continue
         if p.name.startswith("main.") and p.suffix.lower() not in {".tex", ".pdf"}:
             continue
+        if p.name.lower() == "main.pdf" and rel_paper != Path("main.pdf"):
+            continue
         rel_repo = p.relative_to(REPO_DIR).as_posix()
         arcname = _anonymized_arcname(rel_repo)
-        staged.append((arcname, p.read_bytes()))
+        staged.append((arcname, read_input(p)))
+    if not {"paper/main.tex", "paper/main.pdf"}.issubset(name for name, _ in staged):
+        raise FileNotFoundError("The tracked paper/main.tex and paper/main.pdf are required")
 
     # 2. Curated experiment files (fail hard if any curated path is missing)
     for rel_repo in CURATED_EXPT_FILES:
         src = REPO_DIR / rel_repo
-        if not src.exists():
-            raise FileNotFoundError(f"Missing curated supplement file: {src}")
         arcname = _anonymized_arcname(rel_repo)
-        data = _sanitize_bytes(rel_repo, src.read_bytes())
+        data = _sanitize_bytes(rel_repo, read_input(src))
         staged.append((arcname, data))
+        if rel_repo == f"{EXP132}/results_a.json":
+            staged.extend(_compact_exp94(read_input, tracked, json.loads(data)["input_sha256"]))
 
     # 3. Also include Exp 112, Exp 113, Exp 114, and Exp 117 anonymized forecasts if present
     for exp_sub in (
@@ -597,19 +782,29 @@ def build_archive(out_path: Path) -> dict:
         "experiments/117_preregistered_multi_frontier_helpsteer3_preference_and_prospective_diagnostic_start_22Dec2026/forecasts",
     ):
         fc_dir = REPO_DIR / exp_sub
-        if fc_dir.is_dir():
-            for fc in sorted(fc_dir.glob("*.jsonl")):
-                rel_repo = fc.relative_to(REPO_DIR).as_posix()
-                staged.append((_anonymized_arcname(rel_repo), fc.read_bytes()))
+        for fc in sorted(p for p in tracked if p.parent == fc_dir and p.suffix == ".jsonl"):
+            rel_repo = fc.relative_to(REPO_DIR).as_posix()
+            staged.append((_anonymized_arcname(rel_repo), read_input(fc)))
 
     # 4. README, then sanitize every staged text member and reject binary matches.
     readme = ("README_ANONYMOUS_SUPPLEMENT.md", _readme_bytes([a for a, _ in staged]))
     staged.insert(0, readme)
     staged, sanitizations = sanitize_staged_project_commits(staged, prefix_index)
+    # The anonymous replay hashes the exact bytes it loads, including the sanitized
+    # historical comparison. Change only input metadata in this copy of the receipt.
+    members = dict(staged)
+    if len(members) != len(staged):
+        raise ValueError("Duplicate archive member")
+    receipt = "experiments/exp132/results_a.json"
+    if receipt in members:
+        report = json.loads(members[receipt])
+        for path in report["input_sha256"]:
+            report["input_sha256"][path] = hashlib.sha256(members[f"experiments/exp94/{path}"]).hexdigest()
+        members[receipt] = (json.dumps(report, indent=2, allow_nan=False) + "\n").encode()
 
     # Write deterministic zip (fixed timestamp for reproducible sha256)
     with zipfile.ZipFile(out_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        for arcname, data in staged:
+        for arcname, data in members.items():
             zi = zipfile.ZipInfo(filename=arcname, date_time=(2026, 12, 21, 0, 0, 0))
             zi.compress_type = zipfile.ZIP_DEFLATED
             zf.writestr(zi, data)
@@ -646,17 +841,12 @@ def scan_archive(
             for tok in tokens:
                 if tok in name_low:
                     leaks.append({"member": info.filename, "where": "filename", "token": tok})
-            for finding in project_commit_leaks_in_bytes(info.filename, info.filename.encode("utf-8"), prefix_index):
+            for finding in project_commit_leaks_in_bytes("", info.filename.encode("utf-8"), prefix_index):
+                finding["member"] = info.filename
                 finding["where"] = "filename"
                 leaks.append(finding)
-            raw = zf.read(info.filename)
-            payloads = [("content", raw)]
-            if info.filename.lower().endswith(".pdf"):
-                payloads.extend(
-                    (f"pdf-stream-{index}", stream)
-                    for index, stream in enumerate(decoded_pdf_streams(raw))
-                )
-            for where, payload in payloads:
+            raw = zf.read(info)
+            for where, payload in _payloads(info.filename, raw):
                 text_low = payload.decode("latin-1").lower()
                 for tok in tokens:
                     if tok in text_low:
@@ -681,7 +871,7 @@ def main() -> int:
     if args.receipt:
         receipt = {key: value for key, value in res.items() if key != "out_path"}
         receipt["archive"] = Path(args.out).name
-        receipt["scan_scope"] = "all filenames/raw bytes/decoded PDF Flate streams; reachable project commit prefixes 7-40"
+        receipt["scan_scope"] = "filenames, raw bytes, decoded PDF Flate and gzip streams, reachable project commit prefixes 7-40"
         receipt_path = Path(args.receipt)
         receipt_path.parent.mkdir(parents=True, exist_ok=True)
         receipt_path.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")

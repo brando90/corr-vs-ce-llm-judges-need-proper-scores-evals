@@ -127,9 +127,9 @@ PREREG = [  # (experiment, data and judge pool, verdict string from the result f
     ("99", "Arena 140k; 7 OW", e99["decision"]["verdict"], pair(d99["rps|spearman"]["mean"], d99["rps|pearson"]["mean"])),
     ("100", "XSumFaith; 7 OW", e100["decision"]["verdict"], pair(d100["rps|spearman"]["mean"], d100["rps|pearson"]["mean"])),
     ("109", "FRANK; 7 OW", e109["verdict"], pair(h4_109["as_is|spearman"]["mean"], h4_109["as_is|pearson"]["mean"])),
-    ("112", "HelpSteer2; 5 frontier", e112["headline_verdict_n100"], fr(e112, "primary_frontier_all")),
+    ("112", "HelpSteer2; 5 of 6", e112["headline_verdict_n100"], fr(e112, "primary_frontier_all")),
     ("113A", "FRANK; 6 frontier", e113a["headline_verdict_n100"], fr(e113a, "primary_as_is")),
-    ("114", "Arena 140k; 4 frontier", e114["headline_verdict_n100"], fr(e114, "primary_as_is")),
+    ("114", "Arena; 4 of 6 frontier", e114["headline_verdict_n100"], fr(e114, "primary_as_is")),
     ("117", "HelpSteer3-Pref; 6 frontier", e117["headline_verdict_n100"], fr(e117, "primary_as_is")),
 ]
 open(OUT / "tab_prereg.tex", "w").write("\n".join(f"{a} & {b} & {verdict(c)} & {d} \\\\" for a, b, c, d in PREREG) + "\n")

@@ -1,5 +1,9 @@
 # Experiments — QA corrections 11-26-2026
 
+**12-26-2026** [Experiment 141](141_separate_acceptance_votes_for_calibrated_judges_start_26Dec2026/PROTOCOL.md) reserves 40 of 100 validation votes for accepting or declining the calibrated judge on six previously exposed panels.
+
+**12-26-2026** [Experiment 140](140_twelve_judge_selection_with_validation_uncertainty_start_26Dec2026/PROTOCOL.md) expands selection to all twelve individual judges from Experiment 138 and resamples validation and test prompts together.
+
 **12-26-2026** [Experiment 139](139_calibrated_fallback_on_weak_open_weight_judges_start_26Dec2026/PROTOCOL.md) repeats the fallback test on two previously exposed open-weight panels, with a separate single-vote diagnostic.
 
 **12-26-2026** [Experiment 138](138_full_text_individual_judges_start_26Dec2026/PROTOCOL.md) tests six disjoint pairs of judges on full individual HelpSteer2 inputs.

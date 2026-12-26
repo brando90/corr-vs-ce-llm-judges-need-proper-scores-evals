@@ -1,0 +1,87 @@
+{
+  "experiment": 138,
+  "dataset": "nvidia/HelpSteer2",
+  "revision": "990b2711a36180dd19d9c94b8627844866f8982a",
+  "attribute": "helpfulness",
+  "source_sha256": {
+    "train": "c0d7e91d738d42e8a08070db26c4c09a9c7631308e1f0fd380ff43d130c9f713",
+    "validation": "610eeb5289494d613c4c0f70aade2df8df0b499f3a24e76d232f74e6909d010a",
+    "disagreements": "53435e0e2926620bf08ce91f278d7368ee6903f416a47764fe8839f3b71b3ab4"
+  },
+  "source_rows": {
+    "train": 20324,
+    "validation": 1038,
+    "unique_vote_pairs": 23651,
+    "vote_duplicates_removed": 1
+  },
+  "exposure_sources_sha256": {
+    "27/results/scores_astra_codex_exp27.csv": "14d182fad95e6557e79be5b200debba525773d1130530dfa4663a764cabefd1a",
+    "37/results/manifest.json": "e8c626f979a9eed94b1041e45eb91a000f2e110e0edd09070aadc71e5e6f8d99",
+    "43/results/manifest.json": "2ebce0ac0df3a4af02d2b752794f962c765b911a05cd74773882d59f0e76404f",
+    "preference.jsonl.gz": "a5cd48600fb7a330cf0ccc8f59051e24e8f236907c379f42eff1ba18da55204b"
+  },
+  "exposure_exclusions": {
+    "official_validation_including_98_and_112": {
+      "raw_prompts": 519,
+      "normalized_prompts": 518,
+      "additional_normalized_prompts": 518
+    },
+    "exp24_25B_29_first_3200": {
+      "raw_prompts": 3200,
+      "normalized_prompts": 3200,
+      "additional_normalized_prompts": 3200
+    },
+    "exp25A_additional_4992": {
+      "raw_prompts": 4992,
+      "normalized_prompts": 4989,
+      "additional_normalized_prompts": 4987
+    },
+    "sister_study_27": {
+      "raw_prompts": 200,
+      "normalized_prompts": 200,
+      "additional_normalized_prompts": 36
+    },
+    "sister_study_37": {
+      "raw_prompts": 224,
+      "normalized_prompts": 224,
+      "additional_normalized_prompts": 40
+    },
+    "sister_study_43": {
+      "raw_prompts": 48,
+      "normalized_prompts": 48,
+      "additional_normalized_prompts": 6
+    }
+  },
+  "exposure_scope": "Identified earlier panels only. Public corpus, no assurance against model pretraining or other uses.",
+  "blocked_normalized_prompts": 8787,
+  "blocked_normalized_responses": 17537,
+  "normalization": "NFKC, casefold, collapse whitespace; original text retained for judges",
+  "exclusions_in_order": {
+    "prior_prompt": 16568,
+    "over_byte_limit": 1889,
+    "prior_answer": 24
+  },
+  "max_combined_utf8_bytes": 2000,
+  "min_votes": 2,
+  "eligible_response_rows": 1843,
+  "eligible_prompts": 1151,
+  "distinct_candidate_pairs": 1151,
+  "split_order": [
+    "val",
+    "cal",
+    "test"
+  ],
+  "split_sizes": {
+    "val": 100,
+    "cal": 100,
+    "test": 400
+  },
+  "distinct_prompts": 600,
+  "distinct_responses": 600,
+  "prior_prompt_overlap": 0,
+  "prior_response_overlap": 0,
+  "output_sha256": {
+    "items.jsonl": "fe6ca297eda33cce6ef42ab09ea49d3c65f01ab57803ede54a745847cf5a9886",
+    "votes.jsonl": "002c36739abfc2b9dfce6dadd46bc802610e1909cdc59d10862cb936570ff2d8"
+  }
+}

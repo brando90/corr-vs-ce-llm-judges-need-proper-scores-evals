@@ -1,5 +1,7 @@
 # Experiments — QA corrections 11-26-2026
 
+**12-26-2026** [Experiment 138](138_full_text_individual_judges_start_26Dec2026/PROTOCOL.md) tests six disjoint pairs of judges on full individual HelpSteer2 inputs.
+
 **12-26-2026** [Experiment 137](137_cross_validated_constant_fallback_start_26Dec2026/PROTOCOL.md) tests whether a constant fallback improves cross-validated judge selection on four previously studied panels.
 
 **12-25-2026** [Experiment 136](136_frank_and_arena_batch_disjoint_selection_start_25Dec2026/results.md) tests selection with disjoint elicitation batches and source groups in FRANK and Arena. These are conditional analyses on reused data.

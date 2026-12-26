@@ -746,6 +746,17 @@ We average individual test-vote losses within items, then over items.
 Pointwise 95\% intervals use bootstrap percentiles.
 For each family of four comparisons (132A/B together, then 133 separately), we use two-sided paired bootstrap tails with a plus-one correction and Holm adjustment at 0.05.
 
+\paragraph{Scope of the original estimates.}
+A skill point is one percent of the relevant reference risk. Exp~94 pools validation-half votes, Exp~112 averages validation item histograms, Exp~113A uses the test-half marginal and Exp~131 uses a full-panel marginal in its pooled comparisons.
+Using test votes for scaling makes the reference unavailable at selection time. It does not feed those votes into the selector.
+Budget caps also matter. With few distinct validation items, Exp~96 used as few as 85 at nominal 100 and Exp~112 as few as 134 at nominal 200.
+Several frontier runs placed multiple items in one model call. A split by item can put forecasts from that call on both sides, even when no human rating crosses the split.
+The Arena studies have one vote per battle. They do not measure disagreement within a battle.
+
+The one-intercept recalibration arms of Exps~109 and 113A fit and rank on the same validation votes. That can favor a calibration map in sample even with disjoint test groups.
+The experiments below distinguish selection on held-out folds from fitting on an additional sample.
+Exp~124's primary bootstrap seed included a process-dependent Python hash. Its reported intervals and support counts describe the archived run. The paired point estimates and cluster-robust test probabilities do not use that seed.
+
 \paragraph{How many judge pools underlie the synthesis?}
 In the 16-dataset synthesis, nine datasets reuse the same five frontier judges. The other seven reuse the same seven open-weight judges.
 Equal-weight mean savings against Spearman and Pearson are +5.42/+3.45~sp for the frontier pool and +22.43/+16.31~sp for the open-weight pool.
@@ -868,3 +879,32 @@ FRANK & $+4.35~[1.47,7.65]$ & 0.0200 & $+3.06~[0.43,5.67]$ & 0.0539 & $+4.19/+2.
 \bottomrule
 \end{tabular}
 \end{table}
+
+\paragraph{Can the judge see two items from different splits in one call?}
+For the earlier frontier runs, yes. In Experiment 136 we grouped by prompt or article and by the planned elicitation batch.
+On HelpSteer2 and HelpSteer3 each source lies in one batch. Experiments 133--135 already kept those blocks together.
+FRANK has three summaries per article in separate strata. Linking batches with any common article connects all 33 batches.
+We therefore analyzed each stratum separately. Each contains one summary per article. We used six batches for validation and five for testing (108 and 90 items).
+The three estimates reuse the same articles and are dependent.
+On Arena we used 15 batches per half (270 battles each) and retained the original four eligible judges. Arena supplies one vote per battle.
+
+We selected over the same frozen pool using each of 2,000 draws of 100 validation items rated once.
+Entries give held-out normalized ranked probability score of the correlation pick minus that of the proper-score pick, in percent of the test loss of a constant estimated from those votes.
+Positive favors proper selection. The paired 95\% percentile intervals use 10,000 whole-test-batch resamples conditional on one allocation and the validation draws.
+We adjusted the six FRANK and two Arena tests as separate families.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\hline
+Panel & Spearman [95\%] & Holm $p$ & Pearson [95\%] & Holm $p$ \\
+\hline
+FRANK 0 & $+4.91~[0.05,9.78]$ & 0.1008 & $+2.29~[0.59,4.05]$ & 0.0256 \\
+FRANK 1 & $+10.17~[6.23,14.68]$ & 0.0012 & $+6.81~[3.65,10.55]$ & 0.0012 \\
+FRANK 2 & $+2.37~[-0.21,4.43]$ & 0.1728 & $+1.97~[-0.52,3.86]$ & 0.1728 \\
+Arena & $+0.10~[-0.61,0.83]$ & 1.0000 & $+0.07~[-0.55,0.68]$ & 1.0000 \\
+\hline
+\end{tabular}
+\end{center}
+
+Only three of six FRANK comparisons passed. With just five test batches per stratum, the intervals are sensitive to the split.
+Neither Arena comparison passed. This exploratory check on previously seen data does not remove truncation or measure the effect of eliciting one item at a time.

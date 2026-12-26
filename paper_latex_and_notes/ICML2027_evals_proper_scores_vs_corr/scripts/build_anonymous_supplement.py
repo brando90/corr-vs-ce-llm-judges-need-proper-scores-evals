@@ -205,6 +205,7 @@ AUDIT_RUNNERS = {
     100: "experiments/100_confirmatory_h4_xsumfaith_summary_factuality_open_weight_judges_snap_start_19Dec2026",
 }
 EXP132 = "experiments/132_source_grouped_selection_and_single_draw_triage_start_25Dec2026"
+EXP136 = "experiments/136_frank_and_arena_batch_disjoint_selection_start_25Dec2026"
 EXP135 = "experiments/135_two_vote_mean_correlation_at_fixed_budget_start_25Dec2026"
 EXP134 = "experiments/134_separate_selection_and_recalibration_pass_rate_start_25Dec2026"
 EXP133 = "experiments/133_mean_error_vs_distribution_with_matched_recalibration_start_25Dec2026"
@@ -458,6 +459,7 @@ CURATED_EXPT_FILES = [
         "test_b.py", "combine.py", "test_combine.py", "results_a.json", "results_b.json",
         "results_c.json", "primary.json", "replay94.py", "test_replay94.py", "replay94.json",
     )),
+    *(f"{EXP136}/{name}" for name in ("PROTOCOL.md", "run136.py", "test136.py", "results136.json")),
     *(f"{EXP135}/{name}" for name in ("PROTOCOL.md", "run135.py", "test135.py", "results135.json")),
     *(f"{EXP134}/{name}" for name in ("PROTOCOL.md", "run134.py", "test134.py", "results134.json")),
     *(f"{EXP133}/{name}" for name in ("PROTOCOL.md", "run133.py", "test133.py", "results133.json")),
@@ -472,7 +474,7 @@ def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
         text = re.sub(r"(?m)^\*\*Doc link:\*\*[^\n]*\n\n?", "", data.decode())
         text = re.sub(r" Run by Grok Bot for Brando Miranda\.", "", text)
         return text.replace("SNAP skampere2", "the cluster").replace("SNAP", "the cluster").encode()
-    if rel_path in {f"{EXP132}/PROTOCOL.md", f"{EXP132}/BASELINE_PROTOCOL.md", f"{EXP133}/PROTOCOL.md", f"{EXP134}/PROTOCOL.md", f"{EXP135}/PROTOCOL.md"}:
+    if rel_path in {f"{EXP132}/PROTOCOL.md", f"{EXP132}/BASELINE_PROTOCOL.md", f"{EXP133}/PROTOCOL.md", f"{EXP134}/PROTOCOL.md", f"{EXP135}/PROTOCOL.md", f"{EXP136}/PROTOCOL.md"}:
         text = re.sub(r"(?m)^\*\*Doc link:?\*\*[^\n]*\n\n?", "", data.decode())
         return re.sub(r"\s+at [0-9a-f]{7,40}(?=\.)", "", text).encode()
     if "100_confirmatory_h4_" in rel_path and rel_path.endswith("primary_results.json"):
@@ -587,7 +589,7 @@ def _readme_bytes(members: list[str]) -> bytes:
         "This archive contains the double-blind anonymized paper sources, Lean 4.36.0 formal\n"
         "proofs (`experiments/exp90/`, `experiments/exp95/`, `experiments/exp108/`, `experiments/exp110/`,\n"
         "`experiments/exp115/`, `experiments/exp119/`, `experiments/exp122/`, `experiments/exp125/`, `experiments/exp127/`, `experiments/exp130/`, `experiments/exp131/`), and de-identified\n"
-        "analysis scripts and summary tables for selected experiments through 135.\n\n"
+        "analysis scripts and summary tables for selected experiments through 136.\n\n"
         "## Reproduce Experiments 94, 132 and 133 offline\n\n"
         "Use a fresh copy. The commands overwrite the result files in that copy.\n"
         "With Python 3.11, NumPy 2.2.6, SciPy 1.16.3 and pytest 9.0.3, run from the extracted root\n\n"
@@ -628,6 +630,13 @@ def _readme_bytes(members: list[str]) -> bytes:
         "FRANK_RAW_DIR. The script checks both hashes before using them.\n\n"
         "```sh\nexport FRANK_RAW_DIR=/path/to/files\npython3 run134.py\n"
         "python3 -m pytest -q test134.py\ncd ../exp135\npython3 run135.py\npython3 -m pytest -q test135.py\n```\n\n"
+        "## Experiment 136, grouping by elicitation batch\n\n"
+        "Keep FRANK_RAW_DIR set as above. In experiments/exp136 run python3 run136.py.\n"
+        "To also reproduce the Arena panel, install pyarrow and set ARENA_RAW_DIR to\n"
+        "the [Arena 140K release](https://huggingface.co/datasets/lmarena-ai/arena-human-preference-140k/tree/6322995ab34d7c2693e3f47dd13fa5caa0789a74/data)\n"
+        "root containing seven data/*.parquet shards.\n"
+        "No dialogue text or Arena vote records are shipped. The script checks the join\n"
+        "and uses the original label digest. Run python3 -m pytest -q test136.py.\n\n"
         "## Adapted data in Experiment 94\n\n"
         "The counts come from test splits released under [Creative Commons Attribution 4.0]"
         "(https://creativecommons.org/licenses/by/4.0/). We retained aggregate votes, item keys\n"

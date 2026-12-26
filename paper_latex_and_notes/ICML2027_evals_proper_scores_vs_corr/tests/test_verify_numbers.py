@@ -27,7 +27,7 @@ def test_missing_required_artifacts_fail_closed(tmp_path: Path):
     result = run_verifier({"VERIFY_NUMBERS_REPO": str(tmp_path)})
     output = result.stdout + result.stderr
     assert result.returncode == 2
-    assert "Missing required artifacts (56)" in output
+    assert "Missing required artifacts (57)" in output
     assert "exp123_results.json" in output
 
 

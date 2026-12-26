@@ -6,7 +6,7 @@ from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
 REPO = Path(os.environ.get("VERIFY_NUMBERS_REPO", str(PAPER.parents[1])))
-EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "722"))
+EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "726"))
 
 tex_files = [
     PAPER / "main.tex",
@@ -44,6 +44,7 @@ def check_not_in(val: str, label: str, source: str | None = None):
 
 # Every historically optional artifact is required now: existence conditionals must not skip checks.
 REQUIRED_ARTIFACTS = [
+    "experiments/136_frank_and_arena_batch_disjoint_selection_start_25Dec2026/results136.json",
     "experiments/135_two_vote_mean_correlation_at_fixed_budget_start_25Dec2026/results135.json",
     "experiments/134_separate_selection_and_recalibration_pass_rate_start_25Dec2026/results134.json",
     "experiments/132_source_grouped_selection_and_single_draw_triage_start_25Dec2026/primary.json",
@@ -925,6 +926,14 @@ for _dataset in ["HelpSteer2", "HelpSteer3", "FRANK"]:
     _row.append("$%+.2f/%+.2f$" % tuple(_panel["50x2"][side]["minus_proper"]["estimate"]
                                          for side in ("spearman", "pearson")))
     _appendix(" & ".join(_row), "Exp135 " + _dataset)
+
+_new136 = _load_one("experiments/136_*/results136.json")
+for _name, _panel in [(f"FRANK {i}", _new136["frank"][str(i)]) for i in range(3)] + [("Arena", _new136["arena"])]:
+    _row = [_name]
+    for _side in ("spearman", "pearson"):
+        _c = _panel["gain"][_side]
+        _row.extend(["$%+.2f~[%.2f,%.2f]$" % (_c["estimate"], *_c["ci95"]), f"{_c['p_holm']:.4f}"])
+    _appendix(" & ".join(_row), "Exp136 " + _name)
 
 _e114 = _load_one("experiments/114_*/results/exp114_results.json")
 _g114 = _e114["primary_as_is"]["100"]

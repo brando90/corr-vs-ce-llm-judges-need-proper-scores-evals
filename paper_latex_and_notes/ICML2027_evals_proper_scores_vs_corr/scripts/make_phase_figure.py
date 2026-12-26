@@ -60,7 +60,7 @@ def main() -> int:
         (REPO / "experiments/117_preregistered_multi_frontier_helpsteer3_preference_and_prospective_diagnostic_start_22Dec2026/results/exp117_results.json").read_text(encoding="utf-8")
     )
 
-    # Compute exact rho_pool for the 5 preregistered model-output studies
+    # Compute rho_pool for the six preregistered studies shown in the main figure.
     mp99 = next(v["arena"]["judges"] for v in e99.values() if isinstance(v, dict) and "arena" in v and isinstance(v["arena"], dict) and "judges" in v["arena"])
     rho99 = pool_rho_from_pairs([-mp99[j]["rps"] for j in e99["judges"]], [mp99[j]["spearman"] for j in e99["judges"]])
     mp100 = next(v["xsumfaith"]["judges"] for v in e100.values() if isinstance(v, dict) and "xsumfaith" in v and isinstance(v["xsumfaith"], dict) and "judges" in v["xsumfaith"])
@@ -170,8 +170,13 @@ def main() -> int:
     x0 = 6.95  # zero line for Panel (b)
     x_scale = 3.90 / 30.0  # 30 sp -> 3.90 cm (reaches 10.85)
 
+    lines.append(r"% ==================== Panel (b): Exp 115B Dispersion & CV5 Recal ====================")
+    # Grid at each positive tick, stopping below each block's heading.
+    for tick in (10, 20, 30):
+        xt = x0 + tick * x_scale
+        for bottom, top in ((0.35, 1.68), (2.05, 3.30)):
+            lines.append(f"\\draw[gray!30,very thin] ({xt:.3f},{bottom:.2f}) -- ({xt:.3f},{top:.2f});")
     lines.extend([
-        r"% ==================== Panel (b): Exp 115B Dispersion & CV5 Recal ====================",
         f"\\draw[thin] ({x0:.3f},0.35) -- ({x0:.3f},3.50);",
         f"\\draw[thin] ({x0-0.15:.3f},0.35) -- ({x0+3.95:.3f},0.35);",
     ])
@@ -192,7 +197,7 @@ def main() -> int:
         w = val * x_scale
         lines.append(f"\\fill[teal!70!black] ({x0:.3f},{yc-0.095:.3f}) rectangle ({x0+w:.3f},{yc+0.095:.3f});")
         lines.append(f"\\node[anchor=east,font=\\scriptsize] at ({x0-0.06:.3f},{yc:.3f}) {{{lbl}}};")
-        lines.append(f"\\node[anchor=west,font=\\scriptsize\\bfseries,teal!70!black] at ({x0+w+0.04:.3f},{yc:.3f}) {{+{val:.1f}}};")
+        lines.append(f"\\node[anchor=west,font=\\scriptsize\\bfseries,teal!70!black,fill=white,inner ysep=0.5pt] at ({x0+w+0.04:.3f},{yc:.3f}) {{+{val:.1f}}};")
 
     # Divider
     lines.append(f"\\draw[gray!40,very thin,dashed] ({x0-1.25:.3f},2.00) -- ({x0+3.90:.3f},2.00);")
@@ -218,7 +223,7 @@ def main() -> int:
             lines.append(f"\\fill[{col}] ({xa:.3f},{yc+off-0.042:.3f}) rectangle ({xb:.3f},{yc+off+0.042:.3f});")
         fmt = lambda v: "0.0" if abs(v) < 0.05 else f"{v:+.1f}"
         lines.append(
-            f"\\node[anchor=west,font=\\scriptsize] at ({x0+max(r0,r1,r2,0)*x_scale+0.06:.3f},{yc:.3f}) "
+            f"\\node[anchor=west,font=\\scriptsize,fill=white,inner ysep=0.5pt] at ({x0+max(r0,r1,r2,0)*x_scale+0.06:.3f},{yc:.3f}) "
             f"{{{fmt(r0)} / {fmt(r1)} / {fmt(r2)}}};"
         )
 

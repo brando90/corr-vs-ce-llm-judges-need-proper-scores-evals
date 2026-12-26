@@ -1,0 +1,35 @@
+%% title: Holding out whole batches of forecasts
+%% result-date: 12-25-2026
+%% result-time: 21:20
+%% experiment: 136_frank_and_arena_batch_disjoint_selection_start_25Dec2026
+%% headline: Three of six FRANK contrasts passed with five test batches per stratum. Neither comparison passed on Arena.
+%% status: Complete, exploratory, on previously studied ratings
+
+\paragraph{Can the judge see two items from different splits in one call?}
+For the original frontier runs, yes. In Experiment 136 we grouped by prompt or article and by the planned elicitation batch. We exhaustively ranked the raw forecasts by validation correlation or normalized ranked probability score, the mean squared cumulative probability error against each vote (0 to 1, lower is better).
+On HelpSteer2 and HelpSteer3 each source lies in one batch. Experiments 133--135 already kept those blocks together.
+FRANK has three summaries per article in separate strata. Linking batches with any common article connects all 33 batches.
+We therefore analyzed each stratum separately. Each contains one summary per article. We used six batches for validation and five for testing (108 and 90 items).
+The three estimates reuse the same articles and are dependent.
+On Arena we used 15 batches per half (270 battles each) and retained the original four eligible judges. Arena supplies one vote per battle.
+
+We selected over the same frozen pool using each of 2,000 draws of 100 validation items rated once.
+Entries give held-out normalized ranked probability score of the correlation pick minus that of the proper-score pick, in percent of the test loss of a constant estimated from those votes.
+Positive favors proper selection. The paired 95\% percentile intervals use 10,000 whole-test-batch resamples conditional on one allocation and the validation draws.
+We adjusted the six FRANK and two Arena tests as separate families.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\hline
+Panel & Spearman [95\%] & Holm $p$ & Pearson [95\%] & Holm $p$ \\
+\hline
+FRANK 0 & $+4.91~[0.05,9.78]$ & 0.1008 & $+2.29~[0.59,4.05]$ & 0.0256 \\
+FRANK 1 & $+10.17~[6.23,14.68]$ & 0.0012 & $+6.81~[3.65,10.55]$ & 0.0012 \\
+FRANK 2 & $+2.37~[-0.21,4.43]$ & 0.1728 & $+1.97~[-0.52,3.86]$ & 0.1728 \\
+Arena & $+0.10~[-0.61,0.83]$ & 1.0000 & $+0.07~[-0.55,0.68]$ & 1.0000 \\
+\hline
+\end{tabular}
+\end{center}
+
+Only three of six FRANK comparisons passed. With just five test batches per stratum, the intervals are sensitive to the split.
+Neither Arena comparison passed. This exploratory check on previously seen data does not remove truncation or measure the effect of eliciting one item at a time.

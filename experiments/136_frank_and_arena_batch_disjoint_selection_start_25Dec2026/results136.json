@@ -1,0 +1,901 @@
+{
+  "arena": {
+    "fallback_counts": [
+      0,
+      0,
+      0
+    ],
+    "gain": {
+      "pearson": {
+        "ci95": [
+          -0.5504747884013861,
+          0.6827055826220795
+        ],
+        "estimate": 0.06808369616399018,
+        "p": 0.8415158484151585,
+        "p_holm": 1.0,
+        "positive": false
+      },
+      "spearman": {
+        "ci95": [
+          -0.6090070496579989,
+          0.8292834823904023
+        ],
+        "estimate": 0.09710689765575128,
+        "p": 0.8093190680931907,
+        "p_holm": 1.0,
+        "positive": false
+      }
+    },
+    "judges": [
+      "openai__gpt-6.3-astra",
+      "openai__gpt-6.2-astra",
+      "google__gemini-4-carbon-low",
+      "google__gemini-4-neon-low"
+    ],
+    "losses": {
+      "constant": {
+        "ci95": [
+          0.2269051815530208,
+          0.23811065576071577
+        ],
+        "estimate": 0.2324322450181602
+      },
+      "pearson": {
+        "ci95": [
+          0.18844507319039966,
+          0.22314700186375924
+        ],
+        "estimate": 0.2057718298762623
+      },
+      "proper": {
+        "ci95": [
+          0.1888138310418473,
+          0.22273391820847296
+        ],
+        "estimate": 0.205613581412777
+      },
+      "spearman": {
+        "ci95": [
+          0.18836506027155467,
+          0.22327020508442197
+        ],
+        "estimate": 0.20583928915506575
+      }
+    },
+    "missing": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "selection_counts": [
+      [
+        417,
+        0,
+        1188,
+        395
+      ],
+      [
+        642,
+        8,
+        920,
+        430
+      ],
+      [
+        534,
+        5,
+        937,
+        524
+      ]
+    ],
+    "skill": {
+      "pearson": {
+        "ci95": [
+          3.8227615695811323,
+          18.91353522214519
+        ],
+        "estimate": 11.47018785617069
+      },
+      "proper": {
+        "ci95": [
+          4.014137423532198,
+          18.777592749545622
+        ],
+        "estimate": 11.538271552334677
+      },
+      "spearman": {
+        "ci95": [
+          3.763080366387732,
+          18.92639047257984
+        ],
+        "estimate": 11.441164654678925
+      }
+    },
+    "test_batches": [
+      3,
+      6,
+      7,
+      12,
+      4,
+      26,
+      1,
+      21,
+      5,
+      0,
+      16,
+      23,
+      29,
+      20,
+      9
+    ],
+    "test_items": 270,
+    "tie_counts": [
+      0,
+      0,
+      0
+    ],
+    "validation_batches": [
+      24,
+      11,
+      15,
+      18,
+      8,
+      22,
+      13,
+      2,
+      10,
+      28,
+      17,
+      19,
+      14,
+      27,
+      25
+    ],
+    "validation_items": 270
+  },
+  "arena_hashes": {
+    "google__gemini-4-carbon-low": "84a30331354f45e40f4b246b72c70579c60f516df578c0cf817a854fa481fe60",
+    "google__gemini-4-neon-low": "64d71840e1c68043976ab1c17b6b7c1aa0ec26ec33107c708be23f499280a95f",
+    "labels_sha256": "c9a0686d16aa4bb5ed4d422f1992a3a4370931e5c540463b37fc14c38fca162c",
+    "openai__gpt-6.2-astra": "88c23186f9d95cd1c6de150d85fbf53f82a5b7057e4a4b0da3c8512f3c048a72",
+    "openai__gpt-6.3-astra": "5c2798ceb24ed4cc2be9982f7587cf8973538389068b548c3e7c4900a31b826e"
+  },
+  "bootstrap": 10000,
+  "draws": 2000,
+  "frank": {
+    "0": {
+      "fallback_counts": [
+        0,
+        0,
+        0
+      ],
+      "gain": {
+        "pearson": {
+          "ci95": [
+            0.5908043466075497,
+            4.0516168753874116
+          ],
+          "estimate": 2.2941828995211666,
+          "p": 0.006399360063993601,
+          "p_holm": 0.025597440255974404,
+          "positive": true
+        },
+        "spearman": {
+          "ci95": [
+            0.047407646532945026,
+            9.775873469086953
+          ],
+          "estimate": 4.913219642014688,
+          "p": 0.033596640335966405,
+          "p_holm": 0.10078992100789921,
+          "positive": false
+        }
+      },
+      "judges": [
+        "openai__gpt-6.3-astra",
+        "openai__gpt-6.2-astra",
+        "anthropic__claude-opus-5-5",
+        "anthropic__claude-sonnet-5-5",
+        "google__gemini-4-carbon-low",
+        "google__gemini-4-neon-low"
+      ],
+      "losses": {
+        "constant": {
+          "ci95": [
+            0.25078433357376684,
+            0.2512406289574705
+          ],
+          "estimate": 0.250996185001915
+        },
+        "pearson": {
+          "ci95": [
+            0.1416707910100056,
+            0.198146303542104
+          ],
+          "estimate": 0.16990854727605478
+        },
+        "proper": {
+          "ci95": [
+            0.13915491182329826,
+            0.18914555961928242
+          ],
+          "estimate": 0.16415023572129034
+        },
+        "spearman": {
+          "ci95": [
+            0.14586999702424247,
+            0.20709446214278154
+          ],
+          "estimate": 0.17648222958351195
+        }
+      },
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "selection_counts": [
+        [
+          60,
+          17,
+          31,
+          1684,
+          78,
+          130
+        ],
+        [
+          680,
+          748,
+          228,
+          190,
+          43,
+          111
+        ],
+        [
+          519,
+          109,
+          23,
+          893,
+          371,
+          85
+        ]
+      ],
+      "skill": {
+        "pearson": {
+          "ci95": [
+            21.06117490929552,
+            43.55293098492935
+          ],
+          "estimate": 32.30632279340882
+        },
+        "proper": {
+          "ci95": [
+            24.64695035657183,
+            44.555353609051075
+          ],
+          "estimate": 34.600505692929985
+        },
+        "spearman": {
+          "ci95": [
+            17.496348747839154,
+            41.879806482664186
+          ],
+          "estimate": 29.687286050915297
+        }
+      },
+      "test_batches": [
+        3,
+        1,
+        7,
+        8,
+        9
+      ],
+      "test_items": 90,
+      "tie_counts": [
+        0,
+        0,
+        0
+      ],
+      "validation_batches": [
+        4,
+        5,
+        0,
+        2,
+        6,
+        10
+      ],
+      "validation_items": 108
+    },
+    "1": {
+      "fallback_counts": [
+        0,
+        0,
+        0
+      ],
+      "gain": {
+        "pearson": {
+          "ci95": [
+            3.6499548945029177,
+            10.549955424149024
+          ],
+          "estimate": 6.813808242457056,
+          "p": 0.00019998000199980003,
+          "p_holm": 0.0011998800119988001,
+          "positive": true
+        },
+        "spearman": {
+          "ci95": [
+            6.225674727804463,
+            14.676033917987088
+          ],
+          "estimate": 10.168526745703138,
+          "p": 0.00019998000199980003,
+          "p_holm": 0.0011998800119988001,
+          "positive": true
+        }
+      },
+      "judges": [
+        "openai__gpt-6.3-astra",
+        "openai__gpt-6.2-astra",
+        "anthropic__claude-opus-5-5",
+        "anthropic__claude-sonnet-5-5",
+        "google__gemini-4-carbon-low",
+        "google__gemini-4-neon-low"
+      ],
+      "losses": {
+        "constant": {
+          "ci95": [
+            0.2503123912537606,
+            0.2516711663139829
+          ],
+          "estimate": 0.2510241305710199
+        },
+        "pearson": {
+          "ci95": [
+            0.1684505197305651,
+            0.2463444760741277
+          ],
+          "estimate": 0.2022511599839178
+        },
+        "proper": {
+          "ci95": [
+            0.15642138767865385,
+            0.21996939060231932
+          ],
+          "estimate": 0.18514685708451348
+        },
+        "spearman": {
+          "ci95": [
+            0.1746876421162579,
+            0.256194594795341
+          ],
+          "estimate": 0.2106723129397964
+        }
+      },
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "selection_counts": [
+        [
+          3,
+          3,
+          613,
+          1354,
+          1,
+          26
+        ],
+        [
+          112,
+          541,
+          689,
+          267,
+          32,
+          359
+        ],
+        [
+          315,
+          365,
+          592,
+          680,
+          14,
+          34
+        ]
+      ],
+      "skill": {
+        "pearson": {
+          "ci95": [
+            2.1416867673820894,
+            32.790748014327505
+          ],
+          "estimate": 19.429594468131516
+        },
+        "proper": {
+          "ci95": [
+            12.551541607972894,
+            37.63849009246915
+          ],
+          "estimate": 26.24340271058857
+        },
+        "spearman": {
+          "ci95": [
+            -1.771191729267918,
+            30.302228947980904
+          ],
+          "estimate": 16.074875964885425
+        }
+      },
+      "test_batches": [
+        17,
+        14,
+        20,
+        15,
+        21
+      ],
+      "test_items": 90,
+      "tie_counts": [
+        0,
+        0,
+        0
+      ],
+      "validation_batches": [
+        18,
+        13,
+        19,
+        12,
+        16,
+        11
+      ],
+      "validation_items": 108
+    },
+    "2": {
+      "fallback_counts": [
+        0,
+        0,
+        0
+      ],
+      "gain": {
+        "pearson": {
+          "ci95": [
+            -0.5220957477672583,
+            3.8632976454117367
+          ],
+          "estimate": 1.9686106719745105,
+          "p": 0.11818818118188182,
+          "p_holm": 0.17278272172782722,
+          "positive": false
+        },
+        "spearman": {
+          "ci95": [
+            -0.21486000064558544,
+            4.431142272791099
+          ],
+          "estimate": 2.3702650503284852,
+          "p": 0.08639136086391361,
+          "p_holm": 0.17278272172782722,
+          "positive": false
+        }
+      },
+      "judges": [
+        "openai__gpt-6.3-astra",
+        "openai__gpt-6.2-astra",
+        "anthropic__claude-opus-5-5",
+        "anthropic__claude-sonnet-5-5",
+        "google__gemini-4-carbon-low",
+        "google__gemini-4-neon-low"
+      ],
+      "losses": {
+        "constant": {
+          "ci95": [
+            0.24566032646538663,
+            0.26054140781427554
+          ],
+          "estimate": 0.25297475628094224
+        },
+        "pearson": {
+          "ci95": [
+            0.13497566553221113,
+            0.20977401396213596
+          ],
+          "estimate": 0.16610592824913994
+        },
+        "proper": {
+          "ci95": [
+            0.12870503481109377,
+            0.20176021120629267
+          ],
+          "estimate": 0.1611258401995918
+        },
+        "spearman": {
+          "ci95": [
+            0.13642192421963842,
+            0.21075026624466559
+          ],
+          "estimate": 0.16712201243387265
+        }
+      },
+      "missing": [
+        0,
+        0,
+        18,
+        0,
+        0,
+        0
+      ],
+      "selection_counts": [
+        [
+          26,
+          23,
+          1221,
+          443,
+          174,
+          113
+        ],
+        [
+          423,
+          162,
+          846,
+          44,
+          343,
+          182
+        ],
+        [
+          265,
+          201,
+          849,
+          127,
+          405,
+          153
+        ]
+      ],
+      "skill": {
+        "pearson": {
+          "ci95": [
+            18.37914243561636,
+            45.79531008684125
+          ],
+          "estimate": 34.338931405206985
+        },
+        "proper": {
+          "ci95": [
+            20.829595700381965,
+            47.5004773166311
+          ],
+          "estimate": 36.30754207718149
+        },
+        "spearman": {
+          "ci95": [
+            17.999292963347415,
+            45.3262902613362
+          ],
+          "estimate": 33.93727702685301
+        }
+      },
+      "test_batches": [
+        27,
+        22,
+        29,
+        30,
+        31
+      ],
+      "test_items": 90,
+      "tie_counts": [
+        0,
+        0,
+        0
+      ],
+      "validation_batches": [
+        23,
+        24,
+        26,
+        32,
+        25,
+        28
+      ],
+      "validation_items": 108
+    }
+  },
+  "frank_hashes": {
+    "anthropic__claude-opus-5-5": "d0b874a6631fa85691dec0f81c51b561cb11fb8d4d1c9dfb0718587aaf31f8a1",
+    "anthropic__claude-sonnet-5-5": "173421cacc726eb190385eb94b4462a8336287f4b14af84ff39913e54ad37c2e",
+    "benchmark_data.json": "37b2871cf526cf7726f7cedf017f7abee0e826e709a91501ebbd7f9f644cdc05",
+    "google__gemini-4-carbon-low": "40b0bf128222a48cc054fddba5590f9beff9cd4dc4ba776357c70d0758d9c92e",
+    "google__gemini-4-neon-low": "5757461498bbf78154e5fd51067bc3714c8336d93de0bb4c469143473efec044",
+    "human_annotations_sentence.json": "a17c6fb1f66b14e3f2d2c11fa9037839a34fa6c3f4ac3932c1da6a4771ec111f",
+    "openai__gpt-6.2-astra": "f4eaa8c699e842bca633a515676e67bcf4e0d9985f9d8dd79946eefbcbf34723",
+    "openai__gpt-6.3-astra": "6c75d723ee416c6f8f3a5435e72ce87ab2ee717f1627ebad3f75d043217ac211",
+    "task_counts": "1833642e233e8ff24ed65661176b2d1066ffae9bc27a54fff0463365276e57a7",
+    "task_order": "7a992631d63f8db823af309469c4f557ce116404a6a3c29719a341100eebf0b4"
+  },
+  "inventory": {
+    "112": {
+      "batch_sizes": {
+        "24": 20
+      },
+      "batches": 20,
+      "batches_per_group": {
+        "1": 240
+      },
+      "components": 20,
+      "forecasts": {
+        "anthropic__claude-opus-5-5": {
+          "follows_batch_order": true,
+          "missing_by_batch": {
+            "8": 24,
+            "18": 24
+          },
+          "records": 432,
+          "retries": 0
+        },
+        "anthropic__claude-sonnet-5-5": {
+          "follows_batch_order": true,
+          "missing_by_batch": {},
+          "records": 480,
+          "retries": 0
+        },
+        "google__gemini-4-carbon-low": {
+          "follows_batch_order": true,
+          "missing_by_batch": {},
+          "records": 480,
+          "retries": 0
+        },
+        "google__gemini-4-neon-low": {
+          "follows_batch_order": true,
+          "missing_by_batch": {},
+          "records": 480,
+          "retries": 0
+        },
+        "openai__gpt-6.2-astra": {
+          "follows_batch_order": false,
+          "missing_by_batch": {},
+          "records": 480,
+          "retries": 1
+        },
+        "openai__gpt-6.3-astra": {
+          "follows_batch_order": true,
+          "missing_by_batch": {},
+          "records": 480,
+          "retries": 0
+        }
+      },
+      "grouping_sha256": "8b56dfbc9d345ce969d6f5b95d829678952361584d56458a76b0b15f2df429d4",
+      "groups": 240,
+      "items": 480,
+      "largest_component_batches": 1,
+      "logged_batch_ids": 0,
+      "mismatches": 0,
+      "records": 2832
+    },
+    "113": {
+      "batch_sizes": {
+        "18": 33
+      },
+      "batches": 33,
+      "batches_per_group": {
+        "3": 198
+      },
+      "components": 1,
+      "forecasts": {
+        "anthropic__claude-opus-5-5": {
+          "follows_batch_order": false,
+          "missing_by_batch": {
+            "24": 9,
+            "30": 9
+          },
+          "records": 576,
+          "retries": 180
+        },
+        "anthropic__claude-sonnet-5-5": {
+          "follows_batch_order": true,
+          "missing_by_batch": {},
+          "records": 594,
+          "retries": 0
+        },
+        "google__gemini-4-carbon-low": {
+          "follows_batch_order": true,
+          "missing_by_batch": {},
+          "records": 594,
+          "retries": 0
+        },
+        "google__gemini-4-neon-low": {
+          "follows_batch_order": true,
+          "missing_by_batch": {},
+          "records": 594,
+          "retries": 0
+        },
+        "openai__gpt-6.2-astra": {
+          "follows_batch_order": true,
+          "missing_by_batch": {},
+          "records": 594,
+          "retries": 0
+        },
+        "openai__gpt-6.3-astra": {
+          "follows_batch_order": true,
+          "missing_by_batch": {},
+          "records": 594,
+          "retries": 0
+        }
+      },
+      "grouping_sha256": "2faa3cead47affdb5e4d9d82d4a200b8c45cf02422cfaef6cf45e8f82cd6cfd5",
+      "groups": 198,
+      "items": 594,
+      "largest_component_batches": 33,
+      "logged_batch_ids": 0,
+      "mismatches": 0,
+      "records": 3546
+    },
+    "114": {
+      "batch_sizes": {
+        "18": 30
+      },
+      "batches": 30,
+      "batches_per_group": {
+        "1": 540
+      },
+      "components": 30,
+      "forecasts": {
+        "anthropic__claude-opus-5-5": {
+          "follows_batch_order": true,
+          "missing_by_batch": {
+            "0": 18,
+            "1": 18,
+            "2": 18,
+            "3": 18,
+            "14": 18,
+            "15": 18,
+            "22": 18,
+            "23": 1,
+            "25": 18,
+            "28": 18,
+            "29": 18
+          },
+          "records": 359,
+          "retries": 108
+        },
+        "anthropic__claude-sonnet-5-5": {
+          "follows_batch_order": true,
+          "missing_by_batch": {
+            "0": 18,
+            "1": 18,
+            "2": 18,
+            "3": 18,
+            "4": 18,
+            "5": 18,
+            "6": 18,
+            "7": 18,
+            "8": 18,
+            "9": 18,
+            "10": 18,
+            "11": 18,
+            "12": 18,
+            "13": 18,
+            "14": 18,
+            "15": 18,
+            "16": 18,
+            "17": 18,
+            "18": 18,
+            "19": 18,
+            "20": 18,
+            "21": 18,
+            "22": 18,
+            "23": 18,
+            "24": 18,
+            "25": 18,
+            "26": 18,
+            "27": 18,
+            "28": 18,
+            "29": 18
+          },
+          "records": 0,
+          "retries": 0
+        },
+        "google__gemini-4-carbon-low": {
+          "follows_batch_order": true,
+          "missing_by_batch": {},
+          "records": 540,
+          "retries": 0
+        },
+        "google__gemini-4-neon-low": {
+          "follows_batch_order": true,
+          "missing_by_batch": {},
+          "records": 540,
+          "retries": 0
+        },
+        "openai__gpt-6.2-astra": {
+          "follows_batch_order": true,
+          "missing_by_batch": {},
+          "records": 540,
+          "retries": 0
+        },
+        "openai__gpt-6.3-astra": {
+          "follows_batch_order": true,
+          "missing_by_batch": {},
+          "records": 540,
+          "retries": 0
+        }
+      },
+      "grouping_sha256": "8e6154cfbd50ff925cf37874db4d3294b92b25e993f9a1387eb1c9bfeb6a8452",
+      "groups": 540,
+      "items": 540,
+      "largest_component_batches": 1,
+      "logged_batch_ids": 2519,
+      "mismatches": 0,
+      "records": 2519
+    },
+    "117": {
+      "batch_sizes": {
+        "6": 80
+      },
+      "batches": 80,
+      "batches_per_group": {
+        "1": 480
+      },
+      "components": 80,
+      "forecasts": {
+        "anthropic__claude-opus-5-5": {
+          "follows_batch_order": false,
+          "missing_by_batch": {
+            "11": 6
+          },
+          "records": 474,
+          "retries": 0
+        },
+        "anthropic__claude-sonnet-5-5": {
+          "follows_batch_order": false,
+          "missing_by_batch": {
+            "11": 6
+          },
+          "records": 474,
+          "retries": 0
+        },
+        "google__gemini-4-carbon-low": {
+          "follows_batch_order": false,
+          "missing_by_batch": {},
+          "records": 480,
+          "retries": 0
+        },
+        "google__gemini-4-neon-low": {
+          "follows_batch_order": false,
+          "missing_by_batch": {},
+          "records": 480,
+          "retries": 0
+        },
+        "openai__gpt-6.2-astra": {
+          "follows_batch_order": false,
+          "missing_by_batch": {},
+          "records": 480,
+          "retries": 0
+        },
+        "openai__gpt-6.3-astra": {
+          "follows_batch_order": false,
+          "missing_by_batch": {},
+          "records": 480,
+          "retries": 0
+        }
+      },
+      "grouping_sha256": "0f1a269ba3fb5448d300cd42dcf706d2ea2764d369d1825394e9441821880ba1",
+      "groups": 480,
+      "items": 480,
+      "largest_component_batches": 1,
+      "logged_batch_ids": 2868,
+      "mismatches": 0,
+      "records": 2868
+    }
+  },
+  "methods": [
+    "proper",
+    "spearman",
+    "pearson",
+    "constant"
+  ],
+  "seed": 20261230,
+  "votes": 100
+}

@@ -1,5 +1,7 @@
 # Experiments — QA corrections 11-26-2026
 
+**12-25-2026** [Experiment 136](136_frank_and_arena_batch_disjoint_selection_start_25Dec2026/results.md) tests selection with disjoint elicitation batches and source groups in FRANK and Arena. These are conditional analyses on reused data.
+
 **12-25-2026** [Experiment 135](135_two_vote_mean_correlation_at_fixed_budget_start_25Dec2026/results.md) compares one vote on 100 items with two votes on 50. [Experiment 134](134_separate_selection_and_recalibration_pass_rate_start_25Dec2026/results.md) fits the selected judge on 100 separate votes and evaluates pass rates. These exploratory analyses reuse the same three judge panels.
 
 **12-25-2026** [Experiment 133](133_mean_error_vs_distribution_with_matched_recalibration_start_25Dec2026/results.md) compares selection by mean error and by distribution score under identical recalibration. None of the four differences cleared the prespecified test. See also the [replay of Experiments 94, 99 and 100](132_source_grouped_selection_and_single_draw_triage_start_25Dec2026/REPLAY.md).

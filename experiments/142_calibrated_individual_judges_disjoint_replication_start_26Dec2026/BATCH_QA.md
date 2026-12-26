@@ -27,3 +27,14 @@ python3 analyze142.py score --data "$DATA" --pred batch_one/predictions --out ba
 python3 replay142.py --data "$DATA" --pred batch_one/predictions --lock batch_one/lock.json --scores batch_one/scores.json
 python3 compare_batches.py | diff - batch_one/comparison.json
 ~~~
+
+## Arithmetic in the stability check
+
+An initial independent replay used a matrix product to calculate expected grades. Its aggregate Spearman choices disagreed with the registered program. The discrepancy came from the order of floating-point additions before assigning ranks to nearly equal bin means. Using the registered grade order in the independent implementation recovered all 2,000 stability draws' published counts, central ranges and medians for each run. The original scorer, outputs, decisions and statistical thresholds were unchanged.
+
+As a paired numerical check, changing only the validation grade arithmetic before Spearman ranking changed 4 of 2,000 decisions in A and 6 in B with the registered forecasts. For the single-input forecasts it changed 10 and 5, respectively. See the [registered-batch receipt](stability_receipt.txt) and [single-input receipt](batch_one/stability_receipt.txt). The comparison concerns sensitivity of the simulation, not a new deployment test. The common point-estimate decisions survived both arithmetic implementations.
+
+~~~sh
+python3 verify_stability.py --data "$DATA"
+python3 verify_stability.py --data "$DATA" --root batch_one
+~~~

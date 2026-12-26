@@ -65,14 +65,15 @@
 % When a new experiment lands, update the counts in the tally sentence and put its numbers in Section 4 or
 % the appendix, not here.
 A large language model (LLM) judge can rank items correctly while misrepresenting how often humans give each rating.
-A three-category judge with perfect correlation and exact means can have 81.82\% higher risk than a constant base-rate forecast.
+In a two-item example, a three-category forecast with perfect correlation and exact means has 81.82\% higher risk than a constant base-rate forecast.
 We choose among fixed judges using a strictly proper score or correlation on up to 100 votes and measure held-out regret in points, each 1\% of base-rate risk.
-Across 16 multi-annotator datasets sharing two judge pools, a post hoc analysis estimates that proper selection lowers regret by 10.87 points against Spearman correlation (95\% CI $[1.84, 19.89]$) and 7.06 against Pearson ($[-0.40, 14.52]$).
+A post hoc analysis of 16 multi-annotator datasets with two fixed rosters estimates that proper selection lowers regret by 10.87 points against Spearman correlation (95\% CI $[1.84, 19.89]$) and 7.06 against Pearson ($[-0.40, 14.52]$).
 Model-based 95\% prediction intervals span losses and gains ($[-7.55,29.29]$ and $[-5.04,19.16]$).
-Of eleven preregistered tests, six confirm the advantage (two with pools of frontier judges), four are inconclusive, and one refutes it.
+Of eleven preregistered tests, six confirm lower regret relative to correlation (two with pools of frontier judges), four are inconclusive, and one refutes it.
 In the refuting pool, selectors usually agree (gain 0.14 points).
-On humorous headlines, even the proper-score choice loses to a constant forecast estimated from the same votes.
-We recommend comparing candidates by the intended deployment loss and checking the winner against a simple baseline before using it.
+In three confirming pools every judge trails a constant base rate.
+On full-text inputs, proper selection improves on mean squared error but loses to a constant, while all rules agree in two further calibrated comparisons.
+We recommend independent testing of the selected procedure against a constant under the intended deployment loss.
 \end{abstract}
 
 \input{sections/01_intro}
@@ -90,9 +91,9 @@ A strong relative ranking can still select an unusable judge.
 We report constant baselines and omit source news and conversation text from the accompanying data extracts.
 
 \section*{AI Disclosure Statement}
-We used large language model assistants for study design, drafting protocols, programming, running analyses, interpreting results, constructing Lean proofs, preparing figures and text, and reviewing claims and code.
+We used language model assistants for study design, protocol drafts, literature searches, programming, analysis, interpretation, Lean formalization, figures, writing and review. Codex, Claude, Gemini and Grok assisted with internal review.
 The judge models whose forecasts we evaluate are described separately in the experiments.
-Automated checks cover formal statements in Lean and selected numerical claims against saved outputs.
+Checks include compiling the cited Lean statements, auditing numerical claims against saved outputs and independently reimplementing selected analyses. These checks do not cover every interpretation, reference or data permission.
 The authors are responsible for the study, interpretation and manuscript.
 
 \bibliography{refs}
@@ -110,4 +111,5 @@ The authors are responsible for the study, interpretation and manuscript.
 \input{sections/A_appendix}
 \input{sections/B_overnight_appendix}
 \input{sections/C_deployment}
+\input{sections/D_individual}
 \end{document}

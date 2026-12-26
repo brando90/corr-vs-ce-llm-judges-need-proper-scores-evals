@@ -825,7 +825,7 @@ if _c + _i + _r != _n:
     errors.append(f"Unrecognized preregistered verdict among {PREREG_VERDICTS}")
 if _r != 1:
     errors.append(f"{_r} preregistered refutations: the tally sentences are written for exactly one; rewrite them")
-_scoped(f"Of {_W[_n]} preregistered tests, {_W[_c]} confirm the advantage ({_W[_fc]} with pools of frontier judges), "
+_scoped(f"Of {_W[_n]} preregistered tests, {_W[_c]} confirm lower regret relative to correlation ({_W[_fc]} with pools of frontier judges), "
         f"{_W[_i]} are inconclusive, and {_W[_r]} refutes it", "verdict tally", ABSTRACT_TEXT, "abstract")
 _scoped(f"{_W[_n - 1].capitalize()} other preregistered tests", "number of other preregistered tests", _INTRO, "sections/01_intro.tex")
 _scoped(f"across all {_W[_n]}, the frozen rules return CONFIRMED {_W[_c]} times, INCONCLUSIVE {_W[_i]} times and REFUTED once",

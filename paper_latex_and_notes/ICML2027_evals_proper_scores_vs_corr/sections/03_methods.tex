@@ -2,7 +2,7 @@
 \label{sec:methods}
 \paragraph{Selection task.} In the primary design with judges $j=1,\dots,J$, an item-clustered bootstrap replicate resamples items with replacement. Each replicate is split into a \emph{validation} half and a \emph{test} half by item, or by source when grouped. We sample distinct validation items uniformly (up to $n=100$ or $25$), then draw one observed vote per item.
 In Exps~94, 112, 113A, 114 and 117, bootstrap multiplicities weight test items but do not increase an item's chance of selection once present on validation.
-Intervals describe this resampling scheme. Each selector picks one judge from these $n$ single ratings (the finite-$N$ statements of \cref{sec:theory} use $N=n$):
+Intervals describe this resampling scheme. The vote count $n$ alone does not establish independence of loss gaps as required in \cref{sec:theory}. Each selector uses the same votes.
 \begin{itemize}
 \item \textbf{A} (Spearman) and \textbf{AP} (Pearson): correlation between the judge's expected rating $\E_{q}[y]$ and the sampled ratings;
 \item \textbf{C} (raw proper): lowest mean $\nRPS$ (or Brier) of the raw forecasts on the sampled ratings;

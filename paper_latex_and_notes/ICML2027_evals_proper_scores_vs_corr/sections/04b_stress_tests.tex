@@ -6,7 +6,7 @@
 (i)~\emph{Arena 140k \citep{chiang2024chatbot,lmarena2025arena140k} (Exp~99; $4{,}800$ battles)}: \textbf{CONFIRMED}, \textbf{+34.67} $[29.03,40.82]$ (Sp) / \textbf{+32.82} $[26.84,39.16]$~sp (Pe, $p_{\text{Holm}}{=}0.004$; CE $+2.47/+2.39$; no-\texttt{both\_bad} $4{,}260$: $+28.09/+27.10$). All judges trail uniform ($0.234$) and base-rate ($0.232$) RPS (best Qwen-1.5B $0.280$, Sp $-0.018$, picked 61\%; gemma-12b Sp $0.253$, CE $3.45$; TVD $-9.16/-8.14$, $p_{\text{Holm}}{=}0.004$).
 (ii)~\emph{XSumFaith \citep{maynez2020faithfulness} (Exp~100; $1{,}494$ flagged summaries, 396 articles)}: \textbf{CONFIRMED}, \textbf{+53.04} $[25.71,93.18]$ (Sp) / \textbf{+30.76} $[14.51,54.40]$~sp (Pe, $p_{\text{Holm}}{=}0.004$; CE ${+}0.64/{+}0.42$; TVD ${+}4.02/{+}1.86$; unanimous $1{,}399$: ${+}68.68/{+}36.53$). Base-rate RPS is $0.094$ (89.4\% non-factual) vs.\ Qwen-1.5B $0.105$ (6/7 beat uniform $0.250$); intercept recalibration keeps \textbf{+18.80} $[7.48,33.22]$ / \textbf{+15.97} $[6.40,28.76]$ ($p{=}0.002$), while area under the ROC curve (AUC, ${-}2.68/{-}2.86$) and Spearman (${-}3.69/{-}3.77$) favor correlation.
 
-\paragraph{Leave-one-dataset-out (LODO) and random-effects meta-analysis (Exp~101).} Across 16 sets (Exps~93, 94, 98; MHS mean 88.6; \cref{tab:meta16}), DerSimonian--Laird (DL; \citealp{dersimonian1986meta}) random effects save \textbf{+10.87} $[6.54,15.19]$~sp vs.\ Sp ($p{=}8.5\times10^{-7}$; Hartung--Knapp--Sidik--Jonkman (HKSJ; \citealp{hartung2001tests,sidik2002simple}) $[1.84,19.89]$, $p{=}0.0215$; prediction interval (PI; \citealp{higgins2009reevaluation}) $[-7.55,29.29]$; 14/16 pos, sign $p{=}0.0042$; 10 CI$>0$, \textbf{0 CI$<0$}) and \textbf{+7.06} $[4.17,9.96]$ vs.\ Pe ($p{=}1.7\times10^{-6}$; HKSJ $[-0.40,14.52]$, $p{=}0.0619$; PI $[-5.04,19.16]$; 15/16 pos, sign $p{=}0.0005$; 6 CI$>0$, \textbf{0 CI$<0$}). \emph{Dropping Humicroedit tightens HKSJ}: DL $+7.25$ ($p{=}0.0036$) / $+4.35$ ($p{=}0.0060$); dropping Hum.+Summ.\ keeps $p{=}0.0041/0.0093$. Twelve families keep DL $+13.82$ (Sp $p{=}0.0334$; Pe $[-1.68,20.39]$, $p{=}0.0890$; $I^2{=}96.0\%/94.9\%$; \citealp{higgins2002quantifying}). Adding Exps~99--100 (18 sets) raises DL to \textbf{+13.13} ($[4.08,22.18]$, $p{=}0.0071$, 16/18) / \textbf{+9.17} ($[1.46,16.88]$, $p{=}0.0226$, 17/18, 0/18 CI$<0$); 5/5 model-output sets are positive (DL ${+}25.49/{+}17.07$, $p{=}0.0309/0.0624$).
+\paragraph{Leave-one-dataset-out (LODO) and random-effects meta-analysis (Exp~101).} Conditional on two rosters across 16 sets (Exps~93, 94, 98; MHS mean 88.6; \cref{tab:meta16}), DerSimonian--Laird (DL; \citealp{dersimonian1986meta}) random effects save \textbf{+10.87} $[6.54,15.19]$~sp vs.\ Sp ($p{=}8.5\times10^{-7}$; Hartung--Knapp--Sidik--Jonkman (HKSJ; \citealp{hartung2001tests,sidik2002simple}) $[1.84,19.89]$, $p{=}0.0215$; prediction interval (PI; \citealp{higgins2009reevaluation}) $[-7.55,29.29]$; 14/16 pos, sign $p{=}0.0042$; 10 CI$>0$, \textbf{0 CI$<0$}) and \textbf{+7.06} $[4.17,9.96]$ vs.\ Pe ($p{=}1.7\times10^{-6}$; HKSJ $[-0.40,14.52]$, $p{=}0.0619$; PI $[-5.04,19.16]$; 15/16 pos, sign $p{=}0.0005$; 6 CI$>0$, \textbf{0 CI$<0$}). \emph{Dropping Humicroedit tightens HKSJ}: DL $+7.25$ ($p{=}0.0036$) / $+4.35$ ($p{=}0.0060$); dropping Hum.+Summ.\ keeps $p{=}0.0041/0.0093$. Twelve families keep DL $+13.82$ (Sp $p{=}0.0334$; Pe $[-1.68,20.39]$, $p{=}0.0890$; $I^2{=}96.0\%/94.9\%$; \citealp{higgins2002quantifying}). Adding Exps~99--100 (18 sets) raises DL to \textbf{+13.13} ($[4.08,22.18]$, $p{=}0.0071$, 16/18) / \textbf{+9.17} ($[1.46,16.88]$, $p{=}0.0226$, 17/18, 0/18 CI$<0$); 5/5 model-output sets are positive (DL ${+}25.49/{+}17.07$, $p{=}0.0309/0.0624$).
 
 \begin{table}[t]
 \centering
@@ -41,7 +41,7 @@ The two studies share 198 articles but evaluate different numbers of summaries, 
 On HelpSteer2, five eligible frontier judges with truncated inputs (112) yield +7.14/+4.76~sp.
 On Arena (114), the selectors agree on a winner in 70.25\% of resamples, leaving little to gain (\cref{fig:phase}).
 
-A validation rule that could reject the winner in favor of a constant saved 45.69~sp on Humicroedit but cost 0.23~sp on open-weight FRANK (\cref{app:deployment}).
+On fixed splits, allowing a constant saved 45.69~sp on Humicroedit (all seven fits at a grid boundary) but cost 0.23~sp on open-weight FRANK. On XSumFaith 1,339 of 1,364 accepted judges lost to the constant. A single-vote Arena check also favored the constant (\cref{app:deployment}).
 
 \paragraph{Can we tell from one sample?}
 A five-fold diagnostic compares validation losses after selecting on the other folds.
@@ -57,14 +57,14 @@ In a 12-pool exploratory comparison, proper selection saved a median of zero poi
 We compared them on HelpSteer2 and HelpSteer3 with identical recalibration options.
 On raw forecasts they chose the same judge in 1,947 and 1,809 of 2,000 draws, respectively.
 None of the four intervals excluded zero (\cref{tab:matched133}).
-The theoretical case for evaluating a distribution therefore has limited evidence of a practical advantage over mean error in these pools.
+On 400 HelpSteer2 prompts, proper selection within six individually prompted pairs saved 3.73~sp over mean error but lost 22.45~sp to a constant. On 500 further test prompts after matched calibration, all rules agreed within each development sample. Their common choice beat the constant by 1.48~sp but won only 49.5\% of joint development and test resamples (\cref{app:individual}).
 
 \paragraph{Practical decision.}
 Match the score to the target and evaluate the pipeline as it will be used (\cref{tab:practitioner}).
 With 100 separate calibration votes, the proper-score picks beat a constant in mean forecast loss on all three panels, but none of nine comparisons with other selectors was significant (\cref{tab:separate134}).
 A fixed-split reanalysis (124) supported 8/14 comparisons on reused data, with a tie on FRANK and a large HelpSteer3 gain.
 Its tests condition on selected judges and omit variation in which judge wins across validation samples (129B, 130C).
-\Cref{app:stress} reports the remaining exploratory comparisons, including stacking, routing and shift.
+Further exploratory results appear in \cref{app:stress}.
 
 \begin{table}[t]
 \centering
@@ -74,7 +74,7 @@ Its tests condition on selected judges and omit variation in which judge wins ac
 \toprule
 Target & Validation criterion and control \\
 \midrule
-Rating distribution & Score individual votes. Compare the winner with a constant fitted to the same votes. \\
+Rating distribution & Score individual votes. Test the full selection procedure on fresh items against a matched constant. \\
 Mean rating & Check squared error of the expected rating. Inspect bias alongside correlation. \\
 Recalibrated output & Fit on inner training folds. Select on predictions for held-out folds. \\
 Pass rate or rank & Test that decision directly. A smaller forecast loss need not improve it. \\

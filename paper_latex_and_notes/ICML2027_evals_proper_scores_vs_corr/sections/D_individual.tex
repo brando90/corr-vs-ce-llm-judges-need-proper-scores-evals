@@ -1,0 +1,114 @@
+\clearpage
+\section{Individual-context forecasts on HelpSteer2}
+\label{app:individual}
+
+\paragraph{Choosing between two judges (138).}
+We selected one answer per prompt from the public HelpSteer2 training partition.
+We excluded the official validation set and identifiable earlier panels, blocking normalized prompts and answers. Pretraining exposure and overlap with unidentified uses remain possible.
+All 600 prompts and all 600 answers are distinct after normalization. We retained full inputs up to 2,000 combined UTF-8 bytes.
+We collected 7,200 forecasts from twelve public chat checkpoints (0.5--7 billion parameters) in individual contexts. Hardware batches share no text across items.
+The prompt requests the helpfulness grade a human would give (0--4). We renormalized the next-token probabilities over the five bare digits, floored them at $10^{-6}$ and normalized again.
+Four checkpoints put less than half their probability on these digits at the median. The smallest median was $0.0000123$.
+We kept all forecasts. These probabilities are conditional on a restricted output format.
+
+We ordered models by a fixed hash and paired neighbors. Each rule chose between the two judges on one vote per validation prompt ($n=100$).
+The validation marginal used the same votes. We locked all choices before scoring 1,415 individual votes on 400 separate test prompts.
+The remaining 100 prompts were reserved for secondary calibration.
+We averaged normalized ranked probability score (RPS) over votes per prompt, then equally over prompts and the six fixed pairs.
+The pairs share data and do not constitute six independent studies.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Selection criterion or baseline & Test RPS & Excess RPS over proper choice & Points [95\% interval] \\
+\midrule
+Proper score & 0.22026 & --- & --- \\
+Spearman correlation & 0.23723 & $+0.01697$ & $+9.44\;[6.57,12.54]$ \\
+Pearson correlation & 0.23520 & $+0.01494$ & $+8.30\;[6.31,10.28]$ \\
+Mean squared error & 0.22698 & $+0.00671$ & $+3.73\;[2.65,4.86]$ \\
+Constant & 0.17988 & $-0.04038$ & $-22.45\;[-27.29,-17.66]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Positive differences favor proper selection. Each point equals 1\% of the corresponding constant's loss.
+We obtained pointwise 95\% percentile intervals from 10,000 paired test-prompt resamples conditional on one validation sample.
+All four two-sided Holm-adjusted $p$-values round to 0.0008.
+The proper and mean-error rules differed in just two pairs. The proper pick lost to the constant in every pair.
+Fitting a cumulative-logit map on 100 additional votes reduced average loss for the proper choice to 0.19370, still above the corresponding 200-vote constant's 0.17960.
+These comparisons concern one convenience sample of small models on a previously studied corpus.
+\paragraph{Choosing among all twelve judges (Exp.~140).}
+We registered this extension before seeing Exp.~138 outcomes. It reuses the same HelpSteer2 forecasts and 400 test prompts.
+For each of 2,000 draws of one recorded vote per fixed validation prompt ($n=100$), each rule searched all twelve raw judges.
+Mean test normalized ranked probability score was $0.20474$ for proper selection.
+Selection by Spearman, Pearson and mean squared error of expected ratings incurred $0.04292$, $0.01331$ and $0.00912$ more loss, respectively (all Holm-adjusted $p\leq0.0036$ across six tests).
+The validation marginal did better still ($0.18197$).
+Its loss minus the proper pick's was $-0.02277$ $[-0.02955,-0.01588]$ (paired 95\% percentile interval from 10,000 test-prompt resamples, conditional on validation).
+The proper pick never improved on the validation loss of the fitted marginal, so the fallback used the constant on all 2,000 draws.
+When we also resampled validation prompts and repeated selection, the proper pick lost to the constant in 9,994 of 10,000 joint draws.
+These frequencies describe stability on one panel.
+
+\clearpage
+\subsection{Separate calibration and selection samples (142)}
+After seeing the preceding results, we froze a new comparison before collecting forecasts.
+We excluded all 600 earlier prompts and answers in addition to the prior exclusions.
+We took 900 further full-text HelpSteer2 items in hash order, raising the combined limit to 3,000 bytes.
+We used the four locally available accelerator checkpoints whose median digit probability exceeded 0.9 in Exp.~138.
+All four cleared the prespecified replication threshold of 0.8. We retained the four predictions below 0.5 among the 3,600 new predictions.
+
+For each of two disjoint development samples we used one vote per prompt.
+For each judge we binned expected grades at their empirical tertiles on 100 calibration items.
+Each bin predicted its human vote histogram with 20 pseudo-votes distributed according to the calibration marginal.
+Thus the raw grade distribution entered only through its mean.
+We tested whether choosing on the resulting calibrated distribution added value.
+All four rules exhaustively searched these fitted forecasts on 100 other votes.
+The constant used all 200 votes. We locked choices before evaluating 1,701 individual votes on 500 shared test prompts.
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Sample & Granite 3.3 2B & SmolLM2 1.7B & AFM 4.5B & Zephyr 7B & Constant & Gain [95\% interval] \\
+\midrule
+A & 0.17303 & 0.17633 & \textbf{0.17214} & 0.17949 & 0.17192 & $-0.13\;[-1.18,1.00]$ \\
+B & \textbf{0.16755} & 0.17563 & 0.16872 & 0.17302 & 0.17288 & $+3.08\;[1.12,4.98]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Entries are test RPS, lower better. Bold marks the common choice on validation.
+Gain is constant loss minus selected loss in points relative to the corresponding constant.
+All rules chose AFM in A and Granite in B. Each selector contrast was exactly zero on these samples (adjusted $p=1$).
+Averaging losses across arms, the chosen forecasts scored 0.16985 versus 0.17240 for the constant.
+The gain was $+1.48$ $[0.43,2.49]$ points (Holm-adjusted $p=0.0216$ across four comparisons).
+The lower bound missed the prespecified one-point threshold for material gain.
+Absolute error in the rate of ratings at least 3 averaged 5.14 percentage points versus 2.25 for the constant.
+
+The pointwise 95\% intervals use 10,000 paired test-prompt resamples with both development samples fixed.
+We separately resampled all four development blocks, refitted the maps, selected again and resampled the common test prompts.
+The proper choice beat the constant in 49.5\% of 2,000 such draws (central 95\% range $[-4.18,2.88]$ points).
+This describes sensitivity to sampling the observed data. The two realized choices do not show that selection rules are generally equivalent.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Alternative & Proper choice better & Equal loss & Worse & Central 95\% of gains (points)\\
+\midrule
+Spearman correlation & 28.10\% & 47.45\% & 24.45\% & $[-2.19,2.54]$ \\
+Pearson correlation & 26.30\% & 52.90\% & 20.80\% & $[-1.97,2.56]$ \\
+Mean squared error & 18.45\% & 64.90\% & 16.65\% & $[-1.86,2.11]$ \\
+Constant & 49.50\% & 0.00\% & 50.50\% & $[-4.18,2.88]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row compares the alternative's test RPS with that of proper selection in the same joint resample.
+A positive gain favors proper selection. The ranges summarize redraws, without a confidence coverage claim.
+Within each development block we resampled prompts with replacement, retaining each prompt's originally drawn vote.
+Both arms used the same resampled test prompts.
+
+\paragraph{Numerical sensitivity.}
+We repeated all 3,600 forecasts with one item per tensor on the same accelerator and software.
+Changing the hardware batch from eight (two for Zephyr) to one altered 59 modal grades.
+The eight validation choices remained unchanged.
+The common gain over the constant was $+1.46$ $[0.49,2.40]$ points under the same conditional analysis.
+It was positive in 45.05\% of joint resamples.
+This post hoc check used the same items and votes. The accompanying archive uses the registered batches. To reproduce the sensitivity analysis, regenerate each checkpoint with batch size one and apply the identical scoring procedure in a new output directory.
+Rank ties were also sensitive to arithmetic. Computing validation means by a matrix product instead of summing in grade order changed Spearman's choice in 4 of 2,000 redraws in A and 6 in B with the registered forecasts.

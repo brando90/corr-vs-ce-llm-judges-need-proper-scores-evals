@@ -43,6 +43,6 @@ With 2,000 joint resamples, refit each arm on resampled prompts in its original 
 
 ## Evidence
 
-Registration 2485097 preceded prediction. Scoring code 9828c47 preceded lock 8640f37. Both lock and scoring reproduced byte for byte. The [independent implementation](replay142.py) reproduced the eight fits, eight decisions and the conditional comparisons twice at absolute tolerance 2e−11. It does not reimplement the secondary joint resampling. See [machine-readable estimates](scores.json), [reading guide](HOW_TO_READ_RESULTS.md) and [numerical sensitivity](BATCH_QA.md).
+Registration 2485097 preceded prediction. Scoring code 9828c47 preceded lock 8640f37. Both lock and scoring reproduced byte for byte. The [independent implementation](replay142.py) reproduced the eight fits, eight decisions and the conditional comparisons twice at absolute tolerance 2e−11. A [separate verifier](verify_stability.py) reproduced the secondary joint resampling summaries on both runs. The [arithmetic audit](BATCH_QA.md) reports the sensitivity of Spearman ranks to floating-point summation. See [machine-readable estimates](scores.json), [reading guide](HOW_TO_READ_RESULTS.md) and [numerical sensitivity](BATCH_QA.md).
 
 **TLDR-end:** [Calibrated judge selection] The observed gain over a constant was shared by all four criteria and was sensitive to development sampling.

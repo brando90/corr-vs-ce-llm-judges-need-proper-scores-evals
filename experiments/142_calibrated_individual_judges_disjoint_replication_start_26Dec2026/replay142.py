@@ -140,7 +140,9 @@ def criteria(q, y):
     values = {k: [] for k in RULES}
     for m in MODELS:
         p = q[m]
-        x = p @ np.arange(5.0)
+        # Match grade order when adding probabilities. A BLAS dot product
+        # may change ranks for bins with means separated by roundoff.
+        x = sum(p[:, k]*k for k in range(1, 5))
         values["rps"].append(float(np.mean(vote_rps(p, y))))
         values["mse"].append(float(np.mean((x - y) ** 2)))
         valid = x.std() >= TIE and y.std() >= TIE

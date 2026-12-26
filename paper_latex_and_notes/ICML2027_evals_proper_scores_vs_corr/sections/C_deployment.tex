@@ -37,6 +37,9 @@ FRANK articles can share an elicitation batch.
 We retained the earlier missing-prediction rules.
 Intervals below are pointwise paired 95\% percentile intervals from 10,000 resamples of whole test groups, conditional on each split and the validation draws.
 We used two-sided inclusive bootstrap tails and Holm correction over 20 comparisons.
+Only ten test blocks support the HelpSteer2 interval. Shared elicitation calls can still connect FRANK articles.
+Resampling test groups more often cannot repair dependence or quantify variability across new development samples.
+Selection and acceptance use the same out-of-fold scores, so an unusually favorable validation error can determine both decisions.
 
 On Humicroedit, always deploying the chosen judge cost 45.69 points more than fallback $[41.96,49.60]$ (adjusted $p=0.0040$), in units of 1\% of constant risk.
 All seven judges reached the same boundary of the recalibration grid in every refit.
@@ -84,3 +87,35 @@ On FRANK the mean absolute error in the factual vote rate was 15.57 percentage p
 Arena has one vote per battle and serves only as a diagnostic.
 Fallback reduced loss by 5.54 points over always deploying but still cost 0.84 points against the constant and 0.55 and 0.49 against Spearman and Pearson with fallback (all adjusted $p=0.0010$ in a separate five-test family).
 A favorable cross-validation estimate can leave the user worse off than always using a constant.
+
+\paragraph{Reserving votes for acceptance (141).}
+We repeated the deployment comparison on the same six multi-vote panels and fixed test groups.
+In each of 2,000 draws we assigned validation groups to two disjoint parts before sampling 60 and 40 distinct items respectively, one vote per item.
+We chose and calibrated a judge by five-fold ranked probability score (RPS) on the first 60 votes.
+On the other 40 we compared this fixed judge with the constant fitted to the first 60.
+We kept the judge unchanged if it won and otherwise used the marginal of all 100 votes.
+The comparison rule used the identical 100 votes for both five-fold selection and acceptance, then refit on all 100.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Panel & Deployments & Gain over reuse & Adjusted $p$ \\
+\midrule
+Humicroedit & 6 & $-0.13\;[-0.14,-0.12]$ & 0.0036 \\
+HelpSteer2 & 1,879 & $-1.39\;[-1.60,-1.18]$ & 0.0036 \\
+HelpSteer3 & 1,999 & $-0.69\;[-0.93,-0.46]$ & 0.0036 \\
+Frontier FRANK & 1,966 & $-1.62\;[-1.77,-1.47]$ & 0.0036 \\
+XSumFaith & 900 & $+3.57\;[0.83,6.77]$ & 0.0336 \\
+Open-weight FRANK & 1,551 & $-2.07\;[-3.35,-0.83]$ & 0.0084 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Deployments count uses of the selected judge under separate acceptance.
+Gain subtracts that policy's mean test RPS from the reuse policy's, in units of 1\% of the 100-vote constant's loss.
+Paired 95\% percentile intervals use 10,000 resamples of whole test groups, conditional on the fixed splits and validation draws.
+Holm correction covers 18 comparisons, including the constant and always deploying the 60-vote choice.
+On XSumFaith, the only gain over reuse, 869 of 900 deployments still lost to the constant.
+On HelpSteer3, just one rejection accounted for the full 0.016-point cost relative to always deploying the 60-vote choice.
+The intervals omit variation in how often such a rejection occurs.
+Reserving votes also reduces the data available for choosing and calibrating the judge, so this exploratory comparison cannot isolate the effect of reuse.

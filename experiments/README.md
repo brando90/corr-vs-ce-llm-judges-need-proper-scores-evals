@@ -1,5 +1,7 @@
 # Experiments — QA corrections 11-26-2026
 
+**12-26-2026** [Experiment 143](143_simulated_coverage_and_roster_design_start_26Dec2026/PROTOCOL.md) tests interval coverage and roster design in simulations only. No new judge evidence.
+
 **12-26-2026** [Experiment 142](142_calibrated_individual_judges_disjoint_replication_start_26Dec2026/PROTOCOL.md) compares four calibrated judges on disjoint HelpSteer2 prompts with two separate development samples.
 
 **12-26-2026** [Experiment 141](141_separate_acceptance_votes_for_calibrated_judges_start_26Dec2026/PROTOCOL.md) reserves 40 of 100 validation votes for accepting or declining the calibrated judge on six previously exposed panels.

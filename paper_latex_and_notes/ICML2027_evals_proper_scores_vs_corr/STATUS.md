@@ -2,7 +2,7 @@
 
 [Read the review and responses](qa/round19/README.md) · [Paper](main.pdf) · [Reproduction record](../../experiments/132_source_grouped_selection_and_single_draw_triage_start_25Dec2026/REPLAY.md)
 
-The previous readiness estimate is superseded. The original eleven verdicts are unchanged. The new evidence distinguishes selecting a relatively good judge, beating a constant, and estimating a pass rate. A positive result for one does not imply the other two. The 16 datasets reuse two judge rosters. Intervals in that synthesis do not establish generalization to new pools.
+Four independent reviewers recommended holding the original draft. The previous readiness estimate is superseded. The original eleven verdicts are unchanged. The new evidence distinguishes selecting a relatively good judge, beating a constant, and estimating a pass rate. A positive result for one does not imply the other two. The 16 datasets reuse two judge rosters. A batch-disjoint sensitivity and an exhaustive replay of the older bootstrap seeds are included in the [review](qa/round19/README.md). Intervals in that synthesis do not establish generalization to new pools.
 
 The review package omits the CodeSpec item data. The authors still need to establish institutional review and permitted uses for the source collections. Restricted historical records also limit public reproduction. The document below preserves prior round notes for traceability.
 

@@ -20,3 +20,5 @@ python3 -m pytest -q
 ```
 
 [Results](results.md) include the [budget-matched baseline](BASELINE_PROTOCOL.md). The latter reruns A with an extra descriptive comparison without changing A's output.
+
+[12-25-2026 replay record](REPLAY.md) covers the four original Experiment 94 panels and the restricted-data reruns of Experiments 99 and 100.

@@ -29,3 +29,5 @@ for i in {0..11}; do
   python3 predict.py "$i" --weights "$WEIGHTS" --items "$DATA/items.jsonl" --out "$NEW"
 done
 ```
+
+The [reading guide](HOW_TO_READ_RESULTS.md) explains all four primary comparisons and the descriptive analyses. Run `python3 replay.py --data "$DATA"` for a second implementation of the decisions and primary comparisons, then `python3 report138.py | diff - results.md` to verify the report.

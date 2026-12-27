@@ -463,6 +463,38 @@ CURATED_EXPT_FILES = [
     *(f"{EXP135}/{name}" for name in ("PROTOCOL.md", "run135.py", "test135.py", "results135.json")),
     *(f"{EXP134}/{name}" for name in ("PROTOCOL.md", "run134.py", "test134.py", "results134.json")),
     *(f"{EXP133}/{name}" for name in ("PROTOCOL.md", "run133.py", "test133.py", "results133.json")),
+    # Exp 144 preregistered unseen HANNA individual frontier study (MIT-licensed, de-identified results, forecasts & scripts)
+    "experiments/144_preregistered_unconfounded_unseen_hanna_individual_frontier_selection_start_27Dec2026/PROTOCOL.md",
+    "experiments/144_preregistered_unconfounded_unseen_hanna_individual_frontier_selection_start_27Dec2026/REGISTRATION.json",
+    "experiments/144_preregistered_unconfounded_unseen_hanna_individual_frontier_selection_start_27Dec2026/README.md",
+    "experiments/144_preregistered_unconfounded_unseen_hanna_individual_frontier_selection_start_27Dec2026/RESULTS.md",
+    "experiments/144_preregistered_unconfounded_unseen_hanna_individual_frontier_selection_start_27Dec2026/data/HANNA_LICENSE.txt",
+    "experiments/144_preregistered_unconfounded_unseen_hanna_individual_frontier_selection_start_27Dec2026/data/frozen_items_manifest.json",
+    "experiments/144_preregistered_unconfounded_unseen_hanna_individual_frontier_selection_start_27Dec2026/data/human_ratings.json",
+    "experiments/144_preregistered_unconfounded_unseen_hanna_individual_frontier_selection_start_27Dec2026/forecasts/anthropic__claude-opus-5-5.jsonl",
+    "experiments/144_preregistered_unconfounded_unseen_hanna_individual_frontier_selection_start_27Dec2026/forecasts/anthropic__claude-sonnet-5-5.jsonl",
+    "experiments/144_preregistered_unconfounded_unseen_hanna_individual_frontier_selection_start_27Dec2026/forecasts/google__gemini-4-carbon-low.jsonl",
+    "experiments/144_preregistered_unconfounded_unseen_hanna_individual_frontier_selection_start_27Dec2026/forecasts/google__gemini-4-neon-low.jsonl",
+    "experiments/144_preregistered_unconfounded_unseen_hanna_individual_frontier_selection_start_27Dec2026/forecasts/openai__gpt-6.2-astra.jsonl",
+    "experiments/144_preregistered_unconfounded_unseen_hanna_individual_frontier_selection_start_27Dec2026/forecasts/openai__gpt-6.3-astra.jsonl",
+    "experiments/144_preregistered_unconfounded_unseen_hanna_individual_frontier_selection_start_27Dec2026/scripts/analyze_exp144.py",
+    "experiments/144_preregistered_unconfounded_unseen_hanna_individual_frontier_selection_start_27Dec2026/tests/test_exp144_guards.py",
+    "experiments/144_preregistered_unconfounded_unseen_hanna_individual_frontier_selection_start_27Dec2026/results/exp144_results.json",
+    "experiments/144_preregistered_unconfounded_unseen_hanna_individual_frontier_selection_start_27Dec2026/results/exp144_per_judge.csv",
+    # Exp 145 Lean 4.36.0 winner's-curse abstention & cluster Hoeffding + 8-panel multi-split margin gate
+    "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/README.md",
+    "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/RESULTS.md",
+    "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/lean/lakefile.toml",
+    "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/lean/lake-manifest.json",
+    "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/lean/lean-toolchain",
+    "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/lean/AbstentionGate145.lean",
+    "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/scripts/numerical_check_145.py",
+    "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/scripts/run_exp145.py",
+    "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/tests/test_exp145_guards.py",
+    "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/results/lean_check_145_report.json",
+    "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/results/numerical_check_145.json",
+    "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/results/exp145_summary.json",
+    "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/results/exp145_per_panel.csv",
 ]
 
 
@@ -558,6 +590,23 @@ def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
             obj["file"] = "code/exp131_lean/SimplexMonotoneSeparation131.lean"
         if "command" in obj:
             obj["command"] = "lake env lean SimplexMonotoneSeparation131.lean (copy with #print axioms appended)"
+        return (json.dumps(obj, indent=2) + "\n").encode("utf-8")
+    if "144_preregistered_unconfounded_unseen_hanna_" in rel_path and rel_path.endswith(".jsonl"):
+        cleaned = []
+        for line in data.decode("utf-8").splitlines():
+            if line.strip():
+                rec = json.loads(line)
+                if "account" in rec:
+                    rec["account"] = "subscription_cli"
+                cleaned.append(json.dumps(rec))
+        return ("\n".join(cleaned) + "\n").encode("utf-8")
+    if rel_path.endswith("lean_check_145_report.json"):
+        obj = json.loads(data.decode("utf-8"))
+        obj["project"] = "code/exp145_lean"
+        if "file" in obj:
+            obj["file"] = "code/exp145_lean/AbstentionGate145.lean"
+        if "command" in obj:
+            obj["command"] = "lake env lean AbstentionGate145.lean (copy with #print axioms appended)"
         return (json.dumps(obj, indent=2) + "\n").encode("utf-8")
     if rel_path.endswith("numerical_check_exp110.py"):
         text = data.decode("utf-8").replace(

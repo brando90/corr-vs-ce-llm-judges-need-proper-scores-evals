@@ -1,0 +1,57 @@
+{
+  "project": "/Users/brandomiranda/corr-vs-ce-llm-judges-need-proper-scores-evals/experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/lean",
+  "file": "AbstentionGate145.lean",
+  "declarations": [
+    "AbstentionGate145.winners_curse_zero_margin_false_deploy_gt",
+    "AbstentionGate145.margin_gate_false_deploy_union_le",
+    "AbstentionGate145.margin_gate_hoeffding_threshold_suff",
+    "AbstentionGate145.abstention_oracle_excess_regret_le",
+    "AbstentionGate145.sample_split_vs_margin_width_ratio",
+    "AbstentionGate145.cluster_average_hoeffding_effective_g",
+    "AbstentionGate145.shared_label_n100_counterexample"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean AbstentionGate145.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "exit_code": 0,
+  "output_tail": "<<<PROOFCHECK-REPORT>>>\n'AbstentionGate145.winners_curse_zero_margin_false_deploy_gt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AbstentionGate145.margin_gate_false_deploy_union_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AbstentionGate145.margin_gate_hoeffding_threshold_suff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AbstentionGate145.abstention_oracle_excess_regret_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AbstentionGate145.sample_split_vs_margin_width_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AbstentionGate145.cluster_average_hoeffding_effective_g' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AbstentionGate145.shared_label_n100_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "axioms": {
+    "AbstentionGate145.winners_curse_zero_margin_false_deploy_gt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AbstentionGate145.margin_gate_false_deploy_union_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AbstentionGate145.margin_gate_hoeffding_threshold_suff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AbstentionGate145.abstention_oracle_excess_regret_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AbstentionGate145.sample_split_vs_margin_width_ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AbstentionGate145.cluster_average_hoeffding_effective_g": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AbstentionGate145.shared_label_n100_counterexample": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

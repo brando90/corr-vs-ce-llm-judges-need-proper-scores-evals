@@ -1,0 +1,8 @@
+# Experiment 144: Preregistered Unconfounded Unseen HANNA Individual Frontier Study (`12-27-2026`)
+
+- **Folder:** `experiments/144_preregistered_unconfounded_unseen_hanna_individual_frontier_selection_start_27Dec2026`
+- **Dataset:** `HANNA` (`dig-team/hanna-benchmark-asg`, MIT License — `data/HANNA_LICENSE.txt`; Chhun et al., COLING 2022), `Relevance` ($K=5$ ordinal, 1–5 remapped 0–4), `288` balanced stories (`96` prompts $\times$ `3` stories/prompt, `11` systems, `3` individual human raters on every story, max `4,976` chars, **0% truncation**, **100% unseen** in Exps 00–143).
+- **Pre-forecast Git Freeze:** `REG_COMMIT = 6494501047abcbf63bec8f2bedc321420e9ffe57` (`PROTOCOL.md`, `roster_provenance.json`, `data/HANNA_LICENSE.txt`, `data/frozen_items_manifest.json`, `scripts/{prepare_hanna.py,elicit_hanna.py,analyze_exp144.py}`); pointer `REGISTRATION.json` (`76c8e7e`, `forecasts_exist_at_freeze: false`).
+- **Elicitation:** Strictly **1 story per independent API/CLI call** (`1,728` total calls across 6 frontier judges from 3 companies: `openai__gpt-6.3-astra`, `openai__gpt-6.2-astra`, `anthropic__claude-opus-5-5`, `anthropic__claude-sonnet-5-5`, `google__gemini-4-carbon-low`, `google__gemini-4-neon-low`; **`1,728/1,728 = 100.0%` valid simplex**; **`$0.00` cash spend**).
+- **Design:** Unconditional multi-split evaluation (`200` outer prompt-cluster-disjoint 48/48 splits $\times$ `5` single-vote draws of $n=100$ distinct stories = `1,000` draws) with primary 4-test Holm family (`nRPS` vs `Spearman`, `Pearson`, `Expected-Grade MSE`, and `Budget-Matched Constant`).
+- **See:** `RESULTS.md`, `results/exp144_results.json`, `results/exp144_per_judge.csv`, `tests/test_exp144_guards.py` (`2/2` pytest PASS).

@@ -1,0 +1,12 @@
+%% title: Lean 4 winner's-curse abstention theory and 8-panel multi-split margin gate
+%% result-date: 12-27-2026
+%% result-time: 17:28
+%% experiment: 145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026
+%% headline: Seven Lean 4.36.0 theorems (25,000/25,000 numeric checks) prove winner's-curse growth, union-bounded margin abstention (excess regret <= 2*tau_G + delta*w), and cluster-effective Hoeffding G; across 8 panels on a 63-map grid in individual-vote nRPS units, the cluster-SE margin gate cures Humicroedit (-1.33 to 0.00 sp, 0/8 intervals wholly < 0).
+%% status: Complete, Lean 4.36.0 + 8-panel 100-split evaluation (individual-vote nRPS, 1,031 Humicroedit headlines)
+
+\paragraph{Lean 4 abstention theory and multi-split margin gate (145).}
+Part~A (\texttt{AbstentionGate145.lean}, 7/7 declarations verified in Lean~4.36.0 with core axioms only and 25,000/25,000 numerical checks) proves strict winner's-curse growth $1-(1-p)^J>p$ for $J\ge 2$ independent null candidates, union-bounded margin-gate false-deployment control $\le\delta$ with oracle abstention excess regret $\le 2\tau_G(J,\delta)+\delta w$ ($\le\delta w$ when $R_{\text{const}}-R_{\text{best}}>2\tau_G$), the acceptance-holdout sample-split vs.\ full-sample margin comparison $\alpha<\log(1/\delta)/\log(J/\delta)$, and cluster-averaged Hoeffding dependence on effective cluster count $G$ (with an $n=100$ shared-label counterexample).
+Part~B evaluates four deployment policies across 8 multi-vote panels (including Exp.~144 HANNA, with Humicroedit grouped by its 1,031 source headlines) using 100 random outer cluster-disjoint 50/50 splits ($\times 5$ draws), individual-vote test $\nRPS$, genuine 5-fold inner CV in the 60/40 policy, and a wide 63-map cumulative-logit grid.
+On Humicroedit (where 100\% of refits hit the lower slope boundary $0.15$), zero-margin CV incurs $-1.33$~sp (67\% deployments, 69\% bad) and 60/40 incurs $-0.56$~sp, whereas the asymptotic normal cluster-SE Bonferroni margin gate eliminates the loss ($-0.00$~sp, 2\% deployments).
+Frontier boundary hits drop to 0.00--0.01; 0/8 central 95\% multi-split intervals lie wholly below zero against the constant, zero-margin, or 60/40, and the margin gate beats 60/40 on 5/8 panels while revealing conservatism on HelpSteer2 ($\bar G_{\text{val}}=79.2$, 69\% deploy) and HANNA ($\bar G_{\text{val}}=46.7$, 58\% deploy).

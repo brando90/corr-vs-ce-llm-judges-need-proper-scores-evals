@@ -1,0 +1,14 @@
+%% title: Preregistered unseen frontier study on HANNA (1 item/call, 0 truncation)
+%% result-date: 12-27-2026
+%% result-time: 17:03
+%% experiment: 144_preregistered_unconfounded_unseen_hanna_individual_frontier_selection_start_27Dec2026
+%% headline: On unseen MIT-licensed HANNA (K=5, 288 stories, 6 frontier judges, 1/call), raw nRPS saves +12.06/+10.38 sp vs Spearman/Pearson and +6.24 sp vs constant while tying MSE (-0.03 sp); frozen Holm-4 verdict INCONCLUSIVE.
+%% status: Complete, preregistered (commit 6494501) on strictly unseen MIT-licensed corpus
+
+\paragraph{Preregistered unseen frontier study on HANNA (144).}
+We preregistered Exp.~144 on MIT-licensed HANNA (story relevance, $K=5$, 288 balanced stories across 96 prompts and 11 systems, 3 individual human raters per story, max 4,976 chars, 0\% truncation) before collecting any forecast.
+Six frontier judges from three providers (GPT-6.3/6.2 Astra, Claude Opus/Sonnet 5.5, Gemini 4 Carbon/Neon low) were elicited strictly one story per independent call (1,728/1,728 valid simplex forecasts, 100.0\%).
+Across 200 outer prompt-cluster-disjoint 48/48 splits ($\times 5$ single-vote draws of $n=100$), the highest-correlation frontier judges (GPT-6.3/6.2 Astra, $\rho=0.702/0.693$) incur the worst raw skill ($-7.83/-12.60$~sp vs.\ full-sample constant $0.2040$), while the lowest-correlation judges (Claude Opus/Sonnet 5.5) are the only two beating the constant raw ($+5.46/+5.35$~sp).
+Raw $\nRPS$ selection saves $+12.06$ $[+4.70,+17.43]$~sp vs.\ Spearman (99.5\% positive, $p_{\text{Holm}}=0.0796$), $+10.38$ $[+3.58,+16.82]$~sp vs.\ Pearson (99.0\% positive, $p_{\text{Holm}}=0.0896$), and $+6.24$ $[+2.08,+11.10]$~sp vs.\ the constant (98.5\% positive, $p_{\text{Holm}}=0.0896$), while tying expected-grade MSE ($-0.03$ $[-0.35,+0.26]$~sp, $p_{\text{Holm}}=1.0$).
+Frozen Holm-4 verdicts: INCONCLUSIVE vs.\ correlation, NOT\_SUPPORTED vs.\ MSE, DOES\_NOT\_BEAT\_CONSTANT.
+Cluster-CV 2p recalibration beats the constant by $+14.54$ $[+9.76,+18.96]$~sp (100\% positive splits), while tying Sp+2p ($-0.20$~sp) and Pe+2p ($+0.07$~sp).

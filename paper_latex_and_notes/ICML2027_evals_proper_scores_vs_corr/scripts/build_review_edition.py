@@ -22,7 +22,7 @@ NOTE = (
     r"\paragraph{Scope of this edition.} We omit an auxiliary human-rating study "
     "and analyses that use its ratings because we could not verify the applicable "
     "institutional review and permissions for public release. "
-    "The eleven preregistered tests and the 16-dataset synthesis use other data."
+    "The twelve preregistered tests and the 16-dataset synthesis use other data."
 )
 # Also catch mixed results that do not name the omitted study in the manuscript.
 EXCLUDED = re.compile(
@@ -179,7 +179,8 @@ def compile_pdf(root: Path) -> dict:
     pages = [page for page in text.split("\f") if page.strip()]
     impact = next(i for i, page in enumerate(pages, 1) if "Impact Statement" in page)
     ai = next(i for i, page in enumerate(pages, 1) if "AI Disclosure Statement" in page)
-    end_page = next(i for i, page in enumerate(pages, 1) if "intended downstream decision" in page)
+    plain_pages = [p for p in subprocess.check_output(["pdftotext", str(pdf), "-"], text=True).split("\f") if p.strip()]
+    end_page = next(i for i, page in enumerate(plain_pages, 1) if "intended downstream decision" in re.sub(r"\s+", " ", page))
     if end_page > 8 or impact > 9 or ai > 9:
         raise ValueError(f"Page limit exceeded: body {end_page}, impact {impact}, disclosure {ai}")
     if impact == 9:

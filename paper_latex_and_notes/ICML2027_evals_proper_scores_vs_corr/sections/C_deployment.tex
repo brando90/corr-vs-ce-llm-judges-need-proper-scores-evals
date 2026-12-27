@@ -119,3 +119,31 @@ On XSumFaith, the only gain over reuse, 869 of 900 deployments still lost to the
 On HelpSteer3, just one rejection accounted for the full 0.016-point cost relative to always deploying the 60-vote choice.
 The intervals omit variation in how often such a rejection occurs.
 Reserving votes also reduces the data available for choosing and calibrating the judge, so this exploratory comparison cannot isolate the effect of reuse.
+
+\paragraph{Margin-corrected abstention across multiple splits (145).}
+To address single-split conditioning, frontier 9-map boundary saturation, and winner's-curse false deployments simultaneously, we evaluated four deployment policies across eight multi-vote panels (including unseen HANNA from Exp.~144, with Humicroedit grouped by its 1,031 original source headlines) using 100 random outer cluster-disjoint 50/50 splits ($\times 5$ single-vote draws of $n=100$ items $= 500$ draws/panel), individual-vote test $\nRPS$ (matching Exps.~137--144), genuine 5-fold inner CV in the 60/40 policy, and a wide 63-map cumulative-logit calibration grid (slopes $0.15\text{--}3.5$, shifts $-2.0$ to $+2.0$).
+Motivated by the Hoeffding scaling in \texttt{AbstentionGate145.lean} (7 Lean~4 theorems, 25,000/25,000 numerical checks; \cref{sec:theory}), our empirical cluster-SE Bonferroni gate is an asymptotic normal approximation that deploys the calibrated winner only when its out-of-fold gain over the constant exceeds $z_{1-0.05/J}\,\widehat{\mathrm{SE}}_{\text{cluster}}$.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Panel & Always & Zero-margin CV (dep) & Cluster-SE margin (dep) & 60/40 split & Margin$-$Zero & Margin$-$60/40 & 63-map bnd \\
+\midrule
+Humicroedit & $-2.47$ & $-1.33$ (0.67) & $-0.00$ (0.02) & $-0.56$ & $+1.32$ & $+0.55$ & 1.00 \\
+SBIC & $+34.26$ & $+34.26$ (1.00) & $+34.14$ (1.00) & $+32.39$ & $-0.12$ & $+1.75$ & 0.36 \\
+DynaSent R1 & $+34.70$ & $+34.70$ (1.00) & $+32.90$ (0.95) & $+31.98$ & $-1.79$ & $+0.92$ & 0.94 \\
+DynaSent R2 & $+28.79$ & $+28.79$ (1.00) & $+24.85$ (0.87) & $+26.00$ & $-3.94$ & $-1.15$ & 0.85 \\
+HelpSteer2 F6 & $+18.26$ & $+18.26$ (1.00) & $+12.23$ (0.69) & $+16.30$ & $-6.03$ & $-4.07$ & 0.00 \\
+FRANK F6 & $+35.83$ & $+35.83$ (1.00) & $+35.40$ (0.99) & $+33.31$ & $-0.43$ & $+2.09$ & 0.01 \\
+HelpSteer3 F6 & $+35.73$ & $+35.73$ (1.00) & $+35.64$ (1.00) & $+34.80$ & $-0.08$ & $+0.85$ & 0.00 \\
+HANNA F6 (144) & $+13.82$ & $+13.82$ (1.00) & $+7.68$ (0.58) & $+12.14$ & $-6.15$ & $-4.46$ & 0.01 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Entries are mean individual-vote $\nRPS$ skill over the budget-matched constant (sp) and deployment fractions (dep).
+On Humicroedit (where 100\% of 63-map refits migrate to the lower slope boundary $0.15$, shrinking forecasts near the constant), zero-margin CV incurs $-1.33$~sp (67\% deployments, 69\% bad) and 60/40 incurs $-0.56$~sp, whereas the cluster-SE margin gate eliminates the loss ($-0.00$~sp, 2\% deployments).
+Frontier boundary hits drop to 0.00--0.01.
+Across all eight panels, 0/8 central 95\% multi-split percentile intervals (summarizing split-sampling variability over each fixed corpus) lie wholly below zero against the constant, zero-margin, or 60/40; the margin gate beats 60/40 on 5/8 panels while revealing conservatism on HelpSteer2 ($\bar G_{\text{val}}=79.2$ prompts, dep 0.69) and HANNA ($\bar G_{\text{val}}=46.7$ prompts, dep 0.58), where Bonferroni over $J=6$ trades $-4.07$ and $-4.46$~sp against 60/40 for 0\% bad deployments.

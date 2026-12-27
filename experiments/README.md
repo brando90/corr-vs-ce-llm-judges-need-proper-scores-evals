@@ -1,5 +1,9 @@
 # Experiments — QA corrections 11-26-2026
 
+**12-27-2026** [Experiment 145](145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/RESULTS.md) proves 7 Lean 4.36.0 winner's-curse abstention and cluster-effective Hoeffding theorems (`25,000/25,000` numeric checks) and evaluates a Cluster-SE Bonferroni margin gate vs. zero-margin CV and 60/40 split across 8 multi-vote panels (100 outer cluster-disjoint splits, 63-map non-saturating grid).
+
+**12-27-2026** [Experiment 144](144_preregistered_unconfounded_unseen_hanna_individual_frontier_selection_start_27Dec2026/RESULTS.md) is a preregistered (`6494501`), unseen, untruncated, 1-item-per-call $K=5$ frontier study on MIT-licensed `HANNA` (288 stories / 96 prompts, 6 frontier judges from 3 companies, `1,728/1,728` valid, 200 outer prompt-cluster-disjoint splits) with `Spearman`, `Pearson`, `Expected-Grade MSE`, and `Constant` primary comparators.
+
 **12-26-2026** [Experiment 143](143_simulated_coverage_and_roster_design_start_26Dec2026/PROTOCOL.md) tests interval coverage and roster design in simulations only. No new judge evidence.
 
 **12-26-2026** [Experiment 142](142_calibrated_individual_judges_disjoint_replication_start_26Dec2026/PROTOCOL.md) compares four calibrated judges on disjoint HelpSteer2 prompts with two separate development samples.

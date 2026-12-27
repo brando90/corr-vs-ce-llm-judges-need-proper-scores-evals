@@ -41,7 +41,9 @@ The two studies share 198 articles but evaluate different numbers of summaries, 
 On HelpSteer2, five eligible frontier judges with truncated inputs (112) yield +7.14/+4.76~sp.
 On Arena (114), the selectors agree on a winner in 70.25\% of resamples, leaving little to gain (\cref{fig:phase}).
 
-On fixed splits, allowing a constant saved 45.69~sp on Humicroedit (all seven fits at a grid boundary) but cost 0.23~sp on open-weight FRANK. On XSumFaith 1,339 of 1,364 accepted judges lost to the constant. A single-vote Arena check also favored the constant (\cref{app:deployment}).
+On fixed splits, allowing a constant saved 45.69~sp on Humicroedit (all seven fits at a grid boundary) but cost 0.23~sp on open-weight FRANK, while 1,339/1,364 accepted XSumFaith judges lost to the constant (\cref{app:deployment}).
+On 8 panels with a 63-map grid (100 outer cluster splits; Exp~145B), a cluster-SE Bonferroni margin gate cures Humicroedit's winner's curse ($-1.33\to 0.00$~sp, 0/8 multi-split 95\% intervals wholly below zero), trading conservatism on smaller-cluster pools (\cref{app:deployment}).
+On unseen, untruncated, 1-item/call HANNA \citep{chhun2022hanna} ($K{=}5$, 6 frontier judges; Exp~144, \prereg), raw $\nRPS$ saves $+12.06/{+}10.38$~sp vs.\ Spearman/Pearson and $+6.24$~sp vs.\ a constant while tying MSE ($-0.03$~sp; Holm-4 verdict INCONCLUSIVE, $p_{\text{Holm}}{=}0.0796/0.0896$; \cref{app:individual}).
 
 \paragraph{Can we tell from one sample?}
 A five-fold diagnostic compares validation losses after selecting on the other folds.
@@ -70,7 +72,7 @@ Further exploratory results appear in \cref{app:stress}.
 \centering
 \caption{Choosing a judge for the intended use. Each comparison requires fresh test items after selection.}
 \label{tab:practitioner}
-\begin{tabular}{@{}p{2.2cm}p{5.5cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm}p{5.5cm}@{}}
 \toprule
 Target & Validation criterion and control \\
 \midrule

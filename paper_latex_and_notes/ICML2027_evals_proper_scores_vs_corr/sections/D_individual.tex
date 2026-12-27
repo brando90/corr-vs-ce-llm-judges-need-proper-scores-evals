@@ -112,3 +112,29 @@ The common gain over the constant was $+1.46$ $[0.49,2.40]$ points under the sam
 It was positive in 45.05\% of joint resamples.
 This post hoc check used the same items and votes. The accompanying archive uses the registered batches. To reproduce the sensitivity analysis, regenerate each checkpoint with batch size one and apply the identical scoring procedure in a new output directory.
 Rank ties were also sensitive to arithmetic. Computing validation means by a matrix product instead of summing in grade order changed Spearman's choice in 4 of 2,000 redraws in A and 6 in B with the registered forecasts.
+
+\subsection{Preregistered unseen frontier study on HANNA (144)}
+To test frontier judge selection on a strictly unseen, untruncated, $K\ge 3$ ordinal benchmark with one item per call and unconditional multi-split uncertainty, we preregistered Exp.~144 before any forecast was collected on MIT-licensed HANNA \citep{chhun2022hanna} (story relevance, $K=5$, 288 balanced stories across 96 prompts and 11 systems, 3 individual human raters per story, max 4,976 chars, 0\% truncation).
+Six frontier judges from three providers (GPT-6.3/6.2 Astra, Claude Opus/Sonnet 5.5, Gemini 4 Carbon/Neon low) were elicited strictly one story per independent call (1,728/1,728 valid simplex forecasts, 100.0\%).
+We evaluated 200 outer prompt-cluster-disjoint 48/48 splits ($\times 5$ single-vote draws of $n=100$ distinct stories) with a frozen four-test Holm primary family comparing raw $\nRPS$ selection against Spearman, Pearson, expected-grade MSE, and the budget-matched constant.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{lrrrrr}
+\toprule
+Frontier judge & Raw $\nRPS$ & Skill vs.\ const (sp) & Spearman $\rho$ & Pearson $r$ & Expected-grade MSE \\
+\midrule
+Claude Opus 5.5 & \textbf{0.1929} & \textbf{$+5.46$} & 0.645 & 0.688 & 0.737 \\
+Claude Sonnet 5.5 & 0.1931 & \textbf{$+5.35$} & 0.584 & 0.671 & \textbf{0.735} \\
+Gemini 4 Carbon (low) & 0.2154 & $-5.57$ & 0.669 & 0.691 & 1.072 \\
+Gemini 4 Neon (low) & 0.2174 & $-6.57$ & 0.682 & 0.691 & 1.102 \\
+GPT-6.3 Astra & 0.2200 & $-7.83$ & \textbf{0.702} & \textbf{0.716} & 1.094 \\
+GPT-6.2 Astra & 0.2297 & $-12.60$ & 0.693 & 0.704 & 1.166 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The highest-correlation frontier judges (GPT-6.3/6.2 Astra, $\rho=0.702/0.693$) incur the worst raw $\nRPS$ skill ($-7.83/{-}12.60$~sp vs.\ full-sample constant $0.2040$), whereas the lowest-correlation judges (Claude Opus/Sonnet 5.5) are the only two beating the constant raw ($+5.46/{+}5.35$~sp).
+Across the 200 prompt-cluster splits, raw $\nRPS$ selection achieves mean test $\nRPS$ $0.1934$ versus $0.2182$ (Spearman), $0.2148$ (Pearson), $0.1933$ (MSE), and $0.2063$ (constant): saving $+12.06$ $[+4.70,+17.43]$~sp vs.\ Spearman (99.5\% positive splits, $p_{\text{raw}}=0.0199$, $p_{\text{Holm}}=0.0796$), $+10.38$ $[+3.58,+16.82]$~sp vs.\ Pearson (99.0\% positive, $p_{\text{raw}}=0.0299$, $p_{\text{Holm}}=0.0896$), and $+6.24$ $[+2.08,+11.10]$~sp vs.\ the constant (98.5\% positive, $p_{\text{raw}}=0.0398$, $p_{\text{Holm}}=0.0896$), while tying expected-grade MSE ($-0.03$ $[-0.35,+0.26]$~sp, $p_{\text{Holm}}=1.0$).
+Because the frozen four-test Holm adjustment with $N_{\text{splits}}=200$ has discrete floor $0.0398$ (0 negative splits) and $0.0796$ (1 negative split), we report the exact preregistered verdicts: \textbf{INCONCLUSIVE} vs.\ correlation, \textbf{NOT\_SUPPORTED} vs.\ MSE, and \textbf{DOES\_NOT\_BEAT\_CONSTANT} under Holm-4; these central 95\% multi-split percentiles summarize split-sampling stability over the 96 prompts without claiming superpopulation coverage.
+Secondaries confirm our broader synthesis: cluster-CV 2p recalibration beats the constant by $+14.54$ $[+9.76,+18.96]$~sp (100\% positive splits) while tying Sp+2p ($-0.20$~sp) and Pe+2p ($+0.07$~sp); $50\times 2$ votes match $100\times 1$ ($+11.90/{+}10.67$~sp); 11-system Kendall $\tau_b$ is unchanged ($0.459$ vs.\ $0.462/0.458/0.458$); raw proper selection cuts pass-rate MAE ($\ge 4$) from $19.33/18.83$ to $16.30$~pp while the constant still wins pass-rate MAE ($3.89$~pp); and the locked Exp.~116 validation-only diagnostic predicts $+11.36/{+}10.11$~sp (error $0.70/0.28$~sp, regime match True/True).

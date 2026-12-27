@@ -6,7 +6,7 @@ from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
 REPO = Path(os.environ.get("VERIFY_NUMBERS_REPO", str(PAPER.parents[1])))
-EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "726"))
+EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "752"))
 
 tex_files = [
     PAPER / "main.tex",
@@ -102,6 +102,10 @@ REQUIRED_ARTIFACTS = [
     "experiments/131_lean_simplex_constrained_recal_infinite_n_separation_and_out_of_sample_diagnostic_start_25Dec2026/results/lean_check_131_report.json",
     "experiments/131_lean_simplex_constrained_recal_infinite_n_separation_and_out_of_sample_diagnostic_start_25Dec2026/results/numerical_check_131.json",
     "experiments/131_lean_simplex_constrained_recal_infinite_n_separation_and_out_of_sample_diagnostic_start_25Dec2026/results/exp131_summary.json",
+    "experiments/144_preregistered_unconfounded_unseen_hanna_individual_frontier_selection_start_27Dec2026/results/exp144_results.json",
+    "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/results/lean_check_145_report.json",
+    "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/results/numerical_check_145.json",
+    "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/results/exp145_summary.json",
 ]
 missing_artifacts = [rel for rel in REQUIRED_ARTIFACTS if not (REPO / rel).is_file()]
 if missing_artifacts:
@@ -814,10 +818,11 @@ PREREG_VERDICTS = {
     "113A": _load_one("experiments/113_*/results/exp113a_results.json")["headline_verdict_n100"],
     "114": _load_one("experiments/114_*/results/exp114_results.json")["headline_verdict_n100"],
     "117": _load_one("experiments/117_*/results/exp117_results.json")["headline_verdict_n100"],
+    "144": _load_one("experiments/144_*/results/exp144_results.json")["verdict_relative_vs_corr"],
 }
 _tally = {v: sum(1 for x in PREREG_VERDICTS.values() if x.split()[0] == v) for v in ("CONFIRMED", "INCONCLUSIVE", "REFUTED")}
 _n, _c, _i, _r = len(PREREG_VERDICTS), _tally["CONFIRMED"], _tally["INCONCLUSIVE"], _tally["REFUTED"]
-_fc = sum(1 for k in ("112", "113A", "114", "117") if PREREG_VERDICTS[k] == "CONFIRMED")  # frontier-only pools
+_fc = sum(1 for k in ("112", "113A", "114", "117", "144") if PREREG_VERDICTS[k] == "CONFIRMED")  # frontier-only pools
 _W = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
       "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen"]
 checks += 2
@@ -1278,6 +1283,44 @@ _scoped("\\label{tab:status}", "full status ledger (appendix)", _APP_A, "section
 _scoped("\\label{tab:exp94full}", "full Exp 94 table (appendix)", _APP_A, "sections/A_appendix.tex")
 _scoped("\\label{tab:exp96full}", "full Exp 96 table (appendix)", _APP_A, "sections/A_appendix.tex")
 _scoped("\\label{tab:meta16full}", "full Exp 101 meta-analysis table (appendix)", _APP_B, "sections/B_overnight_appendix.tex")
+
+# Exp 144 preregistered unseen HANNA frontier study
+e144 = json.loads((REPO / "experiments/144_preregistered_unconfounded_unseen_hanna_individual_frontier_selection_start_27Dec2026/results/exp144_results.json").read_text())
+checks += 2
+if e144.get("n_usable_judges") != 6 or e144.get("n_above_base_rate") != 2:
+    errors.append(f"Exp144 usable/above_base mismatch: {e144.get('n_usable_judges')}/{e144.get('n_above_base_rate')}")
+if e144.get("verdict_relative_vs_corr") != "INCONCLUSIVE":
+    errors.append(f"Exp144 unexpected verdict: {e144.get('verdict_relative_vs_corr')}")
+p144 = e144["primary_n100_unconditional"]
+for k in ("vs_spearman_sp", "vs_pearson_sp", "vs_mse_sp", "vs_constant_sp"):
+    check_signed_in(p144[k]["mean"], f"Exp144 {k} mean", "sections/D_individual.tex")
+check_signed_in(e144["secondary_recalibrated_n100"]["ccv3_minus_const"]["mean"], "Exp144 recal vs const", "sections/D_individual.tex")
+
+# Exp 145A Lean + numerical checks + Exp 145B 8-panel multi-split abstention
+e145_l = json.loads((REPO / "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/results/lean_check_145_report.json").read_text())
+e145_n = json.loads((REPO / "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/results/numerical_check_145.json").read_text())
+e145_b = json.loads((REPO / "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/results/exp145_summary.json").read_text())
+checks += 3
+if e145_l.get("outcome") != "passed" or e145_l.get("problems") or e145_l.get("exit_code") != 0:
+    errors.append("Exp145A Lean check failed")
+if e145_n.get("outcome") != "passed" or e145_n.get("total_checks") != 25000 or e145_n.get("failures") != 0:
+    errors.append("Exp145A numerical check failed")
+if e145_b["aggregate"]["n_panels"] != 8 or e145_b["aggregate"]["n_panels_margin_ci_lt0_vs_const"] != 0:
+    errors.append(f"Exp145B aggregate check failed: {e145_b['aggregate']}")
+for decl in (
+    "AbstentionGate145.winners_curse_zero_margin_false_deploy_gt",
+    "AbstentionGate145.margin_gate_false_deploy_union_le",
+    "AbstentionGate145.margin_gate_hoeffding_threshold_suff",
+    "AbstentionGate145.abstention_oracle_excess_regret_le",
+    "AbstentionGate145.sample_split_vs_margin_width_ratio",
+    "AbstentionGate145.cluster_average_hoeffding_effective_g",
+    "AbstentionGate145.shared_label_n100_counterexample",
+):
+    checks += 1
+    if decl not in e145_l.get("axioms", {}) or not set(e145_l["axioms"][decl]).issubset(core_axioms):
+        errors.append(f"Exp145A axiom check failed for {decl}")
+for row145 in e145_b["panels"]:
+    check_signed_in(row145["skill_vs_const_margin_gate"]["mean"], f"Exp145B {row145['panel']} margin", "sections/C_deployment.tex")
 # ---------------------------------------------------------------------------
 
 

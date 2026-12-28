@@ -499,7 +499,7 @@ def sanitize(path, data):
 
 
 def readme(members):
-    text = base._readme_bytes(list(members)).decode().replace("through 136.", "through 142.")
+    text = base._readme_bytes(list(members)).decode().replace("through 146.", "through 146 (review edition).")
     text = edition.once(text, r"^- Experiment 111 .*\n")
     text = edition.once(text, r"from this archive\. For example, run_exp131\.py [\s\S]*?those results\.",
                         "from this archive. Those scripts document the methods for inspection.")
@@ -633,6 +633,25 @@ With that setup, run from experiments/exp142.
     PROGRAM="$PWD/check_batch.py"
     (cd "$DATA142" && for i in 0 6 7 9; do python3 "$PROGRAM" "$i"; done)
 
+## Experiments 144, 145, and 146 (Round 21--22 Unseen Frontier & Abstention Studies)
+
+- **Experiment 144 (`experiments/exp144/`):** Preregistered unseen MIT-licensed HANNA
+  study ($K=5$, 288 stories / 96 prompts, 6 frontier judges, 1 item/call, 1,728 valid
+  forecasts). Re-run `python3 scripts/analyze_exp144.py` and `python3 -m pytest -q tests/test_exp144_guards.py`
+  directly from `experiments/exp144/` (de-identified human ratings and sanitized forecasts included;
+  source story text stays external and SHA-256 pinned in `data/frozen_items_manifest.json`).
+- **Experiment 145 (`experiments/exp145/`):** Lean 4.36.0 winner's-curse abstention and
+  cluster-effective Hoeffding proofs (`lean/AbstentionGate145.lean`, 7 declarations,
+  `results/lean_check_145_report.json`), 25,000-case numerical cross-check
+  (`scripts/numerical_check_145.py`), and 8-panel 63-map multi-split margin-gate evaluation
+  (`results/exp145_summary.json`, `tests/test_exp145_guards.py`).
+- **Experiment 146 (`experiments/exp146/`):** Preregistered unseen CC-BY-4.0 D3CODE
+  polarized frontier study ($K=5$, 300 unique items, 9,627 individual votes, 6 frontier judges,
+  1 item/call, 1,798/1,800 valid forecasts, 1,000 outer splits + rater-disjoint verification).
+  Re-run `python3 scripts/analyze_exp146.py` and `python3 -m pytest -q tests/test_exp146_guards.py`
+  directly from `experiments/exp146/` (de-identified human votes, anonymized rater hashes, and
+  sanitized forecasts included; zero raw comment text inside the archive).
+
 ## Adapted data in Experiment 94""")
     return text.encode()
 
@@ -737,6 +756,18 @@ def audit(members):
             audit141(decode(files["results141.json"]), priors)
     for path, checksum in decode(members["experiments/exp132/results_a.json"])["input_sha256"].items():
         require(digest(members["experiments/exp94/"+path]) == checksum, "Anonymous 94 digest mismatch")
+    # Audit Round 21-22 (Exps 144, 145, 146) completeness and integrity
+    r144 = decode(members["experiments/exp144/results/exp144_results.json"])
+    require(r144["n_items"] == 288 and r144["n_usable_judges"] == 6, "Unexpected Exp 144 results")
+    f144_cnt = sum(len(members[f"experiments/exp144/forecasts/{j}.jsonl"].splitlines()) for j in FORECASTS)
+    require(f144_cnt >= 1728, f"Incomplete Exp 144 forecasts: {f144_cnt}")
+    l145 = decode(members["experiments/exp145/results/lean_check_145_report.json"])
+    require(l145["outcome"] == "passed" and not l145["problems"] and len(l145["axioms"]) == 7, "Exp 145 Lean check mismatch")
+    r146 = decode(members["experiments/exp146/results/exp146_results.json"])
+    require(r146["n_items"] == 300 and r146["n_splits"] == 1000 and r146["n_usable_judges"] == 6
+            and r146["verdict_vs_constant"] == "BEATS_CONSTANT", "Unexpected Exp 146 results")
+    f146_cnt = sum(len(members[f"experiments/exp146/forecasts/{j}.jsonl"].splitlines()) for j in FORECASTS)
+    require(f146_cnt >= 1800, f"Incomplete Exp 146 forecasts: {f146_cnt}")
 
 
 def scan(path, prefixes=None):
@@ -749,7 +780,8 @@ def scan(path, prefixes=None):
     return {"n_files": len(members), "size_bytes": path.stat().st_size, "sha256": digest(path.read_bytes()),
             "leaks": [], "forecasts138": 7200, "holm_checks137": 20, "holm_checks138": 4,
             "holm_checks139": {"multi_vote": 10, "single_vote_diagnostic": 5},
-            "holm_checks140": 6, "holm_checks141": 18, "forecasts142": 3600, "holm_checks142": 4}
+            "holm_checks140": 6, "holm_checks141": 18, "forecasts142": 3600, "holm_checks142": 4,
+            "forecasts144": 1728, "lean_decls145": 7, "forecasts146": 1800, "holm_checks146": 4}
 
 
 def write_archive(staged, out):

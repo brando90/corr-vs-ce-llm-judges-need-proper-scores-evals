@@ -22,7 +22,7 @@ NOTE = (
     r"\paragraph{Scope of this edition.} We omit an auxiliary human-rating study "
     "and analyses that use its ratings because we could not verify the applicable "
     "institutional review and permissions for public release. "
-    "The twelve preregistered tests and the 16-dataset synthesis use other data."
+    "The thirteen preregistered tests and the 16-dataset synthesis use other data."
 )
 # Also catch mixed results that do not name the omitted study in the manuscript.
 EXCLUDED = re.compile(

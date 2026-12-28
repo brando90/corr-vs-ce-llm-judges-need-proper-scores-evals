@@ -1,0 +1,13 @@
+%% title: Preregistered unseen polarized frontier study on D3CODE (1 item/call, 1,000 splits, rater-disjoint)
+%% result-date: 12-28-2026
+%% result-time: 13:47
+%% experiment: 146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026
+%% headline: On unseen CC-BY-4.0 polarized D3CODE (K=5, 300 items, 9,627 votes, 1,000 splits, 6 frontier judges), raw nRPS passes BEATS_CONSTANT (+5.81 sp, p_Holm=0.0080, 1,000/1,000 pos; rater-disjoint +5.83 sp), returns INCONCLUSIVE vs Sp/Pe (+1.05/+0.82 sp), and ties MSE (+0.06 sp) because all 6 frontier judges already capture +18.52 to +27.10 sp of spread over sharp collapse while trailing the constant on polarized items (-1.95 sp).
+%% status: Complete, preregistered (commit cafe431 / pointer d233501) on strictly unseen CC-BY-4.0 corpus
+
+\paragraph{Preregistered unseen polarized frontier study on D3CODE (146).}
+We preregistered Exp.~146 before collecting any forecast on CC-BY-4.0 D3CODE (Davani et al., 2024; offensiveness 0--4 across 4,309 annotators in 21 countries; 300 category-proportional unique-text items: 157 social-group, 113 random, 30 moral; 9,627 valid votes, median 23 / min 16 raters per item, max 298 chars, 0\% truncation; 121/300 = 40.33\% strictly polarized).
+Across 1,000 outer item-disjoint 150/150 splits ($\times 5$ single-vote draws of $n=100$, minimum Holm-4 floor $0.0080$), 6/6 frontier judges passed the $\ge 95\%$ usability gate (1,798/1,800 = 99.89\% valid; 5/6 above base rate).
+Raw $\nRPS$ passes \textbf{BEATS\_CONSTANT} at $+5.81$ $[+3.28,+8.51]$~sp (1,000/1,000 positive splits, $p_{\text{Holm}}=0.0080$), verified under strict rater-disjoint scoring (97.79\% votes retained, 0\% rater overlap: $+5.83$ $[+2.41,+9.08]$~sp, $p_{\text{Holm}}=0.0160$), while returning \textbf{INCONCLUSIVE} vs.\ Spearman ($+1.05$ $[-0.19,+2.92]$~sp, $p_{\text{Holm}}=0.4496$) and Pearson ($+0.82$ $[-0.19,+2.34]$~sp, $p_{\text{Holm}}=0.4496$), and \textbf{NOT\_SUPPORTED} vs.\ expected-grade MSE ($+0.06$ $[-0.73,+0.89]$~sp, $p_{\text{Holm}}=1.0$).
+Although the oracle-mean sharp forecast trails the oracle truthful distribution by $+30.89$~sp ($-14.91$ vs.\ $+15.98$~sp), all six frontier judges already capture $+18.52$ to $+27.10$~sp of spread value over their own mean-matched sharp collapses; subgroup stratification shows $+12.45$~sp vs.\ constant on non-polarized items (1,000/1,000 positive) versus $-1.95$~sp on polarized items (81.6\% negative).
+The locked Exp.~116 validation-only diagnostic predicts $+1.07/+0.86$~sp vs.\ observed $+1.05/+0.82$~sp (error $0.02/0.04$~sp, regime match True/True).

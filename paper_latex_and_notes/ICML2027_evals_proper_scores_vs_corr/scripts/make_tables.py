@@ -107,7 +107,7 @@ open(OUT / "tab_exp96_main.tex", "w").write("\n".join(rows) + "\n")
 e98 = g1("98_*/primary_cpu/results_12-17-2026/primary_results.json")
 e99 = g1("99_*/primary_analysis/primary_results.json"); e100 = g1("100_*/primary_analysis/primary_results.json")
 e109 = g1("109_*/results/primary_results.json"); e112 = g1("112_*/results/exp112_results.json")
-e113a = g1("113_*/results/exp113a_results.json"); e114 = g1("114_*/results/exp114_results.json"); e117 = g1("117_*/results/exp117_results.json"); e144 = g1("144_*/results/exp144_results.json")
+e113a = g1("113_*/results/exp113a_results.json"); e114 = g1("114_*/results/exp114_results.json"); e117 = g1("117_*/results/exp117_results.json"); e144 = g1("144_*/results/exp144_results.json"); e146 = g1("146_*/results/exp146_results.json")
 WORD = {"CONFIRMED": "Confirmed", "INCONCLUSIVE": "Inconclusive", "REFUTED": "Refuted"}
 def verdict(v): return WORD[v.split()[0]]
 def pair(a, b): return f"{f(a)} / {f(b)}"
@@ -132,6 +132,7 @@ PREREG = [  # (experiment, data and judge pool, verdict string from the result f
     ("114", "Arena; 4 of 6 frontier", e114["headline_verdict_n100"], fr(e114, "primary_as_is")),
     ("117", "HelpSteer3-Pref; 6 frontier", e117["headline_verdict_n100"], fr(e117, "primary_as_is")),
     ("144", "HANNA; 6 frontier (1/call)", e144["verdict_relative_vs_corr"], pair(e144["primary_n100_unconditional"]["vs_spearman_sp"]["mean"], e144["primary_n100_unconditional"]["vs_pearson_sp"]["mean"])),
+    ("146", "D3CODE; 6 frontier (1/call)", e146["verdict_relative_vs_corr"], pair(e146["primary_n100_unconditional"]["vs_spearman_sp"]["mean"], e146["primary_n100_unconditional"]["vs_pearson_sp"]["mean"])),
 ]
 open(OUT / "tab_prereg.tex", "w").write("\n".join(f"{a} & {b} & {verdict(c)} & {d} \\\\" for a, b, c, d in PREREG) + "\n")
 nums["prereg_verdicts"] = {a: c.split()[0] for a, _, c, _ in PREREG}

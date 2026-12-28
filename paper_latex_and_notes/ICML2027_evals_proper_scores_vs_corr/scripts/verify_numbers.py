@@ -6,7 +6,7 @@ from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
 REPO = Path(os.environ.get("VERIFY_NUMBERS_REPO", str(PAPER.parents[1])))
-EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "752"))
+EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "764"))
 
 tex_files = [
     PAPER / "main.tex",
@@ -106,6 +106,7 @@ REQUIRED_ARTIFACTS = [
     "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/results/lean_check_145_report.json",
     "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/results/numerical_check_145.json",
     "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/results/exp145_summary.json",
+    "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/results/exp146_results.json",
 ]
 missing_artifacts = [rel for rel in REQUIRED_ARTIFACTS if not (REPO / rel).is_file()]
 if missing_artifacts:
@@ -819,10 +820,11 @@ PREREG_VERDICTS = {
     "114": _load_one("experiments/114_*/results/exp114_results.json")["headline_verdict_n100"],
     "117": _load_one("experiments/117_*/results/exp117_results.json")["headline_verdict_n100"],
     "144": _load_one("experiments/144_*/results/exp144_results.json")["verdict_relative_vs_corr"],
+    "146": _load_one("experiments/146_*/results/exp146_results.json")["verdict_relative_vs_corr"],
 }
 _tally = {v: sum(1 for x in PREREG_VERDICTS.values() if x.split()[0] == v) for v in ("CONFIRMED", "INCONCLUSIVE", "REFUTED")}
 _n, _c, _i, _r = len(PREREG_VERDICTS), _tally["CONFIRMED"], _tally["INCONCLUSIVE"], _tally["REFUTED"]
-_fc = sum(1 for k in ("112", "113A", "114", "117", "144") if PREREG_VERDICTS[k] == "CONFIRMED")  # frontier-only pools
+_fc = sum(1 for k in ("112", "113A", "114", "117", "144", "146") if PREREG_VERDICTS[k] == "CONFIRMED")  # frontier-only pools
 _W = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
       "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen"]
 checks += 2
@@ -1321,6 +1323,23 @@ for decl in (
         errors.append(f"Exp145A axiom check failed for {decl}")
 for row145 in e145_b["panels"]:
     check_signed_in(row145["skill_vs_const_margin_gate"]["mean"], f"Exp145B {row145['panel']} margin", "sections/C_deployment.tex")
+
+# Exp 146 preregistered unseen D3CODE polarized frontier study
+e146 = json.loads((REPO / "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/results/exp146_results.json").read_text())
+checks += 3
+if e146.get("n_usable_judges") != 6 or e146.get("n_above_base_rate") != 5:
+    errors.append(f"Exp146 usable/above_base mismatch: {e146.get('n_usable_judges')}/{e146.get('n_above_base_rate')}")
+if e146.get("verdict_relative_vs_corr") != "INCONCLUSIVE" or e146.get("verdict_beyond_mean_mse") != "NOT_SUPPORTED":
+    errors.append(f"Exp146 unexpected corr/mse verdict: {e146.get('verdict_relative_vs_corr')}/{e146.get('verdict_beyond_mean_mse')}")
+if e146.get("verdict_vs_constant") != "BEATS_CONSTANT":
+    errors.append(f"Exp146 unexpected const verdict: {e146.get('verdict_vs_constant')}")
+p146 = e146["primary_n100_unconditional"]
+for k in ("vs_spearman_sp", "vs_pearson_sp", "vs_mse_sp", "vs_constant_sp"):
+    check_signed_in(p146[k]["mean"], f"Exp146 {k} mean", "sections/D_individual.tex")
+check_signed_in(e146["secondary_rater_disjoint"]["vs_constant_sp"]["mean"], "Exp146 rater-disjoint vs const", "sections/D_individual.tex")
+check_signed_in(e146["secondary_subgroups"]["polarized"]["const"]["mean"], "Exp146 polarized vs const", "sections/D_individual.tex")
+check_signed_in(e146["secondary_subgroups"]["nonpolarized"]["const"]["mean"], "Exp146 nonpolarized vs const", "sections/D_individual.tex")
+check_signed_in(e146["secondary_recalibrated_n100"]["ccv3_minus_const"]["mean"], "Exp146 recal vs const", "sections/D_individual.tex")
 # ---------------------------------------------------------------------------
 
 

@@ -495,6 +495,23 @@ CURATED_EXPT_FILES = [
     "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/results/numerical_check_145.json",
     "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/results/exp145_summary.json",
     "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/results/exp145_per_panel.csv",
+    # Exp 146 preregistered unseen D3CODE polarized frontier study (CC-BY-4.0, zero raw comment text, de-identified)
+    "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/PROTOCOL.md",
+    "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/REGISTRATION.json",
+    "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/README.md",
+    "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/RESULTS.md",
+    "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/data/frozen_items_manifest.json",
+    "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/data/human_ratings.json",
+    "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/forecasts/anthropic__claude-opus-5-5.jsonl",
+    "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/forecasts/anthropic__claude-sonnet-5-5.jsonl",
+    "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/forecasts/google__gemini-4-carbon-low.jsonl",
+    "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/forecasts/google__gemini-4-neon-low.jsonl",
+    "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/forecasts/openai__gpt-6.2-astra.jsonl",
+    "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/forecasts/openai__gpt-6.3-astra.jsonl",
+    "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/scripts/analyze_exp146.py",
+    "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/tests/test_exp146_guards.py",
+    "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/results/exp146_results.json",
+    "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/results/exp146_per_judge.csv",
 ]
 
 
@@ -591,7 +608,7 @@ def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
         if "command" in obj:
             obj["command"] = "lake env lean SimplexMonotoneSeparation131.lean (copy with #print axioms appended)"
         return (json.dumps(obj, indent=2) + "\n").encode("utf-8")
-    if "144_preregistered_unconfounded_unseen_hanna_" in rel_path and rel_path.endswith(".jsonl"):
+    if ("144_preregistered_unconfounded_unseen_hanna_" in rel_path or "146_preregistered_unconfounded_unseen_d3code_" in rel_path) and rel_path.endswith(".jsonl"):
         cleaned = []
         for line in data.decode("utf-8").splitlines():
             if line.strip():
@@ -600,6 +617,22 @@ def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
                     rec["account"] = "subscription_cli"
                 cleaned.append(json.dumps(rec))
         return ("\n".join(cleaned) + "\n").encode("utf-8")
+    if "146_preregistered_unconfounded_unseen_d3code_" in rel_path and rel_path.endswith(".md"):
+        text = data.decode("utf-8")
+        for old, new in (
+            ("(Brando, 12-16-2026)", "(project goal)"),
+            ("`personal-codex` `~/.codex`, fallback `vals-codex`", "subscription CLI"),
+            ("`stanford-claude` `~/.claude-su`, fallback `vals-claude`", "subscription CLI"),
+            ("`personal-google-agy`", "subscription CLI"),
+            ("`/tmp/exp146_texts_only.jsonl`", "`<external_texts_only.jsonl>`"),
+            ("`vals-codex`", "`subscription-cli`"),
+            ("`stanford-claude`", "`subscription-cli`"),
+            ("`vals-claude`", "`subscription-cli`"),
+            ("`personal-codex`", "`subscription-cli`"),
+            ("`personal-google-agy`", "`subscription-cli`"),
+        ):
+            text = text.replace(old, new)
+        return text.encode("utf-8")
     if rel_path.endswith("lean_check_145_report.json"):
         obj = json.loads(data.decode("utf-8"))
         obj["project"] = "code/exp145_lean"
@@ -637,8 +670,8 @@ def _readme_bytes(members: list[str]) -> bytes:
         "# Anonymous Supplementary Material (ICML 2027)\n\n"
         "This archive contains the double-blind anonymized paper sources, Lean 4.36.0 formal\n"
         "proofs (`experiments/exp90/`, `experiments/exp95/`, `experiments/exp108/`, `experiments/exp110/`,\n"
-        "`experiments/exp115/`, `experiments/exp119/`, `experiments/exp122/`, `experiments/exp125/`, `experiments/exp127/`, `experiments/exp130/`, `experiments/exp131/`), and de-identified\n"
-        "analysis scripts and summary tables for selected experiments through 136.\n\n"
+        "`experiments/exp115/`, `experiments/exp119/`, `experiments/exp122/`, `experiments/exp125/`, `experiments/exp127/`, `experiments/exp130/`, `experiments/exp131/`, `experiments/exp145/`), and de-identified\n"
+        "analysis scripts and summary tables for selected experiments through 146.\n\n"
         "## Reproduce Experiments 94, 132 and 133 offline\n\n"
         "Use a fresh copy. The commands overwrite the result files in that copy.\n"
         "With Python 3.11, NumPy 2.2.6, SciPy 1.16.3 and pytest 9.0.3, run from the extracted root\n\n"

@@ -756,18 +756,52 @@ def audit(members):
             audit141(decode(files["results141.json"]), priors)
     for path, checksum in decode(members["experiments/exp132/results_a.json"])["input_sha256"].items():
         require(digest(members["experiments/exp94/"+path]) == checksum, "Anonymous 94 digest mismatch")
-    # Audit Round 21-22 (Exps 144, 145, 146) completeness and integrity
+    # Audit Round 21-22 (Exps 144, 145, 146) completeness, unique forecast coverage, and Holm recomputation
+    def _audit_holm4(prim_dict, label):
+        keys = ("vs_spearman_sp", "vs_pearson_sp", "vs_mse_sp", "vs_constant_sp")
+        raw_ps = [prim_dict[k]["p_raw"] for k in keys]
+        order = sorted(range(4), key=lambda i: raw_ps[i])
+        running = 0.0
+        expected = [0.0] * 4
+        for rank, idx in enumerate(order):
+            running = max(running, min(1.0, (4 - rank) * raw_ps[idx]))
+            expected[idx] = running
+        for k, exp_p in zip(keys, expected):
+            require(math.isclose(prim_dict[k]["p_holm"], exp_p, abs_tol=1e-12),
+                    f"{label} Holm mismatch on {k}: {prim_dict[k]['p_holm']} != {exp_p}")
+
+    def _audit_unique_forecasts(exp_prefix, expected_items):
+        total_unique = 0
+        for j in FORECASTS:
+            ids = set()
+            valid_ids = set()
+            for line in members[f"{exp_prefix}/forecasts/{j}.jsonl"].decode("utf-8").splitlines():
+                if line.strip():
+                    rec = decode(line)
+                    ids.add(rec["item_id"])
+                    if rec.get("valid"):
+                        valid_ids.add(rec["item_id"])
+            require(len(ids) == expected_items, f"{exp_prefix} {j} unique items {len(ids)} != {expected_items}")
+            require(len(valid_ids) >= int(0.95 * expected_items), f"{exp_prefix} {j} valid {len(valid_ids)} below 95%")
+            total_unique += len(ids)
+        return total_unique
+
     r144 = decode(members["experiments/exp144/results/exp144_results.json"])
     require(r144["n_items"] == 288 and r144["n_usable_judges"] == 6, "Unexpected Exp 144 results")
-    f144_cnt = sum(len(members[f"experiments/exp144/forecasts/{j}.jsonl"].splitlines()) for j in FORECASTS)
-    require(f144_cnt >= 1728, f"Incomplete Exp 144 forecasts: {f144_cnt}")
+    _audit_holm4(r144["primary_n100_unconditional"], "Exp144")
+    require(_audit_unique_forecasts("experiments/exp144", 288) == 1728, "Incomplete Exp 144 unique forecasts")
+
     l145 = decode(members["experiments/exp145/results/lean_check_145_report.json"])
     require(l145["outcome"] == "passed" and not l145["problems"] and len(l145["axioms"]) == 7, "Exp 145 Lean check mismatch")
+
     r146 = decode(members["experiments/exp146/results/exp146_results.json"])
     require(r146["n_items"] == 300 and r146["n_splits"] == 1000 and r146["n_usable_judges"] == 6
             and r146["verdict_vs_constant"] == "BEATS_CONSTANT", "Unexpected Exp 146 results")
-    f146_cnt = sum(len(members[f"experiments/exp146/forecasts/{j}.jsonl"].splitlines()) for j in FORECASTS)
-    require(f146_cnt >= 1800, f"Incomplete Exp 146 forecasts: {f146_cnt}")
+    _audit_holm4(r146["primary_n100_unconditional"], "Exp146")
+    require(_audit_unique_forecasts("experiments/exp146", 300) == 1800, "Incomplete Exp 146 unique forecasts")
+    p146_corr = decode(members["experiments/exp146/results/exp146_postqa_corrections.json"])
+    require(p146_corr["frozen_primary_unchanged"] is True and "b1_margin_gate_corrected_exact_exp145_grid" in p146_corr,
+            "Missing Exp 146 post-QA amendment")
 
 
 def scan(path, prefixes=None):

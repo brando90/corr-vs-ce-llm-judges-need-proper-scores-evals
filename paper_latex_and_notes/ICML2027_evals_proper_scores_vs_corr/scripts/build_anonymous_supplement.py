@@ -509,8 +509,10 @@ CURATED_EXPT_FILES = [
     "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/forecasts/openai__gpt-6.2-astra.jsonl",
     "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/forecasts/openai__gpt-6.3-astra.jsonl",
     "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/scripts/analyze_exp146.py",
+    "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/scripts/analyze_exp146_postqa_corrections.py",
     "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/tests/test_exp146_guards.py",
     "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/results/exp146_results.json",
+    "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/results/exp146_postqa_corrections.json",
     "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/results/exp146_per_judge.csv",
 ]
 
@@ -617,6 +619,12 @@ def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
                     rec["account"] = "subscription_cli"
                 cleaned.append(json.dumps(rec))
         return ("\n".join(cleaned) + "\n").encode("utf-8")
+    if rel_path.endswith(("analyze_exp144.py", "analyze_exp146.py")):
+        text = data.decode("utf-8").replace(
+            'REPO / "experiments/116_prospective_validation_only_pool_diagnostic_and_lodfo_prediction_start_22Dec2026/results/exp116_locked_prospective_model.json"',
+            'REPO / "experiments/exp116/results/exp116_locked_prospective_model.json"',
+        )
+        return text.encode("utf-8")
     if "146_preregistered_unconfounded_unseen_d3code_" in rel_path and rel_path.endswith(".md"):
         text = data.decode("utf-8")
         for old, new in (

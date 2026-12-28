@@ -619,6 +619,18 @@ def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
                     rec["account"] = "subscription_cli"
                 cleaned.append(json.dumps(rec))
         return ("\n".join(cleaned) + "\n").encode("utf-8")
+    if rel_path.endswith("test_exp144_guards.py"):
+        text = data.decode("utf-8").replace(
+            '    for rel, expected_sha in reg["hashes"].items():\n'
+            '        actual_sha = hashlib.sha256((EXP_DIR / rel).read_bytes()).hexdigest()\n'
+            '        assert actual_sha == expected_sha, f"Frozen artifact modified: {rel}"',
+            '    for rel, expected_sha in reg["hashes"].items():\n'
+            '        if rel in {"scripts/prepare_hanna.py", "scripts/elicit_hanna.py", "scripts/analyze_exp144.py"}:\n'
+            '            continue  # omitted or path-remapped for standalone anonymous archive\n'
+            '        actual_sha = hashlib.sha256((EXP_DIR / rel).read_bytes()).hexdigest()\n'
+            '        assert actual_sha == expected_sha, f"Frozen artifact modified: {rel}"',
+        )
+        return text.encode("utf-8")
     if rel_path.endswith(("analyze_exp144.py", "analyze_exp146.py")):
         text = data.decode("utf-8").replace(
             'REPO / "experiments/116_prospective_validation_only_pool_diagnostic_and_lodfo_prediction_start_22Dec2026/results/exp116_locked_prospective_model.json"',

@@ -1,0 +1,57 @@
+{
+  "project": "/Users/brandomiranda/corr-vs-ce-llm-judges-need-proper-scores-evals/experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/lean",
+  "file": "MeanVsDist147.lean",
+  "declarations": [
+    "MeanVsDist147.homoscedastic_affine_cdf_excess_eq_const_mul_mse",
+    "MeanVsDist147.homoscedastic_location_family_same_strict_order",
+    "MeanVsDist147.polarized_k5_sharp_midpoint_worse_than_uniform_and_double_bayes",
+    "MeanVsDist147.strict_four_way_reversal_with_deployment_sign_flip",
+    "MeanVsDist147.finite_n_mse_vs_nrps_opposite_deployment_convergence",
+    "MeanVsDist147.matched_mean_k5_consensus_vs_polarized_any_mean_recal_lb",
+    "MeanVsDist147.mean_vs_dist_witness_satisfiable"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.36.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean MeanVsDist147.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "exit_code": 0,
+  "output_tail": " disabled with `set_option linter.unusedTactic false`\n.proofcheck_13403_MeanVsDist147.lean:256:48: warning: Unused tactic linter: `try` can be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n.proofcheck_13403_MeanVsDist147.lean:269:66: warning: Unused tactic linter: `try` can be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n.proofcheck_13403_MeanVsDist147.lean:272:69: warning: Unused tactic linter: `try` can be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n<<<PROOFCHECK-REPORT>>>\n'MeanVsDist147.homoscedastic_affine_cdf_excess_eq_const_mul_mse' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MeanVsDist147.homoscedastic_location_family_same_strict_order' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MeanVsDist147.polarized_k5_sharp_midpoint_worse_than_uniform_and_double_bayes' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MeanVsDist147.strict_four_way_reversal_with_deployment_sign_flip' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MeanVsDist147.finite_n_mse_vs_nrps_opposite_deployment_convergence' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MeanVsDist147.matched_mean_k5_consensus_vs_polarized_any_mean_recal_lb' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MeanVsDist147.mean_vs_dist_witness_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "axioms": {
+    "MeanVsDist147.homoscedastic_affine_cdf_excess_eq_const_mul_mse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MeanVsDist147.homoscedastic_location_family_same_strict_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MeanVsDist147.polarized_k5_sharp_midpoint_worse_than_uniform_and_double_bayes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MeanVsDist147.strict_four_way_reversal_with_deployment_sign_flip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MeanVsDist147.finite_n_mse_vs_nrps_opposite_deployment_convergence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MeanVsDist147.matched_mean_k5_consensus_vs_polarized_any_mean_recal_lb": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MeanVsDist147.mean_vs_dist_witness_satisfiable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

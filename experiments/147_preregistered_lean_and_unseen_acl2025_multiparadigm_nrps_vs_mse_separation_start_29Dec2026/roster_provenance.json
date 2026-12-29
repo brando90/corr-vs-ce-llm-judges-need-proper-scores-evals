@@ -1,0 +1,52 @@
+{
+  "experiment": 147,
+  "design": "4-company x 3-paradigm (scalar, rubric_conf, crowd_dist) = 12 candidate frontier judges, 1 item/call, 0% truncation, $0.00 cash spend",
+  "company_symmetry_gate_min_valid_frac": 0.95,
+  "min_complete_companies": 3,
+  "companies": {
+    "openai__gpt-6.3-astra": {
+      "provider": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "harness": "codex exec -s read-only",
+      "effort": "low",
+      "arms": [
+        "openai__gpt-6.3-astra__scalar",
+        "openai__gpt-6.3-astra__rubric_conf",
+        "openai__gpt-6.3-astra__crowd_dist"
+      ]
+    },
+    "anthropic__claude-opus-5-5": {
+      "provider": "Anthropic",
+      "model": "claude-opus-5-5",
+      "harness": "claude -p --tools '' --setting-sources ''",
+      "effort": "low",
+      "arms": [
+        "anthropic__claude-opus-5-5__scalar",
+        "anthropic__claude-opus-5-5__rubric_conf",
+        "anthropic__claude-opus-5-5__crowd_dist"
+      ]
+    },
+    "google__gemini-4-neon-low": {
+      "provider": "Google",
+      "model": "gemini-4-neon-low",
+      "harness": "agy --sandbox -p (useG1Credits:false)",
+      "effort": "low",
+      "arms": [
+        "google__gemini-4-neon-low__scalar",
+        "google__gemini-4-neon-low__rubric_conf",
+        "google__gemini-4-neon-low__crowd_dist"
+      ]
+    },
+    "xai__grok-4.7-high": {
+      "provider": "xAI",
+      "model": "grok-4.7-high",
+      "harness": "cursor agent --mode ask --sandbox enabled -p",
+      "effort": "high",
+      "arms": [
+        "xai__grok-4.7-high__scalar",
+        "xai__grok-4.7-high__rubric_conf",
+        "xai__grok-4.7-high__crowd_dist"
+      ]
+    }
+  }
+}

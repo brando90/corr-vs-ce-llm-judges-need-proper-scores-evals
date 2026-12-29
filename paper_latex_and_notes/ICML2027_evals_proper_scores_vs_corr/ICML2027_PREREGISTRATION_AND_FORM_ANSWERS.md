@@ -1,0 +1,33 @@
+# ICML 2027 P-Hacking Question Answers & Ready-to-Paste Anonymous Pre-Registration Deposit (`12-29-2026`)
+
+**Policy reference:** ICML 2027 submission form protections against p-hacking and LLM-based p-hacking ([ICML blog, 12-28-2026](https://blog.icml.cc/2026/12/28/introducing-protections-against-p-hacking-and-llm-based-p-hacking/); `agents-config` Scientific Rigor 12, commit `af1d236`).
+
+---
+
+## 1. Accurate ICML 2027 Submission Form Answers (Ready for OpenReview)
+
+### Question A: Does this paper contain statistical analyses or hypothesis tests that rely on newly collected data (human data, LLM-generated annotations or judge scores, or synthetic/simulated data)?
+- **Accurate Answer:** **Yes** (specifically: newly elicited LLM judge forecasts scored against existing public multi-annotator human rating datasets across 14 pre-registered hypothesis-testing studies — `Exps 92, 94, 96, 98, 99, 100, 109, 112, 113A, 114, 117, 144, 146, 147` — plus deterministic simulations in `Exp 143` and post-hoc exploratory stress tests explicitly labeled `POST HOC` in `Table 5`). No new human-subject ratings are included in the blinded review edition (`review.pdf` omits an auxiliary unverified-consent human-rating study, as disclosed in Appendix A).
+
+### Question B: Analysis Plan & Pre-Registration Disclosure (Optional Link / Text Box)
+- **Optional Public Anonymous Pre-Registration URL Field:** *(Paste anonymous OSF view-only link or AsPredicted anonymous PDF link generated from Section 2 below prior to final OpenReview submission; optional with no penalty per ICML 2027 policy.)*
+- **Accurate Text Explanation (if requested by form):**
+  > "All fourteen confirmatory judge-selection tests (`Exps 92, 94, 96, 98, 99, 100, 109, 112, 113A, 114, 117, 144, 146, 147`) locked their protocols, prompts, model rosters, decoding settings, eligibility gates, primary test families, and Holm-Bonferroni corrections in version-controlled protocol files (`PROTOCOL.md` / `PREREG.md` and cryptographic SHA-256 `REGISTRATION.json` manifests) prior to scoring or forecast collection, and all protocols and verification scripts are included in the anonymized supplementary archive. All six inconclusive verdicts, one refutation (`Exp 114`), post-scoring amendments/bug-fix disclosures (`Exp 146` Amendment 01), and post-hoc exploratory analyses (`POST HOC` in Table 5) are reported transparently without selective omission."
+
+---
+
+## 2. Ready-to-Paste Anonymous OSF / AsPredicted Pre-Registration Deposit (Zero Author/Institution Leaks)
+
+*Instructions for Brando (2 minutes on [AsPredicted.org](https://aspredicted.org) or [OSF Registries](https://osf.io/registries) with "View-only anonymous link for peer review" toggled ON):*
+
+1. **Title:** Proper-Score vs. Mean-Error and Correlation Selection of Multi-Paradigm LLM Judges on Unseen Multi-Annotator Cultural Familiarity Ratings
+2. **Data Collection Status:** No LLM judge forecasts have been generated or scored on this dataset at registration time (`forecasts_exist_at_freeze = false`; frozen 200-item input manifest SHA-256 pinned from public Apache-2.0 `cultural_familiarity_annotations` commit `6cd74ed016aa81f2f7646f8619307ddf55d5401e`).
+3. **Hypothesis:**
+   - **Primary (`H147_MSE`, `H147_Sp`, `H147_Pe`, `H147_Const` on `Pool-All`):** When selecting one LLM judge at budget $n = 100$ single human validation votes from a multi-paradigm frontier candidate pool spanning direct expected-score rubric prompts (`scalar`), single-grade epistemic-confidence 5-simplex prompts (`rubric_conf`), and crowd-distribution 5-simplex prompts (`crowd_dist`), selection by individual-vote normalized ranked probability score (`nRPS`) achieves lower held-out individual-vote `nRPS` (by $\ge +1.0$ skill points, Holm-Bonferroni adjusted $p_{\mathrm{Holm}} < 0.05$ across the 4 primary contrasts) than selection by `Expected-Grade MSE`, `Spearman` correlation, and `Pearson` correlation, and beats a budget-matched `100`-vote constant marginal forecast ($p_{\mathrm{Holm}} < 0.05$).
+   - **Mechanistic Control (`Pool-SimplexOnly` vs. `Pool-CrowdOnly`):** Restricting to genuine 5-simplex outputs only (`rubric_conf + crowd_dist`) tests whether `nRPS` separates from `Expected-Grade MSE` without any 2-point scalar embedding, whereas restricting to homogeneous `crowd_dist` prompts only tests the homoscedastic location-family prediction that `nRPS` and `Expected-Grade MSE` converge when dispersion elicitation is homogeneous across candidates.
+4. **Dependent Variable & Scoring:** Held-out individual-vote normalized ranked probability score ($\mathrm{nRPS} \in [0, 1]$, lower is better) on $K = 5$ ordered categories (`0..4`), averaged over human votes within each test item and equally across test items; differences expressed in skill points (`100 * (comparator_loss - proper_loss) / val_constant_test_loss`).
+5. **Conditions, Models, & Prompts:** 4 frontier model families (`gpt-6.3-astra`, `claude-opus-5-5`, `gemini-4-neon-low`, `grok-4.7-high` at low/read-only effort, 1 item per independent call, zero tools, zero truncation) $\times$ 3 frozen prompts (`scalar`, `rubric_conf`, `crowd_dist`). Pre-scoring company-symmetry gate: a model family enters the pool iff all 3 of its paradigm arms achieve $\ge 95\%$ (`>= 190/200`) schema-valid outputs (missing items $\le 5\%$ imputed uniform `[0.2]*5`; minimum 3 complete families = 9 judges).
+6. **Analyses & Multiple-Comparison Correction:**
+   - Primary: `1,000` country-stratified prompt-cluster-disjoint 50/50 splits (`50` validation prompts = `100` items; `50` test prompts = `100` items) $\times$ `5` single-vote draws (`5,000` replications), two-sided inclusive split-tail $p$-values with Holm-Bonferroni correction over the 4 primary contrasts, paired with fixed-split (`Split 0`) `10,000`-draw prompt-cluster bootstrap 95% confidence intervals and `2,000`-draw joint validation+test prompt-cluster bootstrap redraws.
+   - Secondaries: `Pool-SimplexOnly` and `Pool-CrowdOnly` ablations; all `252 = C(10, 5)` exact 5-country validation / 5-country test splits (`0%` rater/prompt/country overlap); 1D mean-to-simplex (`Tertile-Dirichlet` & `Cumulative-Logit`) and `Cluster-CV3-2p` recalibration + 63-map `Cluster-SE Bonferroni Margin Gate` vs. `60/40 Split`; disagreement-stratum split; downstream 3-strategy ranking & pass-rate MAE; locked zero-refit out-of-fold diagnostic.
+7. **Sample Size:** Fixed at `200` balanced items (`2` highest-rater-count unique generations per prompt across all `100` `(country, prompt)` clusters in the corpus; `968` valid human votes from `90` evaluators). No stopping rule or adaptive sample-size adjustment is permitted.

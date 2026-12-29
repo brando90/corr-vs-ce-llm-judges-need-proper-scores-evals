@@ -157,36 +157,38 @@ theorem polarized_k5_sharp_midpoint_worse_than_uniform_and_double_bayes :
 /-!
 ### 4-Item, 3-Class (`Fin 3`) Witness for Strict Four-Way Reversal with Deployment Sign Flip
 Target distributions `pHet` across 4 items:
-- Item 0: `(3/5, 0, 2/5)` -> mean `4/5 = 0.80` (polarized leaning low)
+- Item 0: `(9/10, 0, 1/10)` -> mean `1/5 = 0.20` (polarized leaning low)
 - Item 1: `(11/20, 0, 9/20)` -> mean `9/10 = 0.90` (polarized near center)
 - Item 2: `(9/20, 0, 11/20)` -> mean `11/10 = 1.10` (polarized near center)
-- Item 3: `(2/5, 0, 3/5)` -> mean `6/5 = 1.20` (polarized leaning high)
-Pooled base rate `bPoolHet = (1/2, 0, 1/2)` (mean `1.0`).
+- Item 3: `(1/10, 0, 9/10)` -> mean `9/5 = 1.80` (polarized leaning high)
+Pooled base rate `bPoolHet = (1/2, 0, 1/2)` (mean `1.0`, constant `nRPS = 1/4 = 0.25`).
 
 Candidate Judge 1 (`qScalar`): sharp midpoint-concentrated forecast with exact affine means
-`μ(qScalar) = (9/10, 19/20, 21/20, 11/10)`:
-- Item 0: `(1/10, 9/10, 0)` -> mean `0.90`
+`μ(qScalar) = 1/2 + (1/2) * μ(pHet) = (3/5, 19/20, 21/20, 7/5)`:
+- Item 0: `(2/5, 3/5, 0)` -> mean `0.60`
 - Item 1: `(1/20, 19/20, 0)` -> mean `0.95`
 - Item 2: `(0, 19/20, 1/20)` -> mean `1.05`
-- Item 3: `(0, 9/10, 1/10)` -> mean `1.10`
+- Item 3: `(0, 3/5, 2/5)` -> mean `1.40`
 Notice `μ(qScalar) = 1/2 + (1/2) * μ(pHet)`, so:
 - `qScalar` has `ρ² = 1` (`cov > 0`),
 - `StrictMono (expectedGrade ∘ qScalar)` matching `StrictMono (expectedGrade ∘ pHet)` (perfect rank order!),
-- `avgGradeMSE(qScalar, pHet) = ((0.10)^2 + (0.05)^2 + (0.05)^2 + (0.10)^2) / 4 = 0.00625 = 1/160`.
-Yet `qScalar` collapses polarized mass onto the middle class `1`, losing badly to `bPoolHet` on `nRPS`!
+- `avgGradeMSE(qScalar, pHet) = ((0.40)^2 + (0.05)^2 + (0.05)^2 + (0.40)^2) / 4 = 13/160 = 0.08125`.
+Yet `qScalar` collapses polarized mass onto the middle class `1`, incurring `nRPS = 111/320 = 0.346875 > 1/4`
+(`-38.75%` skill vs. `bPoolHet`)!
 
 Candidate Judge 2 (`qDist`): distributional forecast capturing bimodal spread while perturbing
 and inverting the middle pair's means:
-- Item 0: `(3/5, 0, 2/5)` -> mean `0.80`
-- Item 1: `(2/5, 0, 3/5)` -> mean `1.20` (inverts item 1 vs item 2!)
-- Item 2: `(3/5, 0, 2/5)` -> mean `0.80`
-- Item 3: `(2/5, 0, 3/5)` -> mean `1.20`
+- Item 0: `(9/10, 0, 1/10)` -> mean `0.20`
+- Item 1: `(1/5, 0, 4/5)` -> mean `1.60` (inverts item 1 vs item 2!)
+- Item 2: `(4/5, 0, 1/5)` -> mean `0.40`
+- Item 3: `(1/10, 0, 9/10)` -> mean `1.80`
 Notice:
-- `avgGradeMSE(qDist, pHet) = (0 + (0.30)^2 + (-0.30)^2 + 0) / 4 = 0.18 / 4 = 0.045 = 9/200 > 1/160`
-  (`qDist` has **7.2x worse** Expected-Grade MSE than `qScalar`!),
-- `qDist` strictly inverts item 1 and item 2 (`1.20 > 0.80` while `0.90 < 1.10`),
-- `ρ²(qDist, pHet) < 1`,
-YET `qDist` beats BOTH `qScalar` AND the constant base rate `bPoolHet` on deployed `nRPS`!
+- `avgGradeMSE(qDist, pHet) = (0 + (0.70)^2 + (-0.70)^2 + 0) / 4 = 49/200 = 0.245 > 13/160`
+  (`qDist` has **>3x worse** Expected-Grade MSE than `qScalar`!),
+- `qDist` strictly inverts item 1 and item 2 (`1.60 > 0.40` while `0.90 < 1.10`),
+- `ρ²(qDist, pHet) = 841/1625 < 1`,
+YET `qDist` achieves `nRPS = 23/100 = 0.23 < 1/4` (`+8.00%` skill vs. `bPoolHet`), beating BOTH `qScalar`
+AND the constant base rate `bPoolHet` on deployed `nRPS`!
 -/
 
 def pHet : Fin 4 → Fin 3 → ℝ
@@ -243,17 +245,19 @@ theorem strict_four_way_reversal_with_deployment_sign_flip :
     fin_cases i <;>
     · refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
       · intro k; fin_cases k <;> norm_num [pHet]
-      · simp [Fin.sum_univ_three, pHet]; try norm_num
+      · simp [Fin.sum_univ_three, pHet]; norm_num
       · intro k; fin_cases k <;> norm_num [qScalar]
-      · simp [Fin.sum_univ_three, qScalar]; try norm_num
+      · simp [Fin.sum_univ_three, qScalar]; norm_num
       · intro k; fin_cases k <;> norm_num [qDist]
-      · simp [Fin.sum_univ_three, qDist]; try norm_num
+      · simp [Fin.sum_univ_three, qDist]; norm_num
   · refine ⟨?_, ?_⟩
     · intro k; fin_cases k <;> norm_num [bPoolHet]
-    · simp [Fin.sum_univ_three, bPoolHet]; try norm_num
+    · simp [Fin.sum_univ_three, bPoolHet]; norm_num
   · intro k
-    fin_cases k <;>
-    · simp [Fin.sum_univ_four, pHet, bPoolHet]; try norm_num
+    fin_cases k
+    · simp [Fin.sum_univ_four, pHet, bPoolHet]; norm_num
+    · simp [Fin.sum_univ_four, pHet, bPoolHet]
+    · simp [Fin.sum_univ_four, pHet, bPoolHet]; norm_num
   · simp [avgGradeMSE, expectedGrade, Fin.sum_univ_four, Fin.sum_univ_three, qScalar, qDist, pHet]
     norm_num
   · simp [empCov4, empMean4, expectedGrade, Fin.sum_univ_four, Fin.sum_univ_three, qScalar, pHet]
@@ -265,11 +269,11 @@ theorem strict_four_way_reversal_with_deployment_sign_flip :
           Fin.sum_univ_four, Fin.sum_univ_three, qDist, pHet]
     norm_num
   · intro i j hij
-    fin_cases i <;> fin_cases j <;>
-      simp [expectedGrade, Fin.sum_univ_three, pHet] at hij ⊢ <;> try norm_num
+    fin_cases i <;> fin_cases j <;> revert hij <;>
+      simp [expectedGrade, Fin.sum_univ_three, pHet] <;> norm_num
   · intro i j hij
-    fin_cases i <;> fin_cases j <;>
-      simp [expectedGrade, Fin.sum_univ_three, qScalar] at hij ⊢ <;> try norm_num
+    fin_cases i <;> fin_cases j <;> revert hij <;>
+      simp [expectedGrade, Fin.sum_univ_three, qScalar] <;> norm_num
   · simp [expectedGrade, Fin.sum_univ_three, qDist]; norm_num
   · simp [avgExpectedRPS4, expectedRPS, rpsSingle, cdf, indCdf,
           Fin.sum_univ_four, Fin.sum_univ_three, Fin.sum_univ_two, bPoolHet, qScalar, pHet]

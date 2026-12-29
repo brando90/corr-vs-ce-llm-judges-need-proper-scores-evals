@@ -168,3 +168,58 @@ Restricting test evaluation strictly to raters disjoint from each validation dra
 Two findings clarify the MSE tie despite the $+30.89$~sp dispersion ceiling: (i) all six frontier judges already capture $+18.52$ to $+27.10$~sp over their own mean-matched sharp forecasts; and (ii) subgroup stratification reveals a sharp dissociation---on non-polarized items (59.7\%) raw $\nRPS$ beats the constant by $+12.45$ $[+8.45,+17.02]$~sp (1,000/1,000 positive), whereas on polarized items (40.3\%) even the proper-selected frontier judge trails the constant by $-1.95$ $[-5.90,+2.45]$~sp (81.6\% negative) while gains over correlation double ($+1.39/{+}1.14$~sp).
 Secondaries confirm stability across matched budgets ($50\times 2$: $+1.03/{+}0.88/{+}0.05/{+}5.88$~sp; $20\times 5$: $+1.18/{+}0.90/{+}0.06/{+}6.25$~sp), recalibration (CV3-Pr+2p $+8.33$ $[+4.94,+10.94]$~sp vs.\ constant, 200/200 positive, tying Sp/Pe/MSE+2p within $0.03$~sp; Shrink $+0.30$~sp), downstream decisions (9--11 test-split subcategories $\tau_b$ $0.871$ vs.\ $0.877/0.878/0.868$; binary pass-rate $\ge 2$ MAE $4.55$ vs.\ $5.08/4.91/4.30$ and constant $4.04$~pp), and diagnostics (direct 5-fold OOF predicts $+1.07/{+}0.86$~sp vs.\ observed $+1.05/{+}0.82$~sp, whereas applying Exp.~116's locked one-feature linear coefficients gives $+0.82/{+}0.39$~sp, missing the $+1.0$~sp Spearman threshold).
 In a post-QA correction (\texttt{analyze\_exp146\_postqa\_corrections.py}) repairing a NumPy fancy-indexing axis bug in the frozen 60/40 comparator and matching Exp.~145's exact 63-map grid (0.0\% boundary hits), Always ($+8.27$~sp), Zero-Margin CV ($+8.03$~sp), and 60/40 Split ($+6.39$~sp, 0.5\% bad deploys) all outperform the conservative Cluster-SE Bonferroni margin gate ($+1.99$~sp, 0\% bad deploys; margin minus 60/40 $= -4.40$ $[-8.72,-0.64]$~sp).
+
+\subsection{Preregistered multi-paradigm vs.\ homogeneous frontier study on ACL 2025 Cultural Familiarity (147)}
+\label{app:exp147}
+Why did raw $\nRPS$ and expected-grade MSE average within $0.06$~sp in Exps.~144 and 146 despite large dispersion ceilings?
+In Exp.~147A (\texttt{MeanVsDist147.lean}, 7 Lean~4.36.0 theorems, 0 \texttt{sorry}, standard axioms; 25,000 numerical checks), we proved both sides of the mechanism: (i) when candidate judges share a homoscedastic per-cutpoint affine location family $F_c(q_i){=}a_c{-}b_c\mu_{q,i}$, excess $\nRPS$ equals $(\frac{1}{K-1}\sum_c b_c^2)\,\mathrm{MSE}(\mu_q,\mu_{p^*})$, inducing the \emph{exact same} judge ranking as expected-grade MSE; whereas (ii) when candidates differ in forecast spread across evaluation paradigms, a 4-item 3-class witness gives strictly lower MSE ($13/160 < 49/200$), $\rho^2{=}1 > 841/1625$, and exact rank order for a sharp judge that loses to the constant base rate ($111/320 > 1/4$, $-38.75\%$ skill) while a distributional judge beats the constant ($23/100 < 1/4$, $+8.00\%$ skill), and on $K{=}5$ matched-mean consensus vs.\ polarized items every 1D mean-only recalibrator $H(\E_q[Y])$ incurs excess $\nRPS \ge 1/16$.
+
+To test both regimes prospectively on a single unseen corpus, we preregistered Exp.~147B (\texttt{PREREG.md} and \texttt{REGISTRATION.json} committed with zero forecasts on disk) on Apache-2.0 \texttt{cultural\_\allowbreak familiarity\_\allowbreak annotations} \citep{lertvittayakumjorn2025cultural} ($K{=}5$ Cultural Familiarity 0--4; 200 balanced AI-generated stories across 100 unique \texttt{(country, prompt)} clusters in 10 countries, 2 system responses per prompt across \texttt{Vanilla}, \texttt{KB\_RAG}, and \texttt{Search\_Grounded}; 968 valid ratings from 90 country-native evaluators, median 5.0 / min 3 raters, max 3,740 chars, 0\% truncation; full-sample constant $\nRPS=0.1559$, Bessel-unbiased truthful floor $0.1173 = +24.75$~sp).
+Each of 4 frontier models was elicited strictly one story per independent call under three preregistered paradigms (12 candidate judges, 2,400/2,400 = 100.00\% unique valid forecasts, 0 errors): (1)~\texttt{scalar} (expected score $\in[0,4]$ mapped to its exact-mean adjacent 2-point PMF), (2)~\texttt{rubric\_conf} (5-bin epistemic probability over a single consensus rubric grade), and (3)~\texttt{crowd\_dist} (5-bin forecast of the country-native human rater distribution).
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Candidate judge (4 cos.\ $\times$ 3 paradigms) & Raw $\nRPS$ & Skill vs.\ const (sp) & Spearman $\rho$ & Pearson $r$ & Vote MSE & Spread vs.\ sharp (sp) \\
+\midrule
+Gemini 4 Neon (low) --- crowd-dist ($\Delta^4$) & \textbf{0.1647} & \textbf{$-$5.69} & 0.219 & 0.233 & 1.375 & +20.87 \\
+Claude Opus 5.5 --- crowd-dist ($\Delta^4$) & 0.1675 & $-$7.45 & 0.200 & 0.197 & 1.389 & +23.81 \\
+GPT-6.3 Astra --- crowd-dist ($\Delta^4$) & 0.1684 & $-$8.04 & 0.265 & 0.270 & 1.405 & +20.90 \\
+Grok 4.7 (high) --- crowd-dist ($\Delta^4$) & 0.1720 & $-$10.34 & 0.255 & 0.245 & 1.457 & +24.11 \\
+Gemini 4 Neon (low) --- scalar (2-pt) & 0.1962 & $-$25.85 & 0.262 & 0.260 & \textbf{1.368} & $-$0.00 \\
+Gemini 4 Neon (low) --- rubric-conf ($\Delta^4$) & 0.1969 & $-$26.34 & 0.238 & 0.261 & 1.659 & +20.42 \\
+GPT-6.3 Astra --- scalar (2-pt) & 0.1996 & $-$28.06 & 0.247 & 0.259 & 1.407 & $-$0.00 \\
+Claude Opus 5.5 --- rubric-conf ($\Delta^4$) & 0.2037 & $-$30.67 & 0.194 & 0.192 & 1.729 & +22.45 \\
+Claude Opus 5.5 --- scalar (2-pt) & 0.2106 & $-$35.11 & 0.164 & 0.175 & 1.489 & $-$0.00 \\
+GPT-6.3 Astra --- rubric-conf ($\Delta^4$) & 0.2183 & $-$40.08 & \textbf{0.286} & \textbf{0.306} & 1.834 & +16.02 \\
+Grok 4.7 (high) --- scalar (2-pt) & 0.2264 & $-$45.22 & 0.145 & 0.153 & 1.647 & $-$0.00 \\
+Grok 4.7 (high) --- rubric-conf ($\Delta^4$) & 0.2372 & $-$52.18 & 0.187 & 0.223 & 2.085 & +19.29 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Across 1,000 outer country-stratified 50/50 prompt-cluster splits ($\times 5$ single-vote draws of $n{=}100$, 0\% prompt overlap, Holm-4 floor $0.0080$), our controlled three-pool comparison on the exact same 200 items isolates when selectors separate versus tie:
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Pool ($n{=}100$, 1,000 splits) & vs.\ MSE (sp) & vs.\ Sp (sp) & vs.\ Pe (sp) & vs.\ Const (sp) & MSE vs.\ Const \\
+\midrule
+\texttt{Pool-All} ($J{=}12$, primary) & +9.99 $[+0.00,+22.48]$ & \textbf{+17.72 $[+3.41,+34.10]$} & \textbf{+21.67 $[+4.26,+37.65]$} & $-$5.69 $[$-$11.05,$-$0.21]$ & $-$15.67 $[$-$29.43,$-$4.04]$ \\
+\texttt{Pool-SimplexOnly} ($J{=}8$, $\Delta^4$) & +0.40 $[$-$0.68,+1.88]$ & +16.22 $[+1.12,+33.96]$ & \textbf{+20.10 $[+1.34,+39.02]$} & $-$5.64 $[$-$10.95,$-$0.55]$ & $-$6.04 $[$-$11.75,$-$0.89]$ \\
+\texttt{Pool-CrowdOnly} ($J{=}4$, homog.) & +0.37 $[$-$0.74,+1.93]$ & +1.94 $[$-$0.35,+5.11]$ & +1.85 $[$-$0.26,+5.04]$ & $-$5.69 $[$-$11.11,$-$0.18]$ & $-$6.06 $[$-$11.80,$-$0.41]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On \texttt{Pool-All}, raw $\nRPS$ selects a \texttt{crowd\_dist} judge on 100.0\% of the 5,000 draws (mean test $\nRPS$ $0.1670$ vs.\ MSE $0.1827$, Spearman $0.1949$, Pearson $0.2011$, constant $0.1580$).
+Against correlation, the highest-Spearman ($0.286$) and highest-Pearson ($0.306$) candidate is GPT-6.3 Astra \texttt{rubric\_conf} ($-40.08$~sp raw skill, rank 10/12), so raw $\nRPS$ returns \textbf{CONFIRMED} (+17.72 $[+3.41,+34.10]$~sp vs.\ Spearman, 1,000/1,000 positive splits, $p_{\text{Holm}}{=}0.0080$; +21.67 $[+4.26,+37.65]$~sp vs.\ Pearson, 999/1,000 positive, $p_{\text{Holm}}{=}0.0120$).
+Against expected-grade MSE, Gemini~4 Neon \texttt{scalar} achieves the lowest individual-vote MSE ($1.368$ vs.\ $1.375$ for \texttt{crowd\_dist}) despite zero spread ($-25.85$ vs.\ $-5.69$~sp), so MSE selects 2-point \texttt{scalar} judges on 47.7\% of draws (disagreeing with $\nRPS$ on 2,864/5,000 = 57.3\% of draws) and yields a +9.99 $[+0.00,+22.48]$~sp mean gain for $\nRPS$ (932/1,000 positive splits, 68/1,000 tied at $0.00$ when MSE picks the same \texttt{crowd\_dist} judge across all 5 draws, including split~0 draw~0, leaving two-sided split-tail $p_{\text{Holm}}{=}0.1379$, \textbf{NOT\_CONFIRMED}).
+Crucially, once 2-point \texttt{scalar} embeddings are excluded (\texttt{Pool-SimplexOnly}, $J{=}8$), MSE also rejects \texttt{rubric\_conf} via its worse mean error ($1.659$--$2.085$ vs.\ $1.375$--$1.457$) and converges with $\nRPS$ (+0.40 $[$-$0.68,+1.88]$~sp, $p_{\text{Holm}}{=}0.9151$, matching homogeneous \texttt{Pool-CrowdOnly} +0.37 $[$-$0.74,+1.93]$~sp, $p_{\text{Holm}}{=}0.9411$), while \texttt{Pool-SimplexOnly} still beats Pearson by +20.10 $[+1.34,+39.02]$~sp ($p_{\text{Holm}}{=}0.0480$; split-0 cluster bootstrap +31.12 $[+19.24,+44.65]$~sp, $p_{\text{boot}}{=}0.0002$).
+Central 95\% multi-split intervals above describe split-sampling stability over the 100 prompt clusters rather than superpopulation coverage.
+All 252 exact 5-country validation / 5-country test splits (0\% country, prompt, or rater overlap) preserve the pattern: +10.09 $[$-$0.51,+23.41]$~sp on \texttt{Pool-All} (200/252 positive), +0.33 $[$-$0.87,+2.10]$~sp on \texttt{Pool-SimplexOnly}, and +0.20 $[$-$0.96,+1.83]$~sp on \texttt{Pool-CrowdOnly}; gains over MSE on \texttt{Pool-All} are larger on high-disagreement stories (\texttt{range\,$\ge 2$}, 113 items: +11.40 vs.\ low-disagreement +7.65~sp).
+Fitting 1D mean-only distributional recalibrators onto the MSE-selected judge closes the \texttt{Pool-All} gap (\texttt{CV3-Pr+2p} vs.\ \texttt{Mean$\to$Cumulative-Logit} $-$1.71 $[$-$4.40,+0.95]$~sp; vs.\ \texttt{Mean$\to$Tertile-Dirichlet} $-$1.16 $[$-$6.87,+3.73]$~sp; vs.\ \texttt{MSE+2p} +3.66~sp; vs.\ constant $-$0.96 $[$-$6.25,+2.92]$~sp).
+Because all 12 raw judges trail the constant ($-5.69$ to $-52.18$~sp; \textbf{DOES\_NOT\_BEAT\_CONSTANT}), naive zero-margin 63-map CV deploys on 74.4\% of draws ($-$1.66~sp; Always $-$1.76~sp; 60/40 Split $-$0.54~sp, 18.6\% deploy), whereas Exp.~145's Cluster-SE Bonferroni Margin gate abstains on 99.6\% of draws ($-$0.01~sp, 1.2\% boundary hits; margin minus zero-margin $= +1.65$~sp, margin minus 60/40 $= +0.53$~sp); downstream pass-rate ($\ge 3$) MAE is $9.17$/$8.71$~pp for proper/MSE vs.\ $18.80$/$21.35$~pp for Sp/Pe (constant $4.96$~pp; 3-strategy $\tau_b$: $0.587$ vs.\ $0.590/0.676/0.661$), and direct 5-fold validation OOF predicts $+9.66$~sp vs.\ MSE and $+17.18/+20.81$~sp vs.\ Sp/Pe (locked Exp.~116 1-feature: $+15.90/+19.26$~sp, 100\% regime match).

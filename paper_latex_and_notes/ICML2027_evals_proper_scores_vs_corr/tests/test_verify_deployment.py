@@ -28,8 +28,9 @@ def test_clean_manuscript_and_receipts():
 
 def test_each_numeric_entry_in_every_row_is_checked_locally():
     count = 0
-    # Ignore unrelated tables elsewhere in the deployment appendix.
-    body = "\n".join(re.findall(r"\\begin\{tabular\}\{[^{}]*\}(.*?)\\end\{tabular\}", TEXT, re.S))
+    # Ignore unrelated tables (e.g. Exp 145, checked by verify_numbers.py) elsewhere in the deployment appendix.
+    scoped_tex = TEXT.split(r"\paragraph{Margin-corrected abstention across multiple splits (145).}")[0]
+    body = "\n".join(re.findall(r"\\begin\{tabular\}\{[^{}]*\}(.*?)\\end\{tabular\}", scoped_tex, re.S))
     for match in re.finditer(r"(?m)^([^&\n]+?) & (.+?) \\\\$", body):
         if match[1] not in {v for labels in check.PANELS.values() for v in labels.values()}:
             continue

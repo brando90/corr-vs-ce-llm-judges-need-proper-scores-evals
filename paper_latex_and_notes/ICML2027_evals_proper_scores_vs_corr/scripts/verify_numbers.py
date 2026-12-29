@@ -6,7 +6,7 @@ from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
 REPO = Path(os.environ.get("VERIFY_NUMBERS_REPO", str(PAPER.parents[1])))
-EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "764"))
+EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "800"))
 
 tex_files = [
     PAPER / "main.tex",
@@ -107,6 +107,9 @@ REQUIRED_ARTIFACTS = [
     "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/results/numerical_check_145.json",
     "experiments/145_lean_winners_curse_abstention_theory_and_multisplit_nested_fallback_start_27Dec2026/results/exp145_summary.json",
     "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/results/exp146_results.json",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/lean_check_147_report.json",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/numerical_check_147.json",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/exp147_results.json",
 ]
 missing_artifacts = [rel for rel in REQUIRED_ARTIFACTS if not (REPO / rel).is_file()]
 if missing_artifacts:
@@ -821,10 +824,11 @@ PREREG_VERDICTS = {
     "117": _load_one("experiments/117_*/results/exp117_results.json")["headline_verdict_n100"],
     "144": _load_one("experiments/144_*/results/exp144_results.json")["verdict_relative_vs_corr"],
     "146": _load_one("experiments/146_*/results/exp146_results.json")["verdict_relative_vs_corr"],
+    "147": _load_one("experiments/147_*/results/exp147_results.json")["verdict_relative_vs_corr"],
 }
 _tally = {v: sum(1 for x in PREREG_VERDICTS.values() if x.split()[0] == v) for v in ("CONFIRMED", "INCONCLUSIVE", "REFUTED")}
 _n, _c, _i, _r = len(PREREG_VERDICTS), _tally["CONFIRMED"], _tally["INCONCLUSIVE"], _tally["REFUTED"]
-_fc = sum(1 for k in ("112", "113A", "114", "117", "144", "146") if PREREG_VERDICTS[k] == "CONFIRMED")  # frontier-only pools
+_fc = sum(1 for k in ("112", "113A", "114", "117", "144", "146", "147") if PREREG_VERDICTS[k] == "CONFIRMED")  # frontier-only pools
 _W = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
       "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen"]
 checks += 2
@@ -1340,6 +1344,46 @@ check_signed_in(e146["secondary_rater_disjoint"]["vs_constant_sp"]["mean"], "Exp
 check_signed_in(e146["secondary_subgroups"]["polarized"]["const"]["mean"], "Exp146 polarized vs const", "sections/D_individual.tex")
 check_signed_in(e146["secondary_subgroups"]["nonpolarized"]["const"]["mean"], "Exp146 nonpolarized vs const", "sections/D_individual.tex")
 check_signed_in(e146["secondary_recalibrated_n100"]["ccv3_minus_const"]["mean"], "Exp146 recal vs const", "sections/D_individual.tex")
+
+# Exp 147A Lean + numerical checks + Exp 147B preregistered unseen ACL 2025 CulturalFamiliarity 3-paradigm study
+e147_l = json.loads((REPO / "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/lean_check_147_report.json").read_text())
+e147_n = json.loads((REPO / "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/numerical_check_147.json").read_text())
+e147 = json.loads((REPO / "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/exp147_results.json").read_text())
+checks += 4
+if e147_l.get("outcome") != "passed" or e147_l.get("problems") or e147_l.get("exit_code") != 0:
+    errors.append("Exp147A Lean check failed")
+if "warning:" in e147_l.get("output_tail", "").lower():
+    errors.append("Exp147A Lean check had compiler/linter warnings")
+if e147_n.get("outcome") != "passed" or e147_n.get("executed_checks") != 25000 or e147_n.get("failures") != 0:
+    errors.append("Exp147A numerical check failed")
+if e147.get("n_items") != 200 or e147.get("n_splits") != 1000 or e147.get("n_usable_judges") != 12:
+    errors.append(f"Exp147B metadata mismatch: {e147.get('n_items')}/{e147.get('n_splits')}/{e147.get('n_usable_judges')}")
+for decl in (
+    "MeanVsDist147.homoscedastic_affine_cdf_excess_eq_const_mul_mse",
+    "MeanVsDist147.homoscedastic_location_family_same_strict_order",
+    "MeanVsDist147.polarized_k5_sharp_midpoint_worse_than_uniform_and_double_bayes",
+    "MeanVsDist147.strict_four_way_reversal_with_deployment_sign_flip",
+    "MeanVsDist147.finite_n_mse_vs_nrps_opposite_deployment_convergence",
+    "MeanVsDist147.matched_mean_k5_consensus_vs_polarized_any_mean_recal_lb",
+    "MeanVsDist147.mean_vs_dist_witness_satisfiable",
+):
+    checks += 2
+    if decl not in e147_l.get("axioms", {}) or not set(e147_l["axioms"][decl]).issubset(core_axioms):
+        errors.append(f"Exp147A axiom check failed for {decl}")
+    if decl.split(".", 1)[1] not in _e131_app_tex:
+        errors.append(f"Exp147A Lean decl {decl} missing from sections/A_appendix.tex")
+check_in("111/320", "Exp147A witness sharp loss", "sections/02_theory.tex")
+check_in("23/100", "Exp147A witness dist loss", "sections/02_theory.tex")
+p147_all = e147["primary_pool_all"]["primary_4test_holm"]
+p147_sim = e147["secondary_pool_simplex_only"]["primary_4test_holm"]
+p147_crd = e147["secondary_pool_crowd_only"]["primary_4test_holm"]
+for k in ("vs_mse_sp", "vs_spearman_sp", "vs_pearson_sp", "vs_constant_sp"):
+    check_signed_in(p147_all[k]["mean"], f"Exp147 Pool-All {k}", "sections/D_individual.tex")
+    check_signed_in(p147_sim[k]["mean"], f"Exp147 Pool-SimplexOnly {k}", "sections/D_individual.tex")
+    check_signed_in(p147_crd[k]["mean"], f"Exp147 Pool-CrowdOnly {k}", "sections/D_individual.tex")
+check_signed_in(p147_all["vs_mse_sp"]["mean"], "Exp147 Pool-All vs_mse in 04b", "sections/04b_stress_tests.tex")
+check_signed_in(p147_sim["vs_mse_sp"]["mean"], "Exp147 Pool-Simplex vs_mse in 04b", "sections/04b_stress_tests.tex")
+check_signed_in(p147_crd["vs_mse_sp"]["mean"], "Exp147 Pool-Crowd vs_mse in 04b", "sections/04b_stress_tests.tex")
 # ---------------------------------------------------------------------------
 
 

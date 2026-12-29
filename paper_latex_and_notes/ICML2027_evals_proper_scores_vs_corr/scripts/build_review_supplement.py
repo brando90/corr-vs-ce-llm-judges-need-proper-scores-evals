@@ -499,7 +499,7 @@ def sanitize(path, data):
 
 
 def readme(members):
-    text = base._readme_bytes(list(members)).decode().replace("through 146.", "through 146 (review edition).")
+    text = base._readme_bytes(list(members)).decode().replace("through 147.", "through 147 (review edition).")
     text = edition.once(text, r"^- Experiment 111 .*\n")
     text = edition.once(text, r"from this archive\. For example, run_exp131\.py [\s\S]*?those results\.",
                         "from this archive. Those scripts document the methods for inspection.")
@@ -633,7 +633,7 @@ With that setup, run from experiments/exp142.
     PROGRAM="$PWD/check_batch.py"
     (cd "$DATA142" && for i in 0 6 7 9; do python3 "$PROGRAM" "$i"; done)
 
-## Experiments 144, 145, and 146 (Round 21--22 Unseen Frontier & Abstention Studies)
+## Experiments 144, 145, 146, and 147 (Round 21--23 Unseen Frontier & Abstention Studies)
 
 - **Experiment 144 (`experiments/exp144/`):** Preregistered unseen MIT-licensed HANNA
   study ($K=5$, 288 stories / 96 prompts, 6 frontier judges, 1 item/call, 1,728 valid
@@ -651,6 +651,14 @@ With that setup, run from experiments/exp142.
   Re-run `python3 scripts/analyze_exp146.py` and `python3 -m pytest -q tests/test_exp146_guards.py`
   directly from `experiments/exp146/` (de-identified human votes, anonymized rater hashes, and
   sanitized forecasts included; zero raw comment text inside the archive).
+- **Experiment 147 (`experiments/exp147/`):** Lean 4.36.0 location-family vs. 4-way
+  reversal proofs (`lean/MeanVsDist147.lean`, 7 declarations, 25,000 numerical checks)
+  and preregistered unseen Apache-2.0 ACL 2025 Cultural Familiarity multi-paradigm study
+  ($K=5$, 200 stories across 100 prompt clusters in 10 countries, 968 human ratings,
+  12 frontier judges across 4 companies and 3 elicitation paradigms,
+  1,000 country-stratified splits + 252 exact country/rater-disjoint splits).
+  Re-run `python3 scripts/analyze_exp147.py` and `python3 -m pytest -q tests/test_exp147_guards.py`
+  directly from `experiments/exp147/` (zero raw prompt/story text inside the archive).
 
 ## Adapted data in Experiment 94""")
     return text.encode()
@@ -803,6 +811,24 @@ def audit(members):
     require(p146_corr["frozen_primary_unchanged"] is True and "b1_margin_gate_corrected_exact_exp145_grid" in p146_corr,
             "Missing Exp 146 post-QA amendment")
 
+    l147 = decode(members["experiments/exp147/results/lean_check_147_report.json"])
+    require(l147["outcome"] == "passed" and not l147["problems"] and len(l147["axioms"]) == 7, "Exp 147 Lean check mismatch")
+    r147 = decode(members["experiments/exp147/results/exp147_results.json"])
+    require(r147["n_items"] == 200 and r147["n_splits"] == 1000 and r147["n_usable_companies"] >= 3
+            and r147["n_usable_judges"] == 3 * r147["n_usable_companies"], "Unexpected Exp 147 results")
+    _audit_holm4(r147["primary_pool_all"]["primary_4test_holm"], "Exp147-PoolAll")
+    _audit_holm4(r147["secondary_pool_simplex_only"]["primary_4test_holm"], "Exp147-SimplexOnly")
+    _audit_holm4(r147["secondary_pool_crowd_only"]["primary_4test_holm"], "Exp147-CrowdOnly")
+    for j147 in r147["usable_judges"]:
+        ids147, val147 = set(), set()
+        for line in members[f"experiments/exp147/forecasts/{j147}.jsonl"].decode("utf-8").splitlines():
+            if line.strip():
+                rec = decode(line)
+                ids147.add(rec["item_id"])
+                if rec.get("valid"):
+                    val147.add(rec["item_id"])
+        require(len(ids147) == 200 and len(val147) >= 190, f"Exp 147 {j147} incomplete forecasts")
+
 
 def scan(path, prefixes=None):
     with zipfile.ZipFile(path) as archive:
@@ -815,7 +841,7 @@ def scan(path, prefixes=None):
             "leaks": [], "forecasts138": 7200, "holm_checks137": 20, "holm_checks138": 4,
             "holm_checks139": {"multi_vote": 10, "single_vote_diagnostic": 5},
             "holm_checks140": 6, "holm_checks141": 18, "forecasts142": 3600, "holm_checks142": 4,
-            "forecasts144": 1728, "lean_decls145": 7, "forecasts146": 1800, "holm_checks146": 4}
+            "forecasts144": 1728, "lean_decls145": 7, "forecasts146": 1800, "holm_checks146": 4, "lean_decls147": 7, "forecasts147": 2400, "holm_checks147": 12}
 
 
 def write_archive(staged, out):

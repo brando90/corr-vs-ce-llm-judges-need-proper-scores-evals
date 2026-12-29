@@ -514,6 +514,38 @@ CURATED_EXPT_FILES = [
     "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/results/exp146_results.json",
     "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/results/exp146_postqa_corrections.json",
     "experiments/146_preregistered_unconfounded_unseen_d3code_polarized_frontier_selection_start_28Dec2026/results/exp146_per_judge.csv",
+    # Exp 147 Lean 4.36.0 location-family vs. 4-way reversal + preregistered unseen ACL 2025 CulturalFamiliarity 3-paradigm study
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/PREREG.md",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/PROTOCOL.md",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/REGISTRATION.json",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/README.md",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results.md",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/HOW_TO_READ_RESULTS.md",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/roster_provenance.json",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/lean/lakefile.toml",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/lean/lake-manifest.json",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/lean/lean-toolchain",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/lean/MeanVsDist147.lean",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/data/frozen_items_manifest.json",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/data/human_ratings.json",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/forecasts/anthropic__claude-opus-5-5__crowd_dist.jsonl",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/forecasts/anthropic__claude-opus-5-5__rubric_conf.jsonl",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/forecasts/anthropic__claude-opus-5-5__scalar.jsonl",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/forecasts/google__gemini-4-neon-low__crowd_dist.jsonl",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/forecasts/google__gemini-4-neon-low__rubric_conf.jsonl",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/forecasts/google__gemini-4-neon-low__scalar.jsonl",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/forecasts/openai__gpt-6.3-astra__crowd_dist.jsonl",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/forecasts/openai__gpt-6.3-astra__rubric_conf.jsonl",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/forecasts/openai__gpt-6.3-astra__scalar.jsonl",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/forecasts/xai__grok-4.7-high__crowd_dist.jsonl",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/forecasts/xai__grok-4.7-high__rubric_conf.jsonl",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/forecasts/xai__grok-4.7-high__scalar.jsonl",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/scripts/numerical_check_147.py",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/scripts/analyze_exp147.py",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/tests/test_exp147_guards.py",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/lean_check_147_report.json",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/numerical_check_147.json",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/exp147_results.json",
 ]
 
 
@@ -610,7 +642,7 @@ def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
         if "command" in obj:
             obj["command"] = "lake env lean SimplexMonotoneSeparation131.lean (copy with #print axioms appended)"
         return (json.dumps(obj, indent=2) + "\n").encode("utf-8")
-    if ("144_preregistered_unconfounded_unseen_hanna_" in rel_path or "146_preregistered_unconfounded_unseen_d3code_" in rel_path) and rel_path.endswith(".jsonl"):
+    if ("144_preregistered_unconfounded_unseen_hanna_" in rel_path or "146_preregistered_unconfounded_unseen_d3code_" in rel_path or "147_preregistered_lean_and_unseen_acl2025_" in rel_path) and rel_path.endswith(".jsonl"):
         cleaned = []
         for line in data.decode("utf-8").splitlines():
             if line.strip():
@@ -661,6 +693,14 @@ def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
         if "command" in obj:
             obj["command"] = "lake env lean AbstentionGate145.lean (copy with #print axioms appended)"
         return (json.dumps(obj, indent=2) + "\n").encode("utf-8")
+    if rel_path.endswith("lean_check_147_report.json"):
+        obj = json.loads(data.decode("utf-8"))
+        obj["project"] = "code/exp147_lean"
+        if "file" in obj:
+            obj["file"] = "code/exp147_lean/MeanVsDist147.lean"
+        if "command" in obj:
+            obj["command"] = "lake env lean MeanVsDist147.lean (copy with #print axioms appended)"
+        return (json.dumps(obj, indent=2) + "\n").encode("utf-8")
     if rel_path.endswith("numerical_check_exp110.py"):
         text = data.decode("utf-8").replace(
             'NUMERIC_CHECK_DIR = Path.home() / ".gemini/config/skills/proof-lean-numeric/scripts"',
@@ -690,8 +730,8 @@ def _readme_bytes(members: list[str]) -> bytes:
         "# Anonymous Supplementary Material (ICML 2027)\n\n"
         "This archive contains the double-blind anonymized paper sources, Lean 4.36.0 formal\n"
         "proofs (`experiments/exp90/`, `experiments/exp95/`, `experiments/exp108/`, `experiments/exp110/`,\n"
-        "`experiments/exp115/`, `experiments/exp119/`, `experiments/exp122/`, `experiments/exp125/`, `experiments/exp127/`, `experiments/exp130/`, `experiments/exp131/`, `experiments/exp145/`), and de-identified\n"
-        "analysis scripts and summary tables for selected experiments through 146.\n\n"
+        "`experiments/exp115/`, `experiments/exp119/`, `experiments/exp122/`, `experiments/exp125/`, `experiments/exp127/`, `experiments/exp130/`, `experiments/exp131/`, `experiments/exp145/`, `experiments/exp147/`), and de-identified\n"
+        "analysis scripts and summary tables for selected experiments through 147.\n\n"
         "## Reproduce Experiments 94, 132 and 133 offline\n\n"
         "Use a fresh copy. The commands overwrite the result files in that copy.\n"
         "With Python 3.11, NumPy 2.2.6, SciPy 1.16.3 and pytest 9.0.3, run from the extracted root\n\n"

@@ -35,37 +35,26 @@ All 18 sets (+99, 100) & Pe. & +9.17 [5.99, 12.35] & [1.46, 16.88] (.0226) \\
 \subsection{When Does the Choice Matter?}
 \label{sec:stress}
 \paragraph{The pool sets the opportunity for improvement.}
-On FRANK \citep{pagnoni2021understanding}, all seven open-weight judges trail the base rate, even though proper selection saves +21.24/+12.15~sp against Spearman/Pearson (109).
-The open-weight prompt assumed one sentence and 50.5\% of its intercept fits hit the clipping bound. All six frontier judges exceed the base rate and the gains are smaller, +4.42/+2.77~sp (113A).
-The two studies share 198 articles but evaluate different numbers of summaries, so the gap cannot be attributed to judge quality alone.
-On HelpSteer2, five eligible frontier judges with truncated inputs (112) yield +7.14/+4.76~sp.
-On Arena (114), the selectors agree on a winner in 70.25\% of resamples, leaving little to gain (\cref{fig:phase}).
+On FRANK \citep{pagnoni2021understanding}, all seven open-weight judges trail the base rate while proper selection saves +21.24/+12.15~sp over Spearman/Pearson (109; one-sentence prompt, 50.5\% clipped intercepts); all six frontier judges beat the base rate with smaller gains, +4.42/+2.77~sp (113A; sharing 198 articles at different summary counts).
+HelpSteer2's five eligible frontier judges (truncated inputs; 112) yield +7.14/+4.76~sp, whereas Arena selectors agree in 70.25\% of resamples (114; \cref{fig:phase}).
 
-On fixed splits, constant fallback saved 45.69~sp on Humicroedit (all fits at boundary) but cost 0.23~sp on open-weight FRANK, while 1,339/1,364 accepted XSumFaith judges lost to the constant; on 8 panels with a 63-map grid (100 cluster splits; Exp~145B), a cluster-SE margin gate cures Humicroedit's winner's curse ($-1.33\to 0.00$~sp, 0/8 intervals wholly $<0$), trading conservatism on smaller-cluster pools (\cref{app:deployment}).
-On unseen 1-item/call HANNA \citep{chhun2022hanna} (144) and polarized D3CODE \citep{davani2024d3code} (146, \prereg), raw $\nRPS$ yields $+12.06/{+}10.38$ and $+1.05/{+}0.82$~sp vs.\ Sp/Pe (both Holm-4 INCONCLUSIVE), beats the constant on D3CODE ($+5.81$~sp, 1,000/1,000 splits; rater-disjoint $+5.70$~sp; polarized $-1.95$~sp), and averages near MSE ($-0.03/{+}0.06$~sp) where all six judges output spread ($+18.5$--$+27.1$~sp vs.\ sharp; \cref{app:individual}).
+On fixed splits, constant fallback saved 45.69~sp on Humicroedit (all fits at boundary) yet cost 0.23~sp on open-weight FRANK, and 1,339/1,364 accepted XSumFaith judges trailed the constant; across 8 panels on a 63-map grid (100 cluster splits; Exp~145B), a cluster-SE margin gate cures Humicroedit's winner's curse ($-1.33\to 0.00$~sp, 0/8 CIs wholly $<0$), trading conservatism on few-cluster pools (\cref{app:deployment}).
+On unseen 1-item/call HANNA \citep{chhun2022hanna} (144) and polarized D3CODE \citep{davani2024d3code} (146, \prereg), raw $\nRPS$ yields $+12.06/{+}10.38$ and $+1.05/{+}0.82$~sp vs.\ Sp/Pe (Holm-4 INCONCLUSIVE), beats the constant on D3CODE ($+5.81$~sp, 1,000/1,000 splits; rater-disjoint $+5.70$; polarized $-1.95$), and ties MSE ($-0.03/{+}0.06$~sp) once judges output spread ($+18.5$--$+27.1$~sp vs.\ sharp; \cref{app:individual}).
 
 \paragraph{Can we tell from one sample?}
-A five-fold diagnostic compares validation losses after selecting on the other folds.
+A five-fold validation diagnostic compares inner-fold choices.
 Its predictions and held-out gains agreed on which side of +1~sp the \emph{pool averages} fell in 8/8 pools outside the development set (131B).
-Only HelpSteer3 \citep{wang2025helpsteer3} had a pre-outcome prediction (117).
-On this pool, a rule that switches from Spearman to proper selection when the estimated gain exceeds one point classified 1,126/2,000 draws of 100 votes correctly.
-Always predicting a gain at most one point classified 1,415 correctly.
-Switching showed no advantage over always selecting by proper score (\cref{app:singlebudget}).
+On the sole pre-outcome pool (HelpSteer3, \citealp{wang2025helpsteer3}; 117), switching from Spearman when predicted gain $>1$~sp classified 1,126/2,000 draws ($n{=}100$) vs.\ 1,415 for always predicting $\le 1$, offering no gain over always using $\nRPS$ (\cref{app:singlebudget}).
 
 \paragraph{Does the full distribution change the choice?}
-Mean squared error of expected ratings penalizes bias and scale errors that correlation misses.
-In a 12-pool exploratory comparison, proper selection saved a median of zero points against this criterion (120).
-We compared them on HelpSteer2 and HelpSteer3 with identical recalibration options.
-On raw forecasts they chose the same judge in 1,947 and 1,809 of 2,000 draws, respectively.
-None of the four intervals excluded zero (\cref{tab:matched133}).
-On 400 HelpSteer2 prompts, proper selection within six individually prompted pairs saved 3.73~sp over mean error but lost 22.45~sp to a constant. On 500 further test prompts after matched calibration, all rules agreed within each development sample. Their common choice beat the constant by 1.48~sp but won only 49.5\% of joint development and test resamples (\cref{app:individual}).
+Expected-grade MSE penalizes mean bias and scale errors yet ties $\nRPS$ under a shared homoscedastic location family (Exp~147A [L]): it saved a median of $0$~sp across 12 pools (120) and agreed on $1{,}947/2{,}000$ and $1{,}809/2{,}000$ draws on HelpSteer2/3 ($0/4$ CIs $\neq 0$; \cref{tab:matched133}).
+On full-text HelpSteer2, $\nRPS$ saved 3.73~sp over MSE across six pairs while losing 22.45~sp to a constant (138), and tied after 1D tertile calibration (1.48~sp vs.\ constant, 49.5\% joint redraws; 142).
+Preregistered Exp~147B (\prereg, ACL 2025 Cultural Familiarity \citealp{lertvittayakumjorn2025cultural}; $K{=}5$, 200 stories, 12 frontier judges = 4 companies $\times$ 3 paradigms, 1,000 splits; \cref{app:exp147}) confirms $\nRPS$ over Sp/Pe (+17.72/+21.67~sp, $p_{\text{Holm}}{=}.0080/.0120$; raw $<$ constant) and bounds MSE: mixing 2-point \texttt{scalar} and $\Delta^4$ prompts gives +9.99~sp over MSE (932/1,000 pos, 68 tied, $p_{\text{Holm}}{=}.1379$ \textsc{not\_confirmed}; MSE $-$15.67~sp vs.\ constant), whereas $\Delta^4$-only pools (+0.40, +0.37~sp) and 1D mean recalibration tie MSE.
 
 \paragraph{Practical decision.}
-Match the score to the target and evaluate the pipeline as it will be used (\cref{tab:practitioner}).
-With 100 separate calibration votes, the proper-score picks beat a constant in mean forecast loss on all three panels, but none of nine comparisons with other selectors was significant (\cref{tab:separate134}).
-A fixed-split reanalysis (124) supported 8/14 comparisons on reused data, with a tie on FRANK and a large HelpSteer3 gain.
-Its tests condition on selected judges and omit variation in which judge wins across validation samples (129B, 130C).
-Further exploratory results appear in \cref{app:stress}.
+Match the score to the target and test the deployed pipeline (\cref{tab:practitioner}).
+With 100 separate calibration votes, $\nRPS$ picks beat a constant on 3/3 panels ($0/9$ selector differences sig.; \cref{tab:separate134}).
+Fixed-split reanalysis (124; 8/14 supported on reused data) omits cross-sample winner variation (129B, 130C; \cref{app:stress}).
 
 \begin{table}[t]
 \centering

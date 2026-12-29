@@ -1,3 +1,11 @@
+## Round 23 · 12-29-2026 · Wave 2 `Exp 147A–B` & Dual-Family QA
+
+[Honest assessment](qa/HONEST_ICML2027_ASSESSMENT_12-29-2026.md) · [Pre-registration & ICML form answers](ICML2027_PREREGISTRATION_AND_FORM_ANSWERS.md) · [Blinded manuscript](review.pdf)
+
+Rounds 21–23 added preregistered unseen 1-item/call frontier studies `Exp 144` (HANNA, MIT), `Exp 146` (D3CODE, CC BY 4.0), and `Exp 147B` (ACL 2025 `CulturalFamiliarity`, Apache-2.0, 12 frontier judges across 4 companies $\times$ 3 paradigms, 2400/2400 valid forecasts), plus Lean 4.36.0 theorems `Exp 145A` (abstention gate) and `Exp 147A` (homoscedastic location-family `nRPS ∝ MSE` equivalence vs. 4-way selector reversal & deployment sign flip; `7/7` decls, `0 sorry`, `25,000/25,000` numeric checks).
+
+`Exp 147A–B` delivers the first zero-truncation, 1-item/call, unseen 4-company frontier `CONFIRMED` verdict against both Spearman and Pearson (`+17.72 [+3.41, +34.10]` / `+21.67 [+4.26, +37.65]` sp, $p_{\text{Holm}} = 0.0080/0.0120$) while establishing the exact scope boundary against `Expected-Grade MSE`: mixing 2-point `scalar` and 5-simplex prompts (`Pool-All`) yields `+9.99 [+0.00, +22.48]` sp over `MSE` (`932/1,000` positive splits, `68` tied, $p_{\text{Holm}} = 0.1379$, `NOT_CONFIRMED`; 252 country/rater-disjoint splits `+10.09` sp), whereas excluding 2-point `scalar` prompts (`Pool-SimplexOnly` `+0.40` sp, `Pool-CrowdOnly` `+0.37` sp) or applying 1D mean-only recalibration (`-1.71` sp) collapses the `MSE` gap. Because all 12 raw judges trail the constant (`-5.69 [-11.05, -0.21]` sp), `Exp 145`'s Bonferroni margin gate abstains on `99.6%` of draws (`-0.01` sp vs. `-1.66` sp zero-margin CV). For external review, submit strictly `review.pdf` and `icml2027_review_supplement.zip`.
+
 ## Round 20 · 12-26-2026 · Hold submission
 
 [Findings, results and responses](qa/round20/README.md) · [Blinded manuscript](review.pdf) · [Study record](https://docs.google.com/document/d/14yp9AFjen82V4WVoXqbPdPKo5i_4YB9FUvWEQANpc7o/edit)

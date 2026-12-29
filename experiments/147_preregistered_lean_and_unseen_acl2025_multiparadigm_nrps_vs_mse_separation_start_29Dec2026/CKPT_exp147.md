@@ -1,5 +1,6 @@
 # Checkpoint — Experiment 147
 
-- **Status:** COMPLETE (12-29-2026 14:43 CST)
-- **Lean 147A:** `7/7` declarations passed (`0 sorry`, `0` warnings, standard axioms only), `25,000/25,000` numerical checks passed twice.
-- **Empirical 147B:** `2400/2400` (`100.00%`) unique valid 1-item/call forecasts across `4` companies $\times$`3` paradigms (`0` errors, `0` duplicates); `exp147_results.json` SHA-256 `96ee7e6658658a50a8fb81cfc02140041ad5ff3a191d023c93acbc41882d5ce4` verified byte-identical across 2 runs; `5/5` `pytest` guards passed.
+- **Status:** COMPLETE + POST-QA RECONCILED (12-29-2026 15:25 CST; notifier: Antigravity `e6e0c5e3-8a9b-4cf3-bbe8-b97010bd7adb` sending `[RUN DONE] corr-vs-ce-wave2-exp147: success` to `brando.science@gmail.com`)
+- **Lean 147A:** `7/7` declarations passed (`0 sorry`, `0` warnings, standard axioms only), `25,000/25,000` per-declaration simplex-reconstructed numerical checks + violated-family negative controls passed twice (`SHA-256 31db686e...`).
+- **Empirical 147B (Frozen):** `2,400/2,400` (`100.00%`) unique valid 1-item/call forecasts across `4` companies $\times$ `3` operationalized rubric paradigms (`0` errors, `0` duplicates); all `9/9` frozen SHA-256 digests in `REGISTRATION.json` (`7394645` / `b796080`) intact; `exp147_results.json` SHA-256 `96ee7e6658658a50a8fb81cfc02140041ad5ff3a191d023c93acbc41882d5ce4` verified byte-identical across 2 runs.
+- **Round 23 Dual-Family QA & Post-QA Amendment 01:** Audited independently by `agy gemini-4-carbon-high` (`PASS-AFTER-MINOR-FIXES`, `3.4/5.0`) and `stanford-codex gpt-6.3-astra high` (reproduced `exp147_results.json` byte-for-byte from blinded supplement + `7/7` Lean proofs; `2.8/5.0 -> 3.5/5.0` post-fix); `exp147_postqa_amendment.json` SHA-256 `22a6c7ceca87f5ef348d8cd6cdf582e2ecad4c8caccd0b5fd3aef74cae073dab` verified byte-identical across 2 runs; `10/10` Exp 147 `pytest` + `111/111` paper `pytest` + `809/809` `verify_numbers.py` checks passed.

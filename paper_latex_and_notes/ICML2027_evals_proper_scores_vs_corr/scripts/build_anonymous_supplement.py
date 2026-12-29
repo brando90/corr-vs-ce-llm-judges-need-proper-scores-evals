@@ -521,6 +521,7 @@ CURATED_EXPT_FILES = [
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/README.md",
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results.md",
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/HOW_TO_READ_RESULTS.md",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/AMENDMENT_01_POSTQA.md",
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/roster_provenance.json",
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/lean/lakefile.toml",
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/lean/lake-manifest.json",
@@ -540,12 +541,17 @@ CURATED_EXPT_FILES = [
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/forecasts/xai__grok-4.7-high__crowd_dist.jsonl",
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/forecasts/xai__grok-4.7-high__rubric_conf.jsonl",
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/forecasts/xai__grok-4.7-high__scalar.jsonl",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/scripts/prepare_exp147.py",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/scripts/elicit_exp147.py",
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/scripts/numerical_check_147.py",
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/scripts/analyze_exp147.py",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/scripts/analyze_exp147_postqa_amendment.py",
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/tests/test_exp147_guards.py",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/tests/test_exp147_postqa.py",
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/lean_check_147_report.json",
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/numerical_check_147.json",
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/exp147_results.json",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/exp147_postqa_amendment.json",
 ]
 
 
@@ -693,11 +699,26 @@ def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
         if "command" in obj:
             obj["command"] = "lake env lean AbstentionGate145.lean (copy with #print axioms appended)"
         return (json.dumps(obj, indent=2) + "\n").encode("utf-8")
+    if rel_path.endswith("elicit_exp147.py"):
+        text = data.decode("utf-8")
+        for old, new in (
+            ("vals-codex", "subscription-cli-b"),
+            (".codex-vals", ".cli-profile-b"),
+            ("stanford-claude", "subscription-cli-d"),
+            (".claude-su", ".cli-profile-d"),
+            ("vals-claude", "subscription-cli-c"),
+            (".claude-vals", ".cli-profile-c"),
+            ("personal-codex", "subscription-cli-a"),
+            ("personal-google-agy", "subscription-cli-e"),
+            ("cursor-ultra", "subscription-cli-f"),
+        ):
+            text = text.replace(old, new)
+        return text.encode("utf-8")
     if rel_path.endswith("lean_check_147_report.json"):
         obj = json.loads(data.decode("utf-8"))
-        obj["project"] = "code/exp147_lean"
+        obj["project"] = "experiments/exp147/lean"
         if "file" in obj:
-            obj["file"] = "code/exp147_lean/MeanVsDist147.lean"
+            obj["file"] = "experiments/exp147/lean/MeanVsDist147.lean"
         if "command" in obj:
             obj["command"] = "lake env lean MeanVsDist147.lean (copy with #print axioms appended)"
         return (json.dumps(obj, indent=2) + "\n").encode("utf-8")

@@ -6,7 +6,7 @@ from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
 REPO = Path(os.environ.get("VERIFY_NUMBERS_REPO", str(PAPER.parents[1])))
-EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "800"))
+EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "809"))
 
 tex_files = [
     PAPER / "main.tex",
@@ -110,6 +110,7 @@ REQUIRED_ARTIFACTS = [
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/lean_check_147_report.json",
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/numerical_check_147.json",
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/exp147_results.json",
+    "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/exp147_postqa_amendment.json",
 ]
 missing_artifacts = [rel for rel in REQUIRED_ARTIFACTS if not (REPO / rel).is_file()]
 if missing_artifacts:
@@ -1384,6 +1385,22 @@ for k in ("vs_mse_sp", "vs_spearman_sp", "vs_pearson_sp", "vs_constant_sp"):
 check_signed_in(p147_all["vs_mse_sp"]["mean"], "Exp147 Pool-All vs_mse in 04b", "sections/04b_stress_tests.tex")
 check_signed_in(p147_sim["vs_mse_sp"]["mean"], "Exp147 Pool-Simplex vs_mse in 04b", "sections/04b_stress_tests.tex")
 check_signed_in(p147_crd["vs_mse_sp"]["mean"], "Exp147 Pool-Crowd vs_mse in 04b", "sections/04b_stress_tests.tex")
+e147_a = json.loads((REPO / "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/exp147_postqa_amendment.json").read_text())
+b2_147 = e147_a["b2_exact_split_sign_audit"]["pool_all"]["vs_mse_sp"]
+checks += 2
+if sum(e147_n.get("per_declaration_checks", {}).values()) != 25000 or len(e147_n.get("per_declaration_checks", {})) != 7:
+    errors.append("Exp147A per_declaration_checks missing or != 25000 across 7 declarations")
+if (b2_147["n_pos"], b2_147["n_zero"], b2_147["n_neg"]) != (932, 56, 12):
+    errors.append(f"Exp147B B2 split sign counts unexpected: {b2_147}")
+check_in(f"{b2_147['n_pos']} pos, {b2_147['n_zero']} tied, {b2_147['n_neg']} neg", "Exp147B exact split signs in 04b", "sections/04b_stress_tests.tex")
+check_in(f"{b2_147['n_pos']} favor $\\nRPS$, {b2_147['n_zero']} tie at $0.00$, and {b2_147['n_neg']} favor MSE", "Exp147B exact split signs in App F.4", "sections/D_individual.tex")
+check_not_in("68 tied", "Stale Exp147B 68-tie wording in 04b", "sections/04b_stress_tests.tex")
+check_not_in("68/1,000 tied", "Stale Exp147B 68-tie wording in App F.4", "sections/D_individual.tex")
+m5_j4 = e147_a["m5_identical_vote_and_size_matched_ablation"]["size_matched_36_mixed_j4_pools"]["mean_mse_gain_across_36_pools_sp"]
+m6_tpl = e147_a["m6_overlap_and_template_disjoint_252splits"]["template_disjoint_252_results"]["pool_all"]["vs_mse_sp"]["mean"]
+check_signed_in(m5_j4, "Exp147B 36 size-matched J=4 pools mean in 04b", "sections/04b_stress_tests.tex")
+check_signed_in(m5_j4, "Exp147B 36 size-matched J=4 pools mean in App F.4", "sections/D_individual.tex")
+check_signed_in(m6_tpl, "Exp147B 252 template-disjoint splits mean in App F.4", "sections/D_individual.tex")
 # ---------------------------------------------------------------------------
 
 

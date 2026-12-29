@@ -828,6 +828,12 @@ def audit(members):
                 if rec.get("valid"):
                     val147.add(rec["item_id"])
         require(len(ids147) == 200 and len(val147) >= 190, f"Exp 147 {j147} incomplete forecasts")
+    p147_amend = decode(members["experiments/exp147/results/exp147_postqa_amendment.json"])
+    b2_147 = p147_amend["b2_exact_split_sign_audit"]["pool_all"]["vs_mse_sp"]
+    require(p147_amend["frozen_primary_unchanged"] is True
+            and b2_147["n_pos"] == 932 and b2_147["n_zero"] == 56 and b2_147["n_neg"] == 12
+            and p147_amend["m5_size_matched_36_mixed_j4_pools" if "m5_size_matched_36_mixed_j4_pools" in p147_amend else "m5_identical_vote_and_size_matched_ablation"]["size_matched_36_mixed_j4_pools"]["n_pools"] == 36,
+            "Missing or invalid Exp 147 post-QA amendment")
 
 
 def scan(path, prefixes=None):

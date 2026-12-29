@@ -10,9 +10,10 @@ Proves 7 core declarations (complete proofs, zero unproved holes, core axioms on
    identity showing that when forecast and target CDFs lie in a common per-cutpoint affine
    location family `F_c(q_i) = a_c - b_c * μ_q(i)` and `F_c(p_i) = a_c - b_c * μ_p(i)`,
    cutpoint-averaged excess ordinal `nRPS` equals `((∑ c, b_c^2) / K) * MSE(μ_q, μ_p)`.
-2. `homoscedastic_location_family_same_strict_order`: Whenever `0 < K`, `0 < M`, and
-   `0 < ∑ c, b_c^2`, excess ordinal `nRPS` and expected-grade `MSE` induce the exact same
-   strict judge ordering across all candidates in the common location family.
+2. `homoscedastic_location_family_same_strict_order`: Whenever `0 < K` and
+   `0 < ∑ c, b_c^2` and both candidates and targets follow the shared per-cutpoint affine CDF
+   family, excess ordinal `nRPS` and squared-difference `MSE(μ_q, μ_p)` induce the exact same
+   strict judge ordering.
 3. `polarized_k5_sharp_midpoint_worse_than_uniform_and_double_bayes`: On 5 ordered classes
    (`Fin 5`, grades `0..4`), against the symmetric polarized law `p = (1/2, 0, 0, 0, 1/2)`
    (mean `2`), the zero-MSE exact-mean sharp forecast `δ_2 = (0, 0, 1, 0, 0)` incurs expected
@@ -26,19 +27,19 @@ Proves 7 core declarations (complete proofs, zero unproved holes, core axioms on
    YET (iv) `qScalar` has strictly higher deployed `nRPS` than the pooled constant base rate
    (negative deployed skill), whereas (v) `qDist` has strictly lower deployed `nRPS` than the
    pooled constant base rate (positive deployed skill).
-5. `finite_n_mse_vs_nrps_opposite_deployment_convergence`: Finite-`N` sample-complexity bound
-   proving that when `Δ_mse > 0` favors `qScalar` on MSE while `Δ_rps > 0` favors `qDist` on
-   `nRPS`, for `N` above the explicit Hoeffding threshold both empirical selectors concentrate
-   with joint probability `≥ 1 - δ` onto opposite judges (`qScalar` vs. `qDist`), locking in
-   a permanent deployed `nRPS` gap `≥ (1 - δ) * (R_scalar - R_dist) - δ * w_rps`.
+5. `finite_n_mse_vs_nrps_opposite_deployment_convergence`: Conditional finite-`N`
+   concentration-consequence bound proving that given exponential wrong-pick tail bounds
+   for empirical MSE (`Δ_mse > 0` favoring `qScalar`) and empirical `nRPS` (`Δ_rps > 0`
+   favoring `qDist`), for `N` above both explicit thresholds both selectors err with combined
+   probability `≤ δ`, yielding expected deployed `nRPS` gap `≥ (1 - δ) * (R_scalar - R_dist)`.
 6. `matched_mean_k5_consensus_vs_polarized_any_mean_recal_lb`: On the 5-class (`Fin 5`)
    matched-mean pair `pCons = (0, 0, 1, 0, 0)` and `pPol = (1/2, 0, 0, 0, 1/2)` (both having
    exact expected grade `2`), EVERY (possibly nonlinear, cumulative-logit, or isotonic)
    mean-only recalibrator `H(E_q[Y])` applied to any forecast with `E_q[Y_0] = E_q[Y_1]`
    incurs pair-averaged excess `nRPS ≥ 1/16`, whereas truthful heteroscedastic forecasting
    achieves `0` excess.
-7. `mean_vs_dist_witness_satisfiable`: Concrete positive-parameter witness verifying all
-   hypotheses of Theorems 1, 2, 5, and 6 are simultaneously satisfiable.
+7. `mean_vs_dist_witness_satisfiable`: Concrete positive-parameter witness verifying the
+   threshold and positive expected-deployment-gap hypotheses of Theorem 5 are satisfiable.
 -/
 
 open Finset
@@ -100,8 +101,8 @@ theorem homoscedastic_affine_cdf_excess_eq_const_mul_mse
   ring
 
 /-- Theorem 2: Under a non-degenerate common per-cutpoint affine location family
-(`0 < K`, `0 < M`, `0 < ∑ c, (b c)^2`), excess ordinal `nRPS` strictly prefers
-judge `q₁` over `q₂` if and only if expected-grade `MSE` strictly prefers `q₁` over `q₂`. -/
+for candidates and targets (`0 < K`, `0 < ∑ c, (b c)^2`), excess ordinal `nRPS` strictly prefers
+judge `q₁` over `q₂` if and only if `avgGradeMSE` on `(μ₁, μ₂, μp)` strictly prefers `q₁` over `q₂`. -/
 theorem homoscedastic_location_family_same_strict_order
     {M K : ℕ} (hK : 0 < K) (q₁ q₂ p : Fin M → Fin (K + 1) → ℝ)
     (a b : Fin K → ℝ) (μ₁ μ₂ μp : Fin M → ℝ)
@@ -394,8 +395,9 @@ theorem matched_mean_k5_consensus_vs_polarized_any_mean_recal_lb
       nlinarith
     linarith
 
-/-- Theorem 7: Concrete satisfiability witness instantiating `homoscedastic_location_family_same_strict_order`
-and `finite_n_mse_vs_nrps_opposite_deployment_convergence` with explicit positive parameters. -/
+/-- Theorem 7: Concrete satisfiability witness instantiating the finite-`N` threshold and
+positive deployment-gap conditions of `finite_n_mse_vs_nrps_opposite_deployment_convergence`
+with explicit positive parameters. -/
 theorem mean_vs_dist_witness_satisfiable :
     ∃ (N Δ_mse w_mse Δ_rps w_rps δ R_scalar R_dist : ℝ),
       0 < N ∧ 0 < Δ_mse ∧ 0 < w_mse ∧ 0 < Δ_rps ∧ 0 < w_rps ∧

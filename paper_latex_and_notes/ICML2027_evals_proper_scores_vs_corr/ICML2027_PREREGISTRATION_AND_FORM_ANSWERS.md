@@ -1,10 +1,12 @@
-# ICML 2027 P-Hacking Question Answers & Retrospective Anonymous Pre-Registration Deposit (`12-29-2026`)
+# ICML 2027 P-Hacking Question Answers & Retrospective Anonymous Pre-Registration Deposit (`12-30-2026`)
 
 **Policy reference:** ICML 2027 submission form protections against p-hacking and LLM-based p-hacking ([ICML blog, 12-28-2026](https://blog.icml.cc/2026/12/28/introducing-protections-against-p-hacking-and-llm-based-p-hacking/); `agents-config` Scientific Rigor 12, commit `af1d236`).
 
 ---
 
 ## 1. Accurate ICML 2027 Submission Form Answers (Ready for OpenReview)
+
+**Experiment 148 disclosure (12-30-2026).** Yes. A separate test plans new open-weight judge scores on previously used FRANK articles, with existing human sentence tags recoded into three ordered categories. Its Git plan precedes target extraction, model inference and analysis. It is outside the historical 14-study panel. No anonymous public registration URL is available for this study. Leave the optional field blank. Do not use a repository URL that identifies the authors.
 
 ### Question A: Does this paper contain statistical analyses or hypothesis tests that rely on newly collected data (human data, LLM-generated annotations or judge scores, or synthetic/simulated data)?
 - **Accurate Answer:** **Yes** (specifically: LLM judge forecasts scored against existing public multi-annotator human rating datasets across 14 version-controlled hypothesis-testing studies — `Exps 92, 94, 96, 98, 99, 100, 109, 112, 113A, 114, 117, 144, 146, 147` — plus Lean-paired deterministic numerical checks in `Exps 90, 95, 110, 115A, 119A, 122A, 125A, 127A, 130A, 131A, 145A, 147A` and post-hoc exploratory stress tests explicitly labeled `POST HOC` in `Table 5`). No new human-subject ratings are included in the blinded review edition (`review.pdf` and `icml2027_review_supplement.zip` omit an auxiliary unverified-consent human-rating study, as disclosed in Appendix A).

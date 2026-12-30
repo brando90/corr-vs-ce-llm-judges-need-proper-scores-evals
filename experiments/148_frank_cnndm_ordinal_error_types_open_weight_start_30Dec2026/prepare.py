@@ -15,10 +15,27 @@ def sha(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
-def grade(tags):
+def validate_tags(tags):
     if not isinstance(tags, list) or not tags or not all(isinstance(x, str) and x for x in tags):
         raise ValueError("Malformed annotator tags")
+
+
+def grade(tags):
+    validate_tags(tags)
     return min(2, len(set(tags) - {"NoE"}))
+
+
+def check_annotations(sentences, annotations):
+    """Check all sentence slots before reading the preselected sentence's grades."""
+    if not sentences or len(sentences) != len(annotations):
+        raise ValueError("Empty summary or misaligned sentence annotations")
+    for sentence, slots in zip(sentences, annotations):
+        if not isinstance(sentence, str) or not sentence.strip():
+            raise ValueError("Empty sentence")
+        if not isinstance(slots, dict) or set(slots) != {"annotator_0", "annotator_1", "annotator_2"}:
+            raise ValueError("Expected exactly three annotator slots")
+        for tags in slots.values():
+            validate_tags(tags)
 
 
 def build(raw, manifest, out):
@@ -48,9 +65,8 @@ def build(raw, manifest, out):
         split = "train" if group[h] == "pilot" else ("validation" if h in val else "test")
         assert documents.setdefault(sha(article), split) == split
         sentences, tags = r["summary_sentences"], r["summary_sentences_annotations"]
-        assert len(sentences) == len(tags) > 0 and all(x.strip() for x in sentences)
+        check_annotations(sentences, tags)
         idx = int(sha("148sent|" + tid), 16) % len(sentences)
-        assert set(tags[idx]) == {"annotator_0", "annotator_1", "annotator_2"}
         prompts[tid] = dict(task_id=tid, article=article, summary=summary, sentence=sentences[idx])
         labels[tid] = dict(task_id=tid, group_id=h, split=split,
                            votes=[grade(tags[idx][f"annotator_{i}"]) for i in range(3)])

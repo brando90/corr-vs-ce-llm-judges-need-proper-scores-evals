@@ -81,3 +81,15 @@ def test_report_reconciles():
     for i, r in enumerate(tests):
         last = min(1., max(last, (4-i)*r["p_raw"]))
         assert abs(last-r["p_holm"]) < 3e-10
+
+
+def test_malformed_unselected_sentence_is_rejected():
+    import pytest
+    check = module("prepare").check_annotations
+    ok = {f"annotator_{i}": ["NoE"] for i in range(3)}
+    check(["A.", "B."], [ok, ok])
+    for broken in [None, {}, {"annotator_0": ["NoE"]}, {**ok, "annotator_1": []}]:
+        with pytest.raises(ValueError):
+            check(["A.", "B."], [ok, broken])
+    with pytest.raises(ValueError):
+        check(["A.", "B."], [ok])

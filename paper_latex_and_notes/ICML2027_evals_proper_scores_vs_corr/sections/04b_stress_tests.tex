@@ -52,7 +52,7 @@ On full-text HelpSteer2, $\nRPS$ saved 3.73~sp over MSE across six pairs while l
 On Cultural Familiarity \citep{lertvittayakumjorn2025cultural}, 12 frontier judges mixed scalar and distributional prompts (147B, \prereg, \cref{app:exp147}). Proper selection gained +17.72/+21.67~sp over Sp/Pe across 1,000 splits (joint intervals include zero). It gained +9.99~sp over MSE (932 pos, 56 tied, 12 neg, Holm $p{=}.1379$), +7.02~sp in 36 size-matched pools and only +0.40 or +0.37~sp in distribution-only pools. Every raw judge trailed the constant.
 
 % Provenance: Experiment 148, results.json, calibrated.contrasts.
-On FRANK error counts (148, \cref{app:franktypes}), five calibrated judges yielded $+17.800$~sp over a constant but $-0.008$~sp versus MSE (Holm $p{=}.0049$). This small loss was conditional on validation. Redrawing validation and test articles gave $[-0.633,+0.967]$~sp.
+On FRANK error counts (148, \cref{app:franktypes}), proper selection among five calibrated judges gained $+17.800$~sp over the training constant. With validation fixed, gains were $-0.008$~sp versus MSE (Holm $p{=}.0049$), $-0.065$~sp versus Pearson and $+0.149$~sp versus Spearman. Redrawing validation and test articles left all three selector comparisons unresolved (MSE $[-0.633,+0.967]$~sp).
 
 \paragraph{Practical decision.}
 Match the score to the target and test the deployed pipeline (\cref{tab:practitioner}).

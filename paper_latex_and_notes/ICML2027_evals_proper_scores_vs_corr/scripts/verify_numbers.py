@@ -6,7 +6,7 @@ from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
 REPO = Path(os.environ.get("VERIFY_NUMBERS_REPO", str(PAPER.parents[1])))
-EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "817"))
+EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "819"))
 
 tex_files = [
     PAPER / "main.tex",
@@ -1421,7 +1421,7 @@ for label148, key148 in [("Mean squared error", "mse"), ("Spearman", "spearman")
     checks += 1
     if row148 not in scope148:
         errors.append(f"Exp148 appendix mismatch: {row148}")
-for k148 in ("mse", "constant"):
+for k148 in ("mse", "spearman", "pearson", "constant"):
     v148 = r148["calibrated"]["contrasts"][k148]["skill_points"]
     check_in(f"${v148:+.3f}$~sp", f"Exp148 main {k148}", "sections/04b_stress_tests.tex")
 checks += 1

@@ -82,3 +82,5 @@ Pearson was undefined 0/10,000 times, with all five candidates undefined on 0/2,
 ## Run record
 
 The [Git freeze](https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/commit/fd55258a5074e01aa86edb940e00f2ed7e8c82b1) predates extraction and inference. The source, input, forecast, and split checks passed. An import error before the first forecast required a job-local copy of the same dependency version. All five batches then finished without a missing record. Two reconstructions, from the cached sources and a fresh pinned public download, produced identical result bytes. The frozen protocol was unchanged. New paid spend was $0.00.
+
+**Reproducibility check, 12-30-2026.** After review, input validation now checks every sentence's three slots and nonempty tag lists before taking the preselected sentence. All retained summaries passed. The prompt and label files matched the original bytes exactly. No change to eligibility, forecasts, scores or tests.

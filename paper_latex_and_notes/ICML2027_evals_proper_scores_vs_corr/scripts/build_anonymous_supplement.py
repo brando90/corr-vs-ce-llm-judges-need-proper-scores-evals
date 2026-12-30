@@ -15,6 +15,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import math
 import re
 import subprocess
 import zipfile
@@ -200,6 +201,14 @@ PAPER_EXCLUDE_PARTS = {
 PAPER_ALLOWED_SUFFIXES = {".tex", ".bib", ".sty", ".bst", ".pdf", ".png", ".jpg", ".svg"}
 
 EXP94 = "experiments/94_confirmatory_h4_four_unused_rating_sets_open_weight_judges_snap_start_13Dec2026"
+EXP109 = "experiments/109_confirmatory_h4_frank_cnndm_summary_factuality_draft_registration_start_21Dec2026"
+EXP148 = "experiments/148_frank_cnndm_ordinal_error_types_open_weight_start_30Dec2026"
+# Leave article text, sentences, prompts, human labels and local logs external.
+FILES148 = (
+    "PREREG.md", "PROTOCOL.md", "prepare.py", "data_receipt.json", "forecast.py",
+    "batch.sh", "analyze.py", "test_analysis148.py", "results.json",
+    *(f"forecasts/{i}.{ext}" for i in range(5) for ext in ("json", "jsonl")),
+)
 AUDIT_RUNNERS = {
     99: "experiments/99_confirmatory_h4_arena_pairwise_groups_open_weight_judges_snap_start_19Dec2026",
     100: "experiments/100_confirmatory_h4_xsumfaith_summary_factuality_open_weight_judges_snap_start_19Dec2026",
@@ -552,11 +561,31 @@ CURATED_EXPT_FILES = [
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/numerical_check_147.json",
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/exp147_results.json",
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/exp147_postqa_amendment.json",
+    f"{EXP109}/manifest/task_manifest.jsonl.gz",
+    f"{EXP109}/manifest/FRANK_LICENSE_MIT.txt",
+    *(f"{EXP148}/{name}" for name in FILES148),
 ]
 
 
 def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
     """Sanitize known local filesystem paths and workspace labels before archiving."""
+    if rel_path.startswith(f"{EXP148}/forecasts/"):
+        if rel_path.endswith(".jsonl"):
+            rows = [json.loads(line) for line in data.splitlines()]
+            for row in rows:
+                if (set(row) != {"task_id", "tokens", "logits"}
+                        or not re.fullmatch(r"frk/[0-9a-f]{16}", row["task_id"])
+                        or type(row["tokens"]) is not int or row["tokens"] <= 0
+                        or not isinstance(row["logits"], list) or len(row["logits"]) != 3
+                        or not all(type(x) in (float, int) and math.isfinite(x) for x in row["logits"])):
+                    raise ValueError("Unsafe or malformed Experiment 148 forecast")
+            if len(rows) != 1235 or len({r["task_id"] for r in rows}) != 1235:
+                raise ValueError("Incomplete Experiment 148 forecast")
+        elif set(json.loads(data)) != set(
+                "model revision digit_ids min_length max_length input_tokens gpu torch transformers "
+                "input_digest records peak_bytes sha256".split()):
+            raise ValueError("Unexpected Experiment 148 forecast metadata")
+        return data
     if rel_path in {f"{root}/scripts/run_exp{n}.py" for n, root in AUDIT_RUNNERS.items()}:
         return re.sub(rb"(?m)^A real forecast needs the go note .*?\n", b"", data)
     if rel_path.startswith(EXP94 + "/") and rel_path.endswith(".md"):
@@ -752,7 +781,7 @@ def _readme_bytes(members: list[str]) -> bytes:
         "This archive contains the double-blind anonymized paper sources, Lean 4.36.0 formal\n"
         "proofs (`experiments/exp90/`, `experiments/exp95/`, `experiments/exp108/`, `experiments/exp110/`,\n"
         "`experiments/exp115/`, `experiments/exp119/`, `experiments/exp122/`, `experiments/exp125/`, `experiments/exp127/`, `experiments/exp130/`, `experiments/exp131/`, `experiments/exp145/`, `experiments/exp147/`), and de-identified\n"
-        "analysis scripts and summary tables for selected experiments through 147.\n\n"
+        "analysis scripts and summary tables for selected experiments through 148.\n\n"
         "## Reproduce Experiments 94, 132 and 133 offline\n\n"
         "Use a fresh copy. The commands overwrite the result files in that copy.\n"
         "With Python 3.11, NumPy 2.2.6, SciPy 1.16.3 and pytest 9.0.3, run from the extracted root\n\n"

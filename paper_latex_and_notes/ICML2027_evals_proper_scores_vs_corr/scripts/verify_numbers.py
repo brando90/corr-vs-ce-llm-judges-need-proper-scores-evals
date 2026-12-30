@@ -6,7 +6,7 @@ from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
 REPO = Path(os.environ.get("VERIFY_NUMBERS_REPO", str(PAPER.parents[1])))
-EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "809"))
+EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "817"))
 
 tex_files = [
     PAPER / "main.tex",
@@ -111,6 +111,7 @@ REQUIRED_ARTIFACTS = [
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/numerical_check_147.json",
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/exp147_results.json",
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/exp147_postqa_amendment.json",
+    "experiments/148_frank_cnndm_ordinal_error_types_open_weight_start_30Dec2026/results.json",
 ]
 missing_artifacts = [rel for rel in REQUIRED_ARTIFACTS if not (REPO / rel).is_file()]
 if missing_artifacts:
@@ -748,15 +749,11 @@ for bad in FORBIDDEN_BLIND:
 impact_page = next((i for i, p in enumerate(pages, 1) if "Impact Statement" in p), None)
 ai_page = next((i for i, p in enumerate(pages, 1) if "AI Disclosure Statement" in p), None)
 checks += 3
-# main.aux is a build output and is not tracked. On a fresh clone (no build yet) read the page of the
-# Section 6 heading from the tracked PDF instead, so that this check does not report a false page overrun.
-if (PAPER / "main.aux").exists():
-    if "\\newlabel{sec:limits}{{6}{8}" not in (PAPER / "main.aux").read_text():
-        errors.append("Section 6 (sec:limits) is not on page 8 in main.aux (main body exceeds 8-page ICML limit)")
-else:
-    sec6_page = next((i for i, p in enumerate(pages, 1) if re.search(r"^6\.\s+Limitations and Conclusion\s*$", p, flags=re.M)), None)
-    if sec6_page != 8:
-        errors.append(f"Section 6 heading is on page {sec6_page} of main.pdf, not page 8 (main body exceeds 8-page ICML limit)")
+# The compiled PDF is authoritative even if an older main.aux was left in the source tree.
+sec6_page = next((i for i, page in enumerate(pages, 1)
+                  if re.search(r"^6\.\s+Limitations and Conclusion\s*$", page, flags=re.M)), None)
+if sec6_page != 8:
+    errors.append(f"Section 6 heading is on page {sec6_page} of main.pdf, not page 8")
 if impact_page is None or impact_page > 9:
     errors.append(f"Impact Statement on page {impact_page}")
 if ai_page is None or ai_page > 9:
@@ -1403,6 +1400,33 @@ check_signed_in(m5_j4, "Exp147B 36 size-matched J=4 pools mean in App F.4", "sec
 check_signed_in(m6_tpl, "Exp147B 252 template-disjoint splits mean in App F.4", "sections/D_individual.tex")
 # ---------------------------------------------------------------------------
 
+
+
+# A separate, pre-specified mean-error study on reused articles. Keep the historical
+# 14-test panel unchanged. Compare full rows inside this appendix subsection.
+r148 = json.loads((REPO / "experiments/148_frank_cnndm_ordinal_error_types_open_weight_start_30Dec2026/results.json").read_text())
+scope148 = source_text("sections/D_individual.tex").partition(r"\label{app:franktypes}")[2]
+meta148 = r148["splits"]["test"]
+checks += 1
+if (r148["valid_forecasts"], meta148["articles"], meta148["items"], meta148["votes"]) != (6175, 98, 490, 1470):
+    errors.append("Exp148 coverage changed")
+for label148, key148 in [("Mean squared error", "mse"), ("Spearman", "spearman"),
+                          ("Pearson", "pearson"), ("Training constant", "constant")]:
+    c148 = r148["calibrated"]["contrasts"][key148]
+    lo148, hi148 = c148["skill_points_ci95"]
+    jl148, jh148 = c148["joint_skill_points_ci95"]
+    row148 = (f"{label148} & {r148['calibrated']['selectors'][key148]['test_nrps']:.6f} & "
+              f"${c148['skill_points']:+.3f}$ & $[{lo148:+.3f},{hi148:+.3f}]$ & "
+              f"{c148['p_holm']:.4f} & $[{jl148:+.3f},{jh148:+.3f}]$")
+    checks += 1
+    if row148 not in scope148:
+        errors.append(f"Exp148 appendix mismatch: {row148}")
+for k148 in ("mse", "constant"):
+    v148 = r148["calibrated"]["contrasts"][k148]["skill_points"]
+    check_in(f"${v148:+.3f}$~sp", f"Exp148 main {k148}", "sections/04b_stress_tests.tex")
+checks += 1
+if f"score selection & {r148['calibrated']['selectors']['nrps']['test_nrps']:.6f} &" not in scope148:
+    errors.append("Exp148 reference risk is missing")
 
 if checks != EXPECTED_CHECKS:
     errors.append(f"Check-count drift: executed {checks}, expected {EXPECTED_CHECKS}; missing artifacts or edited checks must be reviewed")

@@ -7,6 +7,7 @@ python3 scripts/build_review_supplement.py --scan FILE.zip
 from __future__ import annotations
 
 import argparse
+import gzip
 from hashlib import sha256
 import json
 import math
@@ -499,7 +500,7 @@ def sanitize(path, data):
 
 
 def readme(members):
-    text = base._readme_bytes(list(members)).decode().replace("through 147.", "through 147 (review edition).")
+    text = base._readme_bytes(list(members)).decode().replace("through 148.", "through 148 (review edition).")
     text = edition.once(text, r"^- Experiment 111 .*\n")
     text = edition.once(text, r"from this archive\. For example, run_exp131\.py [\s\S]*?those results\.",
                         "from this archive. Those scripts document the methods for inspection.")
@@ -660,6 +661,33 @@ With that setup, run from experiments/exp142.
   Re-run `python3 scripts/analyze_exp147.py` and `python3 -m pytest -q tests/test_exp147_guards.py`
   directly from `experiments/exp147/` (zero raw prompt/story text inside the archive).
 
+## Experiment 148 · Selecting a judge for error counts in news summaries
+
+This study reuses FRANK articles and tests a derived ordinal outcome separately
+from the 14-study correlation panel. It compares the normalized ranked probability
+score with mean squared error, two correlations and a constant forecast.
+
+From `experiments/exp148/`, use Python 3 with NumPy, SciPy, scikit-learn,
+threadpoolctl and pytest. The archived forecasts suffice for replay without a GPU.
+Download the two source files to a private directory outside the extracted tree.
+The preparation script checks both file hashes and matches the document and summary
+hashes in the Experiment 109 manifest. The FRANK license is in that manifest folder.
+
+    PRIVATE_DIR=$(mktemp -d)
+    SOURCE=https://raw.githubusercontent.com/artidoro/frank/80a88fb12cc0bfc17ff6ee2c5ebb0c4f4dd8a5f4/data
+    for file in human_annotations_sentence.json benchmark_data.json; do
+        curl -fLsS "$SOURCE/$file" -o "$PRIVATE_DIR/$file"
+    done
+    python3 prepare.py --raw "$PRIVATE_DIR" --manifest ../exp109/manifest/task_manifest.jsonl.gz --out "$PRIVATE_DIR" > "$PRIVATE_DIR/receipt.json"
+    cmp "$PRIVATE_DIR/receipt.json" data_receipt.json
+    python3 -m pytest -q test_analysis148.py
+    python3 analyze.py --labels "$PRIVATE_DIR/labels.jsonl" --forecasts forecasts --out replay.json
+
+Compare `replay.json` with `results.json`, especially the four calibrated contrasts,
+confidence intervals and Holm decisions. Keep the source text, reconstructed
+prompts and human labels private. The exact prompt and model revisions for a
+separate inference run are in `PREREG.md`.
+
 ## Adapted data in Experiment 94""")
     return text.encode()
 
@@ -728,6 +756,27 @@ def reject_private(obj):
         require(len(obj) <= 20, "Unexpected item-level array in judge summary")
         for item in obj:
             reject_private(item)
+
+
+def audit148(members):
+    prefix = "experiments/exp148/"
+    files = {k[len(prefix):]: v for k, v in members.items() if k.startswith(prefix)}
+    require(set(files) == set(base.FILES148), "Unexpected or incomplete Experiment 148 inventory")
+    receipt = decode(files["data_receipt.json"])
+    manifest = members["experiments/exp109/manifest/task_manifest.jsonl.gz"]
+    require(digest(manifest) == receipt["manifest_sha256"] and
+            members.get("experiments/exp109/manifest/FRANK_LICENSE_MIT.txt"), "Missing FRANK inputs")
+    ids = {decode(line)["task_id"] for line in gzip.decompress(manifest).splitlines()}
+    results = decode(files["results.json"])
+    require(len(ids) == 1235 and results["valid_forecasts"] == 5 * len(ids)
+            and len(results["models"]) == 5, "Unexpected Experiment 148 coverage")
+    for i, model in enumerate(results["models"]):
+        data = files[f"forecasts/{i}.jsonl"]
+        meta = decode(files[f"forecasts/{i}.json"])
+        require(meta["model"] == model and meta["input_digest"] == receipt["prompts_sha256"]
+                and meta["sha256"] == digest(data) and meta["records"] == len(ids)
+                and {decode(line)["task_id"] for line in data.splitlines()} == ids,
+                f"Experiment 148 forecast mismatch for model {i}")
 
 
 def audit(members):
@@ -834,6 +883,7 @@ def audit(members):
             and b2_147["n_pos"] == 932 and b2_147["n_zero"] == 56 and b2_147["n_neg"] == 12
             and p147_amend["m5_size_matched_36_mixed_j4_pools" if "m5_size_matched_36_mixed_j4_pools" in p147_amend else "m5_identical_vote_and_size_matched_ablation"]["size_matched_36_mixed_j4_pools"]["n_pools"] == 36,
             "Missing or invalid Exp 147 post-QA amendment")
+    audit148(members)
 
 
 def scan(path, prefixes=None):
@@ -847,7 +897,8 @@ def scan(path, prefixes=None):
             "leaks": [], "forecasts138": 7200, "holm_checks137": 20, "holm_checks138": 4,
             "holm_checks139": {"multi_vote": 10, "single_vote_diagnostic": 5},
             "holm_checks140": 6, "holm_checks141": 18, "forecasts142": 3600, "holm_checks142": 4,
-            "forecasts144": 1728, "lean_decls145": 7, "forecasts146": 1800, "holm_checks146": 4, "lean_decls147": 7, "forecasts147": 2400, "holm_checks147": 12}
+            "forecasts144": 1728, "lean_decls145": 7, "forecasts146": 1800, "holm_checks146": 4, "lean_decls147": 7, "forecasts147": 2400, "holm_checks147": 12,
+            "forecasts148": 6175}
 
 
 def write_archive(staged, out):

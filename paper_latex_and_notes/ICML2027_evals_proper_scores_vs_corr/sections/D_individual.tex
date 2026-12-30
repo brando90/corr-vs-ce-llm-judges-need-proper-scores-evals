@@ -224,3 +224,59 @@ In a post-QA controlled ablation (\texttt{analyze\_exp147\_postqa\_amendment.py}
 Across all 252 exact 5-country/rater-disjoint splits (0\% country or country-scoped rater overlap), \texttt{Pool-All} averages +10.09 $[$-$0.51,+23.41]$~sp vs.\ MSE (200/252 pos; +0.33 and +0.20~sp on \texttt{Pool-SimplexOnly}/\texttt{Pool-CrowdOnly}) and +15.37/+19.97~sp vs.\ Sp/Pe ($p_{\text{Holm}}{=}0.1186/0.0316$); across all 252 exact 5-template-disjoint splits (0\% underlying question-template overlap), \texttt{Pool-All} averages +9.36 $[+0.00,+21.17]$~sp vs.\ MSE (228 pos, 22 tied, 2 neg) and +16.08/+19.33~sp vs.\ Sp/Pe (251/252 pos; gains over MSE are +11.40~sp on the 113 high-disagreement stories vs.\ +7.65~sp on low-disagreement).
 Fitting 1D mean-only distributional recalibrators onto the MSE-selected judge removes the \texttt{Pool-All} gap (\texttt{CV3-Pr+2p} vs.\ \texttt{Mean$\to$Cumulative-Logit} $-$1.71 $[$-$4.40,+0.95]$~sp; vs.\ \texttt{Mean$\to$Tertile-Dirichlet} $-$1.16 $[$-$6.87,+3.73]$~sp; vs.\ \texttt{MSE+2p} +3.66~sp; vs.\ constant $-$0.96 $[$-$6.25,+2.92]$~sp).
 Because all 12 raw judges trail the constant ($-5.69$ to $-52.18$~sp; \textbf{DOES\_NOT\_BEAT\_CONSTANT}), across 500 draws on the 63-map grid naive zero-margin CV deploys on 372/500 = 74.4\% (284/372 = 76.3\% worse than constant, $-$1.66~sp; Always $-$1.76~sp), frozen 6-vs.-4-country 60/40 deploys on 93/500 = 18.6\% (75/93 harmful, $-$0.54~sp), and Exp.~145-matched randomized-cluster 60/40 deploys on 197/500 = 39.4\% (148/197 harmful, $-$0.89~sp), whereas the Cluster-SE Bonferroni Margin gate abstains on 498/500 = 99.6\% (deploying twice, both harmful, $-$0.01~sp, 1.2\% boundary hits; margin minus zero-margin $= +1.65$~sp, margin minus sorted/randomized 60/40 $= +0.53/{+}0.88$~sp); downstream pass-rate ($\ge 3$) MAE is $9.17$/$8.71$~pp for proper/MSE vs.\ $18.80$/$21.35$~pp for Sp/Pe (constant $4.96$~pp; 3-strategy $\tau_b$: $0.587$ vs.\ $0.590/0.676/0.661$; 9-variant $\tau_b$: $0.281$ vs.\ $0.288/0.335/0.333$), and direct 5-fold validation OOF predicts $+9.66$~sp vs.\ MSE and $+17.18/+20.81$~sp vs.\ Sp/Pe (locked Exp.~116 1-feature: $+15.90/+19.26$~sp, 100\% regime match).
+
+\subsection{Error categories in news summaries}
+\label{app:franktypes}
+% Provenance: Experiment 148, PREREG.md, data_receipt.json and results.json (calibrated, raw and splits).
+The binary FRANK summary study (109) cannot tell us whether selecting on a distribution helps beyond selecting on its mean.
+We therefore froze a separate study (148) before extracting a new outcome or running the models.
+It reuses CNN/Daily Mail articles from FRANK \citep{pagnoni2021understanding}.
+For each summary, a fixed hash chose one sentence.
+For each of its three raters we counted distinct error categories, including grammar, as zero, one or two or more.
+This measures the breadth of errors a rater marks. It gives neither the severity of an error nor a new human assessment of the whole summary.
+We never linked rater slots across sentences.
+
+\paragraph{Forecasts.}
+We showed each judge the full article, summary and target sentence alone in one context.
+We normalized the next-token probabilities of the three digits, so the forecast is conditional on that answer format.
+All 6,175 forecasts were available from five fixed checkpoints (Qwen2.5 1.5B, SmolLM2 1.7B, Qwen3 0.6B, 1.7B and 4B Instruct 2507).
+Using the 49 former pilot articles, we separately calibrated each judge with a multinomial logistic model of two standardized logit differences.
+We fixed the regularization strength and added one observation per class at the training feature mean.
+The constant uses the unsmoothed grade frequencies on the same 735 training votes.
+
+\paragraph{Selection and evaluation.}
+Of the 198 other articles, 100 were used for validation and 98 for testing. No article crossed splits.
+Each of 2,000 validation panels used one randomly sampled summary and one of its three votes per article.
+We selected among all five judges on each shared panel and averaged their test losses, without averaging their forecasts.
+The test set contains 490 sentences and 1,470 individual votes.
+The primary paired bootstrap resamples test articles 10,000 times conditional on the calibration fits and validation panels.
+The two-sided tests compare the magnitude of the observed loss difference to centered bootstrap differences.
+We adjusted the four tests by Holm's method at 5\%.
+A sensitivity analysis redraws both sets of articles independently 2,000 times, repeating selection on 32 fresh panels per replicate and holding training fixed.
+
+\begin{table}[ht]
+\centering
+\caption{Selection on 100 votes for FRANK error counts (148). Test risk is normalized ranked probability score on individual votes (0 to 1, lower is better). Gain is row risk minus proper selection risk in points of constant risk (positive favors proper selection). Both intervals are paired 95\% article bootstrap intervals in points. The first conditions on validation and the second redraws validation too.}
+\label{tab:franktypes}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Rule or baseline & Test risk & Gain & Conditional & Holm $p$ & Joint \\
+\midrule
+Proper score selection & 0.091033 & --- & --- & --- & --- \\
+Mean squared error & 0.091025 & $-0.008$ & $[-0.013,-0.002]$ & 0.0049 & $[-0.633,+0.967]$ \\
+Spearman & 0.091198 & $+0.149$ & $[+0.104,+0.193]$ & 0.0004 & $[-1.121,+1.714]$ \\
+Pearson & 0.090961 & $-0.065$ & $[-0.084,-0.045]$ & 0.0004 & $[-1.515,+0.766]$ \\
+Training constant & 0.110746 & $+17.800$ & $[+12.309,+22.981]$ & 0.0004 & $[+12.100,+22.932]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What drives the small differences?}
+The proper score and mean squared error chose the same judge on 1,973 of 2,000 panels. The proper score chose the 4B Qwen3 checkpoint on 1,965 panels. Only 38 of 1,470 test ratings marked multiple categories.
+Conditional on the validation panels, proper selection lost narrowly to mean squared error and Pearson and gained over Spearman (\cref{tab:franktypes}). All three intervals included zero when we also resampled validation.
+The gain over the constant survived both calculations. The prespecified requirement to improve on both mean squared error and the constant therefore failed.
+Without calibration, proper selection yielded test risk 0.334035 versus 0.329242 for mean squared error and 0.110746 for the constant.
+As a numerical check, after collapsing the forecasts and votes to any error versus none, the two per-vote losses differed by at most $6.67\times10^{-16}$ in both pools.
+We cannot infer performance on new rating scales or independent judge rosters from this reuse of FRANK.

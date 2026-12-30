@@ -1,0 +1,49 @@
+%% title: Selecting calibrated judges for FRANK sentence error counts
+%% result-date: 12-30-2026
+%% result-time: 16:42
+%% experiment: 148_frank_cnndm_ordinal_error_types_open_weight_start_30Dec2026
+%% headline: Five calibrated judges on 98 held-out FRANK articles yielded a small conditional loss to mean squared error. The joint interval crossed zero. The gain over a constant was 17.800 skill points.
+%% status: Complete, preregistered on previously used articles
+
+\paragraph{Question and data.}
+Does scoring a whole forecast help when a competing rule already penalizes errors in its expected grade?
+For one sentence chosen by hash from each summary in the CNN/Daily Mail portion of FRANK, we counted how many distinct error categories one annotator marked (0, 1 or at least 2).
+The same articles appeared in earlier work on binary summary judgments.
+We fixed this new target and the analysis before extracting the grades or collecting 6,175 forecasts on 1,235 sentences.
+
+\paragraph{Procedure.}
+We normalized next-token probabilities over the three digits for each of five fixed open-weight models, then calibrated each using a multinomial logistic fit on 735 votes from 49 separate training articles.
+In each of 2,000 panels we took one vote on one summary per validation article and searched all five candidates on the same 100 votes.
+We evaluated the chosen judge on all 1,470 individual votes from 490 sentences in 98 held-out articles.
+The normalized ranked probability score (nRPS) averages squared errors of cumulative probabilities at the two grade cutpoints.
+It ranges from 0 to 1, lower is better.
+A positive gain means the comparison procedure had higher test nRPS than nRPS selection.
+One skill point is one percent of the test risk of the training-frequency constant.
+
+\paragraph{Result.}
+The nRPS rule chose the same judge as expected-grade mean squared error (MSE) on 1,973 of 2,000 panels.
+It chose the four-billion-parameter Qwen3 judge on 1,965 panels.
+Only 38 of 1,470 test votes marked at least two types.
+The two rules gave test risks 0.091033 and 0.091025, respectively, against 0.110746 for the constant.
+Without calibration, the corresponding risks were 0.334035 and 0.329242.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Comparator & Gain & Conditional 95\% & Holm $p$ & Joint 95\% \\
+\midrule
+MSE & $-0.008$ & $[-0.013,-0.002]$ & 0.0049 & $[-0.633,+0.967]$ \\
+Spearman & $+0.149$ & $[+0.104,+0.193]$ & 0.0004 & $[-1.121,+1.714]$ \\
+Pearson & $-0.065$ & $[-0.084,-0.045]$ & 0.0004 & $[-1.515,+0.766]$ \\
+Training constant & $+17.800$ & $[+12.309,+22.981]$ & 0.0004 & $[+12.100,+22.932]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first interval uses 10,000 paired test-article bootstrap draws conditional on calibration and the validation panels.
+Two-sided centered tests use raw risk differences and a four-test Holm adjustment.
+The joint interval resamples validation and test articles separately 2,000 times with 32 new panels each time, holding training fixed.
+Only the constant comparison stayed positive under joint resampling.
+The preregistered criterion required improvement over both MSE and the constant. It failed.
+See Experiment 148, \texttt{PREREG.md}, \texttt{results.md} and \texttt{results.json}.

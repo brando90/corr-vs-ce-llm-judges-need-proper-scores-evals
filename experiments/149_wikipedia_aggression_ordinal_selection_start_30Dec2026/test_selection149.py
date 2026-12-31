@@ -69,3 +69,40 @@ def test_equal_means():
     r, m = a.losses(q)
     np.testing.assert_array_equal(m[0, :, 0], m[0, :, 1])
     assert r[0, 3, 0] == 0 and r[0, 3, 1] == .25
+
+
+def test_inference_all_zero_and_holm():
+    result = a.inference(np.zeros(2), np.zeros((3999, 2)))
+    assert all(row["decision"] == "unresolved" and row["p_holm"] == 1 for row in result.values())
+    point = np.array([-.25, 2.0])
+    draws = point + np.linspace(-.01, .01, 3999)[:, None]
+    res = a.inference(point, draws)
+    assert res["MSE"]["decision"] == "loss" and res["constant"]["decision"] == "win"
+    assert res["MSE"]["p_holm"] == res["constant"]["p_holm"] == .0005
+
+
+def test_calibration_leakage():
+    rng = np.random.default_rng(1483)
+    train = rng.normal(size=(200, 4, 7))
+    votes = rng.integers(0, 8, size=(200, 7))
+    other = rng.normal(size=(8, 4, 7))
+    expected = a.calibrate(train, votes, other)
+    other[4:] *= -100
+    np.testing.assert_allclose(a.calibrate(train, votes, other)[:4], expected[:4], atol=1e-13)
+
+
+def test_spearman_ties():
+    rng = np.random.default_rng(11)
+    x = rng.integers(7, size=(4, 100, 4))
+    y = rng.integers(7, size=(4, 100))
+    r = a.correlations(a.rankdata(x, axis=1), a.rankdata(y, axis=1))
+    for i in range(4):
+        for j in range(4):
+            assert r[i, j] == pytest.approx(a.spearmanr(x[i, :, j], y[i]).statistic, abs=1e-12)
+
+
+def test_sha_format():
+    assert len(prep.FILES) == 3
+    for name, digest in prep.FILES.items():
+        raw = next(l.split()[-1] for l in prep.PLAN.splitlines() if l.startswith("- " + name))
+        assert len(digest) == 64 and int(digest, 16) == int(raw, 16)

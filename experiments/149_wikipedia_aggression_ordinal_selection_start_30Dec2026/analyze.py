@@ -174,5 +174,93 @@ def main():
         print(json.dumps(result, indent=2))
 
 
+def inference(point, draws):
+    p = (1 + (np.abs(draws - point) >= np.abs(point)).sum(0)) / (len(draws)+1)
+    order = np.argsort(p)
+    holm = np.empty(2)
+    holm[order] = np.maximum.accumulate(np.minimum(1, p[order] * [2, 1]))
+    limits = np.quantile(draws, [.0125, .025, .975, .9875], axis=0)
+    out = {}
+    for i, name in enumerate(["MSE", "constant"]):
+        low, a, b, high = limits[:, i]
+        verdict = "unresolved"
+        if holm[i] < .05 and low < high:
+            if low > 0 and point[i] > 0:
+                verdict = "win"
+            if high < 0 and point[i] < 0:
+                verdict = "loss"
+        out[name] = dict(gain=point[i], marginal=[a, b], simultaneous=[low, high],
+                         p=p[i], p_holm=holm[i], decision=verdict)
+    return out
+
+
+def summary(count, workers):
+    n = count.sum(1)
+    return dict(items=len(n), votes=int(n.sum()), grades=count.sum(0).tolist(),
+                workers=len(workers),
+                agreement=float(((count * (count-1)).sum(1)/(n*(n-1))).mean()))
+
+
+def diagnostics(q, risk, count):
+    y = hist(count) @ GRADES
+    details = {}
+    for k, name in enumerate(NAMES):
+        x = q[:, k] @ GRADES
+        details[name] = dict(nrps=risk[k], skill=100*(1-risk[k]/risk[-1]),
+                             mean=x.mean(), bias=(x-y).mean(), mae=abs(x-y).mean(),
+                             pearson=np.corrcoef(x, y)[0, 1],
+                             spearman=spearmanr(x, y).statistic,
+                             kendall_b=kendalltau(x, y).statistic)
+    return details
+
+
+def final(first, second):
+    x, c, w, ids = first
+    z, d, v, other = second
+    sizing = json.loads((HERE / "pilot.json").read_text())
+    n = sizing["n"]
+    assert len(ids) == 1824 and len(other) == 2*n and ids[-1] < other[0]
+    assert not set(ids).intersection(other)
+    base = hist(c[:1024]).mean(0)
+    np.testing.assert_allclose(base, sizing["constant"], rtol=0, atol=1e-14)
+    q = calibrate(x[:1024], c[:1024], z)
+    raw = softmax(z, axis=-1)
+    tr = test_losses(q[n:], d[n:], base)
+    risk = tr.mean(0)
+    raw_risk = test_losses(raw[n:], d[n:], base).mean(0)
+    rng = np.random.default_rng(14902)
+    loss, rl = losses(q[:n]), losses(raw[:n])
+    picks = np.concatenate([choose(loss, *panels(rng, np.arange(n), d[:n], 200),
+                                   q[:n] @ GRADES, rl) for _ in range(100)], axis=1)
+    assert picks.shape == (6, 20000)
+    selectors = {}
+    for j, name in enumerate(METHODS):
+        risks = raw_risk if name.startswith("raw") else risk
+        r = risks[picks[j]].mean()
+        selectors[name] = dict(nrps=r, counts=np.bincount(picks[j], minlength=4).tolist(),
+                               skill=100*(1-r/risk[-1]))
+    table = np.zeros((4, 4), dtype=int)
+    np.add.at(table, (picks[0], picks[1]), 1)
+    diff = risk[picks[1]] - risk[picks[0]]
+    point = gains(picks[:2], risk)
+    dist = joint(q[:n], d[:n], tr, 3999, 256, 14903)
+    contrast = inference(point, dist)
+    assert np.all(np.isfinite(dist))
+    passed = (sizing["positive"] >= 3 and point[0] >= 1 and
+              all(t["decision"] == "win" for t in contrast.values()))
+    workers = dict(calibration=set.union(*w[:1024]), pilot=set.union(*w[1024:]),
+                   validation=set.union(*v[:n]), test=set.union(*v[n:]))
+    splits = {name: summary(ct, workers[name]) for name, ct in
+              zip(workers, [c[:1024], c[1024:], d[:n], d[n:]])}
+    overlap = {a+"_"+b: len(workers[a] & workers[b]) for i, a in enumerate(workers)
+               for b in list(workers)[i+1:]}
+    return dict(forecasts=4*(len(x)+len(z)), main_forecasts=4*len(z), models=NAMES,
+                splits=splits, worker_overlap=overlap, test_mean=(hist(d[n:]) @ GRADES).mean(),
+                models_test=diagnostics(q[n:], risk, d[n:]), raw_test=raw_risk[:-1].tolist(),
+                constant=risk[-1], paired_table=table.tolist(), same=int(table.trace()),
+                better=int((diff>0).sum()), worse=int((diff<0).sum()),
+                selection=selectors, contrast=contrast, useful_advantage=bool(passed))
+
+
 if __name__ == "__main__":
     main()

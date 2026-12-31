@@ -87,8 +87,8 @@ into a lower and upper bound on simultaneous power under those assumed
 marginals using the intersection bounds, without assuming the contrasts are
 independent. Average over the pilot selection frequencies. A same-judge pair
 contributes zero to joint power. Report the disagreement ceiling. Treat observed
-zero variance as uninformative for planning, assigning a conservative zero
-lower power for any affected contrast.
+scales at or below 1e-12 skill points as uninformative for planning and
+assign a conservative zero lower power to any affected contrast.
 
 Require the lower planning bound to reach 80% at the proposed capacity for
 both of these tasks:

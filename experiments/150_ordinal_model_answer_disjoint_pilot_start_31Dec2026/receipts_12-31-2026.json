@@ -1,0 +1,57 @@
+{
+  "as_of": "2026-12-31",
+  "kind": "dated_receipt_screen",
+  "status": "BLOCKED",
+  "source_commit": "4c9df3e05c9d564e15a15cd167716a5f5a2cafca",
+  "eligible_sources": 0,
+  "screened_sources": 8,
+  "blockers": [
+    "No dated record qualifies a fresh model-answer rubric with pairwise disjoint prompt families and rater pools and 100 shared validation votes.",
+    "No matching independent pilot receipt establishes positive calibrated skill in three judge families and supports power sizing."
+  ],
+  "screen": [
+    {
+      "source": "HelpSteer2 helpfulness",
+      "receipt": "../23_public_ordinal_judge_ratings_and_label_cost_start_21Nov2026/PUBLIC_RATING_EVIDENCE_11-21-2026.md",
+      "later_receipt": "../142_calibrated_individual_judges_disjoint_replication_start_26Dec2026/results.md",
+      "finding": "Native ordinal ratings of model answers and prior 100-vote replay exist. Published disagreement lists lack the cross-split rater links required here. The documented corpus and roster subset were already used."
+    },
+    {
+      "source": "HANNA relevance",
+      "receipt": "../144_preregistered_unconfounded_unseen_hanna_individual_frontier_selection_start_27Dec2026/PROTOCOL.md",
+      "finding": "Native ordinal story relevance, 96 prompts in the source, three ratings per story. The prior study drew 100 votes across stories, but its record does not certify separate rater pools, and 96 prompts cannot supply this protocol's 100 validation families plus the other partitions."
+    },
+    {
+      "source": "CulturalFamiliarity",
+      "receipt": "../147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results.md",
+      "finding": "Ordinal model-story ratings and a rater-disjoint sensitivity are documented. Country and template holdouts were reported separately, and the whole archived panel covers 100 prompt clusters. It cannot fill the five partitions under this design."
+    },
+    {
+      "source": "FRANK CNN/Daily Mail",
+      "receipt": "../148_frank_cnndm_ordinal_error_types_open_weight_start_30Dec2026/PREREG.md",
+      "later_receipt": "../148_frank_cnndm_ordinal_error_types_open_weight_start_30Dec2026/data_receipt.json",
+      "finding": "Published article groups and a 100-article validation comparison exist. The outcome is a derived error-category count on reused summaries, and the annotator slots do not establish globally stable rater identities."
+    },
+    {
+      "source": "Wikipedia Talk aggression",
+      "receipt": "../149_wikipedia_aggression_ordinal_selection_start_30Dec2026/pilot_receipt.json",
+      "later_receipt": "../149_wikipedia_aggression_ordinal_selection_start_30Dec2026/results.md",
+      "finding": "Four pilot-positive calibrated judges on seven-grade comments. The task grades comment tone, and 2,619 raters appeared in both validation and test. This pilot does not qualify a model-answer roster."
+    },
+    {
+      "source": "HelpSteer3 preference",
+      "receipt": "../117_preregistered_multi_frontier_helpsteer3_preference_and_prospective_diagnostic_start_22Dec2026/PROTOCOL.md",
+      "finding": "Seven ordered preference-strength grades address a comparison between two answers. This is a prior study of a paired rubric, with no receipt for absolute answer quality and the required five partitions."
+    },
+    {
+      "source": "SummEval",
+      "receipt": "../23_public_ordinal_judge_ratings_and_label_cost_start_21Nov2026/PUBLIC_RATING_EVIDENCE_11-21-2026.md",
+      "finding": "Native grades for machine summaries with 100 source articles total. The archived corpus cannot supply 100 disjoint validation families plus the other partitions."
+    },
+    {
+      "source": "USR dialogue quality",
+      "receipt": "../23_public_ordinal_judge_ratings_and_label_cost_start_21Nov2026/PUBLIC_RATING_EVIDENCE_11-21-2026.md",
+      "finding": "Native overall-quality grades with 120 contexts across two releases. The dated record has too few contexts for this protocol's validation and pilot selection partitions together."
+    }
+  ]
+}

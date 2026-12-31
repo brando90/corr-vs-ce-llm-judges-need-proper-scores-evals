@@ -1,5 +1,7 @@
 # Experiments — QA corrections 11-26-2026
 
+**12-31-2026** [Experiment 150](150_ordinal_model_answer_disjoint_pilot_start_31Dec2026/README.md) is a WIP feasibility check for ordinal model-answer judging with disjoint prompt families and rater pools. Dated records leave the source and independent pilot gates unmet. The offline split and power checks pass on synthetic fixtures.
+
 **12-31-2026** [Experiment 149](149_wikipedia_aggression_ordinal_selection_start_30Dec2026/results.md) compared four independently calibrated judges on seven-point Wikipedia Talk ratings. On 1,536 test comments (19,617 votes), selecting by normalized ranked probability score gained 0.153 skill points over mean squared error (simultaneous 95% interval [−0.066, +0.388]) and 9.150 over a constant [+6.875, +11.443]. The one-point target failed. [Plan](149_wikipedia_aggression_ordinal_selection_start_30Dec2026/PREREG.md) · [Results commit](https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/commit/ce30750e0ef6ad0ff6d3a774720eec66dc548c32).
 
 **12-30-2026** [Experiment 148](148_frank_cnndm_ordinal_error_types_open_weight_start_30Dec2026/results.md) tested five open-weight judges on 1,235 FRANK sentences. Selection by normalized ranked probability score lost 0.008 skill points to mean squared error with validation fixed (98 test articles, Holm p=0.0049). The joint 95% interval was [−0.633, +0.967]. The gain over the training constant was 17.800 points.

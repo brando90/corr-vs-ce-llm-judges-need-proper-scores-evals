@@ -18,3 +18,9 @@ Run the pilot after the freeze. Preserve the two independent inference stages an
 
 ## Brando to-do
 None.
+
+As of 12-30-2026 23:53 CST, preregistration b92fe12 is on main. Pilot began 23:51 CST with four 100% or loading devices, worker processes 825963, 825954, 825978, 825976. All 7,296 predictions recovered, after which devices 0–3 each showed 1 MiB. The start notification was accepted and verified in Sent with only the requested recipient. The first preparation attempt failed on an extra zero before the 64-digit digest for 7038038. The parser now reads it as the identical integer, verified against the same Figshare file. No plan edits, source changes or attempted model calls before this correction. All five controls passed. Two independent pilot runs produced identical JSON. The chosen sample size is 1,536 per split. Main stage command on mercury2 in /lfs/mercury2/0/brando9/corr149_wave4 after rechecking devices and copying text-only main.jsonl and main_receipt.json:
+
+    bash launch.sh main /lfs/mercury2/0/brando9/uv_envs/veribench/bin/python 0 1 2 3
+
+Harvest in this folder with `scp -r mercury2:/lfs/mercury2/0/brando9/corr149_wave4/main forecasts/`. Do not duplicate an existing batch.

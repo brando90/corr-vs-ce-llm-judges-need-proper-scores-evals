@@ -1,0 +1,17 @@
+# Light quality assurance for Experiment 149 (12-31-2026)
+
+As of 12-31-2026, **PASS, 1 model, 1 stage**. Stanford Claude Code reported `claude-opus-5-5` on its enterprise subscription. The read-only review covered [7375af1](https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/commit/7375af1dfef1bb603d0f9a543c26aec245557e62) against the previous wave at da374b5. Zero critical findings. No fallback or second model review.
+
+## Findings and resolutions
+
+1. The initial explanation called Qwen and Phi similar. The gap between their held-out normalized ranked probability scores was 1.83 skill points in the direction of lower risk for Qwen. The small average gain over selection by mean squared error instead reflects 16,358 agreements across 20,000 panels and partial cancellation on the others. The [results](../../../experiments/149_wikipedia_aggression_ordinal_selection_start_30Dec2026/results.md), companion document and appendix now give that explanation. The paper checker verifies the gap from the two individual risks and the training constant.
+2. The status table reports both decisions. The comparison to mean squared error is unresolved and the procedure beat the constant. The main text and appendix report why the one-point criterion failed.
+3. The appendix now cites the source and records CC0 as listed on the Figshare landing pages for [Aggression](https://figshare.com/articles/dataset/Wikipedia_Talk_Labels_Aggression/4267550) and [Toxicity](https://figshare.com/articles/dataset/Wikipedia_Talk_Labels_Toxicity/4563973). Only the landing pages supplied that license label. The machine-readable metadata returned empty license fields.
+4. The paper reports seven unit-weight calibration examples at zero features and the pilot's underestimated half-width (projected 0.152, observed 0.227 points). The code now separates the pilot competence description from the two-comparison decision. All four candidates were pilot-positive, so this correction did not change any decision, number, forecast or frozen plan. A regression test exercises the one-point boundary and each missing win.
+
+## Checks after the fixes
+
+- 141 tests passed across the paper and Experiments 148 and 149. The paper verifier passed 847 checks. The individual-context verifier passed 145 checks. Deployment verification covered 13 rows, 53 signed gains and four Holm families.
+- Each edition keeps the main text, impact and disclosure within eight pages. The full record has 46 pages and the anonymous paper has 43. The body font checks passed. No overfull boxes or undefined citations or references. The style's empty affiliation footnote still triggers a nonblocking hyperref empty-anchor warning. The original tracked bibliography matches the isolated build output byte for byte.
+- The technical report compiled twice identically with 39 fragments in 52 pages and no overfull or undefined warnings. See the [receipt](../../mega_tech_report/build_receipt.json).
+- The [review archive](../build_receipts/round25.json) and [independent scanner](../build_receipts/round25_independent_scan.json) agree on the digest and 500 members. Both found zero identity leaks. Reproduction uses public source files outside the archive. All 10 checks passed inside a new extraction. Recreating the inputs and repeating both analyses reproduced the frozen pilot and the original [results.json](../../../experiments/149_wikipedia_aggression_ordinal_selection_start_30Dec2026/results.json) byte for byte.

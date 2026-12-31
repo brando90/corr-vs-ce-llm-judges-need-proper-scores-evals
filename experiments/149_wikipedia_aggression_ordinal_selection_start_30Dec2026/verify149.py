@@ -38,6 +38,7 @@ def verify(root):
         risk.append(np.mean(terms))
     np.testing.assert_allclose(risk, [ans["models_test"][k]["nrps"] for k in NAMES] +
                                [ans["constant"]], rtol=0, atol=1e-12)
+    print("Phi minus Qwen, test nRPS in skill points:", 100 * (risk[2]-risk[0])/risk[-1])
     table = np.array(ans["paired_table"])
     assert table.sum() == 20000 and table.trace() == ans["same"]
     assert sum(ans[k] for k in ["same", "better", "worse"]) == table.sum()

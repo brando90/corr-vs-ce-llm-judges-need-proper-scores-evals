@@ -106,3 +106,11 @@ def test_sha_format():
     for name, digest in prep.FILES.items():
         raw = next(l.split()[-1] for l in prep.PLAN.splitlines() if l.startswith("- " + name))
         assert len(digest) == 64 and int(digest, 16) == int(raw, 16)
+
+
+def test_primary_decision_uses_only_final_comparisons():
+    wins = {"MSE": {"decision": "win"}, "constant": {"decision": "win"}}
+    assert a.useful_advantage(1.0, wins)
+    assert not a.useful_advantage(0.9999, wins)
+    for name in wins:
+        assert not a.useful_advantage(1.5, {**wins, name: {"decision": "unresolved"}})

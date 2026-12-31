@@ -214,6 +214,10 @@ def diagnostics(q, risk, count):
     return details
 
 
+def useful_advantage(mse_gain, contrast):
+    return mse_gain >= 1 and all(contrast[k]["decision"] == "win" for k in ("MSE", "constant"))
+
+
 def final(first, second):
     x, c, w, ids = first
     z, d, v, other = second
@@ -246,8 +250,8 @@ def final(first, second):
     dist = joint(q[:n], d[:n], tr, 3999, 256, 14903)
     contrast = inference(point, dist)
     assert np.all(np.isfinite(dist))
-    passed = (sizing["positive"] >= 3 and point[0] >= 1 and
-              all(t["decision"] == "win" for t in contrast.values()))
+    # Pilot competence qualifies the roster description only. See pilot.json.
+    passed = useful_advantage(point[0], contrast)
     workers = dict(calibration=set.union(*w[:1024]), pilot=set.union(*w[1024:]),
                    validation=set.union(*v[:n]), test=set.union(*v[n:]))
     splits = {name: summary(ct, workers[name]) for name, ct in

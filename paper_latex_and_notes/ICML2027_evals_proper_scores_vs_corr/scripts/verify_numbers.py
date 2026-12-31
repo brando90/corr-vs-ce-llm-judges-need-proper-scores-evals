@@ -6,7 +6,7 @@ from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
 REPO = Path(os.environ.get("VERIFY_NUMBERS_REPO", str(PAPER.parents[1])))
-EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "844"))
+EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "847"))
 
 tex_files = [
     PAPER / "main.tex",
@@ -1456,7 +1456,11 @@ a149, b149 = r149["contrast"]["MSE"]["simultaneous"]
 check_in(f"$[{a149:+.3f},{b149:+.3f}]$~sp", "Exp149 simultaneous MSE interval", "sections/04b_stress_tests.tex")
 test149 = r149["splits"]["test"]
 check_in(f"{100*(1-r149['same']/20000):.0f}\\% of panels", "Exp149 disagreement", "sections/06_limits.tex")
-for token149 in [f"$\\nRPS$ & {sel149['nRPS']['nrps']:.6f} &",
+diff149 = 100*(r149["models_test"][r149["models"][2]]["nrps"] -
+               r149["models_test"][r149["models"][0]]["nrps"]) / r149["constant"]
+for token149 in [f"by {diff149:.2f} skill points", f"observed {(b149-a149)/2:.3f} points",
+                 f"projected half-width of {pilot149['projected_half_width'][str(pilot149['n'])]:.3f} points",
+                 f"$\\nRPS$ & {sel149['nRPS']['nrps']:.6f} &",
                  f"{r149['paired_table'][0][2]:,} panels, and the reverse occurred on {r149['paired_table'][2][0]:,}",
                  f"{r149['same']:,} of 20,000", f"{r149['better']:,} panels", f"{r149['worse']:,}.",
                  f"{test149['grades'][3]:,} of {test149['votes']:,} test votes",

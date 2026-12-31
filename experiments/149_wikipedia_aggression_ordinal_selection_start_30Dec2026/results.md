@@ -27,7 +27,7 @@ The rules picked the same judge on 16,358 of 20,000 panels. Of the remaining 3,6
 | Phi | 595 | 325 | 5,305 | 91 |
 | SmolLM | 33 | 50 | 42 | 339 |
 
-The calibrated judges' individual test risks were 0.034883 (Qwen), 0.036279 (Llama), 0.035595 (Phi) and 0.038386 (SmolLM). All four point estimates were lower than the constant. None of the four raw forecasts had a lower risk than the constant. The two most common nRPS choices, Qwen and Phi, had similar test risks, so switching between them changed average test risk little.
+The calibrated judges' individual test risks were 0.034883 (Qwen), 0.036279 (Llama), 0.035595 (Phi) and 0.038386 (SmolLM). All four point estimates were lower than the constant. None of the four raw forecasts had a lower risk than the constant. Choosing a different judge could matter on an individual panel. Qwen and Phi differed by 1.83 skill points on the test set. The overall gain was small because the rules agreed on most panels and gains on some disagreements offset losses on others.
 
 The descriptive test risks from choosing by Pearson and Spearman correlation were 0.035453 and 0.035581. For the uncalibrated pool, selection by nRPS yielded 0.054277 and MSE yielded 0.058619. These comparisons have no registered significance tests. The two primary tests stay separate from the older 14 correlation studies.
 
@@ -46,4 +46,4 @@ The pilot's 499 paired redraws yielded a standard deviation of 0.133 points, sel
 
 ## Execution record
 
-All 19,584 planned forecasts were usable, including 7,296 for calibration and pilot and 12,288 for validation and test. Nine device checks stopped individual worker starts before inference on occupied devices. We retried missing work with unchanged settings. No paid calls or new human ratings. The input loader treats the redundant leading zero in the registered digest for Figshare file 7038038 as numeric padding. It checked all 256 bits of the original file. The frozen plan is unchanged. Two runs of each analysis produced identical output, and a separate vote-by-vote calculation recovered the test risks and signed gains.
+All 19,584 planned forecasts were usable, including 7,296 for calibration and pilot and 12,288 for validation and test. Nine device checks stopped individual worker starts before inference on occupied devices. We retried missing work with unchanged settings. No paid calls or new human ratings. The two Figshare landing pages identify the releases as CC0. We distribute model outputs and aggregate measurements without the comments or individual votes. The input loader treats the redundant leading zero in the registered digest for Figshare file 7038038 as numeric padding. It checked all 256 bits of the original file. The frozen plan is unchanged. Two runs of each analysis produced identical output, and a separate vote-by-vote calculation recovered the test risks and signed gains.

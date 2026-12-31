@@ -1,0 +1,55 @@
+%% title: The size of the selection gain on seven-point Wikipedia ratings
+%% result-date: 12-31-2026
+%% result-time: 00:01
+%% experiment: 149_wikipedia_aggression_ordinal_selection_start_30Dec2026
+%% headline: On 1,536 test comments, the gain over mean squared error was 0.153 points. Its simultaneous upper bound was 0.388, below the one-point target. The gain over the constant was 9.150 points.
+%% status: Complete, preregistered before calibration and pilot
+
+\paragraph{Question.}
+When all four judges predict rating distributions and have positive pilot skill, does the validation score change test performance by a practically useful amount?
+We set a joint criterion of at least one skill point over expected-grade mean squared error (MSE) and positive skill over a constant.
+Both improvements had to survive multiplicity correction.
+
+\paragraph{Data and forecasts.}
+We used seven ordered ratings from very aggressive to very friendly in Wikipedia Talk Labels: Aggression (Figshare 4267550, version 5).
+We excluded all revision and normalized text matches to the toxicity release used in earlier studies.
+Each comment belonged to one split.
+For each of Qwen3, Llama 3.2, Phi-4-mini-instruct and SmolLM2, we calibrated seven next-digit probabilities using a separate multinomial logistic fit on 1,024 comments.
+All four had positive point skill on the separate 800-comment pilot.
+The registered precision rule selected 1,536 validation and 1,536 test comments before the main forecasts.
+All 19,584 predictions were valid.
+
+\paragraph{Comparison.}
+For each of 20,000 panels we compared all four judges on 100 shared validation votes, one per comment.
+Normalized ranked probability score (nRPS) measures the average squared error of six cumulative probabilities against a single grade.
+We averaged over votes within comments, then comments, then selections.
+The MSE criterion instead scores the predicted mean grade against that vote.
+The test column below always uses nRPS, from 0 to 1, lower better.
+A gain subtracts the test risk of nRPS selection from the comparator risk in hundredths of the training constant's test risk.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\hline
+Rule & Test nRPS & Gain & Simultaneous 95\% interval & Holm $p$ \\
+\hline
+nRPS & 0.035413 & --- & --- & --- \\
+MSE & 0.035472 & $+0.153$ & $[-0.066,+0.388]$ & 0.1345 \\
+Constant & 0.038979 & $+9.150$ & $[+6.875,+11.443]$ & 0.0005 \\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{Interpretation.}
+We resampled validation and test comments independently 3,999 times, repeated selection on 256 panels per draw, held calibration fixed and applied Bonferroni percentile intervals and two-sided centered bootstrap tests with Holm correction.
+The selectors disagreed on 3,642 of 20,000 overlapping panels.
+Of these, nRPS picked the judge with lower test risk on 2,308 and higher risk on 1,334.
+The gain over MSE fell short of the one-point target.
+The interval includes zero.
+Of the 19,617 test votes, 15,929 were neutral.
+Validation and test shared 2,619 raters.
+These intervals concern new comments under the same rating process, leaving new rater pools and model-output evaluation untested.
+
+\paragraph{Evidence.}
+\href{https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/commit/ce30750e0ef6ad0ff6d3a774720eec66dc548c32}{Forecasts and results},
+\href{https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/commit/b92fe128c6a5d19c17f366acc4fb14f149d4c1da}{original plan},
+\href{https://github.com/brando90/corr-vs-ce-llm-judges-need-proper-scores-evals/commit/eec269e395fcfb4d477e848bf95e1e2e4a035b8e}{frozen sample size}.

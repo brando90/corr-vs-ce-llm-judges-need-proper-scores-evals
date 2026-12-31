@@ -27,7 +27,7 @@ def test_missing_required_artifacts_fail_closed(tmp_path: Path):
     result = run_verifier({"VERIFY_NUMBERS_REPO": str(tmp_path)})
     output = result.stdout + result.stderr
     assert result.returncode == 2
-    assert "Missing required artifacts (67)" in output
+    assert "Missing required artifacts (69)" in output
     assert "exp123_results.json" in output
 
 
@@ -54,7 +54,8 @@ def test_changed_numbers_in_exploratory_results_fail(tmp_path: Path):
     appendix.write_text(appendix.read_text().replace("0.3296 & 1,947", "0.6799 & 1,947")
                         .replace("0.11105 $[0.10548", "0.11105 $[0.10549"))
     frank = copy / "sections/D_individual.tex"
-    frank.write_text(frank.read_text().replace("Mean squared error & ", "Corrupted row & "))
+    frank.write_text(frank.read_text().replace("Mean squared error & ", "Corrupted row & ")
+                     .replace("MSE & 0.035472", "MSE & 0.035471"))
     result = subprocess.run(
         [sys.executable, str(copy / "scripts" / SCRIPT.name)],
         env={**os.environ, "VERIFY_NUMBERS_REPO": str(PAPER.parents[1])},
@@ -62,5 +63,6 @@ def test_changed_numbers_in_exploratory_results_fail(tmp_path: Path):
     )
     assert result.returncode == 1, result.stderr
     assert "Exp148 appendix mismatch" in result.stdout
+    assert "Exp149 appendix mismatch" in result.stdout
     assert "Exp133 HelpSteer2 Raw" in result.stdout
     assert "Exp132C proper_minus_constant" in result.stdout

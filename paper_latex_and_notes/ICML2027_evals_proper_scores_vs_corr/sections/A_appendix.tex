@@ -18,7 +18,7 @@
 
 \paragraph{Data licenses.} Humicroedit (SemEval-2020 Task~7 release; \citealp{hossain2020semeval}), SBIC and DynaSent are released under CC BY 4.0; our frozen derived files carry an attribution notice and SHA-256 checksums. For the model-output sets, the dataset cards state CC BY 4.0 for HelpSteer2, the MT-Bench human judgments, D3CODE \citep{davani2024d3code}, and the Arena 140k user prompts (model outputs remain under each provider's terms), both the FRANK repository and HANNA \citep{chhun2022hanna} are MIT-licensed, and \texttt{cultural\_familiarity\_annotations} \citep{lertvittayakumjorn2025cultural} is Apache-2.0-licensed. The SummEval annotation file states no license, and we did not re-verify the license of the XSumFaith annotations or the rights to the underlying news articles; the supplement is therefore built to contain forecasts and aggregate results for these sets and no article, summary or reply text.
 
-\paragraph{Status of every analysis.} \Cref{tab:status} lists every analysis in this paper with its status and outcome; \cref{tab:prereg} covers the original correlation panel. The separate mean-error comparison (148) has its own prespecified family.
+\paragraph{Status of every analysis.} \Cref{tab:status} lists every analysis in this paper with its status and outcome; \cref{tab:prereg} covers the original correlation panel. The two mean-error studies (148 and 149) each have their own prespecified family.
 
 % Status ledger of every analysis (moved here from the introduction, rows unchanged). Add new rows here.
 \begin{table}[ht]
@@ -66,6 +66,7 @@ Exp. & Data & Status & Outcome \\
 146 & Unseen D3CODE (300i, 1/call), 6 frontier & \prereg\ (CC BY 4.0) & BEATS\_CONSTANT ($+5.81$~sp; rater-disjoint $+5.70$), INCONCLUSIVE vs.\ Sp/Pe ($+1.05/{+}0.82$), MSE avg.\ $+0.06$ (20.3\% disagree); polarized $-1.95$~sp (\cref{app:individual}). \\
 147 & CultFam (200i, 1/call), 12 fr. & Lean + \prereg\ (Apache 2.0) & 7 Lean decls (25k checks); \textbf{CONFIRMED} vs.\ Sp/Pe (+17.72/+21.67~sp, $p_{\text{Holm}}{=}.0080/.0120$); vs.\ MSE +9.99~sp (\texttt{Pool-All}) vs.\ +0.40/+0.37~sp ($\Delta^4$); raw $<$ const ($-$5.69~sp; \cref{app:exp147}). \\
 148 & FRANK error counts, 5 OW & \prereg\ (reuse) & $-0.008$~sp vs.\ MSE conditional on validation. Joint interval spans zero (\cref{app:franktypes}). \\
+149 & Aggression, 4 OW & \prereg & $+0.153$~sp vs.\ MSE and $+9.150$~sp vs.\ constant (\cref{app:aggression}). \\
 \bottomrule
 \end{tabular}
 \end{table}

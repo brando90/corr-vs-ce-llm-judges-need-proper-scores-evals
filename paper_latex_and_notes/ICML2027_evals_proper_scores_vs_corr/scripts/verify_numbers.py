@@ -6,7 +6,7 @@ from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
 REPO = Path(os.environ.get("VERIFY_NUMBERS_REPO", str(PAPER.parents[1])))
-EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "819"))
+EXPECTED_CHECKS = int(os.environ.get("VERIFY_NUMBERS_EXPECTED_CHECKS", "844"))
 
 tex_files = [
     PAPER / "main.tex",
@@ -112,6 +112,8 @@ REQUIRED_ARTIFACTS = [
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/exp147_results.json",
     "experiments/147_preregistered_lean_and_unseen_acl2025_multiparadigm_nrps_vs_mse_separation_start_29Dec2026/results/exp147_postqa_amendment.json",
     "experiments/148_frank_cnndm_ordinal_error_types_open_weight_start_30Dec2026/results.json",
+    "experiments/149_wikipedia_aggression_ordinal_selection_start_30Dec2026/results.json",
+    "experiments/149_wikipedia_aggression_ordinal_selection_start_30Dec2026/pilot.json",
 ]
 missing_artifacts = [rel for rel in REQUIRED_ARTIFACTS if not (REPO / rel).is_file()]
 if missing_artifacts:
@@ -1427,6 +1429,45 @@ for k148 in ("mse", "spearman", "pearson", "constant"):
 checks += 1
 if f"score selection & {r148['calibrated']['selectors']['nrps']['test_nrps']:.6f} &" not in scope148:
     errors.append("Exp148 reference risk is missing")
+
+
+# Check the two new contrasts in their own subsection and in the main text.
+folder149 = REPO / "experiments/149_wikipedia_aggression_ordinal_selection_start_30Dec2026"
+r149 = json.loads((folder149 / "results.json").read_text())
+pilot149 = json.loads((folder149 / "pilot.json").read_text())
+scope149 = source_text("sections/D_individual.tex").partition(r"\label{app:aggression}")[2]
+sel149 = r149["selection"]
+checks += 1
+if (r149["forecasts"], pilot149["n"], pilot149["positive"], r149["useful_advantage"]) != (19584, 1536, 4, False):
+    errors.append("Exp149 coverage, pilot or primary decision changed")
+for name149, label149, risk149 in [("MSE", "MSE", sel149["MSE"]["nrps"]),
+                                    ("constant", "Constant", r149["constant"])]:
+    contrast149 = r149["contrast"][name149]
+    gain149 = 100 * (risk149 - sel149["nRPS"]["nrps"]) / r149["constant"]
+    lo149, hi149 = contrast149["simultaneous"]
+    row149 = (f"{label149} & {risk149:.6f} & ${gain149:+.3f}$ & "
+              f"$[{lo149:+.3f},{hi149:+.3f}]$ & {contrast149['p_holm']:.4f}")
+    checks += 1
+    if row149 not in scope149 or abs(gain149 - contrast149["gain"]) > 1e-10:
+        errors.append(f"Exp149 appendix mismatch: {row149}")
+    check_in(f"${gain149:+.3f}$~sp", f"Exp149 main {name149}", "sections/04b_stress_tests.tex")
+    check_in(f"${gain149:+.3f}$~sp", f"Exp149 status {name149}", "sections/A_appendix.tex")
+a149, b149 = r149["contrast"]["MSE"]["simultaneous"]
+check_in(f"$[{a149:+.3f},{b149:+.3f}]$~sp", "Exp149 simultaneous MSE interval", "sections/04b_stress_tests.tex")
+test149 = r149["splits"]["test"]
+check_in(f"{100*(1-r149['same']/20000):.0f}\\% of panels", "Exp149 disagreement", "sections/06_limits.tex")
+for token149 in [f"$\\nRPS$ & {sel149['nRPS']['nrps']:.6f} &",
+                 f"{r149['paired_table'][0][2]:,} panels, and the reverse occurred on {r149['paired_table'][2][0]:,}",
+                 f"{r149['same']:,} of 20,000", f"{r149['better']:,} panels", f"{r149['worse']:,}.",
+                 f"{test149['grades'][3]:,} of {test149['votes']:,} test votes",
+                 f"{r149['worker_overlap']['validation_test']:,} raters",
+                 f"{r149['forecasts']:,} forecasts", f"{pilot149['pilot_s']:.3f} skill points",
+                 f"{test149['votes']:,} votes from {test149['items']:,} comments",
+                 *(f"{sel149[m]['nrps']:.6f}" for m in ("Pearson", "Spearman", "raw_nRPS", "raw_MSE")),
+                 *(f"{r149['models_test'][r149['models'][i]]['nrps']:.6f}" for i in (0, 2))]:
+    checks += 1
+    if token149 not in scope149:
+        errors.append(f"Exp149 missing scoped number: {token149}")
 
 if checks != EXPECTED_CHECKS:
     errors.append(f"Check-count drift: executed {checks}, expected {EXPECTED_CHECKS}; missing artifacts or edited checks must be reviewed")

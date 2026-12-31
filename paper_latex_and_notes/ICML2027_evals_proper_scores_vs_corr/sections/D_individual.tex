@@ -280,3 +280,73 @@ The gain over the constant survived both calculations. The prespecified requirem
 Without calibration, proper selection yielded test risk 0.334035 versus 0.329242 for mean squared error and 0.110746 for the constant.
 As a numerical check, after collapsing the forecasts and votes to any error versus none, the two per-vote losses differed by at most $6.67\times10^{-16}$ in both pools.
 We cannot infer performance on new rating scales or independent judge rosters from this reuse of FRANK.
+
+\subsection{How much does the choice matter on a seven-point scale?}
+\label{app:aggression}
+% Provenance: Experiment 149, PREREG.md, pilot.json, results.json (splits, contrast, selection, paired_table).
+\paragraph{A separate test.}
+A calibrated judge can improve on a constant without the choice of validation criterion making much difference.
+We preregistered a test of a gain of at least one skill point over mean squared error (MSE), together with positive skill over a training constant.
+The test uses the seven original grades of the Wikipedia Talk aggression dataset, from very aggressive to very friendly (Figshare 4267550, version 5).
+We removed any revision or normalized text matching the entire Wikipedia toxicity release used earlier \citep{thain2017toxicity}.
+We kept unique comments with at least eight distinct raters, following the length and format criteria in the archived plan.
+A fixed hash partition separated calibration, pilot, validation and test comments.
+
+\paragraph{Forecasts and pilot.}
+Qwen3-4B-Instruct-2507, Llama-3.2-3B-Instruct, Phi-4-mini-instruct and SmolLM2-1.7B-Instruct supplied all 19,584 forecasts.
+Each saw one comment and a common rubric.
+We normalized next-token probabilities over the seven digits and calibrated each model separately by multinomial logistic regression on six standardized logit differences.
+Each fit used the same 1,024 calibration comments and 13,068 votes with equal weight per comment, as did the constant.
+On 800 separate pilot comments all four calibrated judges had positive point skill.
+With two pilot halves of 400 comments, 499 joint bootstrap draws gave a standard deviation of 0.133 skill points for the comparison with MSE.
+The registered precision heuristic selected 1,536 comments per split from 1,536, 2,304 and 3,072.
+We fixed that size before collecting the validation and test forecasts.
+
+\begin{table}[ht]
+\centering
+\caption{Wikipedia Talk aggression (149).
+Each panel selects among four fixed, separately calibrated judges on the same 100 validation votes.
+Test risk is normalized ranked probability score ($\nRPS$, 0 to 1, lower is better) on 19,617 votes from 1,536 comments.
+Gain is row risk minus $\nRPS$ selection risk in hundredths of the constant's risk.
+Positive favors $\nRPS$ selection.
+Intervals cover both contrasts jointly at 95\%.}
+\label{tab:aggression}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Rule & Test risk & Gain & Joint interval & Holm $p$ \\
+\midrule
+$\nRPS$ & 0.035413 & --- & --- & --- \\
+MSE & 0.035472 & $+0.153$ & $[-0.066,+0.388]$ & 0.1345 \\
+Constant & 0.038979 & $+9.150$ & $[+6.875,+11.443]$ & 0.0005 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Selection and uncertainty.}
+Each of 20,000 overlapping panels sampled 100 distinct validation comments with one random vote per comment.
+We evaluated all four judges on each panel and measured the selected judge's test loss on individual votes, averaging equally across comments.
+We then averaged these risks over panels.
+For each of 3,999 paired bootstrap draws we independently resampled validation and test comments with replacement, repeated selection on 256 new panels and recomputed both gains.
+Calibration stayed fixed.
+We used Bonferroni percentile intervals and two-sided centered bootstrap tests of zero gain with Holm correction over two comparisons.
+Our decision required both simultaneous lower bounds above zero and both adjusted $p$-values below 0.05, in addition to the one-point target.
+Monte Carlo variation enters through panel draws.
+
+\paragraph{Why switching judges had little effect.}
+The selectors agreed on 16,358 of 20,000 panels.
+When they disagreed, $\nRPS$ chose a judge with lower test risk on 2,308 panels and higher risk on 1,334.
+The two most frequent $\nRPS$ choices, Qwen and Phi, had test risks 0.034883 and 0.035595.
+For instance, $\nRPS$ chose Qwen when MSE chose Phi on 1,127 panels, and the reverse occurred on 595.
+All four calibrated judges had lower point risk than the constant on test.
+The simultaneous upper bound of 0.388 points in \cref{tab:aggression} falls below the one-point target.
+This limits the plausible gain for this roster and population.
+Selection by Pearson and Spearman yielded risks 0.035453 and 0.035581, respectively (descriptive).
+Without calibration, $\nRPS$ and MSE selection yielded 0.054277 and 0.058619, both worse than the constant.
+
+\paragraph{Scope.}
+The central grade accounted for 15,929 of 19,617 test votes.
+Validation and test shared 2,619 raters.
+The intervals describe variation across comments under this rating process.
+They do not cover new rater pools, other judge families or a change from online comments to grading model outputs.

@@ -500,7 +500,7 @@ def sanitize(path, data):
 
 
 def readme(members):
-    text = base._readme_bytes(list(members)).decode().replace("through 148.", "through 148 (review edition).")
+    text = base._readme_bytes(list(members)).decode().replace("through 149.", "through 149 (review edition).")
     text = edition.once(text, r"^- Experiment 111 .*\n")
     text = edition.once(text, r"from this archive\. For example, run_exp131\.py [\s\S]*?those results\.",
                         "from this archive. Those scripts document the methods for inspection.")
@@ -688,6 +688,30 @@ confidence intervals and Holm decisions. Keep the source text, reconstructed
 prompts and human labels private. The exact prompt and model revisions for a
 separate inference run are in `PREREG.md`.
 
+## Experiment 149 · Seven-grade Wikipedia Talk ratings
+
+The pilot and evaluation commands below use the archived digit logits. This
+separate comparison uses four calibrated judges and two joint tests. The
+human votes and text are excluded. In `experiments/exp149/` use the same
+packages as for 148 plus pandas. The registered first file hash has a
+redundant leading zero. The loader verifies all 256 bits of its numeric value.
+
+    PRIVATE_DIR=$(mktemp -d)
+    for id in 7038038 7394506 7394542; do
+        curl -fLsS "https://ndownloader.figshare.com/files/$id" -o "$PRIVATE_DIR/$id.tsv"
+    done
+    python3 -m pytest -q test_selection149.py
+    for stage in pilot main; do
+        python3 prepare.py "$PRIVATE_DIR" "$stage" --out "$PRIVATE_DIR"
+        cmp "$PRIVATE_DIR/${stage}_receipt.json" "${stage}_receipt.json" || exit 1
+        python3 analyze.py "$PRIVATE_DIR" "$stage" --out "$PRIVATE_DIR/$stage.json"
+    done
+    python3 verify149.py "$PRIVATE_DIR"
+
+Compare the two outputs to `pilot.json` and `results.json`, respectively. The
+main split uses the frozen pilot size. The exact model and calibration settings
+are in `PREREG.md`. Keep the reconstructed inputs outside the release.
+
 ## Adapted data in Experiment 94""")
     return text.encode()
 
@@ -756,6 +780,34 @@ def reject_private(obj):
         require(len(obj) <= 20, "Unexpected item-level array in judge summary")
         for item in obj:
             reject_private(item)
+
+
+def audit149(members):
+    prefix = "experiments/exp149/"
+    files = {k[len(prefix):]: v for k, v in members.items() if k.startswith(prefix)}
+    require(set(files) == set(base.FILES149), "Incomplete Experiment 149 inventory")
+    pilot = decode(files["pilot.json"])
+    results = decode(files["results.json"])
+    require(pilot["n"] == 1536 and pilot["models"] == results["models"] and
+            len(pilot["models"]) == 4 and results["forecasts"] == 19584,
+            "Unexpected Experiment 149 coverage")
+    observed = set()
+    for stage, n in [("pilot", 1824), ("main", 3072)]:
+        receipt = decode(files[f"{stage}_receipt.json"])
+        require(sum(receipt["parts"].values()) == n, "Unexpected Experiment 149 split")
+        stage_ids = None
+        for i, model in enumerate(results["models"]):
+            d = f"forecasts/{stage}/{i}"
+            data = files[d + ".jsonl"]
+            meta = decode(files[d + ".json"])
+            ids = {decode(line)["task_id"] for line in data.splitlines()}
+            require(meta["model"] == model and meta["input_digest"] == receipt["prompts_sha256"]
+                    and meta["sha256"] == digest(data) and meta["records"] == n
+                    and len(ids) == n and (stage_ids is None or ids == stage_ids),
+                    f"Experiment 149 forecast mismatch for {stage} model {i}")
+            stage_ids = ids
+        require(observed.isdisjoint(stage_ids), "Experiment 149 stage overlap")
+        observed.update(stage_ids)
 
 
 def audit148(members):
@@ -884,6 +936,7 @@ def audit(members):
             and p147_amend["m5_size_matched_36_mixed_j4_pools" if "m5_size_matched_36_mixed_j4_pools" in p147_amend else "m5_identical_vote_and_size_matched_ablation"]["size_matched_36_mixed_j4_pools"]["n_pools"] == 36,
             "Missing or invalid Exp 147 post-QA amendment")
     audit148(members)
+    audit149(members)
 
 
 def scan(path, prefixes=None):
@@ -898,7 +951,7 @@ def scan(path, prefixes=None):
             "holm_checks139": {"multi_vote": 10, "single_vote_diagnostic": 5},
             "holm_checks140": 6, "holm_checks141": 18, "forecasts142": 3600, "holm_checks142": 4,
             "forecasts144": 1728, "lean_decls145": 7, "forecasts146": 1800, "holm_checks146": 4, "lean_decls147": 7, "forecasts147": 2400, "holm_checks147": 12,
-            "forecasts148": 6175}
+            "forecasts148": 6175, "forecasts149": 19584}
 
 
 def write_archive(staged, out):

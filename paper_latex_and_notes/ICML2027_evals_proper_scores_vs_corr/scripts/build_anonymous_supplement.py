@@ -209,6 +209,13 @@ FILES148 = (
     "batch.sh", "analyze.py", "test_analysis148.py", "results.json",
     *(f"forecasts/{i}.{ext}" for i in range(5) for ext in ("json", "jsonl")),
 )
+EXP149 = "experiments/149_wikipedia_aggression_ordinal_selection_start_30Dec2026"
+FILES149 = (
+    "PREREG.md", "PROTOCOL.md", "prepare.py", "pilot_receipt.json", "main_receipt.json",
+    "forecast.py", "batch.sh", "analyze.py", "test_selection149.py", "verify149.py", "pilot.json", "results.json",
+    *(f"forecasts/{phase}/{i}.{ext}" for phase in ("pilot", "main")
+      for i in range(4) for ext in ("json", "jsonl")),
+)
 AUDIT_RUNNERS = {
     99: "experiments/99_confirmatory_h4_arena_pairwise_groups_open_weight_judges_snap_start_19Dec2026",
     100: "experiments/100_confirmatory_h4_xsumfaith_summary_factuality_open_weight_judges_snap_start_19Dec2026",
@@ -564,27 +571,32 @@ CURATED_EXPT_FILES = [
     f"{EXP109}/manifest/task_manifest.jsonl.gz",
     f"{EXP109}/manifest/FRANK_LICENSE_MIT.txt",
     *(f"{EXP148}/{name}" for name in FILES148),
+    *(f"{EXP149}/{name}" for name in FILES149),
 ]
 
 
 def _sanitize_bytes(rel_path: str, data: bytes) -> bytes:
     """Sanitize known local filesystem paths and workspace labels before archiving."""
-    if rel_path.startswith(f"{EXP148}/forecasts/"):
+    if rel_path.startswith((f"{EXP148}/forecasts/", f"{EXP149}/forecasts/")):
+        wiki = rel_path.startswith(f"{EXP149}/")
+        width = 7 if wiki else 3
+        pattern = r"[a-f0-9]{64}" if wiki else r"frk/[0-9a-f]{16}"
+        expected = (1824 if "/pilot/" in rel_path else 3072) if wiki else 1235
         if rel_path.endswith(".jsonl"):
             rows = [json.loads(line) for line in data.splitlines()]
             for row in rows:
                 if (set(row) != {"task_id", "tokens", "logits"}
-                        or not re.fullmatch(r"frk/[0-9a-f]{16}", row["task_id"])
+                        or not re.fullmatch(pattern, row["task_id"])
                         or type(row["tokens"]) is not int or row["tokens"] <= 0
-                        or not isinstance(row["logits"], list) or len(row["logits"]) != 3
+                        or not isinstance(row["logits"], list) or len(row["logits"]) != width
                         or not all(type(x) in (float, int) and math.isfinite(x) for x in row["logits"])):
-                    raise ValueError("Unsafe or malformed Experiment 148 forecast")
-            if len(rows) != 1235 or len({r["task_id"] for r in rows}) != 1235:
-                raise ValueError("Incomplete Experiment 148 forecast")
+                    raise ValueError("Unsafe or malformed archived forecast")
+            if len(rows) != expected or len({r["task_id"] for r in rows}) != expected:
+                raise ValueError("Incomplete archived forecast")
         elif set(json.loads(data)) != set(
                 "model revision digit_ids min_length max_length input_tokens gpu torch transformers "
                 "input_digest records peak_bytes sha256".split()):
-            raise ValueError("Unexpected Experiment 148 forecast metadata")
+            raise ValueError("Unexpected archived forecast metadata")
         return data
     if rel_path in {f"{root}/scripts/run_exp{n}.py" for n, root in AUDIT_RUNNERS.items()}:
         return re.sub(rb"(?m)^A real forecast needs the go note .*?\n", b"", data)
@@ -781,7 +793,7 @@ def _readme_bytes(members: list[str]) -> bytes:
         "This archive contains the double-blind anonymized paper sources, Lean 4.36.0 formal\n"
         "proofs (`experiments/exp90/`, `experiments/exp95/`, `experiments/exp108/`, `experiments/exp110/`,\n"
         "`experiments/exp115/`, `experiments/exp119/`, `experiments/exp122/`, `experiments/exp125/`, `experiments/exp127/`, `experiments/exp130/`, `experiments/exp131/`, `experiments/exp145/`, `experiments/exp147/`), and de-identified\n"
-        "analysis scripts and summary tables for selected experiments through 148.\n\n"
+        "analysis scripts and summary tables for selected experiments through 149.\n\n"
         "## Reproduce Experiments 94, 132 and 133 offline\n\n"
         "Use a fresh copy. The commands overwrite the result files in that copy.\n"
         "With Python 3.11, NumPy 2.2.6, SciPy 1.16.3 and pytest 9.0.3, run from the extracted root\n\n"

@@ -1,0 +1,407 @@
+{
+  "expected_source_commit": "b84b1dbd6ed85987dbaf253bc6b695b32f5d3bf3",
+  "rational_encoding": "exact fractions of the source JSON decimals, stored as strings",
+  "panels": 20000,
+  "constant_risk": "3897945633055603/100000000000000000",
+  "test_comments": 1536,
+  "test_votes": 19617,
+  "validation_comments": 1536,
+  "models": [
+    "Qwen/Qwen3-4B-Instruct-2507",
+    "unsloth/Llama-3.2-3B-Instruct",
+    "microsoft/Phi-4-mini-instruct",
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct"
+  ],
+  "judge_risks": [
+    "3488291749369867/100000000000000000",
+    "7255769400104653/200000000000000000",
+    "3559473332540019/100000000000000000",
+    "3838632306828289/100000000000000000"
+  ],
+  "judge_skills": [
+    "40965388368573600/3897945633055603",
+    "27006093300327650/3897945633055603",
+    "33847230051558400/3897945633055603",
+    "5931332622731400/3897945633055603"
+  ],
+  "paired_table": [
+    [
+      8205,
+      574,
+      1127,
+      109
+    ],
+    [
+      363,
+      2509,
+      251,
+      82
+    ],
+    [
+      595,
+      325,
+      5305,
+      91
+    ],
+    [
+      33,
+      50,
+      42,
+      339
+    ]
+  ],
+  "selection": {
+    "nRPS": {
+      "counts": [
+        10015,
+        3205,
+        6316,
+        464
+      ],
+      "risk": "5666029703383840843/160000000000000000000",
+      "skill": "570683309505123957/62367130128889648"
+    },
+    "MSE": {
+      "counts": [
+        9196,
+        3458,
+        6725,
+        621
+      ],
+      "risk": "70944805043858237213/2000000000000000000000",
+      "skill": "7014107617253822787/779589126611120600"
+    }
+  },
+  "same_judge": 16358,
+  "better_nrps": 2308,
+  "worse_nrps": 1334,
+  "tied_skill_switches": 0,
+  "pairs": [
+    {
+      "a": "Qwen/Qwen3-4B-Instruct-2507",
+      "b": "unsloth/Llama-3.2-3B-Instruct",
+      "count_b_to_a": 574,
+      "count_a_to_b": 363,
+      "skill_a_minus_b": "13959295068245950/3897945633055603",
+      "contribution_b_to_a": "80126353691731753/779589126611120600",
+      "contribution_a_to_b": "-101344482195465597/1559178253222241200",
+      "gross_gain": "80126353691731753/779589126611120600",
+      "gross_loss": "101344482195465597/1559178253222241200",
+      "net_count_b_to_a": 211,
+      "net_gain": "58908225187997909/1559178253222241200"
+    },
+    {
+      "a": "Qwen/Qwen3-4B-Instruct-2507",
+      "b": "microsoft/Phi-4-mini-instruct",
+      "count_b_to_a": 1127,
+      "count_a_to_b": 595,
+      "skill_a_minus_b": "7118158317015200/3897945633055603",
+      "contribution_b_to_a": "10027705529095163/97448640826390075",
+      "contribution_a_to_b": "-1058826049656011/19489728165278015",
+      "gross_gain": "10027705529095163/97448640826390075",
+      "gross_loss": "1058826049656011/19489728165278015",
+      "net_count_b_to_a": 532,
+      "net_gain": "4733575280815108/97448640826390075"
+    },
+    {
+      "a": "Qwen/Qwen3-4B-Instruct-2507",
+      "b": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "count_b_to_a": 109,
+      "count_a_to_b": 33,
+      "skill_a_minus_b": "35034055745842200/3897945633055603",
+      "contribution_b_to_a": "19093560381483999/389794563305560300",
+      "contribution_a_to_b": "-5780619198063963/389794563305560300",
+      "gross_gain": "19093560381483999/389794563305560300",
+      "gross_loss": "5780619198063963/389794563305560300",
+      "net_count_b_to_a": 76,
+      "net_gain": "3328235295855009/97448640826390075"
+    },
+    {
+      "a": "unsloth/Llama-3.2-3B-Instruct",
+      "b": "microsoft/Phi-4-mini-instruct",
+      "count_b_to_a": 251,
+      "count_a_to_b": 325,
+      "skill_a_minus_b": "-6841136751230750/3897945633055603",
+      "contribution_b_to_a": "-6868501298235673/311835650644448240",
+      "contribution_a_to_b": "1778695555319995/62367130128889648",
+      "gross_gain": "1778695555319995/62367130128889648",
+      "gross_loss": "6868501298235673/311835650644448240",
+      "net_count_b_to_a": -74,
+      "net_gain": "1012488239182151/155917825322224120"
+    },
+    {
+      "a": "unsloth/Llama-3.2-3B-Instruct",
+      "b": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "count_b_to_a": 82,
+      "count_a_to_b": 50,
+      "skill_a_minus_b": "21074760677596250/3897945633055603",
+      "contribution_b_to_a": "691252150225157/31183565064444824",
+      "contribution_a_to_b": "-421495213551925/31183565064444824",
+      "gross_gain": "691252150225157/31183565064444824",
+      "gross_loss": "421495213551925/31183565064444824",
+      "net_count_b_to_a": 32,
+      "net_gain": "33719617084154/3897945633055603"
+    },
+    {
+      "a": "microsoft/Phi-4-mini-instruct",
+      "b": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "count_b_to_a": 91,
+      "count_a_to_b": 42,
+      "skill_a_minus_b": "27915897428827000/3897945633055603",
+      "contribution_b_to_a": "2540346666023257/77958912661112060",
+      "contribution_a_to_b": "-586233846005367/38979456330556030",
+      "gross_gain": "2540346666023257/77958912661112060",
+      "gross_loss": "586233846005367/38979456330556030",
+      "net_count_b_to_a": 49,
+      "net_gain": "1367878974012523/77958912661112060"
+    }
+  ],
+  "gross_gain": "21076286683585799/62367130128889648",
+  "gross_loss": "36004957996148953/194897281652780150",
+  "net_gain": "238867503120453351/1559178253222241200",
+  "source_gain": "7660044726343611/50000000000000000",
+  "net_from_saved_judge_skills": "7660044726342305539/50000000000000000000",
+  "source_simultaneous_interval": [
+    "-6596644719720579/100000000000000000",
+    "3879104047009431/10000000000000000"
+  ],
+  "source_residuals": {
+    "judge Qwen/Qwen3-4B-Instruct-2507 skill": "8341851623892899/974486408263900750000000000000",
+    "judge unsloth/Llama-3.2-3B-Instruct skill": "-18148586590343579/4872432041319503750000000000000",
+    "judge microsoft/Phi-4-mini-instruct skill": "-10202056254559441/1948972816527801500000000000000",
+    "judge HuggingFaceTB/SmolLM2-1.7B-Instruct skill": "66550860596728139/4872432041319503750000000000000",
+    "nRPS risk": "1643/160000000000000000000",
+    "nRPS skill": "-14722064893398473/487243204131950375000000000000",
+    "MSE risk": "-2787/2000000000000000000000",
+    "MSE skill": "-2902637032093673/779589126611120600000000000000",
+    "gain from saved judge skills": "77469184427598114983/194897281652780150000000000000000000",
+    "MSE contrast": "-5011146819646802433/194897281652780150000000000000000",
+    "constant contrast": "-25546184153741343/974486408263900750000000000000"
+  },
+  "all_panels": {
+    "target": "1",
+    "minimum_edits": 4375,
+    "max_gain_one_fewer_edit": "779570193293174341/779589126611120600",
+    "max_gain_any_budget": "1178970056460897213/779589126611120600",
+    "improving_choice_capacity": 9985,
+    "witness_gain": "779641374876344493/779589126611120600",
+    "witness_edits": 4375,
+    "witness_moves": [
+      {
+        "from_nrps": 3,
+        "to_nrps": 0,
+        "fixed_mse": 0,
+        "count": 33,
+        "available": 33,
+        "improvement_per_panel": "35034055745842200/3897945633055603"
+      },
+      {
+        "from_nrps": 3,
+        "to_nrps": 0,
+        "fixed_mse": 1,
+        "count": 50,
+        "available": 50,
+        "improvement_per_panel": "35034055745842200/3897945633055603"
+      },
+      {
+        "from_nrps": 3,
+        "to_nrps": 0,
+        "fixed_mse": 2,
+        "count": 42,
+        "available": 42,
+        "improvement_per_panel": "35034055745842200/3897945633055603"
+      },
+      {
+        "from_nrps": 3,
+        "to_nrps": 0,
+        "fixed_mse": 3,
+        "count": 339,
+        "available": 339,
+        "improvement_per_panel": "35034055745842200/3897945633055603"
+      },
+      {
+        "from_nrps": 1,
+        "to_nrps": 0,
+        "fixed_mse": 0,
+        "count": 363,
+        "available": 363,
+        "improvement_per_panel": "13959295068245950/3897945633055603"
+      },
+      {
+        "from_nrps": 1,
+        "to_nrps": 0,
+        "fixed_mse": 1,
+        "count": 2509,
+        "available": 2509,
+        "improvement_per_panel": "13959295068245950/3897945633055603"
+      },
+      {
+        "from_nrps": 1,
+        "to_nrps": 0,
+        "fixed_mse": 2,
+        "count": 251,
+        "available": 251,
+        "improvement_per_panel": "13959295068245950/3897945633055603"
+      },
+      {
+        "from_nrps": 1,
+        "to_nrps": 0,
+        "fixed_mse": 3,
+        "count": 82,
+        "available": 82,
+        "improvement_per_panel": "13959295068245950/3897945633055603"
+      },
+      {
+        "from_nrps": 2,
+        "to_nrps": 0,
+        "fixed_mse": 0,
+        "count": 595,
+        "available": 595,
+        "improvement_per_panel": "7118158317015200/3897945633055603"
+      },
+      {
+        "from_nrps": 2,
+        "to_nrps": 0,
+        "fixed_mse": 1,
+        "count": 111,
+        "available": 325,
+        "improvement_per_panel": "7118158317015200/3897945633055603"
+      }
+    ],
+    "witness_table": [
+      [
+        9196,
+        3244,
+        1420,
+        530
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        214,
+        5305,
+        91
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "original_disagreements_only": {
+    "target": "1",
+    "minimum_edits": null,
+    "max_gain_one_fewer_edit": null,
+    "max_gain_any_budget": "664695191005089819/1559178253222241200",
+    "improving_choice_capacity": 1832,
+    "witness_gain": "664695191005089819/1559178253222241200",
+    "witness_edits": 1832,
+    "witness_moves": [
+      {
+        "from_nrps": 3,
+        "to_nrps": 0,
+        "fixed_mse": 0,
+        "count": 33,
+        "available": 33,
+        "improvement_per_panel": "35034055745842200/3897945633055603"
+      },
+      {
+        "from_nrps": 3,
+        "to_nrps": 0,
+        "fixed_mse": 1,
+        "count": 50,
+        "available": 50,
+        "improvement_per_panel": "35034055745842200/3897945633055603"
+      },
+      {
+        "from_nrps": 3,
+        "to_nrps": 0,
+        "fixed_mse": 2,
+        "count": 42,
+        "available": 42,
+        "improvement_per_panel": "35034055745842200/3897945633055603"
+      },
+      {
+        "from_nrps": 1,
+        "to_nrps": 0,
+        "fixed_mse": 0,
+        "count": 363,
+        "available": 363,
+        "improvement_per_panel": "13959295068245950/3897945633055603"
+      },
+      {
+        "from_nrps": 1,
+        "to_nrps": 0,
+        "fixed_mse": 2,
+        "count": 251,
+        "available": 251,
+        "improvement_per_panel": "13959295068245950/3897945633055603"
+      },
+      {
+        "from_nrps": 1,
+        "to_nrps": 0,
+        "fixed_mse": 3,
+        "count": 82,
+        "available": 82,
+        "improvement_per_panel": "13959295068245950/3897945633055603"
+      },
+      {
+        "from_nrps": 2,
+        "to_nrps": 0,
+        "fixed_mse": 0,
+        "count": 595,
+        "available": 595,
+        "improvement_per_panel": "7118158317015200/3897945633055603"
+      },
+      {
+        "from_nrps": 2,
+        "to_nrps": 0,
+        "fixed_mse": 1,
+        "count": 325,
+        "available": 325,
+        "improvement_per_panel": "7118158317015200/3897945633055603"
+      },
+      {
+        "from_nrps": 2,
+        "to_nrps": 0,
+        "fixed_mse": 3,
+        "count": 91,
+        "available": 91,
+        "improvement_per_panel": "7118158317015200/3897945633055603"
+      }
+    ],
+    "witness_table": [
+      [
+        9196,
+        949,
+        1420,
+        282
+      ],
+      [
+        0,
+        2509,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        5305,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        339
+      ]
+    ]
+  }
+}
